@@ -93,7 +93,7 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
                 remove("^$SEPARATORS(?:$words)(?![\\p{L}\\p{N}])$SEPARATORS"),
                 remove("$SEPARATORS(?<![\\p{L}\\p{N}])(?:$words)$SEPARATORS$"),
             )
-            return custom + remove(COUNTRY_PREFIX_PATTERN) + remove(CHANNEL_LABEL_PATTERN) + remove(QUALITY_SUFFIX_PATTERN)
+            return custom + remove(COUNTRY_PREFIX_PATTERN) + remove(QUALITY_SUFFIX_PATTERN)
         }
 
         private fun remove(pattern: String) =
