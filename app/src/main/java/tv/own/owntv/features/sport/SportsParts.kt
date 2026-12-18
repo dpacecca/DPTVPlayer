@@ -247,9 +247,8 @@ internal fun StandingsLine(row: StandingRow, highlight: Boolean) {
     }
 }
 
-/** True when [row] is the side [team] (by code or name). */
-internal fun StandingRow.isTeam(team: SportTeam?): Boolean =
-    team != null && ((teamAbbrev.isNotBlank() && teamAbbrev == team.abbreviation) || teamName.equals(team.name, ignoreCase = true))
+/** The rows of this table that are the side [team] (see [TeamMatch]): the best match only, none when nothing fits. */
+internal fun List<StandingRow>.rowsOf(team: SportTeam?): List<StandingRow> = TeamMatch.bestRows(this, team)
 
 /** Table columns shown at most (the source's first ones). */
 private const val TableColumns = 8
