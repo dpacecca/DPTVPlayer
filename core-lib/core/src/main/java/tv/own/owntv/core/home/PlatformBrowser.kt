@@ -4,6 +4,7 @@ import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.database.entity.SeriesEntity
 import tv.own.owntv.core.metadata.HomeTrendingFeed
 import tv.own.owntv.core.metadata.MetadataType
+import tv.own.owntv.core.metadata.TmdbGenre
 import tv.own.owntv.core.metadata.WatchProvider
 
 /**
@@ -26,4 +27,15 @@ class PlatformBrowser(
     /** The shows on [providerId] that [profileId]'s playlists have, most popular first. */
     suspend fun shows(profileId: Long, providerId: Int): List<TrendingPick<SeriesEntity>> =
         reader.findShows(profileId, feed.titlesOn(MetadataType.TV, providerId))
+
+    /** TMDB's genres for shows, in the metadata language: the Series "Genre" chip's second row. */
+    suspend fun showGenres(): List<TmdbGenre> = feed.genres(MetadataType.TV)
+
+    /** The shows of one TMDB genre that [profileId]'s playlists have, most popular first. */
+    suspend fun showsInGenre(profileId: Long, genreId: Int): List<TrendingPick<SeriesEntity>> =
+        reader.findShows(profileId, feed.titlesIn(MetadataType.TV, genreId))
+
+    /** What is trending in shows (Home's Trending shows source and settings) that the playlists have: the Series "Discover" chip. */
+    suspend fun trendingShows(profileId: Long): List<TrendingPick<SeriesEntity>> =
+        reader.findShows(profileId, feed.titles(MetadataType.TV))
 }

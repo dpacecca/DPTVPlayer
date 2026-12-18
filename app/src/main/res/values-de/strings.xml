@@ -393,4 +393,6 @@
     <string name="vod_time_left_m">· noch %1$d Min.</string>
     <string name="vod_platform_loading">Suche Titel bei %1$s…</string>
     <string name="vod_platform_empty">Keiner der Titel bei %1$s ist in deinen Playlists.</string>
+    <string name="vod_looking">Suche diese Titel in deinen Playlists…</string>
+    <string name="vod_none">Keiner dieser Titel ist in deinen Playlists.</string>
 </resources>

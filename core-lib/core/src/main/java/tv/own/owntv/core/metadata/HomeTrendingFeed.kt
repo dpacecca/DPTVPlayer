@@ -25,6 +25,7 @@ class HomeTrendingFeed(
 ) {
     private data class TitlesKey(val type: MetadataType, val query: HomeTrendingQuery, val language: String)
     private data class ProvidersKey(val region: String, val language: String)
+    private data class GenresKey(val type: MetadataType, val language: String)
     private class Entry<T>(val at: Long, val ttl: Long, val value: T)
 
     private val titles = ConcurrentHashMap<TitlesKey, Entry<List<TrendingCandidate>>>()
@@ -33,6 +34,7 @@ class HomeTrendingFeed(
     // Browsing one service is its own cache: it reads further than Home's row, so it must not widen
     // (or be narrowed by) an entry Home made for the same query.
     private val platformTitles = ConcurrentHashMap<TitlesKey, Entry<List<TrendingCandidate>>>()
+    private val genres = ConcurrentHashMap<GenresKey, Entry<List<TmdbGenre>>>()
 
     /** The titles for [type] (MOVIE or TV) under the current settings, in TMDB's order; empty when off or failing. */
     suspend fun titles(type: MetadataType): List<TrendingCandidate> {
@@ -71,7 +73,12 @@ class HomeTrendingFeed(
         if (!config.enabled) return emptyList()
         val base = trendingConfig().query(deviceCountry())
         val query = HomeTrendingQuery(HomeTrendingSource.STREAMING, base.region, setOf(providerId), base.englishOnly)
-        val key = TitlesKey(type, query, config.resolvedLanguage)
+        return pagesOf(type, query, config.resolvedLanguage)
+    }
+
+    /** [query]'s titles for [type] from up to [PLATFORM_PAGES] TMDB pages, held in [platformTitles]. */
+    private suspend fun pagesOf(type: MetadataType, query: HomeTrendingQuery, language: String): List<TrendingCandidate> {
+        val key = TitlesKey(type, query, language)
         val at = now()
         platformTitles[key]?.takeIf { at - it.at < it.ttl }?.let { return it.value }
 
@@ -83,6 +90,36 @@ class HomeTrendingFeed(
         }
         val result = if (pages.isEmpty()) null else TrendingFeedPage.merge(pages, limit = PLATFORM_LIMIT)
         platformTitles[key] = Entry(at, if (result == null) FAILURE_TTL_MS else CACHE_TTL_MS, result.orEmpty())
+        return result.orEmpty()
+    }
+
+    /**
+     * The titles of [type] in one genre ([genreId], a TMDB genre id), most popular first, whether or not
+     * they stream in the country: what the Series "Genre" chip looks for in the playlists. Read, held and
+     * failed exactly as [titlesOn] is.
+     */
+    suspend fun titlesIn(type: MetadataType, genreId: Int): List<TrendingCandidate> {
+        require(type == MetadataType.MOVIE || type == MetadataType.TV)
+        val config = metadataConfig()
+        if (!config.enabled) return emptyList()
+        val base = trendingConfig().query(deviceCountry())
+        val query = HomeTrendingQuery(
+            HomeTrendingSource.STREAMING, base.region, englishOnly = base.englishOnly,
+            genreIds = setOf(genreId), streamingOnly = false,
+        )
+        return pagesOf(type, query, config.resolvedLanguage)
+    }
+
+    /** TMDB's genres for [type] in the metadata language, in TMDB's order; empty when metadata is off or TMDB fails. */
+    suspend fun genres(type: MetadataType): List<TmdbGenre> {
+        require(type == MetadataType.MOVIE || type == MetadataType.TV)
+        val config = metadataConfig()
+        if (!config.enabled) return emptyList()
+        val key = GenresKey(type, config.resolvedLanguage)
+        val at = now()
+        genres[key]?.takeIf { at - it.at < it.ttl }?.let { return it.value }
+        val result = provider.genres(type)
+        genres[key] = Entry(at, if (result == null) FAILURE_TTL_MS else CACHE_TTL_MS, result.orEmpty())
         return result.orEmpty()
     }
 
@@ -110,6 +147,7 @@ class HomeTrendingFeed(
     fun clear() {
         titles.clear()
         platformTitles.clear()
+        genres.clear()
         providers.clear()
     }
 

@@ -579,6 +579,10 @@ fun MoviesScreen(
             }
         }
     }
+    // A service's films on a playlist without DPTVServer's categories (nothing to step out to): Back is All movies.
+    androidx.activity.compose.BackHandler(
+        enabled = cinematic && !categoriesOpen && smartCats.isEmpty() && selectedKey.platformId() != null,
+    ) { vm.select(LiveKey.All) }
     // (DPTV v2.10.1) Back in Discover opens the categories.
     androidx.activity.compose.BackHandler(
         enabled = cinematic && !categoriesOpen && smartCats.isNotEmpty() && selectedKey == DiscoverKey,

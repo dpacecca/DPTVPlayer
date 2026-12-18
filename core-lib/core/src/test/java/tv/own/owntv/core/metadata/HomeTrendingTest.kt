@@ -127,6 +127,11 @@ class HomeTrendingTest {
     ) : MetadataProvider {
         val calls = ArrayList<Triple<MetadataType, HomeTrendingQuery, Int>>()
         var providerCalls = 0
+        var genreCalls = 0
+        override suspend fun genres(type: MetadataType): List<TmdbGenre>? {
+            genreCalls++
+            return listOf(TmdbGenre(1, "G1"))
+        }
         override suspend fun homeTrendingPage(type: MetadataType, query: HomeTrendingQuery, page: Int): TrendingFeedPage? {
             calls += Triple(type, query, page)
             return pages(type, query, page)
@@ -257,6 +262,90 @@ class HomeTrendingTest {
         assertEquals(listOf(8, 9), feed.watchProviders("AU").map { it.id })
         feed.watchProviders("AU")
         assertEquals(2, fake.providerCalls)
+    }
+
+    // --- Browsing one genre ---
+
+    @Test
+    fun `a genre asks discover for the genre without the streaming filters`() {
+        val url = TmdbProvider.buildHomeTrendingUrl(
+            base, apiKey = "k", language = "en-AU", type = MetadataType.TV,
+            query = HomeTrendingQuery(HomeTrendingSource.STREAMING, "AU", englishOnly = false, genreIds = setOf(18), streamingOnly = false), page = 3,
+        )
+        assertTrue(url, url.startsWith("$base/3/discover/tv?page=3"))
+        assertTrue(url, "&sort_by=popularity.desc" in url)
+        assertTrue(url, "&with_genres=18" in url)
+        assertFalse(url, "watch_region" in url)
+        assertFalse(url, "with_watch_monetization_types" in url)
+        assertFalse(url, "with_original_language" in url)
+    }
+
+    @Test
+    fun `genres are joined with a pipe and combine with English only`() {
+        val url = TmdbProvider.buildHomeTrendingUrl(
+            base, apiKey = null, language = "", type = MetadataType.TV,
+            query = HomeTrendingQuery(HomeTrendingSource.STREAMING, "AU", englishOnly = true, genreIds = setOf(80, 18), streamingOnly = false), page = 1,
+        )
+        assertTrue(url, "&with_genres=18%7C80" in url)
+        assertTrue(url, "&with_original_language=en" in url)
+    }
+
+    @Test
+    fun `Home's own request is unchanged by the genre fields`() {
+        val url = TmdbProvider.buildHomeTrendingUrl(
+            base, apiKey = null, language = "", type = MetadataType.MOVIE,
+            query = HomeTrendingQuery(HomeTrendingSource.STREAMING, "AU"), page = 1,
+        )
+        assertTrue(url, "&watch_region=AU&with_watch_monetization_types=flatrate" in url)
+        assertFalse(url, "with_genres" in url)
+    }
+
+    @Test
+    fun `the genre list is one request per kind, in the metadata language`() {
+        assertEquals("$base/3/genre/tv/list?language=en-AU&api_key=k", TmdbProvider.buildGenresUrl(base, "k", "en-AU", MetadataType.TV))
+        assertEquals("$base/3/genre/movie/list?api_key=k", TmdbProvider.buildGenresUrl(base, "k", "", MetadataType.MOVIE))
+        assertEquals("$base/3/genre/tv/list", TmdbProvider.buildGenresUrl(base, null, "", MetadataType.TV))
+    }
+
+    @Test
+    fun `genres parse in TMDB's order and skip entries without an id or a name`() {
+        val body = """{"genres":[{"id":10759,"name":"Action & Adventure"},{"id":16,"name":"Animation"},{"id":0,"name":"x"},{"id":35,"name":" "},{"id":18,"name":"Drama"}]}"""
+        assertEquals(
+            listOf(TmdbGenre(10759, "Action & Adventure"), TmdbGenre(16, "Animation"), TmdbGenre(18, "Drama")),
+            TmdbGenreParser.parse(body),
+        )
+        assertNull(TmdbGenreParser.parse("not json"))
+        assertNull(TmdbGenreParser.parse("""{"results":[]}"""))
+    }
+
+    @Test
+    fun `one genre reads its own query, up to four pages, and is cached apart from a service`() = runBlocking {
+        val fake = FakeProvider { type, _, page -> feedPage(type, page) }
+        val feed = feed(fake)
+        assertEquals(80, feed.titlesIn(MetadataType.TV, 18).size)
+        assertEquals(
+            HomeTrendingQuery(HomeTrendingSource.STREAMING, "AU", emptySet(), true, setOf(18), streamingOnly = false),
+            fake.calls.first().second,
+        )
+        fake.calls.clear()
+        feed.titlesIn(MetadataType.TV, 18)
+        assertTrue(fake.calls.isEmpty())
+        feed.titlesIn(MetadataType.TV, 80)
+        feed.titlesOn(MetadataType.TV, 18)
+        assertEquals(8, fake.calls.size)
+    }
+
+    @Test
+    fun `the genre list is cached for thirty minutes and empty while metadata is off`() = runBlocking {
+        val fake = FakeProvider { _, _, _ -> null }
+        val feed = feed(fake)
+        assertEquals(listOf(TmdbGenre(1, "G1")), feed.genres(MetadataType.TV))
+        feed.genres(MetadataType.TV)
+        assertEquals(1, fake.genreCalls)
+        clock += HomeTrendingFeed.CACHE_TTL_MS
+        feed.genres(MetadataType.TV)
+        assertEquals(2, fake.genreCalls)
+        assertTrue(feed(fake, metadata = MetadataConfig(mode = MetadataMode.PROVIDER)).genres(MetadataType.TV).isEmpty())
     }
 
     // --- Browsing one service ---

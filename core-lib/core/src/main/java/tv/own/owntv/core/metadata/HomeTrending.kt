@@ -41,6 +41,10 @@ data class HomeTrendingQuery(
     val region: String,
     val providerIds: Set<Int> = emptySet(),
     val englishOnly: Boolean = true,
+    /** TMDB genre ids the titles must belong to; empty = any. Browsing a genre (the Series "Genre" chip). */
+    val genreIds: Set<Int> = emptySet(),
+    /** False asks TMDB for titles whether or not they stream in [region] (a genre browse); Home's feed always streams. */
+    val streamingOnly: Boolean = true,
 )
 
 /** The country Home's streaming feed uses (v2.4.0). The owner is in Australia, hence the fallback. */
@@ -73,6 +77,24 @@ object HomeTrendingCountry {
 
 /** A streaming service as TMDB lists it for a country (v2.4.0). Lower [priority] = shown first. */
 data class WatchProvider(val id: Int, val name: String, val priority: Int)
+
+/** A genre as TMDB names it, in the metadata language: `/genre/{movie|tv}/list`. */
+data class TmdbGenre(val id: Int, val name: String)
+
+internal object TmdbGenreParser {
+    /** The genres of a `/genre/{type}/list` body, in TMDB's order; null when the body is not one. */
+    fun parse(body: String): List<TmdbGenre>? = runCatching {
+        val array = JSONObject(body).optJSONArray("genres") ?: return null
+        val out = ArrayList<TmdbGenre>(array.length())
+        for (i in 0 until array.length()) {
+            val o = array.optJSONObject(i) ?: continue
+            val id = o.optInt("id", -1)
+            val name = o.optString("name").trim()
+            if (id > 0 && name.isNotEmpty()) out += TmdbGenre(id, name)
+        }
+        out
+    }.getOrNull()
+}
 
 /** Pure parser for TMDB's `/watch/providers/{movie|tv}` lists (v2.4.0). */
 internal object TmdbWatchProviderParser {

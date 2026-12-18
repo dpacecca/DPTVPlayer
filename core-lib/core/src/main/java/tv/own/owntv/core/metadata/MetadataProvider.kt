@@ -220,6 +220,9 @@ interface MetadataProvider {
     /** The streaming services TMDB lists for [type] in [region] (v2.4.0); null on failure. */
     suspend fun watchProviders(type: MetadataType, region: String): List<WatchProvider>?
 
+    /** TMDB's genres for [type] (MOVIE or TV) in the metadata language; null on failure or when this provider has none. */
+    suspend fun genres(type: MetadataType): List<TmdbGenre>? = null
+
     /**
      * (DPTV v2.9.1) TMDB's "if you liked this" list for one film or show (`/3/{type}/{id}/recommendations`),
      * in the trending page's shape. Null when it fails or this provider has none.
