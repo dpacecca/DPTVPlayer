@@ -130,9 +130,8 @@ class SearchViewModel(
     var lastFocusKey: String? = null
 
     /** Which playlist a row comes from, as on the browse screens; empty with one playlist. */
-    val playlistMarks: StateFlow<Map<Long, PlaylistMark>> = ctx
-        .map { aps -> if (aps.sources.size < 2) emptyMap() else aps.sources.withIndex().associate { (i, s) -> s.id to PlaylistMark.of(s.name, i) } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+    val playlistMarks: StateFlow<Map<Long, PlaylistMark>> =
+        kotlinx.coroutines.flow.MutableStateFlow(emptyMap<Long, PlaylistMark>())
 
     /** Category names for the movie and series rows ("2005 · ★ 6.2 · Disney+ Movies"). */
     val categoryNames: StateFlow<Map<Long, String>> = combine(results, curatedResults) { a, b ->

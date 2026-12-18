@@ -22,8 +22,9 @@ class HomeTrendingFeed(
     private val trendingConfig: suspend () -> HomeTrendingConfig,
     private val deviceCountry: () -> String = HomeTrendingCountry::device,
     private val now: () -> Long = SystemClock::elapsedRealtime,
+    private val today: () -> java.time.LocalDate = java.time.LocalDate::now,
 ) {
-    private data class TitlesKey(val type: MetadataType, val query: HomeTrendingQuery, val language: String)
+    private data class TitlesKey(val type: MetadataType, val query: HomeTrendingQuery, val language: String, val pages: Int = 0)
     private data class ProvidersKey(val region: String, val language: String)
     private data class GenresKey(val type: MetadataType, val language: String)
     private class Entry<T>(val at: Long, val ttl: Long, val value: T)
@@ -67,23 +68,24 @@ class HomeTrendingFeed(
      * playlists. Reads up to [PLATFORM_PAGES] TMDB pages, so the playlists' share of it still fills a
      * row. Empty when metadata is off or TMDB fails; held for [CACHE_TTL_MS] (a failure for [FAILURE_TTL_MS]).
      */
-    suspend fun titlesOn(type: MetadataType, providerId: Int): List<TrendingCandidate> {
+    suspend fun titlesOn(type: MetadataType, providerId: Int, pages: Int = PLATFORM_PAGES): List<TrendingCandidate> {
         require(type == MetadataType.MOVIE || type == MetadataType.TV)
         val config = metadataConfig()
         if (!config.enabled) return emptyList()
         val base = trendingConfig().query(deviceCountry())
         val query = HomeTrendingQuery(HomeTrendingSource.STREAMING, base.region, setOf(providerId), base.englishOnly)
-        return pagesOf(type, query, config.resolvedLanguage)
+        return pagesOf(type, query, config.resolvedLanguage, pages)
     }
 
-    /** [query]'s titles for [type] from up to [PLATFORM_PAGES] TMDB pages, held in [platformTitles]. */
-    private suspend fun pagesOf(type: MetadataType, query: HomeTrendingQuery, language: String): List<TrendingCandidate> {
-        val key = TitlesKey(type, query, language)
+    /** [query]'s titles for [type] from up to [maxPages] TMDB pages (at most [PLATFORM_PAGES]), held in [platformTitles]. */
+    private suspend fun pagesOf(type: MetadataType, query: HomeTrendingQuery, language: String, maxPages: Int): List<TrendingCandidate> {
+        val wanted = maxPages.coerceIn(1, PLATFORM_PAGES)
+        val key = TitlesKey(type, query, language, wanted)
         val at = now()
         platformTitles[key]?.takeIf { at - it.at < it.ttl }?.let { return it.value }
 
-        val pages = ArrayList<TrendingFeedPage>(PLATFORM_PAGES)
-        for (number in 1..PLATFORM_PAGES) {
+        val pages = ArrayList<TrendingFeedPage>(wanted)
+        for (number in 1..wanted) {
             val page = provider.homeTrendingPage(type, query, number) ?: break
             pages += page
             if (page.page >= page.totalPages) break
@@ -98,7 +100,7 @@ class HomeTrendingFeed(
      * they stream in the country: what the Series "Genre" chip looks for in the playlists. Read, held and
      * failed exactly as [titlesOn] is.
      */
-    suspend fun titlesIn(type: MetadataType, genreId: Int): List<TrendingCandidate> {
+    suspend fun titlesIn(type: MetadataType, genreId: Int, pages: Int = PLATFORM_PAGES): List<TrendingCandidate> {
         require(type == MetadataType.MOVIE || type == MetadataType.TV)
         val config = metadataConfig()
         if (!config.enabled) return emptyList()
@@ -107,7 +109,27 @@ class HomeTrendingFeed(
             HomeTrendingSource.STREAMING, base.region, englishOnly = base.englishOnly,
             genreIds = setOf(genreId), streamingOnly = false,
         )
-        return pagesOf(type, query, config.resolvedLanguage)
+        return pagesOf(type, query, config.resolvedLanguage, pages)
+    }
+
+    /**
+     * What is new, most popular first, on streaming or not: the "New releases" list of the Series Discover
+     * chip (DPTVServer has its own for films). A film is new when it came out in the last [NEW_RELEASE_DAYS]
+     * days; a show, when an episode aired in the last [NEW_EPISODE_DAYS] (a new episode, a new season or a new show).
+     * Read, held and failed as [titlesOn] is.
+     */
+    suspend fun titlesNew(type: MetadataType, pages: Int = PLATFORM_PAGES): List<TrendingCandidate> {
+        require(type == MetadataType.MOVIE || type == MetadataType.TV)
+        val config = metadataConfig()
+        if (!config.enabled) return emptyList()
+        val base = trendingConfig().query(deviceCountry())
+        val day = today()
+        val query = HomeTrendingQuery(
+            HomeTrendingSource.STREAMING, base.region, englishOnly = base.englishOnly, streamingOnly = false,
+            releasedFrom = day.minusDays((if (type == MetadataType.TV) NEW_EPISODE_DAYS else NEW_RELEASE_DAYS).toLong()).toString(),
+            releasedTo = day.toString(),
+        )
+        return pagesOf(type, query, config.resolvedLanguage, pages)
     }
 
     /** TMDB's genres for [type] in the metadata language, in TMDB's order; empty when metadata is off or TMDB fails. */
@@ -158,6 +180,12 @@ class HomeTrendingFeed(
         /** One service's browse reads four TMDB pages (up to 80 titles): about what a playlist can match. */
         const val PLATFORM_PAGES = 4
         const val PLATFORM_LIMIT = 80
+
+        /** "New releases" means the last four months. */
+        const val NEW_RELEASE_DAYS = 120
+
+        /** A show is "new" while one of its episodes aired in the last month. */
+        const val NEW_EPISODE_DAYS = 30
 
         /** "Trending this week" has no language filter, so English only reads further to keep ~40. */
         const val WEEKLY_ENGLISH_PAGES = 4

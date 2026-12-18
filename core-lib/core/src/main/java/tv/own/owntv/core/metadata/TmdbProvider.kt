@@ -509,6 +509,10 @@ class TmdbProvider(
                     if (query.genreIds.isNotEmpty()) {
                         append("&with_genres=").append(encode(query.genreIds.sorted().joinToString("|")))
                     }
+                    // The release window: a film's `primary_release_date`; a show's `air_date`, the date of any of its episodes (a new episode or season, not only a new show).
+                    val dateParam = if (type == MetadataType.TV) "air_date" else "primary_release_date"
+                    query.releasedFrom?.let { append("&").append(dateParam).append(".gte=").append(encode(it)) }
+                    query.releasedTo?.let { append("&").append(dateParam).append(".lte=").append(encode(it)) }
                     if (query.englishOnly) append("&with_original_language=en")
                 }
                 appendLanguageAndKey(language, apiKey)

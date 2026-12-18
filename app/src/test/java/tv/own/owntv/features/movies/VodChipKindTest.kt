@@ -34,6 +34,7 @@ class VodChipKindTest {
     fun `a service is the Streaming Platform chip, and its key round-trips`() {
         assertEquals(VodChipKind.PLATFORM, chipKindOf(platformKey(8), PlatformKind))
         assertEquals(VodChipKind.PLATFORM, chipKindOf(platformKey(337), null))
+        assertEquals(VodChipKind.PLATFORM, chipKindOf(smartKey(PlatformGroup), null))
         assertEquals(8, platformKey(8).platformId())
         assertEquals(337, platformKey(337).platformId())
     }
@@ -44,5 +45,6 @@ class VodChipKindTest {
         assertNull(LiveKey.All.platformId())
         assertNull(smartKey("platform:not-a-number").platformId())
         assertNull(smartKey(GenreGroup).platformId())
+        assertNull(smartKey(PlatformGroup).platformId())
     }
 }

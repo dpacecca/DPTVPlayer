@@ -37,6 +37,8 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.customize.CustomizeKeys
@@ -309,13 +311,36 @@ class MovieViewModel(
     /** The services being looked up right now. */
     val platformLoading: StateFlow<Set<Int>> = _platformLoading.asStateFlow()
 
-    /** Finds the films on [provider] in the playlists. A service already looked up is not asked again, unless [retry]. */
+    // Services whose films were read in full (a grid's worth); the rows of the group view read a lighter two pages.
+    private val platformFull = HashSet<Int>()
+    private val _platformGroupLoading = MutableStateFlow(false)
+
+    /** True while the group view's rows (one per service) are being looked up. */
+    val platformGroupLoading: StateFlow<Boolean> = _platformGroupLoading.asStateFlow()
+
+    private suspend fun findPlatform(profileId: Long, provider: tv.own.owntv.core.metadata.WatchProvider, pages: Int) {
+        val id = provider.id
+        val picks = runCatching { platformBrowser.movies(profileId, id, pages) }.getOrDefault(emptyList())
+        val films = picks.map { p ->
+            tv.own.owntv.core.repository.SmartCategoriesRepository.Film(
+                movie = p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item,
+                release = p.title.year?.toString(),
+                rating = p.title.rating?.takeIf { it > 0 } ?: p.item.rating?.takeIf { it > 0 },
+            )
+        }
+        _platformCats.value = _platformCats.value + (id to tv.own.owntv.core.repository.SmartCategoriesRepository.Category(
+            id = PlatformPrefix + id, name = provider.name, kind = PlatformKind, films = films,
+        ))
+    }
+
+    /** Finds the films on [provider] in the playlists, a grid's worth. A service already read in full is not asked again, unless [retry]. */
     fun loadPlatform(provider: tv.own.owntv.core.metadata.WatchProvider, retry: Boolean = false) {
         val id = provider.id
         if (id in _platformLoading.value) return
-        if (!retry && _platformCats.value[id]?.films?.isNotEmpty() == true) return
+        if (!retry && id in platformFull) return
         _platformLoading.value = _platformLoading.value + id
-        // The category exists at once (empty) so the screen shows "looking…" rather than another view.
+        // The category exists at once so the screen shows "looking…" rather than another view; a row the
+        // group view already found keeps its films until the full list replaces them.
         if (_platformCats.value[id] == null) {
             _platformCats.value = _platformCats.value + (id to tv.own.owntv.core.repository.SmartCategoriesRepository.Category(
                 id = PlatformPrefix + id, name = provider.name, kind = PlatformKind, films = emptyList(),
@@ -323,26 +348,36 @@ class MovieViewModel(
         }
         viewModelScope.launch {
             try {
-                val c = ctx.first { it.profileId >= 0 }
-                val picks = runCatching { platformBrowser.movies(c.profileId, id) }.getOrDefault(emptyList())
-                val films = picks.map { p ->
-                    tv.own.owntv.core.repository.SmartCategoriesRepository.Film(
-                        movie = p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item,
-                        release = p.title.year?.toString(),
-                        rating = p.title.rating?.takeIf { it > 0 } ?: p.item.rating?.takeIf { it > 0 },
-                    )
-                }
-                _platformCats.value = _platformCats.value + (id to tv.own.owntv.core.repository.SmartCategoriesRepository.Category(
-                    id = PlatformPrefix + id, name = provider.name, kind = PlatformKind, films = films,
-                ))
+                findPlatform(ctx.first { it.profileId >= 0 }.profileId, provider, tv.own.owntv.core.home.PlatformBrowser.FULL_PAGES)
+                platformFull += id
             } finally {
                 _platformLoading.value = _platformLoading.value - id
             }
         }
     }
 
-    /** Ask DPTVServer again (after a sync, or from the screen's refresh). */
-    fun refreshSmartCategories() { _smartRefresh.value++ }
+    /**
+     * The group view of the Streaming Platform chip: one row per service, found two at a time in TMDB's
+     * order so the first rows appear while the rest load. A service already found (as a row or in full) is skipped.
+     */
+    fun loadPlatformGroup(providers: List<tv.own.owntv.core.metadata.WatchProvider>) {
+        if (_platformGroupLoading.value) return
+        val todo = providers.filter { _platformCats.value[it.id] == null }
+        if (todo.isEmpty()) return
+        _platformGroupLoading.value = true
+        viewModelScope.launch {
+            try {
+                val profileId = ctx.first { it.profileId >= 0 }.profileId
+                for (pair in todo.chunked(2)) {
+                    kotlinx.coroutines.coroutineScope {
+                        pair.map { p -> async { findPlatform(profileId, p, tv.own.owntv.core.home.PlatformBrowser.ROW_PAGES) } }.awaitAll()
+                    }
+                }
+            } finally {
+                _platformGroupLoading.value = false
+            }
+        }
+    }
 
     /** List ordering for this section (Provider order vs A–Z), persisted in DataStore. */
     val sortMode: StateFlow<SettingsRepository.SortMode> = settings.sortMovies
@@ -569,13 +604,9 @@ class MovieViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
-    /** Which playlist a title or category comes from (GOLD / JR), only while more than one is shown. */
-    val playlistMarks: StateFlow<Map<Long, tv.own.owntv.ui.stage.PlaylistMark>> = activeProfileSources(settings, sourceDao)
-        .map { aps ->
-            if (aps.movieSourceIds.size < 2) emptyMap()
-            else aps.sources.withIndex().associate { (i, s) -> s.id to tv.own.owntv.ui.stage.PlaylistMark.of(s.name, i) }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+    /** Playlist marks are no longer shown anywhere (they got in the way and served no purpose): always empty. */
+    val playlistMarks: StateFlow<Map<Long, tv.own.owntv.ui.stage.PlaylistMark>> =
+        kotlinx.coroutines.flow.MutableStateFlow(emptyMap<Long, tv.own.owntv.ui.stage.PlaylistMark>())
 
     /** Whether "Remove from history" has anything to remove for [movie]. */
     suspend fun isInHistory(movie: MovieEntity): Boolean {
