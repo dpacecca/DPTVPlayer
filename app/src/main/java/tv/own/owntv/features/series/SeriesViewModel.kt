@@ -641,6 +641,84 @@ class SeriesViewModel(
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    // ---- The filter chips of Cinematic Series: All Shows, Discover, Streaming Platform, Genre ----------
+    // Series has no DPTVServer categories, so Discover, a service and a genre are TMDB lists found in the
+    // playlists (the matching Home's Trending shows use), shown as a grid next to the library's.
+    private val platformBrowser: tv.own.owntv.core.home.PlatformBrowser by inject()
+
+    /** The services to pick from, in TMDB's order; empty while loading, with metadata off, or when TMDB fails. */
+    val platforms: StateFlow<List<tv.own.owntv.core.metadata.WatchProvider>> =
+        flow { emit(runCatching { platformBrowser.providers() }.getOrDefault(emptyList())) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** TMDB's genres for shows, in the metadata language. */
+    val showGenres: StateFlow<List<tv.own.owntv.core.metadata.TmdbGenre>> =
+        flow { emit(runCatching { platformBrowser.showGenres() }.getOrDefault(emptyList())) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** What a chip's list holds: [key] says which (chip and service or genre id), [loading] while TMDB and the playlists are asked. */
+    data class Picks(val key: String = "", val loading: Boolean = false, val shows: List<SeriesEntity> = emptyList())
+
+    private val _picks = MutableStateFlow(Picks())
+    private val pickCache = HashMap<String, List<SeriesEntity>>()
+    private var pickJob: kotlinx.coroutines.Job? = null
+
+    /** The list of the chip last asked for, without the shows the user hid. */
+    val picks: StateFlow<Picks> = combine(_picks, custom, hiddenCategoryIds) { p, cust, hiddenCats ->
+        p.copy(shows = p.shows.filter { CustomizeKeys.series(it) !in cust.hiddenItems && (it.categoryId == null || it.categoryId !in hiddenCats) })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Picks())
+
+    /** Looks up the list of a chip: Discover (no id), a service (its TMDB id) or a genre (its TMDB id). One already found is not asked again. */
+    internal fun browse(kind: tv.own.owntv.features.movies.VodChipKind, id: Int?) {
+        val key = "${kind.name}:${id ?: 0}"
+        pickJob?.cancel()
+        pickCache[key]?.let { _picks.value = Picks(key, false, it); return }
+        _picks.value = Picks(key, loading = true)
+        pickJob = viewModelScope.launch {
+            val profileId = ctx.first { it.profileId >= 0 }.profileId
+            val found = runCatching {
+                when (kind) {
+                    tv.own.owntv.features.movies.VodChipKind.DISCOVER -> platformBrowser.trendingShows(profileId)
+                    tv.own.owntv.features.movies.VodChipKind.PLATFORM -> id?.let { platformBrowser.shows(profileId, it) }.orEmpty()
+                    tv.own.owntv.features.movies.VodChipKind.GENRE -> id?.let { platformBrowser.showsInGenre(profileId, it) }.orEmpty()
+                    else -> emptyList()
+                }
+            }.getOrDefault(emptyList())
+            val shows = found.map { p -> p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item }
+            if (shows.isNotEmpty()) pickCache[key] = shows
+            _picks.value = Picks(key, false, shows)
+        }
+    }
+
+    /**
+     * What the hero's first button does for the focused show, from the episodes and progress already on
+     * this device: Continue the episode left part-way, or Play the next one. Null while the show's
+     * episodes were never loaded (a show not opened before): the button then says just "Play".
+     */
+    val heroAction: StateFlow<tv.own.owntv.core.content.EpisodeAction?> = combine(_selectedSeries, ctx) { show, c -> show to c }
+        .flatMapLatest { (show, c) ->
+            if (show == null || c.profileId < 0) flowOf(null)
+            else combine(seriesDao.episodesBySeries(show.id), progressDao.observeSeriesEpisodeProgress(c.profileId, show.id)) { eps, prog ->
+                tv.own.owntv.core.content.WatchActions.forSeries(eps, prog)
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /**
+     * The hero's Play / Continue / Play from start for [show]: loads its episodes when they are not on the
+     * device yet, works out which one the watch state calls for, and plays the show from there. False when
+     * the show has no episodes to play (the caller then opens its page).
+     */
+    suspend fun playHero(show: SeriesEntity, fromStart: Boolean): Boolean {
+        val profileId = currentProfileId() ?: return false
+        seriesRepository.loadEpisodes(show)
+        val episodes = seriesDao.episodesBySeries(show.id).first()
+        val saved = progressDao.observeSeriesEpisodeProgress(profileId, show.id).first()
+        val action = tv.own.owntv.core.content.WatchActions.forSeries(episodes, saved) ?: return false
+        val position = if (!fromStart && action is tv.own.owntv.core.content.EpisodeAction.Continue) action.positionMs else 0L
+        return playFromHomeAsync(show.id, action.episode.id, position)
+    }
+
     /** "Hide watched" toggle for the episode list (off by default). */
     private val _hideWatched = MutableStateFlow(false)
     val hideWatched: StateFlow<Boolean> = _hideWatched.asStateFlow()

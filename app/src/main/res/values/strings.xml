@@ -382,4 +382,24 @@
     <string name="movies_by_decade">Movies by Decade</string>
     <!-- Translators: (DPTV) Heading over the list of copies of a film to play (4K, HD, another category). -->
     <string name="movies_choose_source">Choose a source</string>
+
+    <!-- Movies / Series chips and hero buttons -->
+    <string name="vod_chip_all_movies">All Movies</string>
+    <string name="vod_chip_all_shows">All Shows</string>
+    <string name="vod_chip_discover">Discover</string>
+    <string name="vod_chip_platform">Streaming Platform</string>
+    <string name="vod_chip_genre">Genre</string>
+    <string name="vod_chip_decade">Decade</string>
+    <string name="vod_action_play">Play</string>
+    <string name="vod_action_continue">Continue</string>
+    <string name="vod_action_play_episode">Play S%1$d E%2$d</string>
+    <string name="vod_action_continue_episode">Continue S%1$d E%2$d</string>
+    <string name="vod_action_more_info">More info</string>
+    <string name="vod_action_my_list">My list</string>
+    <string name="vod_time_left_hm">· %1$d h %2$d min left</string>
+    <string name="vod_time_left_m">· %1$d min left</string>
+    <string name="vod_platform_loading">Looking for titles on %1$s…</string>
+    <string name="vod_platform_empty">None of the titles on %1$s are in your playlists.</string>
+    <string name="vod_looking">Looking for these titles in your playlists…</string>
+    <string name="vod_none">None of these titles are in your playlists.</string>
 </resources>

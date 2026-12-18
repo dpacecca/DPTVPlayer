@@ -149,6 +149,16 @@ class TmdbProvider(
         }
     }
 
+    override suspend fun genres(type: MetadataType): List<TmdbGenre>? {
+        require(type == MetadataType.MOVIE || type == MetadataType.TV)
+        val endpoint = resolveEndpoint()
+        val url = buildGenresUrl(endpoint.baseUrl, endpoint.apiKey, endpoint.language, type)
+        val body = fetch(endpoint, url, "genres type=$type") ?: return null
+        return TmdbGenreParser.parse(body).also {
+            if (it == null) Log.w(TAG, "TMDB genres parse failed type=$type")
+        }
+    }
+
     override suspend fun recommendations(type: MetadataType, tmdbId: Int): TrendingFeedPage? {
         val endpoint = resolveEndpoint()
         val url = buildRecommendationsUrl(endpoint.baseUrl, endpoint.apiKey, endpoint.language, type, tmdbId)
@@ -489,10 +499,15 @@ class TmdbProvider(
                 append("?page=").append(page)
                 if (query.source == HomeTrendingSource.STREAMING) {
                     append("&sort_by=popularity.desc&include_adult=false")
-                    append("&watch_region=").append(encode(query.region))
-                    append("&with_watch_monetization_types=flatrate")
+                    if (query.streamingOnly) {
+                        append("&watch_region=").append(encode(query.region))
+                        append("&with_watch_monetization_types=flatrate")
+                    }
                     if (query.providerIds.isNotEmpty()) {
                         append("&with_watch_providers=").append(encode(query.providerIds.sorted().joinToString("|")))
+                    }
+                    if (query.genreIds.isNotEmpty()) {
+                        append("&with_genres=").append(encode(query.genreIds.sorted().joinToString("|")))
                     }
                     if (query.englishOnly) append("&with_original_language=en")
                 }
@@ -511,6 +526,14 @@ class TmdbProvider(
             append(baseUrl.trimEnd('/')).append("/3/watch/providers/").append(mediaPath(type))
             append("?watch_region=").append(encode(region))
             appendLanguageAndKey(language, apiKey)
+        }
+
+        /** `/3/genre/{type}/list`: TMDB's genres for films or shows, named in the metadata language. */
+        internal fun buildGenresUrl(baseUrl: String, apiKey: String?, language: String, type: MetadataType): String = buildString {
+            append(baseUrl.trimEnd('/')).append("/3/genre/").append(mediaPath(type)).append("/list")
+            // No parameter comes before these two, so the first one opens the query string.
+            val tail = StringBuilder().also { it.appendLanguageAndKey(language, apiKey) }
+            if (tail.isNotEmpty()) append('?').append(tail.substring(1))
         }
 
         /** (DPTV v2.9.1) `/3/{type}/{id}/recommendations`, first page. */
