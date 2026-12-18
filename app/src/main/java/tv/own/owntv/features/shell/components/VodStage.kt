@@ -1,7 +1,6 @@
 package tv.own.owntv.features.shell.components
 
 import tv.own.owntv.ui.theme.stageTone
-import tv.own.owntv.ui.stage.StageTitleArt
 import tv.own.owntv.ui.stage.backdropLeftWash
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
@@ -224,8 +223,8 @@ internal fun VodCinematicBackdrop(url: String?, series: Boolean, modifier: Modif
 /** Cinematic's toolbar (search, sort, categories) as laid out: the search field is the tallest. */
 internal val VodToolbarH get() = 60.mpx
 
-/** Two Cinematic poster rows: 294 high, 30 apart. */
-internal val VodPosterRowsH get() = 294.mpx * 2 + 30.mpx
+/** Two Cinematic poster rows: 240 high (the size every Cinematic view uses), 30 apart. */
+internal val VodPosterRowsH get() = 240.mpx * 2 + 30.mpx
 
 /**
  * The Cinematic hero (P5-01 / P5-10): title art 96 high (the name in the live guide's 40/800 when there
@@ -240,23 +239,12 @@ internal fun VodHero(info: VodTitleInfo, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier.clipToBounds()) {
         val compact = maxHeight < 260.mpx
         Column(Modifier.fillMaxSize()) {
-            var logoFailed by remember(info.logoUrl) { mutableStateOf(false) }
-            if (!info.logoUrl.isNullOrBlank() && !logoFailed) {
-                Box(Modifier.fillMaxWidth().height(if (compact) 64.mpx else 96.mpx), contentAlignment = Alignment.BottomStart) {
-                    StageTitleArt(
-                        url = info.logoUrl,
-                        contentDescription = null,
-                        onFailed = { logoFailed = true },
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            } else {
-                // The live guide's title (DPTV v2.3.1): 40/800, two lines, so the poster rows get the room.
-                Text(
-                    HeadlineTitle.of(info.title), style = stageText(if (compact) 32 else 40, 800, (-0.5).mpxSp), color = StageColors.Text,
-                    maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis,
-                )
-            }
+            // The title as text, not the title art: some logos are too thin or too busy to read over a backdrop.
+            // Two lines at most; the live guide's title (DPTV v2.3.1): 40/800, one line when the hero is short.
+            Text(
+                HeadlineTitle.of(info.title), style = stageText(if (compact) 32 else 40, 800, (-0.5).mpxSp), color = StageColors.Text,
+                maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis,
+            )
             VodMeta(
                 parts = listOfNotNull(info.year?.toString(), info.genres.takeIf { it.isNotEmpty() }?.joinToString(", "), info.runtimeSecs?.let { vodRuntime(it) }),
                 rating = info.rating, tags = info.tags, size = 20,

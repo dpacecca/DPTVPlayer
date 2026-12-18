@@ -21,21 +21,33 @@ class PlatformBrowser(
     suspend fun providers(): List<WatchProvider> = feed.watchProviders(feed.region())
 
     /** The films on [providerId] that [profileId]'s playlists have, most popular first. */
-    suspend fun movies(profileId: Long, providerId: Int): List<TrendingPick<MovieEntity>> =
-        reader.findMovies(profileId, feed.titlesOn(MetadataType.MOVIE, providerId))
+    suspend fun movies(profileId: Long, providerId: Int, pages: Int = FULL_PAGES): List<TrendingPick<MovieEntity>> =
+        reader.findMovies(profileId, feed.titlesOn(MetadataType.MOVIE, providerId, pages))
 
     /** The shows on [providerId] that [profileId]'s playlists have, most popular first. */
-    suspend fun shows(profileId: Long, providerId: Int): List<TrendingPick<SeriesEntity>> =
-        reader.findShows(profileId, feed.titlesOn(MetadataType.TV, providerId))
+    suspend fun shows(profileId: Long, providerId: Int, pages: Int = FULL_PAGES): List<TrendingPick<SeriesEntity>> =
+        reader.findShows(profileId, feed.titlesOn(MetadataType.TV, providerId, pages))
 
     /** TMDB's genres for shows, in the metadata language: the Series "Genre" chip's second row. */
     suspend fun showGenres(): List<TmdbGenre> = feed.genres(MetadataType.TV)
 
     /** The shows of one TMDB genre that [profileId]'s playlists have, most popular first. */
-    suspend fun showsInGenre(profileId: Long, genreId: Int): List<TrendingPick<SeriesEntity>> =
-        reader.findShows(profileId, feed.titlesIn(MetadataType.TV, genreId))
+    suspend fun showsInGenre(profileId: Long, genreId: Int, pages: Int = FULL_PAGES): List<TrendingPick<SeriesEntity>> =
+        reader.findShows(profileId, feed.titlesIn(MetadataType.TV, genreId, pages))
+
+    /** The shows that came out in the last four months that the playlists have, most popular first: the Series Discover chip's "New releases". */
+    suspend fun newShows(profileId: Long, pages: Int = FULL_PAGES): List<TrendingPick<SeriesEntity>> =
+        reader.findShows(profileId, feed.titlesNew(MetadataType.TV, pages))
 
     /** What is trending in shows (Home's Trending shows source and settings) that the playlists have: the Series "Discover" chip. */
     suspend fun trendingShows(profileId: Long): List<TrendingPick<SeriesEntity>> =
         reader.findShows(profileId, feed.titles(MetadataType.TV))
+
+    companion object {
+        /** A whole grid's worth of one service, genre or list: four TMDB pages. */
+        const val FULL_PAGES = HomeTrendingFeed.PLATFORM_PAGES
+
+        /** One carousel row of a group (every service, every genre): two TMDB pages keep a dozen rows within TMDB's allowance. */
+        const val ROW_PAGES = 2
+    }
 }

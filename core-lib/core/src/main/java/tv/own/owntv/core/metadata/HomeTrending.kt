@@ -45,6 +45,10 @@ data class HomeTrendingQuery(
     val genreIds: Set<Int> = emptySet(),
     /** False asks TMDB for titles whether or not they stream in [region] (a genre browse); Home's feed always streams. */
     val streamingOnly: Boolean = true,
+    /** Only titles first released on or after this date ("yyyy-MM-dd"): the "New releases" list. */
+    val releasedFrom: String? = null,
+    /** …and on or before this one (nothing announced but not out yet). */
+    val releasedTo: String? = null,
 )
 
 /** The country Home's streaming feed uses (v2.4.0). The owner is in Australia, hence the fallback. */

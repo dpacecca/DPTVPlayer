@@ -1662,7 +1662,8 @@ fun OwnTVShell(
             }
           }
             tv.own.owntv.features.shell.components.StageStatusCluster(
-                continuePill = continueTarget?.let { target ->
+                // The "last channel" pill is gone (it got in the way); Resume / Play / Next episode stay.
+                continuePill = continueTarget?.takeIf { it.action != tv.own.owntv.features.home.ContinueAction.LAST_CHANNEL }?.let { target ->
                     val live = target.kind == tv.own.owntv.features.home.ContinueKind.LIVE
                     tv.own.owntv.features.shell.components.ContinuePill(
                         icon = if (live) OwnTVIcon.LIVE_TV else OwnTVIcon.PLAY,
@@ -1680,16 +1681,11 @@ fun OwnTVShell(
                     )
                 },
                 audioBar = audioBarContent,
-                playlistLabel = playlistLabel,
-                playlistInteractive = playlists.size > 1,
-                onPlaylistClick = { showPlaylistPicker = true },
                 // Out of reach from deep in a list, as the old top bar was: from the rail or on Home only.
                 pillsFocusable = focusedLayer == ShellLayer.SIDEBAR || clusterFocused || selectedSection == MainSection.HOME,
                 weatherInfo = weatherInfo,
                 weatherFahrenheit = weatherFahrenheit,
                 clockColors = clockColors,
-                playlistDownFocusRequester = homeFirstRowFocus.takeIf { selectedSection == MainSection.HOME },
-                onPlaylistPillBounds = { playlistPillBounds = it },
                 showPills = selectedSection != MainSection.LIVE_TV,
                 modifier = Modifier.align(Alignment.TopEnd).onFocusChanged { clusterFocused = it.hasFocus }.focusGroup(),
             )

@@ -264,6 +264,55 @@ class HomeTrendingTest {
         assertEquals(2, fake.providerCalls)
     }
 
+    // --- Row reads and new releases ---
+
+    @Test
+    fun `a carousel row reads two pages and is cached apart from the whole grid`() = runBlocking {
+        val fake = FakeProvider { type, _, page -> feedPage(type, page) }
+        val feed = feed(fake)
+        assertEquals(40, feed.titlesOn(MetadataType.MOVIE, 8, pages = 2).size)
+        assertEquals(listOf(1, 2), fake.calls.map { it.third })
+        assertEquals(80, feed.titlesOn(MetadataType.MOVIE, 8).size)
+        assertEquals(6, fake.calls.size)
+        fake.calls.clear()
+        feed.titlesOn(MetadataType.MOVIE, 8, pages = 2)
+        feed.titlesOn(MetadataType.MOVIE, 8)
+        assertTrue(fake.calls.isEmpty())
+    }
+
+    @Test
+    fun `more pages than the cap, or none, are read as the cap or one`() = runBlocking {
+        val fake = FakeProvider { type, _, page -> feedPage(type, page) }
+        assertEquals(80, feed(fake).titlesOn(MetadataType.TV, 8, pages = 9).size)
+        assertEquals(4, fake.calls.size)
+        fake.calls.clear()
+        assertEquals(20, feed(fake).titlesOn(MetadataType.TV, 9, pages = 0).size)
+        assertEquals(1, fake.calls.size)
+    }
+
+    @Test
+    fun `new releases ask for the last four months, ending today, without the streaming filters`() = runBlocking {
+        val fake = FakeProvider { type, _, page -> feedPage(type, page) }
+        val feed = HomeTrendingFeed(fake, { MetadataConfig() }, { HomeTrendingConfig() }, deviceCountry = { "AU" }, now = { clock }, today = { java.time.LocalDate.of(2026, 12, 18) })
+        assertEquals(40, feed.titlesNew(MetadataType.TV, pages = 2).size)
+        val query = fake.calls.first().second
+        // A show is new when an episode aired in the last month.
+        assertEquals("2026-11-18", query.releasedFrom)
+        assertEquals("2026-12-18", query.releasedTo)
+        assertFalse(query.streamingOnly)
+        assertTrue(query.genreIds.isEmpty() && query.providerIds.isEmpty())
+    }
+
+    @Test
+    fun `the release window is the date of a show's episodes and a film's primary release date`() {
+        val query = HomeTrendingQuery(HomeTrendingSource.STREAMING, "AU", englishOnly = false, streamingOnly = false, releasedFrom = "2026-08-20", releasedTo = "2026-12-18")
+        val tv = TmdbProvider.buildHomeTrendingUrl(base, null, "", MetadataType.TV, query, 1)
+        assertTrue(tv, "&air_date.gte=2026-08-20&air_date.lte=2026-12-18" in tv)
+        val film = TmdbProvider.buildHomeTrendingUrl(base, null, "", MetadataType.MOVIE, query, 1)
+        assertTrue(film, "&primary_release_date.gte=2026-08-20&primary_release_date.lte=2026-12-18" in film)
+        assertFalse(film, "watch_region" in film)
+    }
+
     // --- Browsing one genre ---
 
     @Test

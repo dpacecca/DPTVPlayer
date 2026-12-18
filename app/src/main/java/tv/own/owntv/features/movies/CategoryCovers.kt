@@ -57,15 +57,15 @@ private val GenreColours: Map<String, Pair<Int, Int>> = mapOf(
     "western" to (0xC96F3B to 0x4A220D),
 )
 
-private fun styleOf(category: SmartCategoriesRepository.Category): CoverStyle = when (category.kind) {
+private fun styleOf(kind: String, name: String): CoverStyle = when (kind) {
     "trending" -> CoverStyle(rgb(0xFF6A3D), rgb(0x7A0F45), OwnTVIcon.TREND)
     "new" -> CoverStyle(rgb(0x3DDC84), rgb(0x0B4A4A), OwnTVIcon.SPARKLE)
-    "genre" -> GenreColours[category.name.lowercase()]
+    "genre" -> GenreColours[name.lowercase()]
         ?.let { (a, b) -> CoverStyle(rgb(a), rgb(b), OwnTVIcon.TAGS) }
         ?: CoverStyle(rgb(0x5B8DEF), rgb(0x16204A), OwnTVIcon.TAGS)
     "decade" -> {
         // Older decades in warmer, more faded tones; recent ones brighter and cooler.
-        val year = category.name.take(4).toIntOrNull() ?: 2000
+        val year = name.take(4).toIntOrNull() ?: 2000
         val t = ((year - 1920).coerceIn(0, 100)) / 100f
         CoverStyle(lerp(rgb(0xC9A36B), rgb(0x4FA3F7), t), lerp(rgb(0x3B2410), rgb(0x0E1E44), t), OwnTVIcon.CALENDAR)
     }
@@ -84,8 +84,13 @@ private fun lerp(a: Color, b: Color, t: Float) = Color(
  * film count.
  */
 @Composable
-internal fun BoxScope.CategoryCover(category: SmartCategoriesRepository.Category, posterUrl: String?) {
-    val style = styleOf(category)
+internal fun BoxScope.CategoryCover(category: SmartCategoriesRepository.Category, posterUrl: String?) =
+    CategoryCover(category.kind, category.name, category.films.size, posterUrl)
+
+/** The cover from its parts: [kind] ("genre", "decade", …) picks the colours and mark, [count] is shown under [name]. Series' genre and service rows use it too. */
+@Composable
+internal fun BoxScope.CategoryCover(kind: String, name: String, count: Int, posterUrl: String?) {
+    val style = styleOf(kind, name)
     Box(
         Modifier.fillMaxSize().background(
             Brush.linearGradient(listOf(style.top, style.bottom), start = Offset.Zero, end = Offset(0f, Float.POSITIVE_INFINITY)),
@@ -110,12 +115,12 @@ internal fun BoxScope.CategoryCover(category: SmartCategoriesRepository.Category
             Brush.verticalGradient(0f to style.top.copy(alpha = 0.35f), 0.45f to Color.Transparent, 1f to style.bottom.copy(alpha = 0.95f)),
         ),
     )
-    val isDecade = category.kind == "decade"
+    val isDecade = kind == "decade"
     if (isDecade) {
         // Decade tile: year prominently in center.
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                category.name.take(4) + "'s",
+                name.take(4) + "'s",
                 style = stageText(48, 900),
                 color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
@@ -129,15 +134,15 @@ internal fun BoxScope.CategoryCover(category: SmartCategoriesRepository.Category
             ) { OwnTVIcon(style.icon, Color.White, Modifier.size(24.mpx)) }
             Spacer(Modifier.weight(1f))
             Text(
-                category.name,
-                style = if (category.name.split(' ').maxOf { it.length } > 9) stageText(20, 900).copy(lineHeight = 22.mpxSp)
+                name,
+                style = if (name.split(' ').maxOf { it.length } > 9) stageText(20, 900).copy(lineHeight = 22.mpxSp)
                 else stageText(24, 900).copy(lineHeight = 26.mpxSp),
                 color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(8.mpx))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    category.films.size.toString(), style = stageText(16, 700), color = Color.White.copy(alpha = 0.8f),
+                    count.toString(), style = stageText(16, 700), color = Color.White.copy(alpha = 0.8f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 OwnTVIcon(OwnTVIcon.CHEVRON, Color.White, Modifier.size(22.mpx))

@@ -69,6 +69,7 @@ import androidx.activity.compose.BackHandler
 import tv.own.owntv.core.content.EpisodeAction
 import tv.own.owntv.features.movies.VodChipKind
 import tv.own.owntv.features.shell.components.VodChip
+import tv.own.owntv.features.shell.components.VodClockRoomW
 import tv.own.owntv.features.shell.components.VodChipRow
 import tv.own.owntv.features.shell.components.VodHeroActions
 import tv.own.owntv.features.shell.components.VodHeroActionsH
@@ -118,6 +119,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -158,6 +160,7 @@ import tv.own.owntv.ui.components.InAppToast
 import tv.own.owntv.ui.components.rememberInAppToast
 import tv.own.owntv.core.model.ContentMenu
 import tv.own.owntv.ui.components.MenuAction
+import tv.own.owntv.features.movies.CategoryCover
 import tv.own.owntv.ui.components.OwnTVIcon
 import tv.own.owntv.ui.components.OwnTVSpinner
 import tv.own.owntv.ui.components.ProgressRing
@@ -271,6 +274,7 @@ private fun SeriesGrid(
     val platformList by vm.platforms.collectAsStateWithLifecycle()
     val genreList by vm.showGenres.collectAsStateWithLifecycle()
     val picks by vm.picks.collectAsStateWithLifecycle()
+    val groupRows by vm.rows.collectAsStateWithLifecycle()
     val heroAction by vm.heroAction.collectAsStateWithLifecycle()
     val externalPlayerOn by vm.externalPlayerOn.collectAsStateWithLifecycle()
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -527,47 +531,49 @@ private fun SeriesGrid(
     // (no services come back) the old header stays.
     var chipName by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(VodChipKind.ALL.name) }
     var subId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
-    var lastPlatformId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
-    var lastGenreId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
     var chipsLanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val chipsShown = cinematic && lockedKey == null && platformList.isNotEmpty()
     val chipKind = if (chipsShown) VodChipKind.valueOf(chipName) else VodChipKind.ALL
     val picksView = chipsShown && chipKind != VodChipKind.ALL
+    // Streaming Platform and Genre open on one carousel per service or genre, like Movies; a chip under them opens that one's grid.
+    val groupView = picksView && (chipKind == VodChipKind.PLATFORM || chipKind == VodChipKind.GENRE) && subId == null
     val chipsFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val goFullscreen: () -> Unit = { if (!externalPlayerOn) onFullscreen() }
     val chooseChip: (VodChipKind, Int?) -> Unit = { kind, id ->
         chipName = kind.name
         subId = id
-        when (kind) {
-            VodChipKind.PLATFORM -> id?.let { lastPlatformId = it }
-            VodChipKind.GENRE -> id?.let { lastGenreId = it }
-            else -> Unit
-        }
-        if (kind != VodChipKind.ALL) vm.browse(kind, id)
+        if ((kind == VodChipKind.PLATFORM || kind == VodChipKind.GENRE) && id == null) vm.browseRows(kind)
+        else if (kind != VodChipKind.ALL) vm.browse(kind, id)
     }
     // Series opens on Discover once the services are known; Discover is the default, All Shows one chip away.
     LaunchedEffect(chipsShown) {
         if (!chipsShown || chipsLanded) return@LaunchedEffect
         chipsLanded = true
-        if (selectedKey == LiveKey.All) chooseChip(VodChipKind.DISCOVER, null)
+        if (selectedKey == LiveKey.All) chooseChip(VodChipKind.DISCOVER, 0)
     }
-    // Back out of a chip's list to the library.
-    androidx.activity.compose.BackHandler(enabled = picksView && !categoriesOpen) { chipName = VodChipKind.ALL.name; subId = null }
+    // Back out of a chip's list: from one service's or genre's grid to the carousels, from there to the library.
+    androidx.activity.compose.BackHandler(enabled = picksView && !categoriesOpen) {
+        if (chipKind == VodChipKind.PLATFORM || chipKind == VodChipKind.GENRE) {
+            if (subId != null) chooseChip(chipKind, null) else { chipName = VodChipKind.ALL.name; subId = null }
+        } else { chipName = VodChipKind.ALL.name; subId = null }
+    }
     val chipAll = stringResource(R.string.vod_chip_all_shows)
     val chipDiscover = stringResource(R.string.vod_chip_discover)
     val chipPlatform = stringResource(R.string.vod_chip_platform)
     val chipGenre = stringResource(R.string.vod_chip_genre)
     val chipItems = buildList {
         add(VodChip(chipAll, chipKind == VodChipKind.ALL) { chooseChip(VodChipKind.ALL, null) })
-        add(VodChip(chipDiscover, chipKind == VodChipKind.DISCOVER) { chooseChip(VodChipKind.DISCOVER, null) })
-        add(VodChip(chipPlatform, chipKind == VodChipKind.PLATFORM, dropdown = true) {
-            chooseChip(VodChipKind.PLATFORM, (platformList.firstOrNull { it.id == lastPlatformId } ?: platformList.first()).id)
-        })
-        if (genreList.isNotEmpty()) add(VodChip(chipGenre, chipKind == VodChipKind.GENRE, dropdown = true) {
-            chooseChip(VodChipKind.GENRE, (genreList.firstOrNull { it.id == lastGenreId } ?: genreList.first()).id)
-        })
+        add(VodChip(chipDiscover, chipKind == VodChipKind.DISCOVER, dropdown = true) { chooseChip(VodChipKind.DISCOVER, 0) })
+        add(VodChip(chipPlatform, chipKind == VodChipKind.PLATFORM, dropdown = true) { chooseChip(VodChipKind.PLATFORM, null) })
+        if (genreList.isNotEmpty()) add(VodChip(chipGenre, chipKind == VodChipKind.GENRE, dropdown = true) { chooseChip(VodChipKind.GENRE, null) })
     }
+    val subTrending = stringResource(R.string.vod_sub_trending)
+    val subNew = stringResource(R.string.vod_sub_new_releases)
     val subChips: List<VodChip> = when (chipKind) {
+        VodChipKind.DISCOVER -> listOf(
+            VodChip(subTrending, (subId ?: 0) == 0) { chooseChip(VodChipKind.DISCOVER, 0) },
+            VodChip(subNew, subId == NewReleases) { chooseChip(VodChipKind.DISCOVER, NewReleases) },
+        )
         VodChipKind.PLATFORM -> platformList.map { p -> VodChip(p.name, subId == p.id) { chooseChip(VodChipKind.PLATFORM, p.id) } }
         VodChipKind.GENRE -> genreList.map { g -> VodChip(g.name, subId == g.id) { chooseChip(VodChipKind.GENRE, g.id) } }
         else -> emptyList()
@@ -726,9 +732,9 @@ private fun SeriesGrid(
             Box(Modifier.fillMaxSize().then(if (categoriesOpen) Modifier.graphicsLayer { alpha = 0.36f } else Modifier)) {
                 VodCinematicBackdrop(titleInfo?.backdropUrl, series = true, Modifier.align(Alignment.TopEnd))
                 if (chipsShown) {
-                    VodChipRow(chipItems, Modifier.padding(top = 30.mpx).fillMaxWidth(), start = fx(84), end = fx(64), chosenFocus = chipsFocus)
+                    VodChipRow(chipItems, Modifier.padding(top = 30.mpx, end = VodClockRoomW).fillMaxWidth(), start = fx(84), end = 0.mpx, chosenFocus = chipsFocus)
                     if (subChips.isNotEmpty()) {
-                        VodChipRow(subChips, Modifier.padding(top = 92.mpx).fillMaxWidth(), small = true, start = fx(84), end = fx(64))
+                        VodChipRow(subChips, Modifier.padding(top = 92.mpx, end = VodClockRoomW).fillMaxWidth(), small = true, start = fx(84), end = 0.mpx)
                     }
                 } else VodHeader(
                     section = stringResource(R.string.common_nav_series), category = headerLabel, count = vodCount(true, count),
@@ -760,7 +766,26 @@ private fun SeriesGrid(
                         modifier = Modifier.padding(start = fx(84), top = heroTop + heroH - actionsH + 8.mpx),
                     )
                 }
-                if (picksView) {
+                if (groupView) {
+                    SeriesRowsPane(
+                        state = groupRows,
+                        coverKind = if (chipKind == VodChipKind.GENRE) "genre" else "platform",
+                        message = when {
+                            groupRows.rows.isNotEmpty() -> null
+                            groupRows.loading -> stringResource(R.string.vod_looking)
+                            else -> stringResource(R.string.vod_none)
+                        },
+                        start = fx(84), end = fx(64),
+                        progressOf = { seriesProgress[it.id] },
+                        posterOf = posterOf,
+                        onFocus = onShowFocus,
+                        onOpen = { vm.openSeries(it) },
+                        onViewMore = { row -> chooseChip(chipKind, row.id) },
+                        onLeftEdge = { categoriesOpen = true },
+                        firstFocus = firstItemFocus,
+                        modifier = Modifier.padding(top = toolTop).fillMaxSize().onFocusChanged { gridPaneFocused = it.hasFocus },
+                    )
+                } else if (picksView) {
                     // A chip's list (Discover, a service, a genre): TMDB's titles that the playlists have.
                     val rowW = screenW - fx(84) - fx(64)
                     SeriesPicksPane(
@@ -771,7 +796,7 @@ private fun SeriesGrid(
                             else -> null
                         },
                         start = fx(84), end = fx(64),
-                        columns = ((rowW + 26.mpx) / 222.mpx).toInt().coerceAtLeast(1),
+                        columns = ((rowW + 26.mpx) / 186.mpx).toInt().coerceAtLeast(1),
                         progressOf = { seriesProgress[it.id] },
                         posterOf = posterOf,
                         onFocus = onShowFocus,
@@ -807,7 +832,7 @@ private fun SeriesGrid(
                         // (owner, 2026-10-01: the mockup's single row became a grid). Glow room on every side.
                         val glowRoom = 24.mpx
                         val rowW = screenW - fx(84) - fx(64)
-                        val columns = ((rowW + 26.mpx) / 222.mpx).toInt().coerceAtLeast(1)
+                        val columns = ((rowW + 26.mpx) / 186.mpx).toInt().coerceAtLeast(1)
                         // A fixed gap under the toolbar that scrolling posters never enter; the grid's own
                         // top padding is only the room the focused poster's lift and ring need.
                         Spacer(Modifier.height(14.mpx))
@@ -825,7 +850,7 @@ private fun SeriesGrid(
                                     StagePoster(
                                         title = show.name,
                                         rating = show.rating?.takeIf { it > 0 }?.let(::vodRating),
-                                        width = 196.mpx, height = 294.mpx,
+                                        width = 160.mpx, height = 240.mpx,
                                         progress = seriesProgress[show.id],
                                         onClick = { onOpenAt(index); vm.openSeries(show) },
                                         onLongClick = { openMenu(show, index) },
@@ -2188,7 +2213,7 @@ private fun SeriesPicksPane(
                 StagePoster(
                     title = show.name,
                     rating = show.rating?.takeIf { it > 0 }?.let(::vodRating),
-                    width = 196.mpx, height = 294.mpx,
+                    width = 160.mpx, height = 240.mpx,
                     progress = progressOf(show),
                     onClick = { onOpen(show) },
                     modifier = Modifier
@@ -2199,6 +2224,111 @@ private fun SeriesPicksPane(
                             e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft && index % columns.coerceAtLeast(1) == 0 && run { onLeftEdge(); true }
                         },
                 ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+            }
+        }
+    }
+}
+
+
+/**
+ * (Cinematic Series) The Streaming Platform and Genre chips' carousels, like Movies': one row per service or
+ * genre with its first shows, then View more (OK opens that one's grid). Rows appear as TMDB answers; the focused
+ * show fills the hero. Across a row the focused poster stays in the middle; down the rows, the focused row
+ * comes to the top.
+ */
+@Composable
+private fun SeriesRowsPane(
+    state: SeriesViewModel.Rows,
+    /** "genre" or "platform": the cover's colours. */
+    coverKind: String,
+    message: String?,
+    start: androidx.compose.ui.unit.Dp,
+    end: androidx.compose.ui.unit.Dp,
+    progressOf: (tv.own.owntv.core.database.entity.SeriesEntity) -> Float?,
+    posterOf: (tv.own.owntv.core.database.entity.SeriesEntity) -> String?,
+    onFocus: (tv.own.owntv.core.database.entity.SeriesEntity) -> Unit,
+    onOpen: (tv.own.owntv.core.database.entity.SeriesEntity) -> Unit,
+    onViewMore: (SeriesViewModel.ShowRow) -> Unit,
+    onLeftEdge: () -> Unit,
+    firstFocus: androidx.compose.ui.focus.FocusRequester,
+    modifier: Modifier = Modifier,
+) {
+    if (message != null) {
+        Text(message, style = stageText(20, 500), color = StageColors.Muted, modifier = modifier.padding(start = start, top = 24.mpx))
+        return
+    }
+    val headerPx = with(androidx.compose.ui.platform.LocalDensity.current) { 52.mpx.toPx() }
+    val rowSpec = remember {
+        object : androidx.compose.foundation.gestures.BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float =
+                offset - (containerSize - size) / 2f
+        }
+    }
+    val columnSpec = remember(headerPx) {
+        object : androidx.compose.foundation.gestures.BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = offset - headerPx
+        }
+    }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides columnSpec) {
+        LazyColumn(
+            modifier = modifier,
+            contentPadding = PaddingValues(top = 6.mpx, bottom = 40.mpx),
+            verticalArrangement = Arrangement.spacedBy(18.mpx),
+        ) {
+            itemsIndexed(state.rows, key = { _, r -> r.id }) { rowIndex, row ->
+                Column(Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(start = start, bottom = 12.mpx), verticalAlignment = Alignment.Bottom) {
+                        Text(row.name, style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("  ·  ${row.shows.size}", style = stageText(18, 500), color = StageColors.Muted, maxLines = 1)
+                    }
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides rowSpec) {
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(20.mpx),
+                            contentPadding = PaddingValues(start = start, end = end, top = 10.mpx, bottom = 14.mpx),
+                            modifier = Modifier.fillMaxWidth().focusRestorer().focusGroup(),
+                        ) {
+                            // The row's own cover first, as Movies' carousels have: OK opens the whole genre or service.
+                            item(key = "cover") {
+                                StagePoster(
+                                    title = row.name,
+                                    onClick = { onViewMore(row) },
+                                    width = 160.mpx, height = 240.mpx,
+                                    modifier = Modifier
+                                        .then(if (rowIndex == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                                        .onPreviewKeyEvent { e ->
+                                            e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft && run { onLeftEdge(); true }
+                                        },
+                                ) { CategoryCover(coverKind, row.name, row.shows.size, row.shows.firstOrNull()?.let(posterOf)) }
+                            }
+                            itemsIndexed(row.shows.take(tv.own.owntv.features.movies.CarouselFilms), key = { _, s -> s.id }) { index, show ->
+                                StagePoster(
+                                    title = show.name,
+                                    rating = show.rating?.takeIf { it > 0 }?.let(::vodRating),
+                                    width = 160.mpx, height = 240.mpx,
+                                    progress = progressOf(show),
+                                    onClick = { onOpen(show) },
+                                    modifier = Modifier
+                                        .onFocusChanged { if (it.isFocused) onFocus(show) },
+                                ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                            }
+                            item(key = "more") {
+                                StagePoster(
+                                    title = stringResource(R.string.movies_view_more),
+                                    onClick = { onViewMore(row) },
+                                    width = 160.mpx, height = 240.mpx,
+                                ) {
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Text, Modifier.size(44.mpx))
+                                            Spacer(Modifier.height(10.mpx))
+                                            Text(row.shows.size.toString(), style = stageText(20, 700), color = StageColors.Muted, maxLines = 1)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

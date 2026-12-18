@@ -25,6 +25,9 @@ internal const val DecadeGroup = "group:decade"
 
 /** The Streaming Platform chip: one category per service, id "platform:<TMDB service id>", kind "platform". */
 internal const val PlatformPrefix = "platform:"
+
+/** "Movies by Streaming Platform": one carousel per service, like the genre and decade groups. */
+internal const val PlatformGroup = "group:platform"
 internal const val PlatformKind = "platform"
 
 /** The key of the films on the service [providerId]. */
@@ -46,7 +49,7 @@ internal fun chipKindOf(key: LiveKey, openKind: String?): VodChipKind {
         id == "discover" -> VodChipKind.DISCOVER
         id == GenreGroup || openKind == "genre" -> VodChipKind.GENRE
         id == DecadeGroup || openKind == "decade" -> VodChipKind.DECADE
-        id.startsWith(PlatformPrefix) -> VodChipKind.PLATFORM
+        id == PlatformGroup || id.startsWith(PlatformPrefix) -> VodChipKind.PLATFORM
         else -> VodChipKind.DISCOVER
     }
 }

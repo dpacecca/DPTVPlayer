@@ -385,6 +385,8 @@
 
     <!-- Movies / Series chips and hero buttons -->
     <string name="vod_chip_all_movies">All Movies</string>
+    <string name="vod_sub_trending">Trending</string>
+    <string name="vod_sub_new_releases">New releases</string>
     <string name="vod_chip_all_shows">All Shows</string>
     <string name="vod_chip_discover">Discover</string>
     <string name="vod_chip_platform">Streaming Platform</string>
@@ -402,4 +404,6 @@
     <string name="vod_platform_empty">None of the titles on %1$s are in your playlists.</string>
     <string name="vod_looking">Looking for these titles in your playlists…</string>
     <string name="vod_none">None of these titles are in your playlists.</string>
+    <string name="vod_action_add_my_list">+ My list</string>
+    <string name="vod_action_remove_my_list">Remove from My list</string>
 </resources>

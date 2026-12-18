@@ -152,3 +152,9 @@ internal fun vodTimeLeft(leftMs: Long): String {
     return if (minutes >= 60) androidx.compose.ui.res.stringResource(tv.own.owntv.R.string.vod_time_left_hm, minutes / 60, minutes % 60)
     else androidx.compose.ui.res.stringResource(tv.own.owntv.R.string.vod_time_left_m, minutes)
 }
+
+/**
+ * The room the shell's clock and date take at the top right (64 from the edge, about 330 wide): the chip
+ * rows stop short of it, so a long row of services scrolls under nothing instead of under the date.
+ */
+internal val VodClockRoomW get() = 400.mpx

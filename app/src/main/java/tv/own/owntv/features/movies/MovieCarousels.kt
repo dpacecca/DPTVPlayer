@@ -245,7 +245,7 @@ internal fun SmartCategoryGrid(
                 itemsIndexed(films, key = { _, f -> f.movie.id }) { index, film ->
                     val scope = rememberCoroutineScope()
                     MovieTile(
-                        film = film, width = 196.mpx, height = 294.mpx, actions = actions,
+                        film = film, width = 160.mpx, height = 240.mpx, actions = actions,
                         modifier = Modifier
                             .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
                             .onPreviewKeyEvent { e ->

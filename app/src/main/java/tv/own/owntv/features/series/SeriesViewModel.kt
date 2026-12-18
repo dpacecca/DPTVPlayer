@@ -17,6 +17,8 @@ import androidx.paging.filter
 import androidx.paging.map
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.Flow
@@ -84,6 +86,9 @@ import tv.own.owntv.ui.components.OwnTVIcon
 import tv.own.owntv.core.live.LiveKey
 import tv.own.owntv.core.live.parseLiveKey
 import tv.own.owntv.core.live.serialize
+
+/** The id of the Discover chip's second list: shows that came out recently (its first, Trending, has none). */
+internal const val NewReleases = 1
 
 class SeriesViewModel(
     private val seriesDao: SeriesDao,
@@ -571,12 +576,8 @@ class SeriesViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     /** Which playlist a show or category comes from (GOLD / JR), only while more than one is shown. */
-    val playlistMarks: StateFlow<Map<Long, tv.own.owntv.ui.stage.PlaylistMark>> = activeProfileSources(settings, sourceDao)
-        .map { aps ->
-            if (aps.seriesSourceIds.size < 2) emptyMap()
-            else aps.sources.withIndex().associate { (i, s) -> s.id to tv.own.owntv.ui.stage.PlaylistMark.of(s.name, i) }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+    val playlistMarks: StateFlow<Map<Long, tv.own.owntv.ui.stage.PlaylistMark>> =
+        kotlinx.coroutines.flow.MutableStateFlow(emptyMap<Long, tv.own.owntv.ui.stage.PlaylistMark>())
 
     /** Whether "Remove from history" has anything to remove for [series]. */
     suspend fun isInHistory(series: SeriesEntity): Boolean {
@@ -668,7 +669,7 @@ class SeriesViewModel(
         p.copy(shows = p.shows.filter { CustomizeKeys.series(it) !in cust.hiddenItems && (it.categoryId == null || it.categoryId !in hiddenCats) })
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Picks())
 
-    /** Looks up the list of a chip: Discover (no id), a service (its TMDB id) or a genre (its TMDB id). One already found is not asked again. */
+    /** Looks up the list of a chip: Discover (Trending, or [NewReleases] as its id), a service (its TMDB id) or a genre (its TMDB id). One already found is not asked again. */
     internal fun browse(kind: tv.own.owntv.features.movies.VodChipKind, id: Int?) {
         val key = "${kind.name}:${id ?: 0}"
         pickJob?.cancel()
@@ -678,7 +679,7 @@ class SeriesViewModel(
             val profileId = ctx.first { it.profileId >= 0 }.profileId
             val found = runCatching {
                 when (kind) {
-                    tv.own.owntv.features.movies.VodChipKind.DISCOVER -> platformBrowser.trendingShows(profileId)
+                    tv.own.owntv.features.movies.VodChipKind.DISCOVER -> if (id == NewReleases) platformBrowser.newShows(profileId) else platformBrowser.trendingShows(profileId)
                     tv.own.owntv.features.movies.VodChipKind.PLATFORM -> id?.let { platformBrowser.shows(profileId, it) }.orEmpty()
                     tv.own.owntv.features.movies.VodChipKind.GENRE -> id?.let { platformBrowser.showsInGenre(profileId, it) }.orEmpty()
                     else -> emptyList()
@@ -687,6 +688,62 @@ class SeriesViewModel(
             val shows = found.map { p -> p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item }
             if (shows.isNotEmpty()) pickCache[key] = shows
             _picks.value = Picks(key, false, shows)
+        }
+    }
+
+    /** One carousel of a group: a service or a genre ([id] its TMDB id) and the shows of it that the playlists have. */
+    data class ShowRow(val id: Int, val name: String, val shows: List<SeriesEntity>)
+
+    /** The carousels of the Streaming Platform or Genre chip: [loading] until every row has been looked up (rows appear as they are found). */
+    data class Rows(val key: String = "", val loading: Boolean = false, val rows: List<ShowRow> = emptyList())
+
+    private val _rows = MutableStateFlow(Rows())
+    private val rowCache = HashMap<String, List<ShowRow>>()
+    private var rowsJob: kotlinx.coroutines.Job? = null
+
+    /** The carousels last asked for, without the shows the user hid and without the rows left empty. */
+    val rows: StateFlow<Rows> = combine(_rows, custom, hiddenCategoryIds) { r, cust, hiddenCats ->
+        r.copy(rows = r.rows.mapNotNull { row ->
+            val shows = row.shows.filter { CustomizeKeys.series(it) !in cust.hiddenItems && (it.categoryId == null || it.categoryId !in hiddenCats) }
+            if (shows.isEmpty()) null else row.copy(shows = shows)
+        })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Rows())
+
+    /**
+     * Looks up one carousel per service ([VodChipKind.PLATFORM]) or per genre ([VodChipKind.GENRE]), two at a
+     * time with two TMDB pages each, so the first rows show while the rest are still coming. A group already found is not asked again.
+     */
+    internal fun browseRows(kind: tv.own.owntv.features.movies.VodChipKind) {
+        val key = kind.name
+        rowsJob?.cancel()
+        rowCache[key]?.let { _rows.value = Rows(key, false, it); return }
+        _rows.value = Rows(key, loading = true)
+        rowsJob = viewModelScope.launch {
+            val profileId = ctx.first { it.profileId >= 0 }.profileId
+            val groups: List<Pair<Int, String>> = when (kind) {
+                tv.own.owntv.features.movies.VodChipKind.PLATFORM -> platforms.value.map { it.id to it.name }
+                tv.own.owntv.features.movies.VodChipKind.GENRE -> showGenres.value.map { it.id to it.name }
+                else -> emptyList()
+            }
+            val found = ArrayList<ShowRow>()
+            val pages = tv.own.owntv.core.home.PlatformBrowser.ROW_PAGES
+            for (chunk in groups.chunked(2)) {
+                val got = kotlinx.coroutines.coroutineScope {
+                    chunk.map { (id, name) ->
+                        async {
+                            val picks = runCatching {
+                                if (kind == tv.own.owntv.features.movies.VodChipKind.PLATFORM) platformBrowser.shows(profileId, id, pages)
+                                else platformBrowser.showsInGenre(profileId, id, pages)
+                            }.getOrDefault(emptyList())
+                            ShowRow(id, name, picks.map { p -> p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item })
+                        }
+                    }.awaitAll()
+                }
+                found += got.filter { it.shows.isNotEmpty() }
+                _rows.value = Rows(key, loading = true, rows = found.toList())
+            }
+            if (found.isNotEmpty()) rowCache[key] = found.toList()
+            _rows.value = Rows(key, loading = false, rows = found.toList())
         }
     }
 
