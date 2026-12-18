@@ -52,7 +52,7 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
         private const val COUNTRY_PREFIX_PATTERN = "${RenameRules.COUNTRY_TAG_PATTERN}$SEPARATORS"
 
         /** Channel label prefixes at the start of a name (VIP:, PRIME, TV:, etc.). */
-        private const val CHANNEL_LABEL_PATTERN = "^(?:$CHANNEL_LABEL_PREFIXES)(?![\\p{L}\\p{N}])$SEPARATORS"
+        private const val CHANNEL_LABEL_PATTERN = "(?:$CHANNEL_LABEL_PREFIXES)(?![\\p{L}\\p{N}])$SEPARATORS"
 
         /** Resolution and codec tags. Bare numbers are left out: "Channel 720" is a name. */
         private const val QUALITY_TOKENS = "4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS"
