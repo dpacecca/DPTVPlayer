@@ -61,7 +61,10 @@ class SportsApi(
     suspend fun standings(league: SportLeague): List<LeagueTable> = when (league.source) {
         LeagueSource.ESPN -> espn.standings(league)
         LeagueSource.HIGHLIGHTLY -> highlightly.standings(league)
-        LeagueSource.TRIBE -> tribe.standings(league)
+        // Tribe has no table feed: a league with an ESPN standings slug reads its table from ESPN.
+        LeagueSource.TRIBE -> league.standingsLeague
+            ?.let { espn.standings(league.copy(espnLeague = it)) }
+            ?: tribe.standings(league)
     }
 
     suspend fun teams(league: SportLeague): List<TeamRef> = when (league.source) {

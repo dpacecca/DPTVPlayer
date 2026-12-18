@@ -133,15 +133,23 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
             else -> FixtureState.UPCOMING
         }
 
-        val homeScore = json.scoreOrNull("homeScore")
-        val awayScore = json.scoreOrNull("awayScore")
+        // Cricket matches carry no homeScore/awayScore: the scores are in `inningScore`, one entry per innings.
+        val innings = json.optJSONArray("inningScore") // technical: cricket score array
+        val isCricket = innings != null
+        val homeScore = json.scoreOrNull("homeScore") ?: inningsScore(innings, home.optString("customId")) // technical: key
+        val awayScore = json.scoreOrNull("awayScore") ?: inningsScore(innings, away.optString("customId")) // technical: key
         val hs = homeScore?.toIntOrNull()
         val aws = awayScore?.toIntOrNull()
         val finished = state == FixtureState.FINISHED
+        // "Scorchers won by 4 wickets": the result text, which also names the winner (none on a draw or tie).
+        val resultText = json.optString("matchStatusLong").ifEmpty { null } // technical: key
+        val cricketWinner = if (isCricket && finished) resultText?.substringBefore(" won by", "") else null // technical: result text
 
         val statusLine = when {
             status == "postponed" || status == "cancelled" || status == "canceled" -> status
             state == FixtureState.UPCOMING -> timeFormat.format(Instant.ofEpochMilli(dateMs))
+            isCricket && finished && resultText != null -> resultText
+            isCricket && state == FixtureState.LIVE -> json.optString("matchStatusShort").ifEmpty { status } // technical: key
             homeScore != null && awayScore != null -> "$homeScore - $awayScore"
             else -> status
         }
@@ -152,8 +160,8 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
             dateMs = dateMs,
             state = state,
             statusLine = statusLine,
-            home = teamFrom(home, homeScore, finished && hs != null && aws != null && hs > aws, "home"),
-            away = teamFrom(away, awayScore, finished && hs != null && aws != null && aws > hs, "away"),
+            home = teamFrom(home, homeScore, if (isCricket) isWinner(home, cricketWinner) else finished && hs != null && aws != null && hs > aws, "home"),
+            away = teamFrom(away, awayScore, if (isCricket) isWinner(away, cricketWinner) else finished && hs != null && aws != null && aws > hs, "away"),
             broadcasts = emptyList(),
             channelHints = emptyList(),
             venue = null,
@@ -221,6 +229,25 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
             homeAway = side,
         )
     }
+
+    /**
+     * A team's cricket score from `inningScore`: its innings' `displayScore` ("163/6"), joined for a
+     * multi-innings match ("250 & 120/3"). An innings not yet batted has no `displayOvers` and is left out.
+     */
+    private fun inningsScore(innings: JSONArray?, teamId: String): String? {
+        if (innings == null || teamId.isEmpty()) return null
+        val parts = mutableListOf<String>()
+        for (i in 0 until innings.length()) {
+            val inn = innings.optJSONObject(i) ?: continue
+            if (inn.optString("teamCId") != teamId) continue // technical: key
+            if (inn.isNull("displayOvers")) continue // technical: key
+            inn.optString("displayScore").ifEmpty { null }?.let(parts::add) // technical: key
+        }
+        return parts.takeIf { it.isNotEmpty() }?.joinToString(" & ") // technical: score separator
+    }
+
+    private fun isWinner(team: JSONObject, winnerName: String?): Boolean =
+        !winnerName.isNullOrEmpty() && team.optString("name") == winnerName // technical: key
 
     private fun JSONObject.scoreOrNull(key: String): String? =
         if (has(key) && !isNull(key)) optInt(key, -1).takeIf { it >= 0 }?.toString() else null
