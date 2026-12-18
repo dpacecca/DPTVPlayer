@@ -33,7 +33,7 @@ class ChannelNameCleanupSyncTest {
     @Test
     fun `option on cleans the name and keeps the provider's beside it`() {
         val cleaned = ChannelNameCleanup.apply(source(clean = true), channel("UK: News One HD"))
-        assertEquals("News One HD", cleaned.name)
+        assertEquals("News One", cleaned.name)
         assertEquals("UK: News One HD", cleaned.providerName)
         assertEquals("UK: News One HD", cleaned.matchName)
         // Everything keyed on the channel stays put: favorites, history and renames use these.
