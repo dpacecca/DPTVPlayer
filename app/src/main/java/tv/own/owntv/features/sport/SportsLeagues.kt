@@ -1196,6 +1196,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.TRIBE,
+        standingsLeague = "8048",
     ),
     SportLeague(
         id = "cricket.bbl",
@@ -1206,6 +1207,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.TRIBE,
+        standingsLeague = "8044",
     ),
     SportLeague(
         id = "cricket.sheffield_shield",
