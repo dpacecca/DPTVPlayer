@@ -14,10 +14,10 @@
 1	core/src/main/java/tv/own/owntv/core/catalog/ProviderCatalogMetadata.kt	5.1 Audio
 1	core/src/main/java/tv/own/owntv/core/catalog/ProviderCatalogMetadata.kt	7.1 Audio
 1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	${RenameRules.COUNTRY_TAG_PATTERN}$SEPARATORS
+1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	(?:$CHANNEL_LABEL_PREFIXES)(?![\\p{L}\\p{N}])$SEPARATORS
 1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	(?:$SEPARATORS(?<![\\p{L}\\p{N}])[\\[(]?(?:$QUALITY_TOKENS)[\\])]?)+$SEPARATORS$
 1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS
 1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	VIP|PRIME|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^(?:$CHANNEL_LABEL_PREFIXES)(?![\\p{L}\\p{N}])$SEPARATORS
 1	core/src/main/java/tv/own/owntv/core/customize/CustomizationStore.kt	${CustomizeKeys.CUSTOM_PREFIX}${UUID.randomUUID()}
 1	core/src/main/java/tv/own/owntv/core/customize/CustomizationStore.kt	custom:
 1	core/src/main/java/tv/own/owntv/core/customize/CustomizationStore.kt	icon
