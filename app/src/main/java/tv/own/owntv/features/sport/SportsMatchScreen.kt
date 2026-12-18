@@ -108,7 +108,7 @@ internal fun SportsMatchScreen(
     val sep = stringResource(R.string.sport_detail_separator)
 
     val table = remember(standings, fixture.id) {
-        standings.firstOrNull { t -> t.leagueId == fixture.leagueId && t.rows.any { it.isTeam(fixture.home) || it.isTeam(fixture.away) } }
+        standings.firstOrNull { t -> t.leagueId == fixture.leagueId && t.rows.rowsOf(fixture.home).isNotEmpty() || t.rows.rowsOf(fixture.away).isNotEmpty() }
             ?: standings.firstOrNull { it.leagueId == fixture.leagueId }
     }
     val tabs = MatchTab.entries.filter {
@@ -476,7 +476,8 @@ private fun TablePreview(table: LeagueTable?, f: Fixture, onOpenLeague: () -> Un
         Column(Modifier.fillMaxWidth().padding(18.mpx)) {
             table.groupName?.let { Text(it, style = stageText(19, 800), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.mpx, bottom = 6.mpx)) }
             StandingsHeader(table.columns)
-            table.rows.forEach { row -> StandingsLine(row, highlight = row.isTeam(f.home) || row.isTeam(f.away)) }
+            val sides = table.rows.rowsOf(f.home) + table.rows.rowsOf(f.away)
+            table.rows.forEach { row -> StandingsLine(row, highlight = row in sides) }
         }
     }
 }
