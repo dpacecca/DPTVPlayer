@@ -116,11 +116,11 @@ class EspnApi(private val client: OkHttpClient, context: Context) {
                     if (stats != null) {
                         for (s in 0 until stats.length()) {
                             val stat = stats.optJSONObject(s) ?: continue
-                            headerCells.add(
-                                stat.optString(AbbrevKey)
-                                    .ifBlank { stat.optString(ShortNameKey) }
-                                    .ifBlank { stat.optString(NameKey) },
-                            )
+                            val header = stat.optString(AbbrevKey)
+                                .ifBlank { stat.optString(ShortNameKey) }
+                                .ifBlank { stat.optString(NameKey) }
+                            if (StandingStats.hidden(league.espnSport, header)) continue
+                            headerCells.add(header)
                             statCells.add(stat.optString(DisplayValueKey))
                         }
                     }
