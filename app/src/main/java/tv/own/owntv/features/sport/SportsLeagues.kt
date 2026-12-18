@@ -22,6 +22,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "ger.1",
     ),
     SportLeague(
         id = "soccer.eng.1",
@@ -32,6 +33,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "eng.1",
     ),
     SportLeague(
         id = "soccer.esp.1",
@@ -42,6 +44,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "esp.1",
     ),
     SportLeague(
         id = "soccer.ita.1",
@@ -52,6 +55,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "ita.1",
     ),
     SportLeague(
         id = "soccer.fra.1",
@@ -62,6 +66,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "fra.1",
     ),
     SportLeague(
         id = "soccer.uefa.champions",
@@ -72,6 +77,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "uefa.champions",
     ),
     SportLeague(
         id = "soccer.uefa.europa",
@@ -91,6 +97,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "nfl",
     ),
     SportLeague(
         id = "basketball.nba",
@@ -101,6 +108,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "nba",
     ),
     SportLeague(
         id = "baseball.mlb",
@@ -111,6 +119,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = true,
         source = LeagueSource.TRIBE,
+        standingsLeague = "mlb",
     ),
     SportLeague(
         id = "hockey.nhl",

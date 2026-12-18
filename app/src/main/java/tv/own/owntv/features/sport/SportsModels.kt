@@ -59,6 +59,12 @@ data class SportLeague(
     @StringRes val extraChannelRes: Int? = null,
     /** The data source (v2.5.0); every league but the few ESPN lacks stays on ESPN. */
     val source: LeagueSource = LeagueSource.ESPN,
+    /**
+     * ESPN league slug (e.g. "ger.1") that this league's standings come from, for a league whose
+     * fixtures come from another source that has no tables ([LeagueSource.TRIBE]). Null: the
+     * league's own source answers standings.
+     */
+    val standingsLeague: String? = null,
 ) {
     /** Derived from the ESPN sport slug, so a new league lands in its sport's group by itself. */
     val sportGroup: SportGroup
