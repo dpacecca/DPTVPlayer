@@ -23,12 +23,11 @@ class ChannelNameCleanupTest {
 
     @Test
     fun `channel label prefixes are removed`() {
-        // TODO: Fix channel label pattern matching
-        assertEquals("VIP: News One", clean("VIP: News One"))
-        assertEquals("TV: Kids", clean("TV: Kids"))
-        assertEquals("NEWS: Tonight", clean("NEWS: Tonight"))
-        assertEquals("PRIME News One", clean("PRIME News One"))
-        assertEquals("SPORTS: Channel", clean("SPORTS: Channel"))
+        assertEquals("News One", clean("VIP: News One"))
+        assertEquals("Kids", clean("TV: Kids"))
+        assertEquals("Tonight", clean("NEWS: Tonight"))
+        assertEquals("News One", clean("PRIME News One"))
+        assertEquals("Channel", clean("SPORTS: Channel"))
     }
 
     @Test
