@@ -375,4 +375,22 @@
     <string name="movies_by_genre">Filme nach Genre</string>
     <string name="movies_by_decade">Filme nach Jahrzehnt</string>
     <string name="movies_choose_source">Quelle wählen</string>
+
+    <!-- Movies / Series chips and hero buttons -->
+    <string name="vod_chip_all_movies">Alle Filme</string>
+    <string name="vod_chip_all_shows">Alle Serien</string>
+    <string name="vod_chip_discover">Entdecken</string>
+    <string name="vod_chip_platform">Streaming-Dienst</string>
+    <string name="vod_chip_genre">Genre</string>
+    <string name="vod_chip_decade">Jahrzehnt</string>
+    <string name="vod_action_play">Abspielen</string>
+    <string name="vod_action_continue">Fortsetzen</string>
+    <string name="vod_action_play_episode">S%1$d E%2$d abspielen</string>
+    <string name="vod_action_continue_episode">S%1$d E%2$d fortsetzen</string>
+    <string name="vod_action_more_info">Weitere Infos</string>
+    <string name="vod_action_my_list">Meine Liste</string>
+    <string name="vod_time_left_hm">· noch %1$d Std. %2$d Min.</string>
+    <string name="vod_time_left_m">· noch %1$d Min.</string>
+    <string name="vod_platform_loading">Suche Titel bei %1$s…</string>
+    <string name="vod_platform_empty">Keiner der Titel bei %1$s ist in deinen Playlists.</string>
 </resources>

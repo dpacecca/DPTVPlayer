@@ -13,6 +13,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.layout
+import tv.own.owntv.core.content.MovieAction
+import tv.own.owntv.core.content.WatchActions
 import tv.own.owntv.features.live.LiveCategories
 import tv.own.owntv.core.live.ProviderTags
 import tv.own.owntv.features.live.edgeScrollSpec
@@ -22,6 +24,11 @@ import tv.own.owntv.features.shell.components.VodGroupDetails
 import tv.own.owntv.features.shell.components.VodGroupLibrary
 import tv.own.owntv.features.shell.components.VodGroupOrganise
 import tv.own.owntv.features.shell.components.VodGroupWatch
+import tv.own.owntv.features.shell.components.VodChip
+import tv.own.owntv.features.shell.components.VodChipRow
+import tv.own.owntv.features.shell.components.VodHeroActions
+import tv.own.owntv.features.shell.components.VodHeroActionsH
+import tv.own.owntv.features.shell.components.vodTimeLeft
 import tv.own.owntv.features.shell.components.VodHeader
 import tv.own.owntv.features.shell.components.VodHero
 import tv.own.owntv.features.shell.components.VodPosterRowsH
@@ -169,6 +176,9 @@ fun MoviesScreen(
     val researchingTmdbMessage = stringResource(R.string.content_researching_tmdb)
     val baseRail by vm.railItems.collectAsStateWithLifecycle()
     val smartCats by vm.smartCategories.collectAsStateWithLifecycle()
+    val platformCats by vm.platformCategories.collectAsStateWithLifecycle()
+    val platformList by vm.platforms.collectAsStateWithLifecycle()
+    val platformLoading by vm.platformLoading.collectAsStateWithLifecycle()
     val selectedKey by vm.selectedKey.collectAsStateWithLifecycle()
     val count by vm.count.collectAsStateWithLifecycle()
     val favoriteIds by vm.favoriteIds.collectAsStateWithLifecycle()
@@ -506,7 +516,7 @@ fun MoviesScreen(
     // Back closes the sheet: one level out.
     androidx.activity.compose.BackHandler(enabled = categoriesOpen) { categoriesOpen = false; focusCurrentTitle() }
     val smartId = selectedKey.smartId()
-    val smartOpen = smartCats.firstOrNull { it.id == smartId }
+    val smartOpen = (smartCats + platformCats).firstOrNull { it.id == smartId }
     val smartRows = when (smartId) {
         "discover" -> smartCats.filter { it.kind == "trending" || it.kind == "new" }
         GenreGroup -> smartCats.filter { it.kind == "genre" }
@@ -514,6 +524,43 @@ fun MoviesScreen(
         else -> emptyList()
     }
     val showDiscover = cinematic && smartRows.isNotEmpty()
+    // The filter chips of Cinematic Movies: All Movies, Discover, Streaming Platform, Genre, Decade. Which
+    // one is chosen is read from the selected key, so Back, "remember last category" and the sheet agree.
+    // Only the chips that have something behind them show; with none beyond All Movies, the old header stays.
+    val chipKind = chipKindOf(selectedKey, smartOpen?.kind)
+    val genreCats = smartCats.filter { it.kind == "genre" }
+    val decadeCats = smartCats.filter { it.kind == "decade" }
+    val hasDiscoverCats = smartCats.any { it.kind == "trending" || it.kind == "new" }
+    val chipsShown = cinematic && lockedKey == null &&
+        (hasDiscoverCats || genreCats.isNotEmpty() || decadeCats.isNotEmpty() || platformList.isNotEmpty())
+    val chipsFocus = remember { FocusRequester() }
+    var lastPlatformId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
+    val pickPlatform: (tv.own.owntv.core.metadata.WatchProvider) -> Unit = { p ->
+        lastPlatformId = p.id
+        vm.loadPlatform(p)
+        vm.select(platformKey(p.id))
+    }
+    val chipAll = stringResource(R.string.vod_chip_all_movies)
+    val chipDiscover = stringResource(R.string.vod_chip_discover)
+    val chipPlatform = stringResource(R.string.vod_chip_platform)
+    val chipGenre = stringResource(R.string.vod_chip_genre)
+    val chipDecade = stringResource(R.string.vod_chip_decade)
+    val chipItems = buildList {
+        add(VodChip(chipAll, chipKind == VodChipKind.ALL) { smartSort = SmartSort.POPULAR; vm.select(LiveKey.All) })
+        if (hasDiscoverCats) add(VodChip(chipDiscover, chipKind == VodChipKind.DISCOVER) { vm.select(DiscoverKey) })
+        if (platformList.isNotEmpty()) add(VodChip(chipPlatform, chipKind == VodChipKind.PLATFORM, dropdown = true) {
+            pickPlatform(platformList.firstOrNull { it.id == lastPlatformId } ?: platformList.first())
+        })
+        if (genreCats.isNotEmpty()) add(VodChip(chipGenre, chipKind == VodChipKind.GENRE, dropdown = true) { vm.select(smartKey(GenreGroup)) })
+        if (decadeCats.isNotEmpty()) add(VodChip(chipDecade, chipKind == VodChipKind.DECADE, dropdown = true) { vm.select(smartKey(DecadeGroup)) })
+    }
+    // The second row: the services, genres or decades of the chosen chip.
+    val subChips: List<VodChip> = when (chipKind) {
+        VodChipKind.PLATFORM -> platformList.map { p -> VodChip(p.name, selectedKey.platformId() == p.id) { pickPlatform(p) } }
+        VodChipKind.GENRE -> genreCats.map { c -> VodChip(c.name, smartOpen?.id == c.id) { smartSort = SmartSort.POPULAR; vm.select(smartKey(c.id)) } }
+        VodChipKind.DECADE -> decadeCats.map { c -> VodChip(c.name, smartOpen?.id == c.id) { smartSort = SmartSort.POPULAR; vm.select(smartKey(c.id)) } }
+        else -> emptyList()
+    }.takeIf { chipsShown } ?: emptyList()
     // Back steps out: a genre or decade to its carousels, anything else to Discover, Discover to the menu.
     val smartParent: LiveKey = when (smartOpen?.kind) {
         "genre" -> smartKey(GenreGroup)
@@ -653,7 +700,13 @@ fun MoviesScreen(
                     androidx.compose.ui.focus.FocusDirection.Left -> if (cinematic) cancelFocusChange()
                     androidx.compose.ui.focus.FocusDirection.Right -> cancelFocusChange()
                     // Pinned (More) keeps Up for its tabs.
-                    androidx.compose.ui.focus.FocusDirection.Up, androidx.compose.ui.focus.FocusDirection.Down ->
+                    // ▲ out of the toolbar goes to the chosen chip; ▼ stays in the pane.
+                    androidx.compose.ui.focus.FocusDirection.Up ->
+                        if (lockedKey == null) {
+                            if (chipsShown) runCatching { chipsFocus.requestFocus() }
+                            cancelFocusChange()
+                        }
+                    androidx.compose.ui.focus.FocusDirection.Down ->
                         if (lockedKey == null) cancelFocusChange()
                     else -> Unit
                 }
@@ -681,18 +734,53 @@ fun MoviesScreen(
         fun fx(px: Int) = screenW * (px / 1920f)
         if (cinematic) {
             // Room for two whole poster rows under the toolbar (DPTV v2.3.1): the hero takes what is left.
-            val twoRowsHeroH = (maxHeight - 122.mpx - VodToolbarH - 28.mpx - VodPosterRowsH - 24.mpx).coerceAtLeast(160.mpx)
+            // The chips (and the second row under them) take the header's place, so the hero starts higher
+            // or lower than the old header allowed.
+            val heroTop = when {
+                !chipsShown -> 122.mpx
+                subChips.isNotEmpty() -> 158.mpx
+                else -> 108.mpx
+            }
+            val heroMovie = selectedMovie
+            val actionsShown = chipsShown && (showDiscover || smartOpen != null) && heroMovie != null && titleInfo != null
+            val actionsH = if (actionsShown) VodHeroActionsH else 0.mpx
+            val twoRowsHeroH = (maxHeight - heroTop - VodToolbarH - 28.mpx - VodPosterRowsH - 24.mpx).coerceAtLeast(160.mpx)
             val heroH = minOf(if (panelShares != null) maxHeight * (cinematicDetailsPct / 100f) else 464.mpx, twoRowsHeroH)
-            val toolTop = 122.mpx + heroH
+            val toolTop = heroTop + heroH
             Box(Modifier.fillMaxSize().then(if (categoriesOpen) Modifier.graphicsLayer { alpha = 0.36f } else Modifier)) {
                 VodCinematicBackdrop(titleInfo?.backdropUrl, series = false, Modifier.align(Alignment.TopEnd))
-                VodHeader(
+                if (chipsShown) {
+                    VodChipRow(chipItems, Modifier.padding(top = 30.mpx).fillMaxWidth(), start = fx(84), end = fx(64), chosenFocus = chipsFocus)
+                    if (subChips.isNotEmpty()) {
+                        VodChipRow(subChips, Modifier.padding(top = 92.mpx).fillMaxWidth(), small = true, start = fx(84), end = fx(64))
+                    }
+                } else VodHeader(
                     section = stringResource(R.string.common_nav_movies),
                     category = smartOpen?.name ?: headerLabel,
                     count = vodCount(false, smartOpen?.films?.size ?: if (showDiscover) smartRows.size else count),
                     showChevron = true, modifier = Modifier.padding(start = fx(84), top = 52.mpx).width(fx(900)),
                 )
-                titleInfo?.let { VodHero(it, Modifier.padding(start = fx(84), top = 122.mpx).width(fx(1000)).height(heroH)) }
+                titleInfo?.let {
+                    VodHero(it, Modifier.padding(start = fx(84), top = heroTop).width(fx(1000)).height((heroH - actionsH).coerceAtLeast(120.mpx)))
+                }
+                if (actionsShown && heroMovie != null) {
+                    // What the first button does follows the film's saved progress: Play, or Continue + Play from start.
+                    val action = WatchActions.forMovie(movieProgress[heroMovie.id])
+                    val continuing = action as? MovieAction.Continue
+                    VodHeroActions(
+                        primary = stringResource(if (continuing != null) R.string.vod_action_continue else R.string.vod_action_play),
+                        primaryTrailing = continuing?.let { vodTimeLeft(it.leftMs) },
+                        onPrimary = { vm.play(heroMovie, continuing?.positionMs ?: 0); goFullscreen() },
+                        fromStart = if (continuing != null) stringResource(R.string.content_play_from_start) else null,
+                        onFromStart = { vm.play(heroMovie, 0); goFullscreen() },
+                        info = stringResource(R.string.vod_action_more_info),
+                        onInfo = { detailsMovie = heroMovie },
+                        list = stringResource(R.string.vod_action_my_list),
+                        inList = heroMovie.id in favoriteIds,
+                        onList = { vm.toggleFavorite(heroMovie) },
+                        modifier = Modifier.padding(start = fx(84), top = heroTop + heroH - actionsH + 8.mpx),
+                    )
+                }
                 if (showDiscover || smartOpen != null) {
                     // (DPTV v2.9.31) The movie categories: carousels, or one category's grid after View more.
                     val tileActions = MovieTileActions(
@@ -707,7 +795,15 @@ fun MoviesScreen(
                         onLeftEdge = { categoriesOpen = true },
                     )
                     val pane = Modifier.padding(top = toolTop).fillMaxSize().onFocusChanged { gridPaneFocused = it.hasFocus }
-                    if (smartOpen != null) {
+                    if (smartOpen != null && smartOpen.kind == PlatformKind && smartOpen.films.isEmpty()) {
+                        // A service's films are looked up in TMDB and the playlists: say so while that runs, and when nothing is there.
+                        val looking = smartOpen.id.removePrefix(PlatformPrefix).toIntOrNull() in platformLoading
+                        Text(
+                            stringResource(if (looking) R.string.vod_platform_loading else R.string.vod_platform_empty, smartOpen.name),
+                            style = stageText(20, 500), color = StageColors.Muted,
+                            modifier = pane.padding(start = fx(84), top = 24.mpx),
+                        )
+                    } else if (smartOpen != null) {
                         val rowW = screenW - fx(84) - fx(64)
                         SmartCategoryGrid(
                             category = smartOpen, sort = smartSort, onSort = { smartSort = it },

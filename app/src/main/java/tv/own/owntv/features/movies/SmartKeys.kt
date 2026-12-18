@@ -22,3 +22,31 @@ internal fun LiveKey.isSmart(): Boolean = smartId() != null
 /** "Movies by Genre" and "Movies by Decade": one carousel per genre or decade. */
 internal const val GenreGroup = "group:genre"
 internal const val DecadeGroup = "group:decade"
+
+/** The Streaming Platform chip: one category per service, id "platform:<TMDB service id>", kind "platform". */
+internal const val PlatformPrefix = "platform:"
+internal const val PlatformKind = "platform"
+
+/** The key of the films on the service [providerId]. */
+internal fun platformKey(providerId: Int): LiveKey = smartKey(PlatformPrefix + providerId)
+
+/** The service id behind [this] key, or null when it is not a service's key. */
+internal fun LiveKey.platformId(): Int? = smartId()?.takeIf { it.startsWith(PlatformPrefix) }?.removePrefix(PlatformPrefix)?.toIntOrNull()
+
+/** Which Movies / Series chip a selection belongs to. */
+internal enum class VodChipKind { ALL, DISCOVER, PLATFORM, GENRE, DECADE }
+
+/**
+ * The chip chosen for [key], with [openKind] the kind of the category it opens ("genre", "decade",
+ * "trending", "new", "platform"; null for none). A provider's category or "All movies" is [VodChipKind.ALL].
+ */
+internal fun chipKindOf(key: LiveKey, openKind: String?): VodChipKind {
+    val id = key.smartId() ?: return VodChipKind.ALL
+    return when {
+        id == "discover" -> VodChipKind.DISCOVER
+        id == GenreGroup || openKind == "genre" -> VodChipKind.GENRE
+        id == DecadeGroup || openKind == "decade" -> VodChipKind.DECADE
+        id.startsWith(PlatformPrefix) -> VodChipKind.PLATFORM
+        else -> VodChipKind.DISCOVER
+    }
+}

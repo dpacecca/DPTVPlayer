@@ -250,13 +250,14 @@ internal fun SmartCategoryGrid(
                             .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
                             .onPreviewKeyEvent { e ->
                                 when {
-                                    // Up at top row -> scroll to sort menu
+                                    // Up at top row -> scroll back to the top, then let focus move up: to the sort
+                                    // menu, and from there to the hero's buttons and the chips.
                                     e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp &&
                                     index < columns.coerceAtLeast(1) -> {
                                         scope.launch {
                                             gridState.animateScrollToItem(0)
                                         }
-                                        true
+                                        false
                                     }
                                     // Left at leftmost -> go back to categories
                                     index % columns.coerceAtLeast(1) == 0 && e.type == KeyEventType.KeyDown &&

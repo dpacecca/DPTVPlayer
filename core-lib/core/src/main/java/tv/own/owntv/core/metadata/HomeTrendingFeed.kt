@@ -30,6 +30,10 @@ class HomeTrendingFeed(
     private val titles = ConcurrentHashMap<TitlesKey, Entry<List<TrendingCandidate>>>()
     private val providers = ConcurrentHashMap<ProvidersKey, Entry<List<WatchProvider>>>()
 
+    // Browsing one service is its own cache: it reads further than Home's row, so it must not widen
+    // (or be narrowed by) an entry Home made for the same query.
+    private val platformTitles = ConcurrentHashMap<TitlesKey, Entry<List<TrendingCandidate>>>()
+
     /** The titles for [type] (MOVIE or TV) under the current settings, in TMDB's order; empty when off or failing. */
     suspend fun titles(type: MetadataType): List<TrendingCandidate> {
         require(type == MetadataType.MOVIE || type == MetadataType.TV)
@@ -49,6 +53,36 @@ class HomeTrendingFeed(
         // A later page failing still leaves a row; only a dead first page is a failure.
         val result = if (pages.isEmpty()) null else select(pages, query)
         titles[key] = Entry(at, if (result == null) FAILURE_TTL_MS else CACHE_TTL_MS, result.orEmpty())
+        return result.orEmpty()
+    }
+
+    /** The country Home's streaming feed asks for (the stored one, else the device's, else Australia). */
+    suspend fun region(): String = trendingConfig().query(deviceCountry()).region
+
+    /**
+     * The titles of [type] (MOVIE or TV) on one streaming service, [providerId], in the chosen country,
+     * most popular first: what the Movies and Series "Streaming Platform" chip looks for in the
+     * playlists. Reads up to [PLATFORM_PAGES] TMDB pages, so the playlists' share of it still fills a
+     * row. Empty when metadata is off or TMDB fails; held for [CACHE_TTL_MS] (a failure for [FAILURE_TTL_MS]).
+     */
+    suspend fun titlesOn(type: MetadataType, providerId: Int): List<TrendingCandidate> {
+        require(type == MetadataType.MOVIE || type == MetadataType.TV)
+        val config = metadataConfig()
+        if (!config.enabled) return emptyList()
+        val base = trendingConfig().query(deviceCountry())
+        val query = HomeTrendingQuery(HomeTrendingSource.STREAMING, base.region, setOf(providerId), base.englishOnly)
+        val key = TitlesKey(type, query, config.resolvedLanguage)
+        val at = now()
+        platformTitles[key]?.takeIf { at - it.at < it.ttl }?.let { return it.value }
+
+        val pages = ArrayList<TrendingFeedPage>(PLATFORM_PAGES)
+        for (number in 1..PLATFORM_PAGES) {
+            val page = provider.homeTrendingPage(type, query, number) ?: break
+            pages += page
+            if (page.page >= page.totalPages) break
+        }
+        val result = if (pages.isEmpty()) null else TrendingFeedPage.merge(pages, limit = PLATFORM_LIMIT)
+        platformTitles[key] = Entry(at, if (result == null) FAILURE_TTL_MS else CACHE_TTL_MS, result.orEmpty())
         return result.orEmpty()
     }
 
@@ -75,12 +109,17 @@ class HomeTrendingFeed(
     /** Drops what is held, so the next read asks TMDB again (a changed setting already misses the cache). */
     fun clear() {
         titles.clear()
+        platformTitles.clear()
         providers.clear()
     }
 
     companion object {
         /** About two TMDB pages: the row then still fills after the titles the playlists lack drop out. */
         const val TITLE_LIMIT = 40
+
+        /** One service's browse reads four TMDB pages (up to 80 titles): about what a playlist can match. */
+        const val PLATFORM_PAGES = 4
+        const val PLATFORM_LIMIT = 80
 
         /** "Trending this week" has no language filter, so English only reads further to keep ~40. */
         const val WEEKLY_ENGLISH_PAGES = 4

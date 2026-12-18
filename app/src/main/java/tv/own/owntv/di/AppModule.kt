@@ -18,6 +18,7 @@ import tv.own.owntv.features.recordings.RecordingsViewModel
 import tv.own.owntv.features.epg.EpgViewModel
 import tv.own.owntv.core.content.SearchReader
 import tv.own.owntv.core.home.HomeFeedReader
+import tv.own.owntv.core.home.PlatformBrowser
 import tv.own.owntv.core.home.TrendingHomeReader
 import tv.own.owntv.core.live.GuideReader
 import tv.own.owntv.core.live.LiveEpgReader
@@ -79,6 +80,7 @@ val appModule = module {
     singleOf(::HomeFeedReader)
     // Home's Trending movies / Trending shows (v2.4.0): TMDB's titles matched to the playlists, on the same visibility rules.
     singleOf(::TrendingHomeReader)
+    singleOf(::PlatformBrowser)
     // (v2.9.1) Home's Recommended movies / shows and Trakt Watchlist rows.
     single {
         val settings = get<tv.own.owntv.core.settings.SettingsRepository>()

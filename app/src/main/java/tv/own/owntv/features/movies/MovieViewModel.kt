@@ -268,16 +268,78 @@ class MovieViewModel(
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** [cats] without the films the user hid (or whose category is hidden), under their own names; empty ones dropped. */
+    private fun visibleCategories(
+        cats: List<tv.own.owntv.core.repository.SmartCategoriesRepository.Category>,
+        cs: CustState,
+        keepEmpty: Boolean = false,
+    ): List<tv.own.owntv.core.repository.SmartCategoriesRepository.Category> {
+        val cust = cs.cust
+        return cats.mapNotNull { cat ->
+            val films = cat.films.filter { f ->
+                CustomizeKeys.movie(f.movie) !in cust.hiddenItems && (f.movie.categoryId == null || f.movie.categoryId !in cs.hiddenCats)
+            }.map { f -> cust.itemNames[CustomizeKeys.movie(f.movie)]?.let { f.copy(movie = f.movie.copy(name = it)) } ?: f }
+            if (films.isEmpty() && !keepEmpty) null else cat.copy(films = films)
+        }
+    }
+
     val smartCategories: StateFlow<List<tv.own.owntv.core.repository.SmartCategoriesRepository.Category>> =
-        combine(smartRaw, custResolved) { cats, cs ->
-            val cust = cs.cust
-            cats.mapNotNull { cat ->
-                val films = cat.films.filter { f ->
-                    CustomizeKeys.movie(f.movie) !in cust.hiddenItems && (f.movie.categoryId == null || f.movie.categoryId !in cs.hiddenCats)
-                }.map { f -> cust.itemNames[CustomizeKeys.movie(f.movie)]?.let { f.copy(movie = f.movie.copy(name = it)) } ?: f }
-                if (films.isEmpty()) null else cat.copy(films = films)
+        combine(smartRaw, custResolved) { cats, cs -> visibleCategories(cats, cs) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    // The Streaming Platform chip: the services TMDB lists for the user's country, and for each one
+    // picked, the films it carries that the playlists have (as a category, so the carousels, the grid,
+    // the hero and the backdrop treat it like any DPTVServer category). Kept apart from [smartCategories]
+    // on purpose: that list being non-empty is what says "this playlist is a DPTVServer".
+    private val platformBrowser: tv.own.owntv.core.home.PlatformBrowser by inject()
+
+    /** The services to pick from, in TMDB's order; empty while loading, with metadata off, or when TMDB fails. */
+    val platforms: StateFlow<List<tv.own.owntv.core.metadata.WatchProvider>> =
+        flow { emit(runCatching { platformBrowser.providers() }.getOrDefault(emptyList())) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val _platformCats = MutableStateFlow<Map<Int, tv.own.owntv.core.repository.SmartCategoriesRepository.Category>>(emptyMap())
+    private val _platformLoading = MutableStateFlow<Set<Int>>(emptySet())
+
+    /** The films of every service picked so far (id "platform:<service id>"), empty ones kept: "nothing here" is an answer. */
+    val platformCategories: StateFlow<List<tv.own.owntv.core.repository.SmartCategoriesRepository.Category>> =
+        combine(_platformCats, custResolved) { cats, cs -> visibleCategories(cats.values.toList(), cs, keepEmpty = true) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The services being looked up right now. */
+    val platformLoading: StateFlow<Set<Int>> = _platformLoading.asStateFlow()
+
+    /** Finds the films on [provider] in the playlists. A service already looked up is not asked again, unless [retry]. */
+    fun loadPlatform(provider: tv.own.owntv.core.metadata.WatchProvider, retry: Boolean = false) {
+        val id = provider.id
+        if (id in _platformLoading.value) return
+        if (!retry && _platformCats.value[id]?.films?.isNotEmpty() == true) return
+        _platformLoading.value = _platformLoading.value + id
+        // The category exists at once (empty) so the screen shows "looking…" rather than another view.
+        if (_platformCats.value[id] == null) {
+            _platformCats.value = _platformCats.value + (id to tv.own.owntv.core.repository.SmartCategoriesRepository.Category(
+                id = PlatformPrefix + id, name = provider.name, kind = PlatformKind, films = emptyList(),
+            ))
+        }
+        viewModelScope.launch {
+            try {
+                val c = ctx.first { it.profileId >= 0 }
+                val picks = runCatching { platformBrowser.movies(c.profileId, id) }.getOrDefault(emptyList())
+                val films = picks.map { p ->
+                    tv.own.owntv.core.repository.SmartCategoriesRepository.Film(
+                        movie = p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item,
+                        release = p.title.year?.toString(),
+                        rating = p.title.rating?.takeIf { it > 0 } ?: p.item.rating?.takeIf { it > 0 },
+                    )
+                }
+                _platformCats.value = _platformCats.value + (id to tv.own.owntv.core.repository.SmartCategoriesRepository.Category(
+                    id = PlatformPrefix + id, name = provider.name, kind = PlatformKind, films = films,
+                ))
+            } finally {
+                _platformLoading.value = _platformLoading.value - id
             }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        }
+    }
 
     /** Ask DPTVServer again (after a sync, or from the screen's refresh). */
     fun refreshSmartCategories() { _smartRefresh.value++ }
