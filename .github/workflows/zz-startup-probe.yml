@@ -1,0 +1,18 @@
+name: zz startup probe
+on:
+  push:
+    branches: [ 'claude/ci-startup-probe-*' ]
+permissions:
+  contents: read
+jobs:
+  github-script-v9:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: core.info("github-script v9 resolved")
+  with-if-expression:
+    if: "github.actor != 'dependabot[bot]'"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "if expression ok"
