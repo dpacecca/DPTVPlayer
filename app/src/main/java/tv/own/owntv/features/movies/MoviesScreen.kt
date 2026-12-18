@@ -181,6 +181,8 @@ fun MoviesScreen(
     val platformList by vm.platforms.collectAsStateWithLifecycle()
     val platformLoading by vm.platformLoading.collectAsStateWithLifecycle()
     val platformGroupLoading by vm.platformGroupLoading.collectAsStateWithLifecycle()
+    // How many services the platform group has been asked for: a few at first, more as its rows are scrolled to.
+    var platformWanted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(PlatformRowsFirst) }
     val selectedKey by vm.selectedKey.collectAsStateWithLifecycle()
     val count by vm.count.collectAsStateWithLifecycle()
     val favoriteIds by vm.favoriteIds.collectAsStateWithLifecycle()
@@ -557,7 +559,8 @@ fun MoviesScreen(
         if (hasDiscoverCats) add(VodChip(chipDiscover, chipKind == VodChipKind.DISCOVER, dropdown = true) { vm.select(DiscoverKey) })
         // Streaming Platform opens one carousel per service, like Genre and Decade; a service chip opens its films.
         if (platformList.isNotEmpty()) add(VodChip(chipPlatform, chipKind == VodChipKind.PLATFORM, dropdown = true) {
-            vm.loadPlatformGroup(platformList)
+            platformWanted = PlatformRowsFirst
+            vm.loadPlatformGroup(platformList, platformWanted)
             vm.select(smartKey(PlatformGroup))
         })
         if (genreCats.isNotEmpty()) add(VodChip(chipGenre, chipKind == VodChipKind.GENRE, dropdown = true) { vm.select(smartKey(GenreGroup)) })
@@ -845,6 +848,12 @@ fun MoviesScreen(
                             categories = smartRows,
                             start = fx(84), end = fx(64), firstFocus = firstItemFocus,
                             actions = tileActions,
+                            onRowShown = { i ->
+                                if (smartId == PlatformGroup && i >= smartRows.size - 2 && platformWanted < platformList.size) {
+                                    platformWanted += PlatformRowsMore
+                                    vm.loadPlatformGroup(platformList, platformWanted)
+                                }
+                            },
                             onViewMore = { c ->
                                 // All categories open with popular-first sorting
                                 smartSort = SmartSort.POPULAR

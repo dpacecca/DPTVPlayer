@@ -53,3 +53,7 @@ internal fun chipKindOf(key: LiveKey, openKind: String?): VodChipKind {
         else -> VodChipKind.DISCOVER
     }
 }
+
+/** The Streaming Platform group opens with this many services' rows, and adds this many each time its last rows come into view. */
+internal const val PlatformRowsFirst = 4
+internal const val PlatformRowsMore = 4
