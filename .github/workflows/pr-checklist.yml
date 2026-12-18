@@ -12,9 +12,6 @@ permissions:
 
 jobs:
   verify-acknowledgement:
-    # Dependabot's monthly Actions update is exempt: it has no template, and its author login
-    # cannot be taken by anyone else.
-    if: "github.event.pull_request.user.login != 'dependabot[bot]'"
     runs-on: ubuntu-latest
     steps:
       - name: Ensure required boxes are checked
