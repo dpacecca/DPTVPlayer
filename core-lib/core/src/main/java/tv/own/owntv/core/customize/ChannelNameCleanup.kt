@@ -21,8 +21,9 @@ import java.util.concurrent.ConcurrentHashMap
  *    only after a real country code), plus the bulk cleanup's other tagged forms `|UK|`, `[UK]`
  *    and `(UK)` ([RenameRules.COUNTRY_TAG_PATTERN]). Also removes common channel label prefixes
  *    (`VIP:`, `PRIME:`, `TV:`, `NEWS:`, etc.);
- *  - quality tags only at the END of a name (`CNN HD`, `Nature [4K]`), never in the middle
+ *  - bare quality tags at the END of a name (`CNN HD`, `CNN - FHD`), never in the middle
  *    (`4K Nature Channel` keeps its 4K), and never bare numbers (`Channel 720`);
+ *    bracketed resolution tags like `CNN [1080p]` or `Nature (4K)` are preserved;
  *  - the user's own words, `;`-separated, removed from either end as whole words.
  * A name that would come out blank (a name that is only a prefix) stays as the provider wrote it.
  */
@@ -53,9 +54,9 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
         /** Resolution and codec tags. Bare numbers are left out: "Channel 720" is a name. */
         private const val QUALITY_TOKENS = "4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS"
 
-        /** One or more trailing quality tags ("CNN FHD HEVC"), each optionally bracketed. */
+        /** Trailing bare quality tags only ("CNN FHD HEVC"); bracketed tags like [1080p] are preserved. */
         private const val QUALITY_SUFFIX_PATTERN =
-            "(?:$SEPARATORS(?<![\\p{L}\\p{N}])[\\[(]?(?:$QUALITY_TOKENS)[\\])]?)+$SEPARATORS$"
+            "(?:$SEPARATORS(?<![\\p{L}\\p{N}])(?:$QUALITY_TOKENS)(?![\\[\\p{L}\\p{N}]))+$SEPARATORS$"
 
         /** Matching is case-insensitive; leftovers are handled by the patterns themselves, so the
          *  engine's edge trim (which would also eat a name's own trailing "." or "-") stays off. */
