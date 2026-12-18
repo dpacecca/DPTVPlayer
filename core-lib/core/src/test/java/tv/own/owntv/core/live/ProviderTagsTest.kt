@@ -11,6 +11,14 @@ class ProviderTagsTest {
         assertEquals(ProviderName("Sky Cinema Premieren", listOf("HD"), "DE"), ProviderTags.parse("DE| Sky Cinema Premieren ᴴᴰ"))
 
     @Test
+    fun theResolutionTagDptvServerAppendsStaysInTheName() {
+        for (label in listOf("2160p", "1440p", "1080p", "720p", "576p", "480p", "360p", "240p", "SD")) {
+            assertEquals(ProviderName("CNN [$label]", emptyList(), null), ProviderTags.parse("CNN [$label]"))
+            assertEquals(ProviderName("Sky Sports 1 [$label]", emptyList(), "UK"), ProviderTags.parse("UK| Sky Sports 1 [$label]"))
+        }
+    }
+
+    @Test
     fun spaceBeforeTheBarIsAllowed() = assertEquals("DE", ProviderTags.parse("DE | Prime ᴿᴬᵂ").country)
 
     @Test

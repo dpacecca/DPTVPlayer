@@ -98,6 +98,27 @@ class ChannelNameCleanupTest {
     }
 
     @Test
+    fun `the resolution tag DPTVServer appends is kept for every label it writes`() {
+        for (label in listOf("2160p", "1440p", "1080p", "720p", "576p", "480p", "360p", "240p", "SD")) {
+            assertEquals("CNN [$label]", clean("CNN [$label]"))
+            assertEquals("News One [$label]", clean("UK| News One [$label]"))
+            assertEquals("TNT SPORTS 1 [$label]", clean("VIP: TNT SPORTS 1 [$label]"))
+        }
+    }
+
+    @Test
+    fun `bare quality tags before the appended resolution tag are removed, the tag stays`() {
+        assertEquals("TNT SPORTS 1 [1080p]", clean("VIP: TNT SPORTS 1 FPS [1080p]"))
+        assertEquals("CNN [720p]", clean("CNN HD [720p]"))
+        assertEquals("CNN [2160p]", clean("CNN HD FPS [2160p]"))
+        assertEquals("Channel 60 [1080p]", clean("Channel 60 FPS [1080p]"))
+        // Bracketed or in-word tags before it are still the name's own.
+        assertEquals("Show [HD] [1080p]", clean("Show [HD] [1080p]"))
+        assertEquals("NEWSHD [1080p]", clean("NEWSHD [1080p]"))
+        assertEquals("4K Nature [1080p]", clean("4K Nature [1080p]"))
+    }
+
+    @Test
     fun `4K in the middle or at the start of a name is kept`() {
         assertEquals("4K Nature Channel", clean("4K Nature Channel"))
         assertEquals("Nature 4K Channel", clean("Nature 4K Channel"))

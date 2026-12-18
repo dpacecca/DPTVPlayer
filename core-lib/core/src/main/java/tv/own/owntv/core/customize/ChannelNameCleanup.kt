@@ -62,12 +62,17 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
         /** Resolution and codec tags. Bare numbers are left out: "Channel 720" is a name. */
         private const val QUALITY_TOKENS = "4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS"
 
+        /** A bracketed tag at the very end ("[1080p]", "(4K)"): DPTVServer appends its detected resolution that way. */
+        private const val TRAILING_BRACKET_TAG = "[\\[(][^\\[\\]()]*[\\])]"
+
         /**
-         * Trailing bare quality tags only ("CNN FHD HEVC"); bracketed tags like [1080p] are preserved.
+         * Bare quality tags at the end ("CNN FHD HEVC"), or just before a trailing bracketed tag
+         * ("TNT SPORTS 1 FPS [1080p]"): the bare tags go, the bracketed one is kept and shown.
          * The lookbehind keeps a tag from being cut out of a word: "NEWSHD" stays, "NEWS HD" loses its HD.
          */
         private const val QUALITY_SUFFIX_PATTERN =
-            "(?:$SEPARATORS(?<![\\p{L}\\p{N}])(?![\\[(])(?:$QUALITY_TOKENS))+$SEPARATORS$"
+            "(?:$SEPARATORS(?<![\\p{L}\\p{N}])(?![\\[(])(?:$QUALITY_TOKENS))+" +
+                "(?:$SEPARATORS$|(?=$SEPARATORS$TRAILING_BRACKET_TAG$SEPARATORS$))"
 
         /** Matching is case-insensitive; leftovers are handled by the patterns themselves, so the
          *  engine's edge trim (which would also eat a name's own trailing "." or "-") stays off. */
