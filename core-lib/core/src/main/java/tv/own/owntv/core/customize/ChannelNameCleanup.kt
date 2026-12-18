@@ -19,8 +19,9 @@ import java.util.concurrent.ConcurrentHashMap
  * these run unattended on every channel at every refresh:
  *  - a country/provider prefix: the one Live TV already hides ([ProviderTags]: `DE|`, and `UK:`
  *    only after a real country code), plus the bulk cleanup's other tagged forms `|UK|`, `[UK]`
- *    and `(UK)` ([RenameRules.COUNTRY_TAG_PATTERN]). Also removes common channel label prefixes
- *    (`VIP:`, `PRIME:`, `TV:`, `NEWS:`, etc.);
+ *    and `(UK)` ([RenameRules.COUNTRY_TAG_PATTERN]). Also removes a channel label prefix that
+ *    ends in a colon (`VIP:`, `PRIME:`, `NOW:`, `TV:`, `NEWS:`, etc.), only at the start of a name
+ *    and only with the colon: `BBC News` and `PRIME News One` are names, not labels;
  *  - bare quality tags at the END of a name (`CNN HD`, `CNN - FHD`), never in the middle
  *    (`4K Nature Channel` keeps its 4K), and never bare numbers (`Channel 720`);
  *    bracketed resolution tags like `CNN [1080p]` or `Nature (4K)` are preserved;
@@ -45,21 +46,33 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
         /** Edge separators a removed tag leaves behind: "UK | CNN" must not become "| CNN". */
         private const val SEPARATORS = "[\\s|:\\-–—·]*"
 
-        /** Common channel label prefixes to strip: VIP, PRIME, TV, etc. */
-        private const val CHANNEL_LABEL_PREFIXES = "VIP|PRIME|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES"
+        /** Channel label words that are removed when written as a prefix ending in a colon ("VIP:", "NOW:"). */
+        private const val CHANNEL_LABEL_PREFIXES = "VIP|PRIME|NOW|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES"
 
         /** The bracketed country forms [ProviderTags] does not take off; see the class KDoc. */
         private const val COUNTRY_PREFIX_PATTERN = "${RenameRules.COUNTRY_TAG_PATTERN}$SEPARATORS"
 
-        /** Channel label prefixes at the start of a name (VIP:, PRIME, TV:, etc.). */
-        private const val CHANNEL_LABEL_PATTERN = "(?:$CHANNEL_LABEL_PREFIXES)(?![\\p{L}\\p{N}])$SEPARATORS"
+        /**
+         * A channel label prefix: one of the words above, at the very start, with its colon ("VIP: ",
+         * "PRIME:"), repeated if several are stacked ("VIP: NOW: "). Both the `^` and the colon matter: rules run as a global replace, and the same
+         * words are ordinary names elsewhere ("BBC News", "Nature TV", "NEWS One" without a colon).
+         */
+        private const val CHANNEL_LABEL_PATTERN = "^(?:(?:$CHANNEL_LABEL_PREFIXES)\\s*:$SEPARATORS)+"
 
         /** Resolution and codec tags. Bare numbers are left out: "Channel 720" is a name. */
         private const val QUALITY_TOKENS = "4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS"
 
-        /** Trailing bare quality tags only ("CNN FHD HEVC"); bracketed tags like [1080p] are preserved. */
+        /** A bracketed tag at the very end ("[1080p]", "(4K)"): DPTVServer appends its detected resolution that way. */
+        private const val TRAILING_BRACKET_TAG = "[\\[(][^\\[\\]()]*[\\])]"
+
+        /**
+         * Bare quality tags at the end ("CNN FHD HEVC"), or just before a trailing bracketed tag
+         * ("TNT SPORTS 1 FPS [1080p]"): the bare tags go, the bracketed one is kept and shown.
+         * The lookbehind keeps a tag from being cut out of a word: "NEWSHD" stays, "NEWS HD" loses its HD.
+         */
         private const val QUALITY_SUFFIX_PATTERN =
-            "(?:$SEPARATORS(?![\\[(])(?:$QUALITY_TOKENS))+$SEPARATORS$"
+            "(?:$SEPARATORS(?<![\\p{L}\\p{N}])(?![\\[(])(?:$QUALITY_TOKENS))+" +
+                "(?:$SEPARATORS$|(?=$SEPARATORS$TRAILING_BRACKET_TAG$SEPARATORS$))"
 
         /** Matching is case-insensitive; leftovers are handled by the patterns themselves, so the
          *  engine's edge trim (which would also eat a name's own trailing "." or "-") stays off. */
