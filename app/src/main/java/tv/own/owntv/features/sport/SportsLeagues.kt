@@ -1122,7 +1122,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "cricket.odis",
@@ -1186,7 +1185,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "cricket.bbl",
@@ -1196,7 +1194,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "cricket.sheffield_shield",
