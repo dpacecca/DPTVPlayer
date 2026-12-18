@@ -2279,7 +2279,7 @@ private fun SeriesRowsPane(
                 Column(Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(start = start, bottom = 12.mpx), verticalAlignment = Alignment.Bottom) {
                         Text(row.name, style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("  ·  ${row.shows.size}", style = stageText(18, 500), color = StageColors.Muted, maxLines = 1)
+                        Text("  ·  ${row.shows.size}", style = stageText(18, 500), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     CompositionLocalProvider(LocalBringIntoViewSpec provides rowSpec) {
                         LazyRow(
@@ -2321,7 +2321,7 @@ private fun SeriesRowsPane(
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                             OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Text, Modifier.size(44.mpx))
                                             Spacer(Modifier.height(10.mpx))
-                                            Text(row.shows.size.toString(), style = stageText(20, 700), color = StageColors.Muted, maxLines = 1)
+                                            Text(row.shows.size.toString(), style = stageText(20, 700), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         }
                                     }
                                 }
