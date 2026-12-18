@@ -59,7 +59,7 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
 
         /** Trailing bare quality tags only ("CNN FHD HEVC"); bracketed tags like [1080p] are preserved. */
         private const val QUALITY_SUFFIX_PATTERN =
-            "(?:$SEPARATORS(?<![\\p{L}\\p{N}])(?![\\[(])(?:$QUALITY_TOKENS)(?![\\]\\)\\p{L}\\p{N}]))+$SEPARATORS$"
+            "(?:$SEPARATORS(?<![\\p{L}])(?![\\[(])(?:$QUALITY_TOKENS)(?![\\]\\)\\p{L}\\p{N}]))+$SEPARATORS$"
 
         /** Matching is case-insensitive; leftovers are handled by the patterns themselves, so the
          *  engine's edge trim (which would also eat a name's own trailing "." or "-") stays off. */
