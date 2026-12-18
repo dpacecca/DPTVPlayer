@@ -19,7 +19,8 @@ import java.util.concurrent.ConcurrentHashMap
  * these run unattended on every channel at every refresh:
  *  - a country/provider prefix: the one Live TV already hides ([ProviderTags]: `DE|`, and `UK:`
  *    only after a real country code), plus the bulk cleanup's other tagged forms `|UK|`, `[UK]`
- *    and `(UK)` ([RenameRules.COUNTRY_TAG_PATTERN]). Plain labels such as `VIP:` or `TV:` stay;
+ *    and `(UK)` ([RenameRules.COUNTRY_TAG_PATTERN]). Also removes common channel label prefixes
+ *    (`VIP:`, `PRIME:`, `TV:`, `NEWS:`, etc.);
  *  - quality tags only at the END of a name (`CNN HD`, `Nature [4K]`), never in the middle
  *    (`4K Nature Channel` keeps its 4K), and never bare numbers (`Channel 720`);
  *  - the user's own words, `;`-separated, removed from either end as whole words.
@@ -43,11 +44,14 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
         /** Edge separators a removed tag leaves behind: "UK | CNN" must not become "| CNN". */
         private const val SEPARATORS = "[\\s|:\\-–—·]*"
 
+        /** Common channel label prefixes to strip: VIP, PRIME, TV, etc. */
+        private const val CHANNEL_LABEL_PREFIXES = "VIP|PRIME|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES"
+
         /** The bracketed country forms [ProviderTags] does not take off; see the class KDoc. */
-        private const val PREFIX_PATTERN = "${RenameRules.COUNTRY_TAG_PATTERN}$SEPARATORS"
+        private const val PREFIX_PATTERN = "(?:${RenameRules.COUNTRY_TAG_PATTERN}|^$SEPARATORS(?<![\\p{L}\\p{N}])(?:$CHANNEL_LABEL_PREFIXES)(?![\\p{L}\\p{N}]))$SEPARATORS"
 
         /** Resolution and codec tags. Bare numbers are left out: "Channel 720" is a name. */
-        private const val QUALITY_TOKENS = "4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P"
+        private const val QUALITY_TOKENS = "4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS"
 
         /** One or more trailing quality tags ("CNN FHD HEVC"), each optionally bracketed. */
         private const val QUALITY_SUFFIX_PATTERN =

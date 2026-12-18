@@ -22,10 +22,17 @@ class ChannelNameCleanupTest {
     }
 
     @Test
-    fun `a colon after a plain label is not a country prefix`() {
-        assertEquals("VIP: News One", clean("VIP: News One"))
-        assertEquals("TV: Kids", clean("TV: Kids"))
-        assertEquals("NEWS: Tonight", clean("NEWS: Tonight"))
+    fun `channel label prefixes are removed`() {
+        assertEquals("News One", clean("VIP: News One"))
+        assertEquals("Kids", clean("TV: Kids"))
+        assertEquals("Tonight", clean("NEWS: Tonight"))
+        assertEquals("News One", clean("PRIME News One"))
+        assertEquals("Channel", clean("SPORTS: Channel"))
+    }
+
+    @Test
+    fun `unknown plain labels stay as-is`() {
+        assertEquals("CUSTOM: News One", clean("CUSTOM: News One"))
         assertEquals("US - News One", clean("US - News One"))
     }
 
@@ -43,6 +50,8 @@ class ChannelNameCleanupTest {
         assertEquals("Sports Arena", clean("Sports Arena FHD HEVC"))
         assertEquals("Sports Arena", clean("Sports Arena - HD"))
         assertEquals("Movies Plus", clean("Movies Plus 1080p"))
+        assertEquals("Channel", clean("Channel 60 FPS"))
+        assertEquals("Stream", clean("Stream FPS"))
     }
 
     @Test
