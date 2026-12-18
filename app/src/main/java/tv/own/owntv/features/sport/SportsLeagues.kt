@@ -16,7 +16,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "soccer.ger.1",
         espnSport = "soccer",
-        espnLeague = "ger.1",
+        espnLeague = "football-german-bundesliga",
         labelRes = R.string.sport_league_soccer_ger_1,
         region = LeagueRegion.GERMANY,
         kind = LeagueKind.TEAMS,
@@ -26,7 +26,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "soccer.eng.1",
         espnSport = "soccer",
-        espnLeague = "eng.1",
+        espnLeague = "football-english-premier-league",
         labelRes = R.string.sport_league_soccer_eng_1,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -36,7 +36,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "soccer.esp.1",
         espnSport = "soccer",
-        espnLeague = "esp.1",
+        espnLeague = "football-spanish-la-liga",
         labelRes = R.string.sport_league_soccer_esp_1,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -46,7 +46,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "soccer.ita.1",
         espnSport = "soccer",
-        espnLeague = "ita.1",
+        espnLeague = "football-italian-serie-a",
         labelRes = R.string.sport_league_soccer_ita_1,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -56,7 +56,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "soccer.fra.1",
         espnSport = "soccer",
-        espnLeague = "fra.1",
+        espnLeague = "football-french-ligue-1",
         labelRes = R.string.sport_league_soccer_fra_1,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -66,7 +66,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "soccer.uefa.champions",
         espnSport = "soccer",
-        espnLeague = "uefa.champions",
+        espnLeague = "football-uefa-champions-league",
         labelRes = R.string.sport_league_soccer_uefa_champions,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -85,7 +85,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "football.nfl",
         espnSport = "football",
-        espnLeague = "nfl",
+        espnLeague = "american-football-nfl",
         labelRes = R.string.sport_league_football_nfl,
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
@@ -95,7 +95,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "basketball.nba",
         espnSport = "basketball",
-        espnLeague = "nba",
+        espnLeague = "basketball-nba",
         labelRes = R.string.sport_league_basketball_nba,
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
@@ -105,7 +105,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "baseball.mlb",
         espnSport = "baseball",
-        espnLeague = "mlb",
+        espnLeague = "baseball-mlb",
         labelRes = R.string.sport_league_baseball_mlb,
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
@@ -1117,11 +1117,12 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "cricket.tests",
         espnSport = "cricket",
-        espnLeague = CricketHeader.Tests,
+        espnLeague = "cricket-international-mens-cricket",
         labelRes = R.string.sport_league_cricket_tests,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "cricket.odis",
@@ -1180,20 +1181,22 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "cricket.ipl",
         espnSport = "cricket",
-        espnLeague = "ipl",
+        espnLeague = "cricket-indian-premier-league",
         labelRes = R.string.sport_league_cricket_ipl,
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "cricket.bbl",
         espnSport = "cricket",
-        espnLeague = "bbl",
+        espnLeague = "cricket-australian-big-bash",
         labelRes = R.string.sport_league_cricket_bbl,
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "cricket.sheffield_shield",
