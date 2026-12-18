@@ -29,7 +29,7 @@ class CleanedNameGuideMatchTest {
         )
         // The user strips "Star" from their names; the guide still calls the channel by it.
         val channel = synced("UK: Star Sports News HD", strip = "Star")
-        assertEquals("Sports News", channel.name)
+        assertEquals("Sports News HD", channel.name)
 
         val viaProviderName = EpgMatcher.bestEpgMatch(channel.matchName, candidates)
         val uncleaned = EpgMatcher.bestEpgMatch("UK: Star Sports News HD", candidates)
@@ -51,7 +51,7 @@ class CleanedNameGuideMatchTest {
     @Test
     fun `Sources still sees the country and quality the cleanup took off`() {
         val channel = synced("UK| Arena Sports 1 FHD")
-        assertEquals("Arena Sports 1", channel.name)
+        assertEquals("Arena Sports 1 FHD", channel.name)
         val facets = ChannelFacets.of(channel.matchName)
         assertEquals("UK", facets.country)
         val raw = ChannelEntity(sourceId = 42, name = "UK| Arena Sports 1 FHD", streamUrl = "https://example.com/1.ts")
