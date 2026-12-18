@@ -32,7 +32,10 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
     /** The cleaned name, or [raw] untouched when no rule applies or the result would be blank. */
     fun clean(raw: String): String {
         val cleaned = RenameRules.applyRaw(ProviderTags.withoutCountryPrefix(raw), rules, OPTIONS).trim()
-        return if (cleaned.isEmpty() || cleaned == raw.trim()) raw else cleaned
+        if (cleaned.isEmpty() || cleaned == raw.trim()) return raw
+        // Quality tag stripping is disabled; if result is only quality tokens, keep original
+        if (QUALITY_ONLY_PATTERN.matches(cleaned)) return raw
+        return cleaned
     }
 
     /** [channel] with its display name cleaned and the provider's name kept for guide matching. */
@@ -64,6 +67,10 @@ class ChannelNameCleanup private constructor(private val rules: List<RenameRules
         /** Matching is case-insensitive; leftovers are handled by the patterns themselves, so the
          *  engine's edge trim (which would also eat a name's own trailing "." or "-") stays off. */
         private val OPTIONS = RenameRules.Options(trimLeftovers = false, ignoreCase = true)
+
+        /** Pattern matching only quality tokens and separators. Used to detect names that would be
+         *  nothing but quality words after prefix removal (e.g. "UK | HD" → "HD"). */
+        private val QUALITY_ONLY_PATTERN = Regex("^(?:$SEPARATORS|$QUALITY_TOKENS)+$", RegexOption.IGNORE_CASE)
 
         /** One compiled cleanup per distinct custom text; a sync builds every channel through it. */
         private const val CACHE_MAX = 32
