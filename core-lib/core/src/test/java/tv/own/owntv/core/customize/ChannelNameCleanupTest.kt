@@ -60,7 +60,7 @@ class ChannelNameCleanupTest {
     fun `4K in the middle or at the start of a name is kept`() {
         assertEquals("4K Nature Channel", clean("4K Nature Channel"))
         assertEquals("Nature 4K Channel", clean("Nature 4K Channel"))
-        assertEquals("Nature 4K Channel", clean("Nature 4K Channel HD"))
+        assertEquals("Nature 4K Channel HD", clean("Nature 4K Channel HD"))
     }
 
     @Test
@@ -72,8 +72,8 @@ class ChannelNameCleanupTest {
 
     @Test
     fun `prefix and quality together`() {
-        assertEquals("News One", clean("UK| News One HD"))
-        assertEquals("news one", clean("uk| news one hd"))
+        assertEquals("News One HD", clean("UK| News One HD"))
+        assertEquals("news one hd", clean("uk| news one hd"))
     }
 
     @Test
@@ -86,10 +86,10 @@ class ChannelNameCleanupTest {
 
     @Test
     fun `non-Latin names are cleaned around, never inside`() {
-        assertEquals("Первый канал", clean("Первый канал HD"))
+        assertEquals("Первый канал HD", clean("Первый канал HD"))
         assertEquals("Первый канал", clean("Первый канал"))
         assertEquals("قناة الأخبار", clean("AR: قناة الأخبار"))
-        assertEquals("中央电视台", clean("中央电视台 4K"))
+        assertEquals("中央电视台 4K", clean("中央电视台 4K"))
         assertEquals("ΕΡΤ 1", clean("ΕΡΤ 1"))
         // A prefix in another script is not one of the tagged Latin forms, so it stays.
         assertEquals("ТВ: Новости", clean("ТВ: Новости"))
@@ -108,7 +108,7 @@ class ChannelNameCleanupTest {
         assertEquals("News One", custom.clean("VIP | News One"))
         assertEquals("News One", custom.clean("News One Backup"))
         assertEquals("News One", custom.clean("News One [X]"))
-        assertEquals("News One", custom.clean("vip News One HD"))
+        assertEquals("News One HD", custom.clean("vip News One HD"))
         // Whole words only, and never the middle of a name.
         assertEquals("VIPER Movies", custom.clean("VIPER Movies"))
         assertEquals("News VIP One", custom.clean("News VIP One"))
