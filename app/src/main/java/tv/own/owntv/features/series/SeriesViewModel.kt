@@ -90,6 +90,10 @@ import tv.own.owntv.core.live.serialize
 /** The id of the Discover chip's second list: shows that came out recently (its first, Trending, has none). */
 internal const val NewReleases = 1
 
+/** A group of carousels opens with this many rows and adds this many each time its last rows come into view. */
+private const val FIRST_ROWS = 4
+private const val MORE_ROWS = 4
+
 class SeriesViewModel(
     private val seriesDao: SeriesDao,
     /** Lets the browse screen tell core's drain which category to fill first (core's N1c). */
@@ -698,7 +702,6 @@ class SeriesViewModel(
     data class Rows(val key: String = "", val loading: Boolean = false, val rows: List<ShowRow> = emptyList())
 
     private val _rows = MutableStateFlow(Rows())
-    private val rowCache = HashMap<String, List<ShowRow>>()
     private var rowsJob: kotlinx.coroutines.Job? = null
 
     /** The carousels last asked for, without the shows the user hid and without the rows left empty. */
@@ -709,15 +712,32 @@ class SeriesViewModel(
         })
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Rows())
 
+    private class RowGroup(val found: ArrayList<ShowRow> = ArrayList(), var next: Int = 0, var done: Boolean = false)
+    private val rowGroups = HashMap<String, RowGroup>()
+
     /**
-     * Looks up one carousel per service ([VodChipKind.PLATFORM]) or per genre ([VodChipKind.GENRE]), two at a
-     * time with two TMDB pages each, so the first rows show while the rest are still coming. A group already found is not asked again.
+     * Opens the carousels of [kind] ([VodChipKind.PLATFORM] or [VodChipKind.GENRE]): the first few rows
+     * now, more through [moreRows] as the rows are scrolled to. Each row costs TMDB requests from the
+     * install's metadata allowance (hero details and every chip share it), so only rows wanted are read.
      */
     internal fun browseRows(kind: tv.own.owntv.features.movies.VodChipKind) {
         val key = kind.name
         rowsJob?.cancel()
-        rowCache[key]?.let { _rows.value = Rows(key, false, it); return }
-        _rows.value = Rows(key, loading = true)
+        val group = rowGroups.getOrPut(key) { RowGroup() }
+        _rows.value = Rows(key, loading = false, rows = group.found.toList())
+        if (group.found.isEmpty()) loadRows(kind, group, FIRST_ROWS)
+    }
+
+    /** The next few rows of the open group, when its last rows have come into view. */
+    internal fun moreRows(kind: tv.own.owntv.features.movies.VodChipKind) {
+        val group = rowGroups[kind.name] ?: return
+        if (group.done || _rows.value.loading) return
+        loadRows(kind, group, MORE_ROWS)
+    }
+
+    private fun loadRows(kind: tv.own.owntv.features.movies.VodChipKind, group: RowGroup, count: Int) {
+        val key = kind.name
+        _rows.value = Rows(key, loading = true, rows = group.found.toList())
         rowsJob = viewModelScope.launch {
             val profileId = ctx.first { it.profileId >= 0 }.profileId
             val groups: List<Pair<Int, String>> = when (kind) {
@@ -725,25 +745,33 @@ class SeriesViewModel(
                 tv.own.owntv.features.movies.VodChipKind.GENRE -> showGenres.value.map { it.id to it.name }
                 else -> emptyList()
             }
-            val found = ArrayList<ShowRow>()
             val pages = tv.own.owntv.core.home.PlatformBrowser.ROW_PAGES
-            for (chunk in groups.chunked(2)) {
-                val got = kotlinx.coroutines.coroutineScope {
-                    chunk.map { (id, name) ->
-                        async {
-                            val picks = runCatching {
-                                if (kind == tv.own.owntv.features.movies.VodChipKind.PLATFORM) platformBrowser.shows(profileId, id, pages)
-                                else platformBrowser.showsInGenre(profileId, id, pages)
-                            }.getOrDefault(emptyList())
-                            ShowRow(id, name, picks.map { p -> p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item })
-                        }
-                    }.awaitAll()
+            // Rows left empty (nothing of them in the playlists) do not count: keep reading until [count] rows were added or the list ends.
+            var added = 0
+            try {
+                while (added < count && group.next < groups.size) {
+                    val chunk = groups.subList(group.next, minOf(group.next + 2, groups.size))
+                    group.next += chunk.size
+                    val got = kotlinx.coroutines.coroutineScope {
+                        chunk.map { (id, name) ->
+                            async {
+                                val picks = runCatching {
+                                    if (kind == tv.own.owntv.features.movies.VodChipKind.PLATFORM) platformBrowser.shows(profileId, id, pages)
+                                    else platformBrowser.showsInGenre(profileId, id, pages)
+                                }.getOrDefault(emptyList())
+                                ShowRow(id, name, picks.map { p -> p.posterUrl?.let { u -> p.item.copy(posterUrl = u) } ?: p.item })
+                            }
+                        }.awaitAll()
+                    }
+                    val rows = got.filter { it.shows.isNotEmpty() }
+                    group.found += rows
+                    added += rows.size
+                    _rows.value = Rows(key, loading = true, rows = group.found.toList())
                 }
-                found += got.filter { it.shows.isNotEmpty() }
-                _rows.value = Rows(key, loading = true, rows = found.toList())
+                if (group.next >= groups.size && groups.isNotEmpty()) group.done = true
+            } finally {
+                _rows.value = Rows(key, loading = false, rows = group.found.toList())
             }
-            if (found.isNotEmpty()) rowCache[key] = found.toList()
-            _rows.value = Rows(key, loading = false, rows = found.toList())
         }
     }
 

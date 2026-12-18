@@ -781,6 +781,7 @@ private fun SeriesGrid(
                         onFocus = onShowFocus,
                         onOpen = { vm.openSeries(it) },
                         onViewMore = { row -> chooseChip(chipKind, row.id) },
+                        onNeedMore = { vm.moreRows(chipKind) },
                         onLeftEdge = { categoriesOpen = true },
                         firstFocus = firstItemFocus,
                         modifier = Modifier.padding(top = toolTop).fillMaxSize().onFocusChanged { gridPaneFocused = it.hasFocus },
@@ -2251,6 +2252,8 @@ private fun SeriesRowsPane(
     onViewMore: (SeriesViewModel.ShowRow) -> Unit,
     onLeftEdge: () -> Unit,
     firstFocus: androidx.compose.ui.focus.FocusRequester,
+    /** The last rows came into view: the next ones are read. */
+    onNeedMore: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     if (message != null) {
@@ -2276,6 +2279,7 @@ private fun SeriesRowsPane(
             verticalArrangement = Arrangement.spacedBy(18.mpx),
         ) {
             itemsIndexed(state.rows, key = { _, r -> r.id }) { rowIndex, row ->
+                if (rowIndex >= state.rows.size - 2) androidx.compose.runtime.LaunchedEffect(state.rows.size) { onNeedMore() }
                 Column(Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(start = start, bottom = 12.mpx), verticalAlignment = Alignment.Bottom) {
                         Text(row.name, style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)

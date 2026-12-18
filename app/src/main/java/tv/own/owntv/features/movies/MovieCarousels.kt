@@ -109,6 +109,8 @@ internal fun MovieCarousels(
     actions: MovieTileActions,
     onViewMore: (SmartCategoriesRepository.Category) -> Unit,
     modifier: Modifier = Modifier,
+    /** A row came into view (its index): the platform group loads the next services from here. */
+    onRowShown: (Int) -> Unit = {},
 ) {
     val headerPx = with(LocalDensity.current) { 52.mpx.toPx() }
     val rowSpec = remember {
@@ -129,6 +131,7 @@ internal fun MovieCarousels(
             verticalArrangement = Arrangement.spacedBy(18.mpx),
         ) {
             itemsIndexed(categories, key = { _, c -> c.id }) { rowIndex, category ->
+                androidx.compose.runtime.LaunchedEffect(rowIndex) { onRowShown(rowIndex) }
                 Column(Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(start = start, bottom = 12.mpx), verticalAlignment = Alignment.Bottom) {
                         Text(

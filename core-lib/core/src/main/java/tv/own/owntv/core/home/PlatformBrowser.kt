@@ -47,7 +47,7 @@ class PlatformBrowser(
         /** A whole grid's worth of one service, genre or list: four TMDB pages. */
         const val FULL_PAGES = HomeTrendingFeed.PLATFORM_PAGES
 
-        /** One carousel row of a group (every service, every genre): two TMDB pages keep a dozen rows within TMDB's allowance. */
+        /** One carousel row of a group (a service, a genre): two TMDB pages; rows are read only as they are scrolled to, so a group costs a handful of requests, not dozens. */
         const val ROW_PAGES = 2
     }
 }

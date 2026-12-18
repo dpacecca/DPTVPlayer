@@ -357,12 +357,14 @@ class MovieViewModel(
     }
 
     /**
-     * The group view of the Streaming Platform chip: one row per service, found two at a time in TMDB's
-     * order so the first rows appear while the rest load. A service already found (as a row or in full) is skipped.
+     * The group view of the Streaming Platform chip: one row per service, in TMDB's order, for the first
+     * [count] services only (the screen asks for more as the rows are scrolled to: each row costs TMDB
+     * requests from the install's metadata allowance, which hero details and every chip share). Two at a
+     * time, so the first rows appear while the rest load. A service already found (as a row or in full) is skipped.
      */
-    fun loadPlatformGroup(providers: List<tv.own.owntv.core.metadata.WatchProvider>) {
+    fun loadPlatformGroup(providers: List<tv.own.owntv.core.metadata.WatchProvider>, count: Int) {
         if (_platformGroupLoading.value) return
-        val todo = providers.filter { _platformCats.value[it.id] == null }
+        val todo = providers.take(count).filter { _platformCats.value[it.id] == null }
         if (todo.isEmpty()) return
         _platformGroupLoading.value = true
         viewModelScope.launch {
