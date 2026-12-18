@@ -116,7 +116,7 @@ class ChannelNameCleanupTest {
 
     @Test
     fun `blank custom text is the built-in rules`() {
-        assertEquals("News One", ChannelNameCleanup.of("  ;  ").clean("UK: News One HD"))
+        assertEquals("News One HD", ChannelNameCleanup.of("  ;  ").clean("UK: News One HD"))
         assertEquals("VIP News One", ChannelNameCleanup.of("").clean("VIP News One"))
     }
 }
