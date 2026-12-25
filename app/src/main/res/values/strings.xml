@@ -406,4 +406,28 @@
     <string name="vod_none">None of these titles are in your playlists.</string>
     <string name="vod_action_add_my_list">+ My list</string>
     <string name="vod_action_remove_my_list">Remove from My list</string>
+    <!-- Settings → App → Network → Speed test -->
+    <string name="settings_speed_test">Speed test</string>
+    <string name="settings_speed_test_description">Measure the latency, download and upload speed of this device\'s connection.</string>
+    <string name="settings_speed_test_about">Measures this device\'s connection with Cloudflare\'s speed test servers, through the app\'s own connection (so a proxy or custom DNS you set counts). It moves a few hundred megabytes on a fast connection.</string>
+    <string name="settings_speed_test_run">Run speed test</string>
+    <string name="settings_speed_test_stop">Stop test</string>
+    <string name="settings_speed_test_measuring_latency">Measuring latency…</string>
+    <string name="settings_speed_test_measuring_download">Measuring download… %1$s Mbps</string>
+    <string name="settings_speed_test_measuring_upload">Measuring upload… %1$s Mbps</string>
+    <string name="settings_speed_test_done">Done. Run it again any time.</string>
+    <string name="settings_speed_test_failed">The speed test servers could not be reached. Check the connection and try again.</string>
+    <string name="settings_speed_test_latency">Latency</string>
+    <string name="settings_speed_test_latency_desc">How long a small request takes to get a reply, and how much that varies (jitter). Lower is better.</string>
+    <string name="settings_speed_test_latency_value">%1$d ms · jitter %2$d ms</string>
+    <string name="settings_speed_test_ping_value">%1$d ms</string>
+    <string name="settings_speed_test_download">Download</string>
+    <string name="settings_speed_test_download_desc">How fast data arrives. This is what streams, playlists and guides use.</string>
+    <string name="settings_speed_test_upload">Upload</string>
+    <string name="settings_speed_test_upload_desc">How fast data leaves this device.</string>
+    <string name="settings_speed_test_mbps">%1$s Mbps</string>
+    <string name="settings_speed_test_not_tested">Not tested</string>
+    <string name="settings_speed_test_needs">What streaming needs</string>
+    <string name="settings_speed_test_needs_desc">About 8 Mbps for an HD stream and 25 Mbps for 4K, for each TV watching at once. Wi-Fi often gives less than a cable.</string>
+    <string name="settings_search_keywords_speed_test">speed test internet bandwidth latency ping jitter download upload mbps buffering cloudflare</string>
 </resources>

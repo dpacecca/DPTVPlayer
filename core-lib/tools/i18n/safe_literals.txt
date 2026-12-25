@@ -2690,6 +2690,16 @@
 2	log	core/src/main/java/tv/own/owntv/core/network/ProxyConfig.kt	UTF-8
 1	log	core/src/main/java/tv/own/owntv/core/network/ProxyConfig.kt	http://$auth${c.host}:${c.port}
 1	log	core/src/main/java/tv/own/owntv/core/network/ProxyConfig.kt	proxy
+1	url	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	$baseUrl/__down?bytes=$DOWNLOAD_CHUNK
+1	url	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	$baseUrl/__down?bytes=0
+1	url	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	$baseUrl/__up
+2	protocol	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	Cache-Control
+2	technical	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	HTTP ${response.code}
+1	mime	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	application/octet-stream
+1	url	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	https://speed.cloudflare.com
+1	technical	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	no data moved (${failures.get()} failed)
+2	protocol	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	no-cache
+1	technical	core/src/main/java/tv/own/owntv/core/network/SpeedTest.kt	speed test server unreachable
 1	empty	core/src/main/java/tv/own/owntv/core/network/StreamHeaders.kt	\0
 1	protocol	core/src/main/java/tv/own/owntv/core/network/StreamHeaders.kt	$name: $value
 1	protocol	core/src/main/java/tv/own/owntv/core/network/StreamHeaders.kt	${it.key}: ${it.value}
