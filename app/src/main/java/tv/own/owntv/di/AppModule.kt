@@ -228,4 +228,5 @@ val appModule = module {
     viewModelOf(::SportsViewModel)
     // Settings › Remote shortcuts › Player buttons (OwnTV #287).
     viewModelOf(::PlayerButtonsSettingsViewModel)
+    viewModel { tv.own.owntv.features.settings.SpeedTestViewModel(tv.own.owntv.core.network.SpeedTest(get<okhttp3.OkHttpClient>())) }
 }

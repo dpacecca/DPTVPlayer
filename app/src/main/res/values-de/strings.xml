@@ -399,4 +399,28 @@
     <string name="vod_none">Keiner dieser Titel ist in deinen Playlists.</string>
     <string name="vod_action_add_my_list">+ Meine Liste</string>
     <string name="vod_action_remove_my_list">Aus Meiner Liste entfernen</string>
+    <!-- Settings → App → Network → Speed test -->
+    <string name="settings_speed_test">Geschwindigkeitstest</string>
+    <string name="settings_speed_test_description">Latenz sowie Download- und Upload-Geschwindigkeit der Verbindung dieses Geräts messen.</string>
+    <string name="settings_speed_test_about">Misst die Verbindung dieses Geräts mit den Speedtest-Servern von Cloudflare, über die eigene Verbindung der App (ein eingestellter Proxy oder DNS zählt also mit). Bei schnellen Anschlüssen werden einige hundert Megabyte übertragen.</string>
+    <string name="settings_speed_test_run">Geschwindigkeitstest starten</string>
+    <string name="settings_speed_test_stop">Test beenden</string>
+    <string name="settings_speed_test_measuring_latency">Latenz wird gemessen…</string>
+    <string name="settings_speed_test_measuring_download">Download wird gemessen… %1$s Mbit/s</string>
+    <string name="settings_speed_test_measuring_upload">Upload wird gemessen… %1$s Mbit/s</string>
+    <string name="settings_speed_test_done">Fertig. Du kannst ihn jederzeit erneut starten.</string>
+    <string name="settings_speed_test_failed">Die Speedtest-Server waren nicht erreichbar. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="settings_speed_test_latency">Latenz</string>
+    <string name="settings_speed_test_latency_desc">Wie lange eine kleine Anfrage bis zur Antwort braucht und wie stark das schwankt (Jitter). Niedriger ist besser.</string>
+    <string name="settings_speed_test_latency_value">%1$d ms · Jitter %2$d ms</string>
+    <string name="settings_speed_test_ping_value">%1$d ms</string>
+    <string name="settings_speed_test_download">Download</string>
+    <string name="settings_speed_test_download_desc">Wie schnell Daten ankommen. Das nutzen Streams, Playlists und Programmführer.</string>
+    <string name="settings_speed_test_upload">Upload</string>
+    <string name="settings_speed_test_upload_desc">Wie schnell Daten dieses Gerät verlassen.</string>
+    <string name="settings_speed_test_mbps">%1$s Mbit/s</string>
+    <string name="settings_speed_test_not_tested">Nicht getestet</string>
+    <string name="settings_speed_test_needs">Was Streaming braucht</string>
+    <string name="settings_speed_test_needs_desc">Etwa 8 Mbit/s für einen HD-Stream und 25 Mbit/s für 4K, pro Fernseher, der gleichzeitig läuft. WLAN liefert oft weniger als ein Kabel.</string>
+    <string name="settings_search_keywords_speed_test">geschwindigkeitstest speedtest internet bandbreite latenz ping jitter download upload mbit buffern cloudflare</string>
 </resources>
