@@ -64,7 +64,7 @@ before(async () => {
       const action = url.searchParams.get('action');
       if (!action) return res.end(JSON.stringify({ user_info: { auth: 1, status: 'Active', username: 'damian', exp_date: null } }));
       if (action === 'get_live_categories') return res.end(JSON.stringify([{ category_id: 1, category_name: 'Sport' }]));
-      if (action === 'get_live_streams') return res.end(JSON.stringify([{ stream_id: 7, num: 1, name: 'Sky Sport 1', category_id: 1, epg_channel_id: 'sky1' }]));
+      if (action === 'get_live_streams') return res.end(JSON.stringify([{ stream_id: 7, num: 1, name: 'VIP: Sky Sport 1 FHD [1080p]', category_id: 1, epg_channel_id: 'sky1' }]));
       return res.end('[]');
     }
     if (url.pathname === '/xmltv.php') {
@@ -110,7 +110,7 @@ test('signed in: channels, guide and the stream relayed through the redirect', a
 
   assert.deepEqual(await (await get('/api/live/categories')).json(), [{ id: '1', name: 'Sport' }]);
   const channels = await (await get('/api/live/channels')).json();
-  assert.equal(channels[0].name, 'Sky Sport 1');
+  assert.equal(channels[0].name, 'Sky Sport 1 [1080p]'); // label and bare tag off, the server's resolution tag kept
   assert.equal(channels[0].epgId, 'sky1');
 
   const guide = await (await get('/api/guide')).json();
