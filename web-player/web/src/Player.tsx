@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import Hls from 'hls.js';
 import mpegts from 'mpegts.js';
-import { absolute } from './api';
+import { absolute, LiveSource } from './api';
 import { formatProblem } from './codecs';
 import {
   BUFFER_EVENT, BufferMode, bufferPreset, loadBufferMode, MAX_RECONNECTS, RateMeter, reconnectDelayMs,
@@ -23,8 +24,8 @@ function useBufferMode(): BufferMode {
 }
 
 /**
- * Plays a live channel (one continuous MPEG-TS stream relayed by this container) or a recording from
- * DPTV-Recorder. MPEG-TS goes through mpegts.js (Media Source Extensions: Chrome, Edge, Firefox; not Safari,
+ * Plays a live channel or a recording from DPTV-Recorder. A live channel is one continuous MPEG-TS stream
+ * relayed by this container, or an HLS playlist through it (hls.js). MPEG-TS goes through mpegts.js (Media Source Extensions: Chrome, Edge, Firefox; not Safari,
  * not HEVC); .mkv / .mp4 recordings play in the browser's own player.
  *
  * A live channel follows this browser's Buffer setting: it gathers that many seconds before it starts, may
@@ -42,6 +43,22 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
   const bufferMode = useBufferMode();
   const supported = mpegts.isSupported();
   const key = source ? `${source.kind}|${source.url}` : '';
+  // How the live channel plays, asked again on every reconnect (an HLS link expires).
+  const wanted = source?.kind === 'live' ? `${key}|${attempt}` : '';
+  const [live, setLive] = useState<(LiveSource & { wanted: string }) | null>(null);
+
+  useEffect(() => {
+    if (!wanted || !source) return;
+    let gone = false;
+    const answer = (found: LiveSource) => { if (!gone) setLive({ ...found, wanted }); };
+    fetch(source.url.replace(/\/stream$/, '/source'), { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() as Promise<LiveSource> : Promise.reject(new Error())))
+      // The stream request says what is wrong better than this one can.
+      .then(answer, () => answer({ type: 'ts', url: source.url }));
+    return () => { gone = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wanted]);
+  const found = live && live.wanted === wanted ? live : null;
 
   // A new channel (or recording) starts its reconnect count afresh.
   useEffect(() => { setAttempt(0); setReconnecting(0); }, [key]);
@@ -87,11 +104,90 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
       };
     }
 
-    if (!supported) { setLoading(false); detach(); return () => undefined; }
     const live = source.kind === 'live';
+    if (live && !found) return detach; // still asking how this channel plays
     const preset = bufferPreset(bufferMode);
+
+    // A live channel whose connection dropped (4G/5G hand-over, Wi-Fi blip): open it again, backing off.
+    let dead = false;
+    const reconnect = () => {
+      if (dead || reconnecting >= MAX_RECONNECTS) return false;
+      dead = true;
+      const next = reconnecting + 1;
+      setReconnecting(next);
+      setLoading(true);
+      timers.push(window.setTimeout(() => setAttempt((a) => a + 1), reconnectDelayMs(next)));
+      return true;
+    };
+    // Gather the setting's seconds first, so a slow connection starts with something in hand.
+    const start = (play: () => unknown) => {
+      const go = () => { Promise.resolve(play()).catch(() => { /* autoplay with sound refused: the controls start it */ }); };
+      if (!live || preset.startSec <= 2) { go(); return; }
+      const started = Date.now();
+      const poll = window.setInterval(() => {
+        const ahead = el.buffered.length ? el.buffered.end(el.buffered.length - 1) - el.currentTime : 0;
+        // Never wait forever on a stream slower than real time: play after twice the target at most.
+        if (ahead >= preset.startSec || Date.now() - started > preset.startSec * 2_000) {
+          window.clearInterval(poll);
+          go();
+        }
+      }, 250);
+      timers.push(poll);
+    };
+
+    if (found?.type === 'hls') {
+      const stop = () => {
+        dead = true;
+        detach();
+        timers.forEach((t) => window.clearInterval(t));
+      };
+      if (!Hls.isSupported()) {
+        // Safari without Media Source Extensions plays HLS itself.
+        const refused = () => { setLoading(false); setError('The channel can\'t be played in this browser.'); };
+        el.addEventListener('error', refused);
+        el.src = found.url;
+        start(() => el.play());
+        return () => {
+          stop();
+          el.removeEventListener('error', refused);
+          el.pause();
+          el.removeAttribute('src');
+          el.load();
+        };
+      }
+      const hls = new Hls({ maxBufferLength: Math.max(30, preset.maxLatencySec), backBufferLength: 30 });
+      let recovered = false;
+      hls.on(Hls.Events.LEVEL_SWITCHED, (_event, data) => {
+        const level = hls.levels[data.level];
+        if (level) setFacts((f) => ({ ...f, fps: level.frameRate || f.fps, bitsPerSecond: level.bitrate || f.bitsPerSecond }));
+      });
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (dead || !data.fatal) return;
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          if (!recovered) { recovered = true; hls.recoverMediaError(); return; }
+          setLoading(false);
+          setError(formatProblem());
+          return;
+        }
+        const code = data.response?.code;
+        if (code === 401) { setLoading(false); setError('Signed out. Reload the page and sign in again.'); return; }
+        if (reconnect()) return;
+        setLoading(false);
+        setError(code && code >= 400 ? `The stream was refused (${code}).` : `The channel can't be played (${data.details}).`);
+      });
+      hls.loadSource(absolute(found.url));
+      hls.attachMedia(el);
+      start(() => el.play());
+      return () => {
+        stop();
+        el.pause();
+        hls.destroy();
+      };
+    }
+
+    if (!supported) { setLoading(false); detach(); return () => undefined; }
     const player = mpegts.createPlayer(
-      { type: 'mpegts', isLive: live, url: absolute(source.url) },
+      { type: 'mpegts', isLive: live, url: absolute(found?.url ?? source.url) },
       {
         // The loader runs on the page: it keeps the same-origin cookie and resolves every URL as the page does.
         enableWorker: false,
@@ -130,7 +226,6 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
       if (bps) setFacts((f) => (f.bitsPerSecond && Math.abs(f.bitsPerSecond - bps) < 50_000 ? f : { ...f, bitsPerSecond: bps }));
     });
 
-    let dead = false;
     player.on(mpegts.Events.ERROR, (type: string, detail: string, info: { code?: number; msg?: string }) => {
       if (dead) return;
       setLoading(false);
@@ -139,44 +234,17 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
       if (info?.code === 401) { setError('Signed out. Reload the page and sign in again.'); return; }
       if (type === mpegts.ErrorTypes.MEDIA_ERROR) { setError(formatProblem()); return; }
       if (info?.code && info.code >= 400) { setError(`The stream was refused (${info.code}).`); return; }
-      // A live channel whose connection dropped (4G/5G hand-over, Wi-Fi blip): open it again, backing off.
-      if (live && type === mpegts.ErrorTypes.NETWORK_ERROR && reconnecting < MAX_RECONNECTS) {
-        dead = true;
-        const next = reconnecting + 1;
-        setReconnecting(next);
-        setLoading(true);
-        timers.push(window.setTimeout(() => setAttempt((a) => a + 1), reconnectDelayMs(next)));
-        return;
-      }
+      if (live && type === mpegts.ErrorTypes.NETWORK_ERROR && reconnect()) return;
       setError(`The ${live ? 'channel' : 'recording'} can't be played (${detail}${info?.msg ? `: ${info.msg}` : ''}).`);
     });
     // The end of a live stream is a drop too: the relay closed it, the channel did not stop airing.
     player.on(mpegts.Events.LOADING_COMPLETE, () => {
-      if (!live || dead || reconnecting >= MAX_RECONNECTS) return;
-      dead = true;
-      const next = reconnecting + 1;
-      setReconnecting(next);
-      setLoading(true);
-      timers.push(window.setTimeout(() => setAttempt((a) => a + 1), reconnectDelayMs(next)));
+      if (live) reconnect();
     });
 
     player.attachMediaElement(el);
     player.load();
-    if (live && preset.startSec > 2) {
-      // Gather the setting's seconds first, so a slow connection starts with something in hand.
-      const started = Date.now();
-      const poll = window.setInterval(() => {
-        const ahead = el.buffered.length ? el.buffered.end(el.buffered.length - 1) - el.currentTime : 0;
-        // Never wait forever on a stream slower than real time: play after twice the target at most.
-        if (ahead >= preset.startSec || Date.now() - started > preset.startSec * 2_000) {
-          window.clearInterval(poll);
-          Promise.resolve(player.play()).catch(() => { /* autoplay with sound refused: the controls start it */ });
-        }
-      }, 250);
-      timers.push(poll);
-    } else {
-      Promise.resolve(player.play()).catch(() => { /* autoplay with sound refused: the controls start it */ });
-    }
+    start(() => player.play());
     return () => {
       dead = true;
       detach();
@@ -189,11 +257,11 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
       } catch { /* already torn down */ }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, supported, bufferMode, attempt]);
+  }, [key, supported, bufferMode, attempt, found]);
 
   useEffect(() => { if (autoFocus) video.current?.focus(); }, [autoFocus]);
 
-  const needsMse = source && (source.kind === 'live' || source.type === 'ts');
+  const needsMse = source && (source.kind === 'live' ? found?.type === 'ts' : source.type === 'ts');
   const { ultraHd, chips } = streamChips(facts);
   const tuning = reconnecting > 0 ? 'Reconnecting' : bufferPreset(bufferMode).startSec > 2 && source?.kind === 'live' ? 'Buffering' : 'Tuning';
   return (
