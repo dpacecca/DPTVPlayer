@@ -22,6 +22,8 @@ the now-line, LIVE / RECORDING / CATCH-UP tags), in the app's green look (Barlow
   Play one in the page (seekable), cancel, stop or delete it.
 - **The player**: the container relays each channel as one continuous MPEG-TS stream and the page plays it
   with [mpegts.js](https://github.com/xqq/mpegts.js). No transcoding, so very little CPU.
+  A channel that DPTVServer sends on to an HLS playlist (`.m3u8`, e.g. from a free M3U source) plays with
+  [hls.js](https://github.com/video-dev/hls.js); its playlists and segments are relayed by the container too.
 
 Your login never reaches the browser: it is sealed (AES-GCM) into an HttpOnly cookie that only the
 container can read, and every request to DPTVServer and the provider is made by the container.

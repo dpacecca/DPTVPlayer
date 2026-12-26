@@ -3,6 +3,7 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config, sessionKey } from './config.js';
+import { hlsRouter } from './hls.js';
 import { createLinkStore } from './links.js';
 import { recorderRouter } from './recorder.js';
 import { apiRouter } from './routes.js';
@@ -17,11 +18,13 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(cookieParser());
-  const sessions = createSessions(sessionKey(), { secure: config.cookieSecure });
+  const key = sessionKey();
+  const sessions = createSessions(key, { secure: config.cookieSecure });
   app.get('/healthz', (req, res) => res.json({ ok: true }));
   app.use('/api/auth', ssoRouter(sessions, createLinkStore(config.dataDir, sessions)));
   app.use('/api/dvr', recorderRouter(sessions));
   app.use('/api/vod', vodRouter(sessions));
+  app.use('/api/live', hlsRouter(sessions, key));
   app.use('/api', apiRouter(sessions));
   app.use(express.static(webDir, { index: false, maxAge: '1h' }));
   // The single-page app answers every other path.

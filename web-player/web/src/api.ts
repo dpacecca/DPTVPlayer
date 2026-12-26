@@ -71,6 +71,9 @@ const json = (method: string, body: unknown): RequestInit => ({
 /** An absolute URL: mpegts.js loads in a Web Worker, where a path like "/api/…" can't be resolved. */
 export const absolute = (path: string) => new URL(path, window.location.href).toString();
 
+/** How the container says to play a live channel: the MPEG-TS relay, or an HLS playlist through it. */
+export type LiveSource = { type: 'ts' | 'hls'; url: string };
+
 export const api = {
   config: () => call<{ serverFixed: boolean; version: string; sso: { label: string; only: boolean } | null }>('/config'),
   me: () => call<{ username: string; server: string | null; sso: { name: string } | null }>('/me'),
