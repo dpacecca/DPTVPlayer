@@ -1,5 +1,6 @@
 import express from 'express';
 import { Readable } from 'node:stream';
+import { cleanChannelName } from './channel-names.js';
 import { config, oidcEnabled } from './config.js';
 import { XcError, decodeShortEpg, liveStreamUrl, normalizeServer, playerApi, signIn, xmltvUrl } from './xc.js';
 import { inWindow, parseXmltv } from './xmltv.js';
@@ -77,7 +78,7 @@ export function apiRouter(sessions) {
     res.json((Array.isArray(list) ? list : []).map((s) => ({
       id: String(s.stream_id),
       num: s.num != null ? Number(s.num) : null,
-      name: s.name,
+      name: config.cleanChannelNames ? cleanChannelName(s.name) : s.name,
       logo: s.stream_icon || null,
       categoryId: s.category_id != null ? String(s.category_id) : null,
       epgId: s.epg_channel_id || null,

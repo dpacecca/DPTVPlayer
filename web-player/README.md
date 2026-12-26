@@ -122,6 +122,7 @@ See `docker-compose.yml`.
 | `RECORDER_API_KEY` | | An API key from DPTVRecorder (Settings → Account → API keys). |
 | `GUIDE_CACHE_MINUTES` | `30` | How long the guide is kept before fetching it again. |
 | `CHANNELS_CACHE_MINUTES` | `5` | How long the channel list is kept. |
+| `CLEAN_CHANNEL_NAMES` | `true` | Live channel names are tidied as on the TVs: country and label prefixes (`UK:`, `VIP:`) and quality tags at the end come off, `[1080p]` stays. `false`: as DPTVServer sends them. |
 
 ## Publishing (with each DPTVPlayer release)
 

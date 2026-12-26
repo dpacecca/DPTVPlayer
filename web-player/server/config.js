@@ -23,6 +23,8 @@ export const config = {
     url: (process.env.RECORDER_URL || '').trim(),
     apiKey: (process.env.RECORDER_API_KEY || '').trim(),
   },
+  /** Tidy live channel names as DPTVPlayer does ("VIP: CNN HD" → "CNN"); "false" shows them as sent. */
+  cleanChannelNames: process.env.CLEAN_CHANNEL_NAMES !== 'false',
   /** The release this image was built from (set by the release workflow). */
   version: process.env.DPTV_WEB_VERSION || 'dev',
   /**
