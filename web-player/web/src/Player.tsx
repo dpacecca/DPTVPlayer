@@ -157,11 +157,19 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
       }
       const hls = new Hls({ maxBufferLength: Math.max(30, preset.maxLatencySec), backBufferLength: 30 });
       let recovered = false;
+      // The best quality from the first second, as the TVs and VLC show it. A connection that can't keep up
+      // (the picture stalls three times within a minute) is handed back to hls.js to choose.
+      let stalls: number[] = [];
+      hls.on(Hls.Events.MANIFEST_PARSED, () => { hls.currentLevel = hls.levels.length - 1; });
       hls.on(Hls.Events.LEVEL_SWITCHED, (_event, data) => {
         const level = hls.levels[data.level];
         if (level) setFacts((f) => ({ ...f, fps: level.frameRate || f.fps, bitsPerSecond: level.bitrate || f.bitsPerSecond }));
       });
       hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.details === Hls.ErrorDetails.BUFFER_STALLED_ERROR && !hls.autoLevelEnabled) {
+          stalls = [...stalls.filter((at) => Date.now() - at < 60_000), Date.now()];
+          if (stalls.length >= 3) hls.loadLevel = -1;
+        }
         if (dead || !data.fatal) return;
         if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
           if (!recovered) { recovered = true; hls.recoverMediaError(); return; }
