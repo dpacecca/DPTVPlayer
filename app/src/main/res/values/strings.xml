@@ -430,4 +430,5 @@
     <string name="settings_speed_test_needs">What streaming needs</string>
     <string name="settings_speed_test_needs_desc">About 8 Mbps for an HD stream and 25 Mbps for 4K, for each TV watching at once. Wi-Fi often gives less than a cable.</string>
     <string name="settings_search_keywords_speed_test">speed test internet bandwidth latency ping jitter download upload mbps buffering cloudflare</string>
+    <string name="settings_search_keywords_channel_names">clean channel names prefix vip prime now tv remove tidy rename quality tag resolution playlist</string>
 </resources>

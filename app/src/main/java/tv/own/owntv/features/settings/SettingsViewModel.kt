@@ -1469,6 +1469,19 @@ class SettingsViewModel(
         }
     }
 
+    /**
+     * Saves a playlist's channel-name options and refreshes it, so the names on every screen follow at
+     * once: they are written when the playlist syncs, not when they are shown. [strip] is the user's own
+     * `;`-separated words to remove as well.
+     */
+    fun setChannelNames(source: SourceEntity, enabled: Boolean, strip: String) {
+        val words = strip.trim().ifBlank { null }
+        viewModelScope.launch {
+            sourceDao.updateChannelNameCleanup(source.id, enabled, words)
+            resync(source.copy(cleanChannelNames = enabled, channelNameStrip = words))
+        }
+    }
+
     fun cancelResync(source: SourceEntity) {
         Log.d(TAG, "resync cancel sourceId=${source.id}")
         catalogSyncScheduler.cancelSync(source.id)

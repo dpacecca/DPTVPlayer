@@ -423,4 +423,5 @@
     <string name="settings_speed_test_needs">Was Streaming braucht</string>
     <string name="settings_speed_test_needs_desc">Etwa 8 Mbit/s für einen HD-Stream und 25 Mbit/s für 4K, pro Fernseher, der gleichzeitig läuft. WLAN liefert oft weniger als ein Kabel.</string>
     <string name="settings_search_keywords_speed_test">geschwindigkeitstest speedtest internet bandbreite latenz ping jitter download upload mbit buffern cloudflare</string>
+    <string name="settings_search_keywords_channel_names">kanalnamen bereinigen präfix vip prime now tv entfernen aufräumen umbenennen qualität auflösung playlist</string>
 </resources>

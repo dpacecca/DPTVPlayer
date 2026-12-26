@@ -154,7 +154,7 @@ class SettingsSearchCoverageTest {
         "settings_sources_resync_title_full", "settings_sources_resync_now_full", "settings_sources_resync_remove_full",
         "settings_sources_test_title", "player_subtitles_sign_in_title", "settings_open_subtitles_setup_title",
         "settings_panel_width_dialog_title", "settings_panel_width_disable_preview_title",
-        "settings_record_watching_warning_title",
+        "settings_record_watching_warning_title", "settings_sources_clean_names_title",
     )
 
     @Test

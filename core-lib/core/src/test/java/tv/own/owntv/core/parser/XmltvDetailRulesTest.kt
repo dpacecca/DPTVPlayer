@@ -61,4 +61,19 @@ class XmltvDetailRulesTest {
         assertEquals(listOf("Animation", "Family", "Kids, Teens"), EpgDetails(categories = joined).categoryList)
         assertNull(XmltvDetailRules.categories(listOf(" ", "")))
     }
+
+    @Test
+    fun `an onscreen episode is kept only when it reads as one`() {
+        assertEquals("S2E5", XmltvDetailRules.episode("onscreen", "S2E5"))
+        assertEquals("Ep 12", XmltvDetailRules.episode("onscreen", "Ep 12"))
+        assertEquals("Season 1 Episode 3", XmltvDetailRules.episode("onscreen", "Season 1 Episode 3"))
+        assertEquals("1x03", XmltvDetailRules.episode("onscreen", "1x03"))
+        // Sport and news providers put a bare number or a stray ".146." there: not an episode.
+        assertNull(XmltvDetailRules.episode("onscreen", ".146."))
+        assertNull(XmltvDetailRules.episode("onscreen", ".5."))
+        assertNull(XmltvDetailRules.episode("onscreen", "12"))
+        assertNull(XmltvDetailRules.episode("onscreen", "Edition 2"))
+        // The standard form is unchanged.
+        assertEquals("S1 E3", XmltvDetailRules.episode("xmltv_ns", "0.2.0/1"))
+    }
 }

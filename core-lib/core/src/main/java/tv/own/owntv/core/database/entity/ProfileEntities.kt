@@ -163,8 +163,10 @@ data class SourceEntity(
      */
     val serverTimeZone: String? = null,
     /** "Clean channel names" (v50): tidy this playlist's channel names at sync, see
-     *  [tv.own.owntv.core.customize.ChannelNameCleanup]. The user's choice, so it is backed up. */
-    @ColumnInfo(defaultValue = "0") val cleanChannelNames: Boolean = false,
+     *  [tv.own.owntv.core.customize.ChannelNameCleanup]. The user's choice, so it is backed up.
+     *  On for a new playlist; playlists from before it had a switch were turned on once (see OwnTVApp). The
+     *  column default stays 0 so the schema is unchanged. */
+    @ColumnInfo(defaultValue = "0") val cleanChannelNames: Boolean = true,
     /** The user's own words [cleanChannelNames] also removes, `;`-separated (v50). Null = none. */
     val channelNameStrip: String? = null,
     /**
