@@ -1655,7 +1655,7 @@ class BackupManager(
             vodEnginePreference = o.optStringOrNull("vodEnginePreference"),
             liveTuneTimeoutSecs = o.optIntOrNull("liveTuneTimeoutSecs"),
             httpReferer = o.optStringOrNull("httpReferer"),
-            cleanChannelNames = o.optBoolean("cleanChannelNames", false),
+            cleanChannelNames = o.optBoolean("cleanChannelNames", true),
             channelNameStrip = o.optStringOrNull("channelNameStrip"),
             ignoreConnectionLimit = o.optBoolean("ignoreConnectionLimit", false),
             // Pre-v22 backups omit both, which restores as "nothing known, never measured" — exactly

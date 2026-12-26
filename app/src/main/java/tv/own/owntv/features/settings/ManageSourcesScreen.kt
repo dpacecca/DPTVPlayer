@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -91,6 +92,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var editingSource by remember { mutableStateOf<SourceEntity?>(null) }
     var confirmDelete by remember { mutableStateOf<SourceEntity?>(null) }
     var resyncChoice by remember { mutableStateOf<SourceEntity?>(null) }
+    var namesFor by remember { mutableStateOf<SourceEntity?>(null) }
     // Set while the "this will stop playback and take a while" confirmation is on screen.
     var confirmRetest by remember { mutableStateOf<SourceEntity?>(null) }
     val addFocus = remember { FocusRequester() }
@@ -323,12 +325,21 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         onFocused = { contextId = source.id; contextIndex = index },
                         onEdit = { contextId = source.id; contextIndex = index; editingSource = source },
                         onTest = { contextId = source.id; contextIndex = index; vm.testSource(source) },
+                        onNames = { contextId = source.id; contextIndex = index; namesFor = source },
                         onResync = { contextId = source.id; contextIndex = index; resyncChoice = source },
                         onCancelSync = { contextId = source.id; contextIndex = index; vm.cancelResync(source) },
                         onDelete = { contextId = source.id; contextIndex = index; confirmDelete = source },
                     )
                 }
             }
+        }
+
+        namesFor?.let { src ->
+            ChannelNamesDialog(
+                source = src,
+                onSave = { enabled, strip -> vm.setChannelNames(src, enabled, strip); namesFor = null },
+                onDismiss = { namesFor = null },
+            )
         }
 
         resyncChoice?.let { src ->
@@ -393,6 +404,7 @@ private fun SourceRow(
     onFocused: () -> Unit,
     onEdit: () -> Unit,
     onTest: () -> Unit,
+    onNames: () -> Unit,
     onResync: () -> Unit,
     onCancelSync: () -> Unit,
     onDelete: () -> Unit,
@@ -429,6 +441,7 @@ private fun SourceRow(
         StageAction(OwnTVIcon.PENCIL, stringResource(R.string.settings_sources_edit), onEdit),
         // "Info", not "Test": the expensive measurement lives behind Re-test inside the popup.
         StageAction(OwnTVIcon.INFO, stringResource(R.string.settings_sources_info), onTest),
+        StageAction(OwnTVIcon.TAGS, stringResource(R.string.settings_sources_clean_names), onNames),
         StageAction(
             OwnTVIcon.REFRESH,
             stringResource(if (syncState.isActive) R.string.settings_sources_cancel else R.string.settings_sources_resync),
@@ -583,6 +596,46 @@ private fun ResyncChoiceDialog(
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.settings_sources_resync_remove_full), onClick = onClean, danger = true,
             leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
+        )
+    }
+}
+
+/** The channel-name switch as Settings search finds it (it opens from the Names button on a playlist). */
+internal val SOURCE_NAMES_SEARCH_ROWS: List<Int> = listOf(R.string.settings_sources_clean_names_toggle)
+
+/**
+ * A playlist's channel-name options: the "Clean channel names" switch and the user's own words to
+ * remove as well. Saving refreshes the playlist, because the names are written when it syncs.
+ */
+@Composable
+private fun ChannelNamesDialog(source: SourceEntity, onSave: (Boolean, String) -> Unit, onDismiss: () -> Unit) {
+    var enabled by remember { mutableStateOf(source.cleanChannelNames) }
+    var words by remember { mutableStateOf(source.channelNameStrip.orEmpty()) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { focus.requestFocus() } }
+    tv.own.owntv.ui.stage.StagePopup(
+        onDismiss = onDismiss,
+        title = stringResource(R.string.settings_sources_clean_names_title, source.name),
+        body = stringResource(R.string.settings_sources_clean_names_description),
+        width = 820.mpx,
+        buttons = {
+            tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_cancel), onClick = onDismiss, height = 56.mpx, textSize = 19)
+            tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_save), onClick = { onSave(enabled, words) }, height = 56.mpx, textSize = 19, tinted = true)
+        },
+    ) {
+        tv.own.owntv.ui.stage.StagePopupOption(
+            title = stringResource(R.string.settings_sources_clean_names_toggle),
+            subtitle = stringResource(R.string.settings_sources_clean_names_example),
+            onClick = { enabled = !enabled },
+            modifier = Modifier.focusRequester(focus),
+            trailing = { focused -> tv.own.owntv.ui.stage.StagePopupCheck(enabled, focused) },
+        )
+        tv.own.owntv.ui.components.OwnTVTextField(
+            value = words, onValueChange = { words = it },
+            label = stringResource(R.string.settings_sources_clean_names_custom),
+            placeholder = stringResource(R.string.settings_sources_clean_names_custom_hint),
+            modifier = Modifier.fillMaxWidth().padding(top = 14.mpx),
+            surface = tv.own.owntv.core.theme.GlassSurface.DIALOGS,
         )
     }
 }

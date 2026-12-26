@@ -1177,6 +1177,8 @@ fun SettingsScreen(
                 tv.own.owntv.features.settings.DNS_SEARCH_ROWS, R.string.settings_search_keywords_dns, OwnTVIcon.DNS) { open(SettingsTab.DNS) } +
             rowsOf(stringResource(R.string.settings_breadcrumb, stringResource(R.string.settings_breadcrumb, stringResource(R.string.settings_group_app), stringResource(R.string.settings_group_network)), stringResource(R.string.settings_speed_test)),
                 tv.own.owntv.features.settings.SPEED_TEST_SEARCH_ROWS, R.string.settings_search_keywords_speed_test, OwnTVIcon.TREND) { open(SettingsTab.SPEED_TEST) } +
+            rowsOf(stringResource(R.string.settings_breadcrumb, stringResource(R.string.settings_group_app), stringResource(R.string.settings_sources_title)),
+                tv.own.owntv.features.settings.SOURCE_NAMES_SEARCH_ROWS, R.string.settings_search_keywords_channel_names, OwnTVIcon.TAGS) { open(SettingsTab.SOURCES) } +
             rowsOf(stringResource(R.string.settings_breadcrumb, stringResource(R.string.settings_group_layout), stringResource(R.string.settings_remote_shortcuts)),
                 tv.own.owntv.features.settings.PLAYER_BUTTONS_SEARCH_ROWS, R.string.settings_search_keywords_ch, OwnTVIcon.CH_NAV) { open(SettingsTab.CH_NAV) } +
             // The Catch-up popup's second row; its first (the time zone) is the Catch-up entry above.
