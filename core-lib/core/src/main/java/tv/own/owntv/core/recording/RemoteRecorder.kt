@@ -127,6 +127,16 @@ class RemoteRecorder(
         return config.baseUrl + path
     }
 
+    /**
+     * The ads, pre-game and half time the server found in a finished recording. A server from before
+     * 2.11.0 has no such address, which reads as a failure here.
+     */
+    suspend fun skipSegments(config: Config, remoteId: Long): SkipSegments {
+        val body = call(config, "/api/recordings/$remoteId/segments") { get() }
+        return runCatching { RemoteRecordings.parseSkipSegments(body) }.getOrNull()
+            ?: throw RemoteRecorderException(RemoteRecorderException.Kind.BAD_RESPONSE)
+    }
+
     /** One request. Network failures surface as [RemoteRecorderException] too, kind UNREACHABLE. */
     private suspend fun call(config: Config, path: String, configure: Request.Builder.() -> Request.Builder): String =
         withContext(Dispatchers.IO) {
@@ -172,6 +182,14 @@ data class RemoteRecording(
     val kind: String,
     val error: String?,
 )
+
+/** A stretch of a recording the viewer can skip, in milliseconds from its start. */
+data class SkipSegment(val kind: Kind, val startMs: Long, val endMs: Long) {
+    enum class Kind { AD, PREGAME, HALFTIME }
+}
+
+/** What the server has so far. [pending] means it is still looking: ask again later. */
+data class SkipSegments(val pending: Boolean, val segments: List<SkipSegment>)
 
 /**
  * The pure parts of talking to the server, kept apart so they can be tested without a network.
@@ -234,6 +252,21 @@ object RemoteRecordings {
     fun parseList(body: String): List<RemoteRecording> {
         val array = JSONArray(body)
         return (0 until array.length()).mapNotNull { i -> array.optJSONObject(i)?.let(::parse) }
+    }
+
+    fun parseSkipSegments(body: String): SkipSegments {
+        val json = JSONObject(body)
+        val status = json.getString("status")
+        val array = json.optJSONArray("segments") ?: JSONArray()
+        val segments = (0 until array.length()).mapNotNull { i ->
+            val s = array.optJSONObject(i) ?: return@mapNotNull null
+            val kind = SkipSegment.Kind.entries.firstOrNull { it.name.equals(s.optString("type"), ignoreCase = true) }
+                ?: return@mapNotNull null
+            val start = s.optLong("startMs", -1L)
+            val end = s.optLong("endMs", -1L)
+            if (start < 0 || end <= start) null else SkipSegment(kind, start, end)
+        }
+        return SkipSegments(pending = status == "pending" || status == "processing", segments = segments)
     }
 
     /** The server said no: why, with its own `error` text as the detail when it sent one. */

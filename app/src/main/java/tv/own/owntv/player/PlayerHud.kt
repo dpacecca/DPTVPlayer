@@ -141,6 +141,8 @@ fun PlayerHud(
     // Live only, and only when Multiview is switched on in Settings: turn this channel into tile 1 of
     // the grid. Null hides the button entirely — the feature is opt-in (D3's shape, applied to D5).
     onMultiview: (() -> Unit)? = null,
+    // A recording inside an ad, the pre-game or half time: the offer to skip it. OK takes it.
+    skipPrompt: SkipPrompt? = null,
     // Live only, and only once "Record what I'm watching" is switched on in Settings (D3): record the
     // channel already playing, over the connection already open. Null hides the button entirely —
     // the feature does not exist until the user has accepted the one-connection trade-off.
@@ -280,6 +282,7 @@ fun PlayerHud(
     val retryFocus = remember { FocusRequester() }
     val catchFocus = remember { FocusRequester() }
     val nextFocus = remember { FocusRequester() }
+    val skipFocus = remember { FocusRequester() }
     // The timeline, and whether the next reveal of the controls lands on it rather than Play (N6).
     val seekFocus = remember { FocusRequester() }
     var focusSeekOnShow by remember { mutableStateOf(false) }
@@ -480,7 +483,10 @@ fun PlayerHud(
         // Don't auto-hide under an overlay — hiding is what triggers the catch-all focus grab below.
         if (controlsVisible && !forceShow && !inert) { delay(4500); controlsVisible = false }
     }
-    LaunchedEffect(controlsVisible, error, dialog, inert, showNextCard) {
+    // With the controls hidden the offer takes the focus, so one press of OK skips; Back turns it down.
+    val showSkip = skipPrompt != null && error == null && !showNextCard
+    BackHandler(enabled = showSkip && !controlsVisible) { skipPrompt?.onDismiss?.invoke() }
+    LaunchedEffect(controlsVisible, error, dialog, inert, showNextCard, showSkip, skipPrompt?.kind) {
         // Never steal focus while a dialog is open (its rows own it) or while a shell overlay is up
         // (inert — the overlay owns the D-pad); when either closes this re-runs and hands focus back.
         if (dialog != HudDialog.NONE || inert) return@LaunchedEffect
@@ -495,6 +501,8 @@ fun PlayerHud(
                 toSeek -> runCatching { seekFocus.requestFocus() }.onFailure { runCatching { playFocus.requestFocus() } }
                 else -> runCatching { playFocus.requestFocus() }
             }
+        } else if (showSkip) {
+            runCatching { skipFocus.requestFocus() }
         } else runCatching { catchFocus.requestFocus() }
     }
 
@@ -705,7 +713,7 @@ fun PlayerHud(
             }
             // Player buttons (OwnTV #287): OK with the controls hidden. No plan (the default) leaves OK to the code below.
             if (isPlayerOkKey(e.key) && e.type != KeyEventType.Unknown) {
-                val okPlan = if (controlsVisible || showNextCard || inert || dialog != HudDialog.NONE || digitsActive) null
+                val okPlan = if (controlsVisible || showSkip || showNextCard || inert || dialog != HudDialog.NONE || digitsActive) null
                     else playerOkPlan(remoteOptions, PlayerOkTargets(channelList = onOpenChannelList != null, guide = isLive, programmeInfo = isLive))
                 val ok = okPress.onKey(e.type == KeyEventType.KeyDown, e.nativeKeyEvent.repeatCount, e.nativeKeyEvent.eventTime, okPlan)
                 if (ok is PlayerOkResult.Fire) when (ok.outcome) {
@@ -933,6 +941,22 @@ fun PlayerHud(
                     onOpenDialog = { dialog = it }, onPip = onPip, onAudioMode = onAudioMode,
                     onMultiview = onMultiview, onRecordThis = onRecordThis, recordingThis = recordingThis, onBack = onBack,
                     modifier = Modifier.align(Alignment.BottomStart),
+                )
+            }
+        }
+
+        if (showSkip) {
+            skipPrompt?.let {
+                SkipPromptCard(
+                    prompt = it,
+                    focus = skipFocus,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(end = 28.dp, bottom = if (controlsVisible) 210.dp else 48.dp)
+                        // Up or down leaves the offer for the controls.
+                        .onPreviewKeyEvent { e ->
+                            val away = !controlsVisible && (e.key == Key.DirectionUp || e.key == Key.DirectionDown)
+                            if (away && e.type == KeyEventType.KeyDown) controlsVisible = true
+                            away
+                        },
                 )
             }
         }

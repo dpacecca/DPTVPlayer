@@ -21,6 +21,8 @@ export type Recording = {
 };
 export type RecorderConfig = { configured: boolean; source: 'user' | 'server' | 'dptv' | null; url: string };
 export type Playback = { url: string; type: 'ts' | 'mkv' | 'mp4'; growing: boolean };
+export type SkipSegment = { type: 'ad' | 'pregame' | 'halftime'; startMs: number; endMs: number };
+export type SkipSegments = { status: 'none' | 'pending' | 'processing' | 'done' | 'failed'; segments: SkipSegment[] };
 
 export type VodCategory = { id: string; name: string };
 export type SmartCategory = { id: string; name: string; kind: string; ids: string[] };
@@ -102,6 +104,7 @@ export const api = {
   removeRecording: (r: Recording) =>
     call<{ ok: boolean }>(`/dvr/recordings/${r.id}${['completed', 'failed', 'cancelled'].includes(r.status) ? `?status=${r.status}` : ''}`, { method: 'DELETE' }),
   playback: (id: number) => call<Playback>(`/dvr/recordings/${id}/play`),
+  skipSegments: (id: number) => call<SkipSegments>(`/dvr/recordings/${id}/segments`),
 
   movies: () => call<MovieCatalog>('/vod/movies'),
   movieInfo: (id: string) => call<TitleInfo>(`/vod/movies/${encodeURIComponent(id)}/info`),

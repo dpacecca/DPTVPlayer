@@ -246,6 +246,13 @@ export function recorderRouter(sessions) {
     res.json({ ok: true });
   }));
 
+  /** The ads, pre-game and half time the recorder found (2.11.0 and newer); none from an older one. */
+  router.get('/recordings/:id/segments', wrap(async (req, res) => {
+    const none = { status: 'none', segments: [] };
+    const out = await callFor(req, `/api/recordings/${encodeURIComponent(req.params.id)}/segments`).catch(() => none);
+    res.json(Array.isArray(out?.segments) ? { status: out.status, segments: out.segments } : none);
+  }));
+
   /** What the page needs to play a recording: how (ts / mkv) and where (the relay below). */
   router.get('/recordings/:id/play', wrap(async (req, res) => {
     const link = await fileLink(req, true);
