@@ -3,6 +3,7 @@ package tv.own.owntv.features.recordings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +23,9 @@ import tv.own.owntv.core.player.ExternalPlayerLauncher
 import tv.own.owntv.core.recording.RecordingManager
 import tv.own.owntv.core.recording.RemoteRecorderException
 import tv.own.owntv.core.recording.RemoteRecordings
+import tv.own.owntv.core.recording.SkipSegment
+import tv.own.owntv.player.SkipPrompt
+import tv.own.owntv.player.skipAt
 import tv.own.owntv.core.recording.SeriesRecording
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.player.OwnTVPlayer
@@ -251,7 +255,56 @@ class RecordingsViewModel(
             if (!resume) forgetProgress(recording.id)
             player.play(path, title = recording.title, isLive = false, startPositionMs = startMs)
             track(recording.id, path)
+            watchForSkips(recording, path)
             onStarted()
+        }
+    }
+
+    private val _skipPrompt = MutableStateFlow<SkipPrompt?>(null)
+
+    /** The offer to skip, while the recording playing is inside an ad, the pre-game or half time. */
+    val skipPrompt: StateFlow<SkipPrompt?> = _skipPrompt.asStateFlow()
+    private var skipJob: Job? = null
+
+    /**
+     * Asks the recording server what can be skipped (waiting while it is still looking), then follows
+     * the position. Recordings made on this device are not analysed.
+     */
+    private fun watchForSkips(recording: RecordingEntity, url: String) {
+        skipJob?.cancel()
+        _skipPrompt.value = null
+        if (recording.status != RecordingStatus.COMPLETED || !RemoteRecordings.isRemote(recording)) return
+        skipJob = viewModelScope.launch {
+            var segments = emptyList<SkipSegment>()
+            var nextAskMs = 0L
+            var pending = true
+            var asked = 0
+            val dismissed = mutableSetOf<SkipSegment>()
+            // The player takes a moment to report the new file as its own.
+            delay(TRACK_FIRST_MS)
+            while (isActive && player.currentMediaUrl == url) {
+                if (pending && asked < SKIP_ASKS && android.os.SystemClock.elapsedRealtime() >= nextAskMs) {
+                    asked++
+                    val answer = recordings.serverSkipSegments(recording)
+                    pending = answer?.pending ?: false
+                    segments = answer?.segments.orEmpty()
+                    nextAskMs = android.os.SystemClock.elapsedRealtime() + SKIP_ASK_EVERY_MS
+                }
+                val here = skipAt(segments, player.position.value, dismissed)
+                _skipPrompt.value = here?.let { segment ->
+                    SkipPrompt(
+                        kind = segment.kind,
+                        onSkip = {
+                            dismissed += segment
+                            _skipPrompt.value = null
+                            player.seekBy(segment.endMs - player.position.value)
+                        },
+                        onDismiss = { dismissed += segment; _skipPrompt.value = null },
+                    )
+                }
+                delay(SKIP_CHECK_MS)
+            }
+            _skipPrompt.value = null
         }
     }
 
@@ -321,6 +374,9 @@ class RecordingsViewModel(
         private const val END_MARGIN_MS = 60_000L
         private const val TRACK_FIRST_MS = 3_000L
         private const val TRACK_EVERY_MS = 5_000L
+        private const val SKIP_CHECK_MS = 500L
+        private const val SKIP_ASK_EVERY_MS = 60_000L
+        private const val SKIP_ASKS = 240
         private const val PlayFailedLog = "dvr: no playback link for recording "
         private const val LogSep = " "
         private const val NoServerLog = "NO_SERVER"

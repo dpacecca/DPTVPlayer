@@ -1972,7 +1972,9 @@ fun OwnTVShell(
                 // position on the other engine) rather than Live TV's compatibility toggle, which would
                 // re-tune the live stream and jump the user to the current programme.
                 val isTunedLive = isLiveChannel && !catchupActive
+                val skipPrompt by recordingsVm.skipPrompt.collectAsStateWithLifecycle()
                 PlayerHud(
+                    skipPrompt = skipPrompt,
                     player = if (exoOnScreen) liveVm.previewEngine else mpvEngine, // HUD drives the active engine
                     onBack = exitPlayer,
                     onPip = dockPlayer, // PiP/dock works for live on either engine now

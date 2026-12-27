@@ -582,6 +582,13 @@ class RecordingManager(
         return runCatching { remote.playbackUrl(config, remoteId) }
     }
 
+    /** What can be skipped in a recording the server made; null when that can't be asked. */
+    suspend fun serverSkipSegments(recording: RecordingEntity): SkipSegments? {
+        val remoteId = RemoteRecordings.remoteIdOf(recording.filePath) ?: return null
+        val config = remote.config() ?: return null
+        return runCatching { remote.skipSegments(config, remoteId) }.getOrNull()
+    }
+
     /**
      * Bring this profile's rows in line with the server: status of the recordings it is doing, and the
      * ones scheduled from the server's own web page, so they are listed and playable here too.

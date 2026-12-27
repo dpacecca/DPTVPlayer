@@ -149,7 +149,7 @@ export function Dvr({ recordings, error, configured, channels, onRemove, onRefre
               </div>
               <button className="btn ghost" onClick={() => setWatching(null)} aria-label="Close">✕</button>
             </div>
-            <Player source={{ kind: 'file', url: watching.p.url, type: watching.p.type, title: watching.r.title }} autoFocus />
+            <Player source={{ kind: 'file', url: watching.p.url, type: watching.p.type, title: watching.r.title }} recordingId={watching.p.growing ? undefined : watching.r.id} autoFocus />
           </div>
         </div>
       )}

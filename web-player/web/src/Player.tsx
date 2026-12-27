@@ -3,6 +3,7 @@ import Hls from 'hls.js';
 import mpegts from 'mpegts.js';
 import { absolute, LiveSource } from './api';
 import { formatProblem } from './codecs';
+import { SkipPrompt } from './SkipPrompt';
 import {
   BUFFER_EVENT, BufferMode, bufferPreset, loadBufferMode, MAX_RECONNECTS, RateMeter, reconnectDelayMs,
   StreamFacts, streamChips,
@@ -32,7 +33,13 @@ function useBufferMode(): BufferMode {
  * fall that much further behind live before it jumps forward, and is reconnected by itself when the
  * connection drops (a mobile network does). The stream's details sit over the picture as on the TV.
  */
-export function Player({ source, onDoubleClick, autoFocus }: { source: Source | null; onDoubleClick?: () => void; autoFocus?: boolean }) {
+export function Player({ source, onDoubleClick, autoFocus, recordingId }: {
+  source: Source | null;
+  onDoubleClick?: () => void;
+  autoFocus?: boolean;
+  /** A finished recording: ads, pre-game and half time are offered to be skipped. */
+  recordingId?: number;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -275,6 +282,7 @@ export function Player({ source, onDoubleClick, autoFocus }: { source: Source | 
   return (
     <div className="player" onDoubleClick={onDoubleClick}>
       <video ref={video} controls playsInline />
+      {recordingId != null && !error && <SkipPrompt key={recordingId} id={recordingId} video={video} />}
       {source && !error && (ultraHd || chips.length > 0) && (
         <div className="stream-chips" aria-label="Stream details">
           {ultraHd && <span className="badge-4k">4K</span>}

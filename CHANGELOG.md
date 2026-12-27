@@ -64,6 +64,11 @@
 <!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
      upstream history, not DPTVPlayer releases. -->
 
+## v2.15.0
+
+### ✨ New features
+- **⏭️ Skip ads, pre-game and half time in recordings (needs DPTVRecorder 2.11.0)**
+
 ## v2.9.5
 
 ### ✨ New features
