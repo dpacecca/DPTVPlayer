@@ -31,6 +31,9 @@ The normal unit-test tasks leave these tests out; they run only with `-Pgui`.
 
 Two flows fail today, each on an open finding below: `guide` (2) and `profile-switch` (11).
 
+One run in about a dozen ended right after launch with no failure message and passed on rerun;
+the cause is not known.
+
 ## Flow files
 
 `tools/gui-test/flows/*.flow`, one command per line. The command list is in `gui/Flow.kt`
