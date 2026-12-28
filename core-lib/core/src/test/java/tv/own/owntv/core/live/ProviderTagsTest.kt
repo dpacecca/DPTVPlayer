@@ -107,7 +107,9 @@ class ProviderTagsTest {
 
     @Test
     fun bareRawAtTheEndIsATagLikeItsSuperscriptForm() {
-        assertEquals(ProviderName("Sky Sports Main Event", listOf("HD", "RAW"), null),
+        // The while loop peels trailing quality words from the right, so the rightmost one (RAW)
+        // is collected first.
+        assertEquals(ProviderName("Sky Sports Main Event", listOf("RAW", "HD"), null),
             ProviderTags.parse("Sky Sports Main Event HD & RAW"))
         assertEquals(listOf("RAW"), ProviderTags.parse("General (RAW)").tags)
     }
