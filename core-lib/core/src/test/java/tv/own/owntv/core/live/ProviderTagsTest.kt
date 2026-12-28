@@ -106,6 +106,20 @@ class ProviderTagsTest {
     }
 
     @Test
+    fun bareRawAtTheEndIsATagLikeItsSuperscriptForm() {
+        assertEquals(ProviderName("Sky Sports Main Event", listOf("HD", "RAW"), null),
+            ProviderTags.parse("Sky Sports Main Event HD & RAW"))
+        assertEquals(listOf("RAW"), ProviderTags.parse("General (RAW)").tags)
+    }
+
+    @Test
+    fun theResolutionTagDptvServerAppendsStillStaysNextToARawTag() {
+        // RAW joining the trailing-quality list must not start eating DPTV-Server's own bracket tag.
+        assertEquals(ProviderName("CNN [1080p]", emptyList(), null), ProviderTags.parse("CNN [1080p]"))
+        assertEquals(ProviderName("CNN [SD]", emptyList(), null), ProviderTags.parse("CNN [SD]"))
+    }
+
+    @Test
     fun qualityWordsInsideOrAloneStay() {
         assertEquals("HD Plus Info", ProviderTags.parse("HD Plus Info").name)
         assertEquals("SKYHD", ProviderTags.parse("SKYHD").name)

@@ -25,8 +25,13 @@ object ProviderTags {
     private val danglingEnd = Regex("""(?:\s+[&+/|·,:\-–—]+)+$""")
     private val danglingStart = Regex("""^(?:[&+/|·,:\-–—]+\s+)+""")
 
-    // 4K, UHD, FHD or HD as the last word, bare or in brackets; never a whole name ("HD" alone stays).
-    private val trailingQuality = Regex("""\s+[\[(]?(4K|UHD|FHD|HD)[\])]?$""", RegexOption.IGNORE_CASE)
+    // 4K, UHD, FHD, HD or RAW as the last word, bare or in brackets; never a whole name ("HD" alone
+    // stays). RAW is already recognized in superscript form (ʳᵃʷ, see isSuperscript) - this is the
+    // same word written as plain text, e.g. "Sky Sports Main Event HD & RAW". SD and the numeric
+    // resolutions (1080p, 720p, ...) are deliberately left out of this list: those are exactly the
+    // labels DPTV-Server itself appends in brackets (see ProviderTagsTest's
+    // theResolutionTagDptvServerAppendsStaysInTheName), which must stay in the name, not become a tag.
+    private val trailingQuality = Regex("""\s+[\[(]?(4K|UHD|FHD|HD|RAW)[\])]?$""", RegexOption.IGNORE_CASE)
 
     private fun prefixOf(raw: String): MatchResult? =
         countryPrefix.find(raw) ?: colonPrefix.find(raw)?.takeIf { it.groupValues[1] in colonCountries }
