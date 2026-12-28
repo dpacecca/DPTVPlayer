@@ -33,6 +33,16 @@ object ProviderTags {
     // theResolutionTagDptvServerAppendsStaysInTheName), which must stay in the name, not become a tag.
     private val trailingQuality = Regex("""\s+[\[(]?(4K|UHD|FHD|HD|RAW)[\])]?$""", RegexOption.IGNORE_CASE)
 
+    // DPTV-Server's own resolution tag, appended in brackets to a channel's own name (see
+    // theResolutionTagDptvServerAppendsStaysInTheName in the test suite) - set this aside before
+    // any cleanup below runs and reattach it unchanged afterward. Without this, a joiner that
+    // wasn't dangling in the provider's own name (e.g. "MAIN EVENT ⁴ᵏ & ³⁸⁴⁰ᴾ", not dangling
+    // because nothing used to follow those tags) becomes dangling once this tag is appended after
+    // it ("MAIN EVENT ⁴ᵏ & ³⁸⁴⁰ᴾ [2160p]") - danglingEnd only looks at the string's true edge, and
+    // this tag would otherwise always be sitting there instead of the joiner.
+    private val dptvServerTag =
+        Regex("""\s*\[(2160p|1440p|1080p|720p|576p|480p|360p|240p|SD)\]$""", RegexOption.IGNORE_CASE)
+
     private fun prefixOf(raw: String): MatchResult? =
         countryPrefix.find(raw) ?: colonPrefix.find(raw)?.takeIf { it.groupValues[1] in colonCountries }
 
@@ -43,6 +53,8 @@ object ProviderTags {
     fun parse(raw: String): ProviderName {
         val prefix = prefixOf(raw)
         var rest = if (prefix != null) raw.substring(prefix.range.last + 1) else raw
+        val dptvTag = dptvServerTag.find(rest)
+        if (dptvTag != null) rest = rest.substring(0, dptvTag.range.first)
         val tags = mutableListOf<String>()
         val name = StringBuilder()
         val run = StringBuilder()
@@ -68,7 +80,8 @@ object ProviderTags {
         }
         // A name that was nothing but a prefix and tags keeps the provider's own spelling.
         if (rest.isEmpty()) return ProviderName(raw.trim(), emptyList(), null)
-        return ProviderName(rest, tags, prefix?.groupValues?.get(1))
+        val finalName = if (dptvTag != null) rest + dptvTag.value else rest
+        return ProviderName(finalName, tags, prefix?.groupValues?.get(1))
     }
 
     /**

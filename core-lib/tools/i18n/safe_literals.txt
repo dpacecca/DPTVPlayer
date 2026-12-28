@@ -2362,6 +2362,7 @@
 1	regex	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	(?:\\s+[&+/|·,:\\-–—]+)+$
 1	technical	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	TV
 1	technical	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	UK
+1	regex	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	\\s*\\[(2160p|1440p|1080p|720p|576p|480p|360p|240p|SD)\\]$
 1	regex	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	\\s+
 1	regex	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	\\s+[\\[(]?(4K|UHD|FHD|HD|RAW)[\\])]?$
 1	regex	core/src/main/java/tv/own/owntv/core/live/ProviderTags.kt	^(?:[&+/|·,:\\-–—]+\\s+)+

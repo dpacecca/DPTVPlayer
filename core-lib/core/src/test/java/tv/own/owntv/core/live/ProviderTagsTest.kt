@@ -19,6 +19,16 @@ class ProviderTagsTest {
     }
 
     @Test
+    fun aJoinerBeforeDptvServersOwnTagStillGoesWithTheTagsItStoodOn() {
+        // The real-world case: a provider name ending in two superscript tags joined by "&", with
+        // DPTV-Server's own resolution tag appended afterward - the "&" must not get stranded
+        // between the (now-removed) provider tags and the (untouched) DPTV-Server tag.
+        val parsed = ProviderTags.parse("VIP: SKY SPORTS MAIN EVENT ⁴ᵏ & ³⁸⁴⁰ᴾ [2160p]")
+        assertEquals("VIP: SKY SPORTS MAIN EVENT [2160p]", parsed.name)
+        assertNull(parsed.country)
+    }
+
+    @Test
     fun spaceBeforeTheBarIsAllowed() = assertEquals("DE", ProviderTags.parse("DE | Prime ᴿᴬᵂ").country)
 
     @Test
