@@ -80,12 +80,6 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
-1	app/src/main/java/tv/own/owntv/features/sport/StandingStats.kt	rugby-league
-1	app/src/main/java/tv/own/owntv/features/sport/StandingStats.kt	soccer
-3	app/src/main/java/tv/own/owntv/features/sport/StandingStats.kt	streak
-2	app/src/main/java/tv/own/owntv/features/sport/StandingStats.kt	ties
-3	app/src/main/java/tv/own/owntv/features/sport/StandingStats.kt	winPercent
-5	app/src/main/java/tv/own/owntv/features/sport/StandingStats.kt	wins
 1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	round
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0
