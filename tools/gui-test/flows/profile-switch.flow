@@ -1,0 +1,14 @@
+# The profile entry at the bottom of the menu opens "Who's watching?", which should take focus.
+# Fails as of 2026-12-28: nothing is focused on that screen (docs/GUI-TESTING.md).
+wait 30000
+back
+wait 1000
+back
+wait 1500
+down*8
+focus Tester
+ok
+wait 4000
+expect Who's watching
+shot gate
+focus Tester

@@ -64,3 +64,6 @@ replay_pid*.log
 /OwnTV_Core-main/
 /tools-setup/
 /keystore/*.jks.local.bak
+
+# GUI harness: downloaded playlists and guides (may carry tokens)
+/tools/gui-test/fixtures/

@@ -1,0 +1,29 @@
+# DVR and the Sports hub (the hub needs the network for ESPN).
+wait 30000
+back
+wait 1000
+back
+wait 1500
+down*3
+focus DVR
+ok
+wait 4000
+shot dvr
+down
+focus Sport
+ok
+wait 25000
+shot sport
+right
+wait 2000
+shot sport-right
+down
+down
+wait 2000
+shot sport-down
+ok
+wait 8000
+shot sport-fixture
+back
+wait 1500
+shot sport-back
