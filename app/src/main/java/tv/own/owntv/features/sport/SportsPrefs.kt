@@ -46,10 +46,10 @@ class SportsPrefs(private val context: Context) : BackupExtra {
 
     /**
      * The languages the matched channels are filtered to, as [SportLanguage] names. An empty set
-     * means "all languages" (no filter); an absent key is the first-run default (German).
+     * means "all languages" (no filter); an absent key is the first-run default, the app's own language.
      */
     val preferredLanguages: Flow<Set<String>> =
-        context.sportsDataStore.data.map { it[LanguagesKey] ?: DefaultLanguageNames }
+        context.sportsDataStore.data.map { it[LanguagesKey] ?: SportLanguages.defaultFor().map { language -> language.name }.toSet() }
 
     /** Languages never shown among a fixture's channels (v2.2.0), as [SportLanguage] names. */
     val hiddenLanguages: Flow<Set<String>> =
@@ -322,7 +322,6 @@ class SportsPrefs(private val context: Context) : BackupExtra {
         private val RecordPlansKey = stringSetPreferencesKey("record_plans")
         private const val BackupBlock = "sport"
         private const val NameSeparator = '\u001F'
-        private val DefaultLanguageNames = setOf(SportLanguage.GERMAN.name)
         private const val TeamSeparator = "|"
     }
 }

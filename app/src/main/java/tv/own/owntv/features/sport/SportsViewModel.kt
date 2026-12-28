@@ -95,7 +95,7 @@ class SportsViewModel(
     /** Languages the matched channels are filtered to; empty = all. Default: German. */
     val preferredLanguages: StateFlow<Set<SportLanguage>> = prefs.preferredLanguages
         .map { names -> names.mapNotNull { runCatching { SportLanguage.valueOf(it) }.getOrNull() }.toSet() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SportLanguages.default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SportLanguages.defaultFor())
 
     /** Languages never shown among a fixture's channels (v2.2.0). */
     val hiddenLanguages: StateFlow<Set<SportLanguage>> = prefs.hiddenLanguages

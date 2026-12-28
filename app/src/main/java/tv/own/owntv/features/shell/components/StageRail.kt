@@ -1,5 +1,6 @@
 package tv.own.owntv.features.shell.components
 
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.draw.clip
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -53,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.tv.material3.Text
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import tv.own.owntv.R
 import tv.own.owntv.core.nav.MainSection
@@ -122,6 +124,10 @@ val StageContentTop = 110.mpx
  * runs the rail the height of the screen. Entering the rail from the content always lands on the
  * selected section, and ▶ out of it returns to exactly where the content was ([contentFocusRequester]).
  */
+/** How often, and how many times, OK tries to move focus into the screen it opened. */
+private const val ENTER_RETRY_MS = 50L
+private const val ENTER_TRIES = 30
+
 @Composable
 fun StageRail(
     state: RailState,
@@ -159,6 +165,22 @@ fun StageRail(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val scope = rememberCoroutineScope()
     var hasFocus by remember { mutableStateOf(false) }
+    // OK on an entry opens its screen and moves focus into it. The screen registers its way in only once
+    // it is composed, so the move waits for that; a screen with nothing to focus leaves it on the menu.
+    var pendingEnter by remember { mutableStateOf<MainSection?>(null) }
+    val latestEnter by rememberUpdatedState(enterContent)
+    LaunchedEffect(pendingEnter, selected) {
+        val wanted = pendingEnter ?: return@LaunchedEffect
+        if (wanted != selected) return@LaunchedEffect
+        // Ask until focus has left the menu: a request can be refused while the screen is still being built.
+        var tries = 0
+        while (tries++ < ENTER_TRIES) {
+            delay(ENTER_RETRY_MS)
+            if (!hasFocus) break
+            if (latestEnter?.invoke() != true) runCatching { contentFocusRequester.requestFocus() }
+        }
+        pendingEnter = null
+    }
     // Search, Settings and More all land on a rail item: Search has its own, Settings lives behind More.
     val focusSection = when {
         selected == MainSection.SETTINGS || selected == MainSection.MORE -> MainSection.MORE
@@ -231,6 +253,7 @@ fun StageRail(
                     val edge = if (rtl) Key.DirectionRight else Key.DirectionLeft
                     // ◀ has nothing further to its left: it stays put (v2.3.3: Back, not ◀, asks to leave the app).
                     if (e.key == edge) return@onKeyEvent true
+                    if (e.key != Key.DirectionCenter && e.key != Key.Enter) pendingEnter = null
                     if (e.key != out) return@onKeyEvent false
                     if (e.type == KeyEventType.KeyDown) scope.launch {
                         if (enterContent?.invoke() != true) runCatching { contentFocusRequester.requestFocus() }
@@ -269,7 +292,7 @@ fun StageRail(
                     open = open,
                     active = section == selected ||
                         (section == MainSection.MORE && selected == MainSection.SETTINGS),
-                    onClick = { onSelect(section) },
+                    onClick = { onSelect(section); pendingEnter = section },
                     modifier = if (section == focusSection) Modifier.focusRequester(selectedItemFocusRequester) else Modifier,
                 )
             }

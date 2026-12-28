@@ -1,5 +1,9 @@
 package tv.own.owntv.features.profiles
 
+import androidx.compose.runtime.key
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
@@ -11,8 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -24,7 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -55,8 +59,15 @@ fun ProfileGate(onEnter: (Long) -> Unit, onAddProfile: () -> Unit, modifier: Mod
     var pinError by remember { mutableStateOf(false) }
     val firstFocus = remember { FocusRequester() }
 
+    var tilesFocused by remember { mutableStateOf(false) }
     LaunchedEffect(profiles.isNotEmpty()) {
-        if (profiles.isNotEmpty()) runCatching { firstFocus.requestFocus() }
+        if (profiles.isEmpty()) return@LaunchedEffect
+        // The first request can land before the tiles are placed, or be undone as the menu that held
+        // focus leaves. So ask until a tile has it.
+        repeat(GATE_FOCUS_FRAMES) {
+            withFrameNanos { }
+            if (!tilesFocused) runCatching { firstFocus.requestFocus() }
+        }
     }
 
     fun choose(p: ProfileEntity) {
@@ -75,18 +86,26 @@ fun ProfileGate(onEnter: (Long) -> Unit, onAddProfile: () -> Unit, modifier: Mod
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.profiles_gate_title), style = MaterialTheme.typography.headlineLarge, color = colors.onSurface)
             Spacer(Modifier.height(36.dp))
-            LazyRow(
+            // A plain row, not a lazy one: a lazy row's tiles refused the focus request below, which left the
+            // screen with nothing selected.
+            Row(
                 horizontalArrangement = Arrangement.spacedBy(28.dp),
-                modifier = Modifier.focusGroup().padding(horizontal = 48.dp),
+                modifier = Modifier
+                    .horizontalScroll(rememberScrollState())
+                    .onFocusChanged { tilesFocused = it.hasFocus }
+                    .focusGroup()
+                    .padding(horizontal = 48.dp, vertical = 8.dp),
             ) {
-                items(profiles, key = { it.id }) { p ->
-                    ProfileTile(
-                        profile = p,
-                        modifier = if (p.id == profiles.first().id) Modifier.focusRequester(firstFocus) else Modifier,
-                        onClick = { choose(p) },
-                    )
+                profiles.forEach { p ->
+                    key(p.id) {
+                        ProfileTile(
+                            profile = p,
+                            modifier = if (p.id == profiles.first().id) Modifier.focusRequester(firstFocus) else Modifier,
+                            onClick = { choose(p) },
+                        )
+                    }
                 }
-                item { AddTile(onClick = onAddProfile) }
+                AddTile(onClick = onAddProfile)
             }
         }
     }
@@ -103,6 +122,9 @@ fun ProfileGate(onEnter: (Long) -> Unit, onAddProfile: () -> Unit, modifier: Mod
         )
     }
 }
+
+/** Frames the gate keeps asking for focus after it opens. */
+private const val GATE_FOCUS_FRAMES = 30
 
 @Composable
 private fun ProfileTile(profile: ProfileEntity, modifier: Modifier = Modifier, onClick: () -> Unit) {

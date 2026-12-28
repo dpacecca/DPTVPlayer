@@ -1,0 +1,18 @@
+# The profile entry at the bottom of the menu opens "Who's watching?", which takes focus.
+wait 30000
+back
+wait 1000
+back
+wait 1500
+down*6
+focus Tester
+ok
+wait 4000
+expect Who's watching
+shot gate
+# OK on the screen as it opens picks the selected profile.
+ok
+wait 6000
+absent Who's watching
+expect CHANNEL
+shot entered

@@ -1,0 +1,21 @@
+# Search and Home. Back twice from the guide opens the menu.
+wait 30000
+back
+wait 1000
+back
+wait 1500
+focus Live TV
+shot menu-over-guide
+up*2
+ok
+wait 4000
+expect Find anything
+absent Downloads
+focus Channels, movies and series
+shot search
+back
+wait 1500
+down
+ok
+wait 8000
+shot home

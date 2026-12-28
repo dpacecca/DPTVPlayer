@@ -64,6 +64,22 @@
 <!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
      upstream history, not DPTVPlayer releases. -->
 
+## v2.15.2
+
+### 🐛 Fixes
+- **📺 The guide's video box no longer stays over the categories**
+- **🔤 Programme titles stay readable with the categories or menu open**
+- **🧭 The hidden categories panel no longer shows at the edge of the guide**
+- **🏆 League tables show wins and read in a sensible order**
+- **📡 A sports broadcaster no longer matches its news channel**
+- **🌐 The sports channel language starts as the app's language**
+- **🎾 No more "TBD v TBD" results in Sport**
+- **🗂️ Sport's key hints no longer cover the cards**
+- **🍿 Movies, Series and Downloads hide when the playlist has none**
+- **🔔 The update check at start-up only speaks when there is an update**
+- **👉 OK on a menu entry moves into the screen**
+- **👤 "Who's watching?" opens with a profile selected**
+
 ## v2.15.0
 
 ### ✨ New features

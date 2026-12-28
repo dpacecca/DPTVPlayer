@@ -60,11 +60,19 @@ object SportsHub {
         val soon = shown.filter { it.state == FixtureState.UPCOMING && it.dateMs > now }
             .sortedWith(compareBy<Fixture>({ it.dateMs }, { leagueRank(it.leagueId) }))
             .take(RowMax)
-        val results = shown.filter { it.state == FixtureState.FINISHED && it.dateMs > now - ResultsWindowMs }
+        val results = shown.filter { it.state == FixtureState.FINISHED && it.dateMs > now - ResultsWindowMs && !unknownSides(it) }
             .sortedWith(compareByDescending<Fixture> { it.dateMs }.thenBy { leagueRank(it.leagueId) })
             .take(RowMax)
         return Rows(live, soon, results, shown.filter { SportsSchedule.isLiveish(it, now) || isToday(it.dateMs) })
     }
+
+    /** A result between two sides ESPN never named ("TBD v TBD") tells the viewer nothing. */
+    private fun unknownSides(f: Fixture): Boolean {
+        val names = listOfNotNull(f.home?.name, f.away?.name).ifEmpty { f.entries.map { it.name } }
+        return names.isNotEmpty() && names.all { it.trim().equals(Unknown, ignoreCase = true) }
+    }
+
+    private const val Unknown = "TBD"
 
     /** The sports the chip row offers: those with a chosen league, in the user's sport order. */
     fun chipSports(active: Set<String>, sportOrder: List<SportGroup>): List<SportGroup> {

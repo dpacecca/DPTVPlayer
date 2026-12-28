@@ -1,0 +1,32 @@
+# Live TV guide: move around, details dialog, then Back out to the categories and the menu.
+wait 30000
+expect CHANNEL
+shot boot
+down
+down
+right
+right
+wait 1000
+shot later-programme
+hold ok
+wait 2000
+expect Remind me
+shot details
+back
+wait 1500
+absent Remind me
+back
+wait 2000
+expect Categories
+shot categories
+back
+wait 2000
+focus Live TV
+shot menu-open
+right
+wait 2000
+focus All channels
+right
+wait 2000
+absent Recently watched
+shot guide-again

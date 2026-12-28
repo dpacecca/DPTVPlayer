@@ -29,6 +29,28 @@ plugins {
     alias(libs.plugins.baselineprofile)
 }
 
+// GUI harness (docs/GUI-TESTING.md): Room's bundled SQLite ships only Android .so files in the app's
+// artifact, so the desktop build of the same library is unpacked for the test JVM.
+val guiSqliteJar = configurations.create("guiSqliteJar") { isTransitive = false }
+val guiNatives = tasks.register<Sync>("guiNatives") {
+    val arch = if (System.getProperty("os.arch").contains("aarch64")) "arm64" else "x64"
+    val os = System.getProperty("os.name").lowercase()
+    val platform = when {
+        os.contains("win") -> "windows_"
+        os.contains("mac") -> "osx_"
+        else -> "linux_"
+    } + arch
+    from({ guiSqliteJar.map { zipTree(it) } }) {
+        include("natives/$platform/*")
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into(layout.buildDirectory.dir("gui-natives"))
+}
+tasks.withType<Test>().configureEach {
+    if (providers.gradleProperty("gui").isPresent) dependsOn(guiNatives)
+}
+
 android {
     namespace = "tv.own.owntv"
     compileSdk {
@@ -165,6 +187,38 @@ android {
         // JVM unit tests hit android.util.Log / SystemClock in the code under test (StalkerAuthManager
         // etc.); return defaults (no-op log, 0 clock) instead of "not mocked" crashes.
         unitTests.isReturnDefaultValues = true
+        // Robolectric needs the merged manifest and resources (GUI harness, docs/GUI-TESTING.md).
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // The GUI harness boots the whole app and takes minutes, so the unit-test gate leaves it
+            // out; `-Pgui` runs it alone, one JVM per class because the app keeps process singletons.
+            val gui = providers.gradleProperty("gui").isPresent
+            if (gui) {
+                test.filter.includeTestsMatching("tv.own.owntv.gui.*")
+                test.forkEvery = 1
+                test.maxHeapSize = "3g"
+                test.systemProperty("roborazzi.test.record", "true")
+                test.systemProperty(
+                    "java.library.path",
+                    layout.buildDirectory.dir("gui-natives").get().asFile.absolutePath,
+                )
+                test.outputs.upToDateWhen { false }
+                test.systemProperty("gui.out", layout.buildDirectory.dir("gui").get().asFile.absolutePath)
+                providers.gradleProperty("gui.flow").orNull?.let {
+                    test.systemProperty("gui.flow", rootProject.file(it).absolutePath)
+                }
+                providers.gradleProperty("gui.fixtures").orNull?.let {
+                    test.systemProperty("gui.fixtures", rootProject.file(it).absolutePath)
+                }
+                // Where Robolectric downloads its Android jar from, when Maven Central is refusing.
+                providers.gradleProperty("gui.robolectricRepo").orNull?.let {
+                    test.systemProperty("robolectric.dependency.repo.url", it)
+                    test.systemProperty("robolectric.dependency.repo.id", "gui-mirror")
+                }
+            } else {
+                test.filter.excludeTestsMatching("tv.own.owntv.gui.*")
+            }
+        }
     }
 
     buildTypes {
@@ -454,6 +508,9 @@ dependencies {
 
     // Test
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    guiSqliteJar(libs.sqlite.bundled.jvm)
     // Test-only, never packaged: android.jar's org.json is a stub, and isReturnDefaultValues turns
     // every JSONObject call into a silent null/0. Backup/restore is all JSON, so the unit tests need
     // the real implementation to mean anything.

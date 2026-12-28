@@ -1331,7 +1331,10 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     enum class NavMenuMode { DYNAMIC, STATIC }
 
     val navMenuMode: Flow<NavMenuMode> = prefsFlow { prefs ->
-        prefs[Keys.NAV_MENU_MODE]?.let { runCatching { NavMenuMode.valueOf(it) }.getOrNull() } ?: NavMenuMode.STATIC
+        prefs[Keys.NAV_MENU_MODE]?.let { runCatching { NavMenuMode.valueOf(it) }.getOrNull() }
+            // Nothing chosen: the menu follows the playlist, unless entries were hidden by hand, which
+            // only the static menu honours.
+            ?: if (prefs[Keys.NAV_MENU_HIDDEN].isNullOrEmpty()) NavMenuMode.DYNAMIC else NavMenuMode.STATIC
     }
 
     suspend fun setNavMenuMode(mode: NavMenuMode) {

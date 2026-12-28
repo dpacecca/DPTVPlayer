@@ -418,6 +418,9 @@ class SportsMatcher(
         if (fixture.broadcasts.any { SportNameMatch.containsPhrase(it, nameNorm) }) {
             score += BroadcastPhraseScore
         } else if (fixture.broadcasts.any { broadcast ->
+                // "Scripps Sports" is not "Scripps News": a sports broadcaster names only sports channels.
+                (broadcast.words().none { it.equals(SportWord, true) || it.equals(SportsWord, true) } ||
+                    name.contains(SportWord)) &&
                 broadcast.words().any { word -> word.length >= MinHintLength && name.contains(word.lowercase(Locale.ROOT)) }
             }
         ) {
@@ -686,6 +689,8 @@ class SportsMatcher(
 
         /** ESPN's placeholder for an unknown future opponent. */
         private const val PlaceholderName = "TBD"
+        private const val SportWord = "sport"
+        private const val SportsWord = "sports"
 
         private val WordSplit = Regex("\\s+")
     }

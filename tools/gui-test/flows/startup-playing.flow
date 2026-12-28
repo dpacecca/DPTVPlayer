@@ -1,0 +1,16 @@
+# Start-up with the last channel playing: the video box follows the categories and the menu.
+watched *
+wait 30000
+shot boot
+back
+wait 4000
+expect Categories
+shot categories
+back
+wait 4000
+shot menu
+right
+wait 4000
+right
+wait 4000
+shot guide-again

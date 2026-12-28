@@ -82,6 +82,11 @@ espressoCore = "3.7.0"
 owntvCore = "1.0.73"
 
 [libraries]
+# GUI harness (JVM only, never packaged): docs/GUI-TESTING.md
+# Keep this version on the one Gradle resolves for core's sqlite-bundled.
+sqlite-bundled-jvm = { group = "androidx.sqlite", name = "sqlite-bundled-jvm", version = "2.6.2" }
+robolectric = { group = "org.robolectric", name = "robolectric", version = "4.18.1" }
+roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version = "1.84.0" }
 # The shared engine, from its own repository
 owntv-core = { group = "tv.own.owntv", name = "core", version.ref = "owntvCore" }
 owntv-player-core = { group = "tv.own.owntv", name = "player-core", version.ref = "owntvCore" }
