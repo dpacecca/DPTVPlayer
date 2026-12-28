@@ -4,7 +4,7 @@
 
 ## What it is
 
-`app/src/test/java/tv/own/owntv/gui/` boots the real `OwnTVApp` and `MainActivity` under Robolectric
+`app/src/gui/java/tv/own/owntv/gui/` boots the real `OwnTVApp` and `MainActivity` under Robolectric
 (real Koin, Room, sync code and Compose UI) on a 1920x1080 TV screen. A profile, the playlist and the
 guide are imported by the app's own code from a server on loopback. No emulator or device is needed.
 
@@ -27,7 +27,8 @@ element after every key, and the texts cut off with "…" at each screenshot.
 If Maven Central refuses the Robolectric Android jar, set
 `GUI_GRADLE_ARGS=-Pgui.robolectricRepo=https://maven-central.storage-download.googleapis.com/maven2`.
 
-The normal unit-test tasks leave these tests out; they run only with `-Pgui`.
+The harness joins the build only with `-Pgui`. Without it, its sources are not compiled and its
+libraries are not downloaded.
 
 Robolectric's native library sometimes aborts the JVM soon after launch ("JniConstants: Class not found",
 exit value 134). That is not the app; `run.py` runs the flow again when it happens.
