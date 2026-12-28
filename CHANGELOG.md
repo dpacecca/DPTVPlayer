@@ -79,6 +79,7 @@
 - **🔔 The update check at start-up only speaks when there is an update**
 - **👉 OK on a menu entry moves into the screen**
 - **👤 "Who's watching?" opens with a profile selected**
+- **🏷️ No more stray "&" after channel names tagged by DPTV Server**
 
 ## v2.15.0
 
