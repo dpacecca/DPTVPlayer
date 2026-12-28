@@ -30,4 +30,22 @@ class StandingStatsTest {
         val espn = listOf("R", "M", "W", "L", "N/R", "PT", "T", "NRR", "FOR", "Against", "Total")
         assertEquals(listOf("M", "W", "L", "N/R", "PT", "T", "NRR"), espn.filterNot { StandingStats.hidden("cricket", it) })
     }
+
+    @Test
+    fun `a hockey table leads with games, wins and losses whatever order ESPN sends`() {
+        val espn = listOf(
+            "otLosses", "differential", "gamesBehind", "gamesPlayed", "losses", "playoffSeed", "pointDifferential",
+            "points", "pointsAgainst", "pointsFor", "streak", "wins",
+        )
+        assertEquals(
+            listOf("gamesPlayed", "wins", "losses", "otLosses", "pointsFor", "pointsAgainst", "pointDifferential", "points"),
+            StandingStats.order("hockey", espn).map { espn[it] },
+        )
+    }
+
+    @Test
+    fun `a sport without an order, or a table it does not fit, keeps the source's columns`() {
+        assertEquals(listOf(0, 1, 2), StandingStats.order("cricket", listOf("a", "b", "c")))
+        assertEquals(listOf(0, 1, 2), StandingStats.order("hockey", listOf("wins", "x", "y")))
+    }
 }

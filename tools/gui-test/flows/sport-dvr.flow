@@ -4,19 +4,18 @@ back
 wait 1000
 back
 wait 1500
-down*3
+down
 focus DVR
 ok
 wait 4000
 shot dvr
+back
+wait 1500
 down
 focus Sport
 ok
 wait 25000
 shot sport
-right
-wait 2000
-shot sport-right
 down
 down
 wait 2000

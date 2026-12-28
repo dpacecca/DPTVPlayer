@@ -152,8 +152,9 @@ internal fun SportsHubScreen(
     val resultsTitle = stringResource(R.string.sport_latest_results)
     Box(modifier.fillMaxSize().onFocusChanged { if (it.hasFocus) onChildFocused() }) {
         LazyColumn(
-            Modifier.fillMaxSize().focusGroup(),
-            contentPadding = PaddingValues(top = 39.mpx, bottom = 110.mpx),
+            // Ends above the key hints, so cards scroll out of sight before they reach them.
+            Modifier.fillMaxSize().padding(bottom = 72.mpx).focusGroup(),
+            contentPadding = PaddingValues(top = 39.mpx, bottom = 38.mpx),
         ) {
             item(key = "head") {
                 Column(Modifier.padding(start = contentStart, end = 360.mpx)) {

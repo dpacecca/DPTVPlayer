@@ -381,6 +381,18 @@ class SportsMatcherTest {
     }
 
     @Test
+    fun aSportsBroadcasterDoesNotNameItsNewsChannel() = runBlocking {
+        val store = FakeStore(
+            channels = listOf(channel(40, "Scripps News"), channel(41, "US: SCRIPPS SPORTS 1")),
+            programmes = emptyList(),
+        )
+
+        val matches = matcher(store).match(fixture().copy(broadcasts = listOf("Scripps Sports")))
+
+        assertEquals(listOf("US: SCRIPPS SPORTS 1"), matches.map { it.channelName })
+    }
+
+    @Test
     fun strictFilterLeavesAFixtureWithoutTwoSidesAlone() {
         val race = Fixture(
             id = "f1/1", leagueId = "racing.f1", dateMs = Noon, state = FixtureState.UPCOMING,

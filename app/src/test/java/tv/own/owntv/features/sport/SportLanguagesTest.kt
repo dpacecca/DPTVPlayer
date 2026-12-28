@@ -126,4 +126,11 @@ class SportLanguagesTest {
     fun everyLanguageHasADisplayOrder() {
         assertTrue(SportLanguages.order.containsAll(SportLanguage.values().toList()))
     }
+
+    @Test
+    fun theFirstRunFilterFollowsTheAppsLanguage() {
+        assertEquals(setOf(SportLanguage.ENGLISH), SportLanguages.defaultFor(java.util.Locale.US))
+        assertEquals(setOf(SportLanguage.GERMAN), SportLanguages.defaultFor(java.util.Locale.GERMANY))
+        assertEquals(emptySet<SportLanguage>(), SportLanguages.defaultFor(java.util.Locale.JAPAN))
+    }
 }

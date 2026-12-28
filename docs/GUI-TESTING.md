@@ -29,10 +29,8 @@ If Maven Central refuses the Robolectric Android jar, set
 
 The normal unit-test tasks leave these tests out; they run only with `-Pgui`.
 
-Two flows fail today, each on an open finding below: `guide` (2) and `profile-switch` (11).
-
-One run in about a dozen ended right after launch with no failure message and passed on rerun;
-the cause is not known.
+Robolectric's native library sometimes aborts the JVM soon after launch ("JniConstants: Class not found",
+exit value 134). That is not the app; `run.py` runs the flow again when it happens.
 
 ## Flow files
 
@@ -42,7 +40,7 @@ the cause is not known.
 ## What it cannot show
 
 - Video. Streams are never answered, so the picture stays black; playback needs a device.
-- Speed, frame drops and animation smoothness.
+- Speed, frame drops and animation smoothness. Slide animations jump to their end.
 - The on-screen keyboard and vendor firmware behaviour.
 - The simulator differs from a TV in ways that can look like app bugs. Three were found and are
   handled in the harness (touch mode, frames only drawn on demand, date skeletons). Confirm a new
@@ -50,18 +48,8 @@ the cause is not known.
 
 Sports and channel logos use the network (ESPN, logo hosts), so those screens change from day to day.
 
-## Open findings (2026-12-28)
+## First walkthrough (2026-12-28)
 
-| # | Finding | Where |
-|---|---|---|
-| 1 | With categories or the menu open, the programme title shrinks to "C…": 380 px are reserved for the clock in a box about that wide. | `EpgScreen.kt` `CLOCK_CLEARANCE` |
-| 2 | The hidden categories panel shows at the left edge of the guide (counts and "Live TV" behind the menu icons). | `EpgScreen.kt` categories panel offset |
-| 3 | NHL table has no W column and shows DIFF twice: only ESPN's first 8 stats are drawn, W is 12th. | `SportsParts.kt` `TableColumns` |
-| 4 | "Scripps News" offered for an NHL game: one word of 4+ letters from the broadcaster name scores a match. | `SportsMatcher.kt` `BroadcastWordScore` |
-| 5 | Preferred sport-channel language defaults to German on an English device. | `SportsPrefs.kt` `DefaultLanguageNames` |
-| 6 | "Latest results" is a row of "TBD v TBD" tennis cards. | Sports hub |
-| 7 | The "OK Match page / Hold OK Follow" hint draws over the cards. | Sports hub |
-| 8 | Movies, Series and Downloads are in the menu for a live-only playlist (`ARCHITECTURE.md` says they are not). | `NavVisibility` default is STATIC |
-| 9 | Every startup shows "Checking…" then "You're on the latest version" over the clock and title. | `UpdateStatusToast.kt` |
-| 10 | OK on a menu entry opens the screen but leaves focus in the menu; a second key (right) is needed. | Shell rail |
-| 11 | "Who's watching?" opened from the menu has nothing focused (`profile-switch.flow`; confirm on a TV). | `ProfileGate.kt` |
+Eleven findings, fixed in v2.15.2; the `CHANGELOG.md` section lists them. A video box left over the
+categories at start-up was also reported from a TV. It did not reproduce here, where slides jump to their
+end; the guide now re-reads the box's position after every move.

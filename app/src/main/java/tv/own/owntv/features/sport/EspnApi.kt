@@ -112,6 +112,7 @@ class EspnApi(private val client: OkHttpClient, context: Context) {
                     val team = entry.optJSONObject(TeamKey) ?: continue
                     val statCells = ArrayList<String>()
                     val headerCells = ArrayList<String>()
+                    val statNames = ArrayList<String>()
                     val stats = entry.optJSONArray(StatsKey)
                     if (stats != null) {
                         for (s in 0 until stats.length()) {
@@ -121,17 +122,19 @@ class EspnApi(private val client: OkHttpClient, context: Context) {
                                 .ifBlank { stat.optString(NameKey) }
                             if (StandingStats.hidden(league.espnSport, header)) continue
                             headerCells.add(header)
+                            statNames.add(stat.optString(NameKey))
                             statCells.add(stat.optString(DisplayValueKey))
                         }
                     }
-                    if (columns.isEmpty() && headerCells.isNotEmpty()) columns = headerCells
+                    val order = StandingStats.order(league.espnSport, statNames)
+                    if (columns.isEmpty() && headerCells.isNotEmpty()) columns = order.map { headerCells[it] }
                     rows.add(
                         StandingRow(
                             rank = entry.optString(RankKey).ifBlank { (rows.size + 1).toString() },
                             teamName = team.optString(DisplayNameKey),
                             teamAbbrev = team.optString(AbbrevKey).ifBlank { team.optString(ShortNameKey) },
                             logoUrl = team.optJSONArray(LogosKey)?.optJSONObject(0)?.optString(HrefKey),
-                            stats = statCells,
+                            stats = order.map { statCells[it] },
                         ),
                     )
                 }

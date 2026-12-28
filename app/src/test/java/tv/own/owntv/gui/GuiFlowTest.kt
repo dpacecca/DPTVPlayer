@@ -25,6 +25,10 @@ class GuiFlowTest {
 
     @Test
     fun runFlow() {
+        // Robolectric's native JNI constants load on first use. Left to one of the app's background threads
+        // that can abort the JVM ("JniConstants: Class not found"), so a buffer call is made here first.
+        android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888)
+            .copyPixelsToBuffer(java.nio.ByteBuffer.allocate(4))
         val flowFile = File(
             System.getProperty("gui.flow")
                 ?: error("Pass the flow file with -Pgui.flow=<path> (see docs/GUI-TESTING.md)"),
@@ -36,7 +40,7 @@ class GuiFlowTest {
         }
         GuiFixtures(System.getProperty("gui.fixtures").orEmpty()).use { fixtures ->
             TvDriver(out, crashes).use { tv ->
-                if (flow.seeded) tv.seed(fixtures)
+                if (flow.seeded) tv.seed(fixtures, flow.watched)
                 tv.launch()
                 val failures = flow.run(tv)
                 assertTrue(

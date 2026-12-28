@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -142,6 +143,18 @@ private const val HALF_HOUR_MS = 30L * 60 * 1000
 
 /** The width of the clock with its date and weather line, which the guide's title wraps short of. */
 private val CLOCK_CLEARANCE = 380.mpx
+
+/** Narrower than this beside the clock, a title is unreadable: the programme text goes below the clock instead. */
+private val MIN_TITLE_ROOM = 420.mpx
+
+/** How far the text then moves down to clear the clock and its date line. */
+private val BELOW_CLOCK = 96.mpx
+
+/** Extra distance the hidden categories panel is parked beyond the screen's edge (its container is inset). */
+private val PANEL_PARK = 240.mpx
+
+/** Frames the video box is re-read after the guide last moved. */
+private const val VIDEO_SETTLE_FRAMES = 8
 
 /** Where ◀ ([dir] -1) or ▶ (+1) takes the cursor: programme by programme, half an hour at a time across gaps. */
 private fun cursorStep(progs: List<EpgProgrammeEntity>, cursor: Long, dir: Int, windowStart: Long, windowEnd: Long): Long {
@@ -852,6 +865,7 @@ fun EpgScreen(
         // the guide frame by frame — no state here, so the guide does not recompose while it moves.
         val lastVideoRect = remember { arrayOfNulls<androidx.compose.ui.geometry.Rect>(1) }
         var videoMeasured by remember { mutableStateOf(false) }
+        val videoCoordinates = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
         val videoRadius = if (compact) 0.dp else 20.mpx
         val reportVideo by rememberUpdatedState(sharedSurface && previewWanted && !sheetOpen)
         val videoBoundsTo by rememberUpdatedState(onVideoBounds)
@@ -862,6 +876,23 @@ fun EpgScreen(
                 !previewWanted || sheetOpen -> onVideoBounds?.invoke(null, 0.dp)
                 videoMeasured -> lastVideoRect[0]?.let { onVideoBounds?.invoke(it, videoRadius) }
             }
+        }
+        // The guide moves by placement offsets, and a move that the positioning callback misses would leave the
+        // shell's picture where the box was, over the categories. So the box is read again after each frame of a
+        // move, and for a few frames after it: the first frames at start-up can be late.
+        LaunchedEffect(sharedSurface) {
+            if (!sharedSurface) return@LaunchedEffect
+            androidx.compose.runtime.snapshotFlow { listOf(catsShown.value, panelStart, guideRest, infoEnd) }
+                .collectLatest {
+                    repeat(VIDEO_SETTLE_FRAMES) {
+                        androidx.compose.runtime.withFrameNanos { }
+                        val at = videoCoordinates[0]?.takeIf { it.isAttached }?.boundsInRoot()
+                        if (at != null && at != lastVideoRect[0] && reportVideo) {
+                            lastVideoRect[0] = at
+                            videoBoundsTo?.invoke(at, videoRadiusNow)
+                        }
+                    }
+                }
         }
         @Composable
         fun TopVideo(mod: Modifier) = GuideVideo(
@@ -874,6 +905,7 @@ fun EpgScreen(
             compact = compact,
             modifier = if (sharedSurface && previewWanted) {
                 mod.onGloballyPositioned {
+                    videoCoordinates[0] = it
                     val r = it.boundsInRoot()
                     lastVideoRect[0] = r
                     if (!videoMeasured) videoMeasured = true
@@ -931,7 +963,11 @@ fun EpgScreen(
                         // title wraps short of it instead of running under it.
                         val infoW = minOf(maxWidth - 40.mpx, 1100.mpx)
                         val clockClear = (CLOCK_CLEARANCE - (maxWidth - 40.mpx - infoW)).coerceAtLeast(0.dp)
-                        TopInfo(Modifier.padding(start = 40.mpx).widthIn(max = 1100.mpx), titleEndInset = clockClear)
+                        val belowClock = infoW - clockClear < MIN_TITLE_ROOM
+                        TopInfo(
+                            Modifier.padding(start = 40.mpx, top = if (belowClock) BELOW_CLOCK else 0.dp).widthIn(max = 1100.mpx),
+                            titleEndInset = if (belowClock) 0.dp else clockClear,
+                        )
                         matchSummary?.takeIf { review.isEmpty() }?.let {
                             Text(
                                 epgMatchSummaryText(it), style = stageText(16, 600), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -1136,7 +1172,7 @@ fun EpgScreen(
                     .then(
                         if (tvHere) Modifier.offset {
                             // In from off screen at the left to past the capsule (or the open menu).
-                            val away = (panelW + panelGap).toPx()
+                            val away = (panelW + panelGap + PANEL_PARK).toPx()
                             androidx.compose.ui.unit.IntOffset(((panelStart.toPx() + away) * catsShown.value - away).roundToInt(), 0)
                         } else Modifier.padding(start = 8.dp),
                     )

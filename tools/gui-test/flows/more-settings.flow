@@ -4,15 +4,12 @@ back
 wait 1000
 back
 wait 1500
-down*6
+down*3
 focus More
 ok
 wait 4000
 expect Settings
 shot more
-right
-wait 1500
-shot more-list
 right
 wait 1500
 shot settings-grid

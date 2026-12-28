@@ -63,8 +63,21 @@ object SportLanguages {
         SportLanguage.ROMANIAN,
     )
 
-    /** An empty set means "all languages" — no filter. The default matches the app's audience. */
-    val default: Set<SportLanguage> = setOf(SportLanguage.GERMAN)
+    /** The language code of each language a viewer's app can be set to. */
+    private val ByLocale = mapOf(
+        "de" to SportLanguage.GERMAN, "en" to SportLanguage.ENGLISH, "es" to SportLanguage.SPANISH,
+        "pt" to SportLanguage.PORTUGUESE, "fr" to SportLanguage.FRENCH, "it" to SportLanguage.ITALIAN,
+        "nl" to SportLanguage.DUTCH, "pl" to SportLanguage.POLISH, "tr" to SportLanguage.TURKISH,
+        "ar" to SportLanguage.ARABIC, "el" to SportLanguage.GREEK, "sq" to SportLanguage.ALBANIAN,
+        "sr" to SportLanguage.BALKAN, "hr" to SportLanguage.BALKAN, "bs" to SportLanguage.BALKAN,
+        "ru" to SportLanguage.RUSSIAN, "ro" to SportLanguage.ROMANIAN,
+    )
+
+    /**
+     * The first-run filter: the language of [locale], or no filter when the list has none for it.
+     * An empty set means "all languages".
+     */
+    fun defaultFor(locale: Locale = Locale.getDefault()): Set<SportLanguage> = setOfNotNull(ByLocale[locale.language])
 
     /**
      * The country tag at the start of [channelName], upper-cased, or null when there is none. Only a

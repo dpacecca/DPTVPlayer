@@ -7,6 +7,7 @@ import java.io.File
  * A flow file: one command per line, `#` starts a comment.
  *
  * ```
+ * watched CNN         the profile last watched this channel (* = the first), so the guide starts with it playing
  * unseeded            start with no profile (first run); default is a seeded playlist and guide
  * down | down*5       up down left right ok back menu chup chdown, optionally repeated
  * hold ok             long press
@@ -20,7 +21,7 @@ import java.io.File
  * texts               write every text on screen to the log
  * ```
  */
-class Flow private constructor(val seeded: Boolean, private val steps: List<Pair<Int, String>>) {
+class Flow private constructor(val seeded: Boolean, val watched: String?, private val steps: List<Pair<Int, String>>) {
 
     /** Runs every step, so one failed expectation still leaves the later screenshots. */
     fun run(tv: TvDriver): List<String> {
@@ -37,7 +38,7 @@ class Flow private constructor(val seeded: Boolean, private val steps: List<Pair
                 verb == "wait" -> { tv.pump(arg.toLong()); null }
                 verb == "await" -> if (tv.await(arg)) null else "never appeared: $arg"
                 verb == "expect" -> if (tv.isShown(arg)) null else "not on screen: $arg"
-                verb == "absent" -> if (tv.isShown(arg)) "should not be on screen: $arg" else null
+                verb == "absent" -> if (tv.isShown(arg)) "should not be on screen: $arg at ${tv.where(arg)}" else null
                 verb == "focus" -> tv.focused().let { if (it.contains(arg, true)) null else "focus is '$it', not '$arg'" }
                 verb == "type" -> if (tv.type(arg)) null else "nothing focused accepts text"
                 verb == "shot" -> { tv.shot(arg); null }
@@ -73,7 +74,8 @@ class Flow private constructor(val seeded: Boolean, private val steps: List<Pair
                 .filter { it.second.isNotEmpty() }
             return Flow(
                 seeded = lines.none { it.second == "unseeded" },
-                steps = lines.filter { it.second != "unseeded" },
+                watched = lines.firstOrNull { it.second.startsWith("watched ") }?.second?.substringAfter(' '),
+                steps = lines.filter { it.second != "unseeded" && !it.second.startsWith("watched ") },
             )
         }
     }

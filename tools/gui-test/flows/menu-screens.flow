@@ -10,10 +10,9 @@ up*2
 ok
 wait 4000
 expect Find anything
+absent Downloads
+focus Channels, movies and series
 shot search
-right
-wait 1000
-shot search-field
 back
 wait 1500
 down

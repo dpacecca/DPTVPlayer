@@ -34,9 +34,8 @@ import tv.own.owntv.ui.components.OwnTVSpinner
 import tv.own.owntv.ui.theme.OwnTVTheme
 
 /**
- * Small semi-transparent status card (top-right corner) for the automatic startup update check:
- * "Checking…" → "You're up to date" (auto-hides after ~2s) — or, when an update exists, it stays
- * with Update now / Later. Update now downloads with progress and hands off to the system installer.
+ * Small semi-transparent status card (top-right corner) for the automatic startup update check. It
+ * shows only when an update exists, and stays with Update now / Later. Update now downloads with progress and hands off to the system installer.
  * Only the Available state takes D-pad focus; the transient states never interrupt browsing.
  */
 @Composable
@@ -57,6 +56,9 @@ fun UpdateStatusToast(onDone: () -> Unit, onViewChangelog: () -> Unit, modifier:
         }
     }
 
+    // Nothing to say until there is an update: checking, up to date and a failed check stay silent.
+    if (state !is UpdateManager.State.Available && state !is UpdateManager.State.Downloading) return
+
     Column(
         modifier = modifier
             // The Stage glass card, as the top-right pills.
@@ -67,19 +69,6 @@ fun UpdateStatusToast(onDone: () -> Unit, onViewChangelog: () -> Unit, modifier:
             .focusGroup(),
     ) {
         when (val s = state) {
-            UpdateManager.State.Idle, UpdateManager.State.Checking -> Row(verticalAlignment = Alignment.CenterVertically) {
-                OwnTVSpinner(sizeDp = 18)
-                Spacer(Modifier.width(14.mpx))
-                Text(stringResource(R.string.update_checking), style = stageText(17, 500), color = StageColors.Muted)
-            }
-            UpdateManager.State.UpToDate -> Text(
-                stringResource(R.string.update_latest, manager.currentVersion),
-                style = stageText(17, 500), color = StageColors.Muted,
-            )
-            is UpdateManager.State.Failed -> Text(
-                updateFailureText(s.failure),
-                style = stageText(17, 500), color = StageColors.Muted,
-            )
             is UpdateManager.State.Available -> {
                 BackHandler { onDone() } // Back = Later
                 Text(stringResource(R.string.update_available), style = stageText(21, 800), color = StageColors.Text)
@@ -101,6 +90,7 @@ fun UpdateStatusToast(onDone: () -> Unit, onViewChangelog: () -> Unit, modifier:
                 Spacer(Modifier.width(14.mpx))
                 Text(stringResource(R.string.update_downloading, s.percent), style = stageText(17, 500), color = StageColors.Muted)
             }
+            else -> Unit
         }
     }
 }

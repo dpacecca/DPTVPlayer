@@ -31,6 +31,11 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import tv.own.owntv.MainActivity
+import tv.own.owntv.core.database.dao.ChannelDao
+import tv.own.owntv.core.database.dao.HistoryDao
+import tv.own.owntv.core.database.dao.SourceDao
+import tv.own.owntv.core.database.entity.WatchHistoryEntity
+import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.epg.EpgSourceStore
 import tv.own.owntv.core.repository.EpgRepository
 import tv.own.owntv.core.settings.SettingsRepository
@@ -60,7 +65,7 @@ class TvDriver(
     // --- setup -----------------------------------------------------------------------------------
 
     /** A profile with the fixture playlist and guide, imported by the app's own code. */
-    fun seed(fixtures: GuiFixtures) {
+    fun seed(fixtures: GuiFixtures, watched: String?) {
         goOnline()
         val koin = GlobalContext.get()
         val settings = koin.get<SettingsRepository>()
@@ -78,6 +83,18 @@ class TvDriver(
             settings.setActiveProfile(profile)
             val guide = koin.get<EpgSourceStore>().add("${fixtures.name} guide", fixtures.guideUrl)
             val programmes = koin.get<EpgRepository>().refreshUrl(guide.id, guide.url, null)
+            if (watched != null) {
+                val sources = koin.get<SourceDao>().getAllOnce().map { it.id }
+                val channels = koin.get<ChannelDao>()
+                // "*" is whatever the playlist lists first, so a flow works with any fixtures.
+                val channel = checkNotNull(
+                    if (watched == "*") channels.snapshotAll(sources, 1).firstOrNull()
+                    else sources.firstNotNullOfOrNull { channels.findByName(it, watched) },
+                ) { "No channel named $watched to mark as watched" }
+                koin.get<HistoryDao>().record(
+                    WatchHistoryEntity(profileId = profile, mediaType = MediaType.LIVE, itemId = channel.id),
+                )
+            }
             log("seeded: ${state.counts} and $programmes guide programmes from ${fixtures.name}")
         }
     }
@@ -193,8 +210,10 @@ class TvDriver(
 
     private fun SemanticsNode.subtreeWords(): List<String> = words() + children.flatMap { it.subtreeWords() }
 
-    private fun SemanticsNode.onScreen(): Boolean =
-        boundsInRoot.width > 0f && boundsInRoot.height > 0f
+    /** A panel parked beyond the screen's edge is still composed, so size alone does not make it visible. */
+    private fun SemanticsNode.onScreen(): Boolean = boundsInRoot.run {
+        width > 0f && height > 0f && right > 0f && bottom > 0f && left < 1920f && top < 1080f
+    }
 
     private fun focusedNode(): SemanticsNode? = nodes(merged = false)
         .lastOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true }
@@ -216,6 +235,11 @@ class TvDriver(
     private fun texts(): List<String> = nodes(merged = false).filter { it.onScreen() }.flatMap { it.words() }
 
     fun isShown(text: String): Boolean = texts().any { it.contains(text, ignoreCase = true) }
+
+    /** Where each node showing [text] is, for a failed expectation. */
+    fun where(text: String): String = nodes(merged = false).filter { it.onScreen() }
+        .filter { node -> node.words().any { it.contains(text, ignoreCase = true) } }
+        .joinToString { "'${it.words().first()}' ${it.boundsInRoot}" }
 
     fun await(text: String): Boolean {
         repeat(150) {

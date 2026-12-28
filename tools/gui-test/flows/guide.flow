@@ -1,5 +1,4 @@
 # Live TV guide: move around, details dialog, then Back out to the categories and the menu.
-# Fails as of 2026-12-28 on the last check: the hidden categories panel shows at the left edge.
 wait 30000
 expect CHANNEL
 shot boot

@@ -15,6 +15,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+ATTEMPTS = 3
 
 
 def main():
@@ -30,7 +31,15 @@ def main():
             command.append("-Pgui.fixtures=tools/gui-test/fixtures")
         command += shlex.split(os.environ.get("GUI_GRADLE_ARGS", ""))
         print(f"== {name}", flush=True)
-        ok = subprocess.run(command, cwd=ROOT).returncode == 0
+        for attempt in range(1, ATTEMPTS + 1):
+            run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, errors="replace")
+            output = run.stdout + run.stderr
+            print(output, end="", flush=True)
+            # 134: Robolectric's native library aborted the JVM, which says nothing about the app.
+            if run.returncode == 0 or "exit value 134" not in output:
+                break
+            print(f"   the test JVM aborted (attempt {attempt} of {ATTEMPTS})", flush=True)
+        ok = run.returncode == 0
         print(f"   {'passed' if ok else 'FAILED'}: app/build/gui/{name}/", flush=True)
         if not ok:
             failed.append(name)
