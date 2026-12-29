@@ -64,6 +64,12 @@
 <!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
      upstream history, not DPTVPlayer releases. -->
 
+## v2.15.3
+
+### 🐛 Fixes
+- **🏏 Sport lists channels without a country tag in their name**
+- **🔎 Sport no longer misses channels when a team name is a common word**
+
 ## v2.15.2
 
 ### 🐛 Fixes

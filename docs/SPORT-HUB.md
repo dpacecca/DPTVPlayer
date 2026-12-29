@@ -22,7 +22,8 @@
 - Sprachfilter: bis zu 20 Sender pro Spiel (`DefaultLimit = 20`), Filter nach
   bevorzugter Sprache aus Länderkürzel am Kanalnamen (`DE:`/`UK|`/`FR/`),
   einmaliger Dialog beim ersten Fixture mit Treffern, danach Sport-Einstellungen.
-  Ort: im Matcher VOR dem Cap (`match(fixture, languages, limit)`). Exakte
+  Kanäle ohne jedes Präfix bleiben (nach den passenden), geprüft wird `providerName`
+  (vor "Clean channel names"). Ort: im Matcher VOR dem Cap (`match(fixture, languages, limit)`). Exakte
   Event-Kanäle (Name nennt beide Teams/Spieler, `ChannelMatch.isExact`) passieren
   immer — sie sind das Event selbst, kein Fremd-Feed davon.
 

@@ -78,7 +78,7 @@ class SportLanguagesTest {
         )
         val kept = SportLanguages.filter(matches, setOf(SportLanguage.GERMAN, SportLanguage.ENGLISH))
         assertEquals(
-            listOf("DE: SKY SPORT AUSTRIA 1 HD", "UK: SKY SPORTS PREMIER LEAGUE"),
+            listOf("DE: SKY SPORT AUSTRIA 1 HD", "UK: SKY SPORTS PREMIER LEAGUE", "UNPREFIXED PROVIDER FEED"),
             kept.map { it.channelName },
         )
     }

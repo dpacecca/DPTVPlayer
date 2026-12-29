@@ -229,6 +229,8 @@ data class ChannelMatch(
      * channel filter keeps only these (see [SportsMatcher.strictFilter]).
      */
     val namesBothSides: Boolean = isExact,
+    /** The name as the provider wrote it, country tag included; [channelName] may have had it cleaned off. */
+    val providerName: String = channelName,
 )
 
 /** A league's team from the ESPN teams endpoint — the phone picker's team rows. */
