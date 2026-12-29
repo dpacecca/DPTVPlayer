@@ -6,6 +6,7 @@ import kotlinx.coroutines.withContext
 import tv.own.owntv.core.database.dao.ChannelDao
 import tv.own.owntv.core.database.dao.EpgDao
 import tv.own.owntv.core.database.entity.ChannelEntity
+import tv.own.owntv.core.database.entity.matchName
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 
 /**
@@ -554,6 +555,7 @@ class SportsMatcher(
                 score = score,
                 isExact = exact,
                 namesBothSides = exact || epgBothSides,
+                providerName = channel.matchName,
             )
         } else {
             null
@@ -647,8 +649,11 @@ class SportsMatcher(
          * guide discovery is deliberately NOT bounded by this — see `discoverCandidates`.
          */
         private const val NameCandidateCap = 120
-        /** Per-token cap for a guide-title probe. */
-        private const val EpgMatchLimit = 40
+        /**
+         * Per-token cap for a guide probe. The rows come earliest first, so a small cap let an everyday
+         * word ("Stars", "Melbourne") run out on other programmes before the match was reached.
+         */
+        private const val EpgMatchLimit = 400
         /** How many tokens are probed against the guide. */
         private const val EpgTokenCap = 24
         /** How much of a programme description is searched (a conference fronts its games). */

@@ -95,13 +95,12 @@ object SportLanguages {
         countryCodeOf(channelName)?.let(::languageOfCountry)
 
     /**
-     * The matches to show for [languages]. An empty [languages] means "all" and returns [matches]
-     * unchanged. Otherwise only channels whose country tag maps to one of [languages] are kept: a
-     * channel with no tag, or a tag that is not a known country, is dropped. This is deliberately
-     * strict — a provider prefixes a foreign feed with a quality/brand mark ("VIP: CANAL+…",
-     * "SAT: ARENA…", "8K: beIN…") that is not a country, and those must not fill the limited slots
-     * ahead of a real selected-language feed. If the filter would leave nothing, the full list is
-     * returned, so the pane is never empty.
+     * The channels to show for the chosen [languages]. A country tag at the start of the provider's
+     * name says what language a feed is in; channels of a chosen language come first. A channel with
+     * no mark at all ("SKY SPORT 1") says nothing about its language, so it stays, after them. One
+     * with another country's tag, or a mark that is no country ("VIP:", "8K:"), is dropped: those are
+     * foreign feeds often enough that they must not take the places. If nothing would be left, the
+     * full list is returned, so the pane is never empty.
      *
      * Exact per-event channels ([ChannelMatch.isExact] — the name itself carries both sides, e.g. a
      * tennis PPV named for the duel) always survive: they are the event itself, not a
@@ -114,9 +113,11 @@ object SportLanguages {
     ): List<ChannelMatch> {
         // Hidden languages (v2.2.0) go first and for good: no exact-event exception, and no
         // never-empty fallback brings them back.
-        val visible = if (hidden.isEmpty()) matches else matches.filter { languageOfChannel(it.channelName) !in hidden }
+        val visible = if (hidden.isEmpty()) matches else matches.filter { languageOfChannel(it.providerName) !in hidden }
         if (languages.isEmpty()) return visible
-        val kept = visible.filter { it.isExact || keeps(it.channelName, languages) }
+        // Channels that say they are in a chosen language come first, then those that say nothing.
+        val (chosen, rest) = visible.partition { it.isExact || keeps(it.providerName, languages) }
+        val kept = chosen + rest.filter { !isMarked(it.providerName) }
         return kept.ifEmpty { visible }
     }
 
@@ -125,6 +126,11 @@ object SportLanguages {
         val language = languageOfCountry(code) ?: return false
         return language in languages
     }
+
+    /** Whether the name opens with a provider's mark, a country's or another ("VIP:", "8K|"). */
+    private fun isMarked(channelName: String): Boolean = Mark.containsMatchIn(channelName)
+
+    private val Mark = Regex("""^\s*[A-Za-z0-9+]{2,5}\s*[:|/]""")
 
     /** "DE:", "DE|", "UK |", "FR/" — a two-letter code and a separator at the very start. */
     private val CountryTag = Regex("""^\s*([A-Za-z]{2})\s*[:|/]\s*""")

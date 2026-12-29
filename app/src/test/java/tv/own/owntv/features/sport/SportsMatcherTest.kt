@@ -436,6 +436,54 @@ class SportsMatcherTest {
         sportWords = setOf("football", "soccer", "fussball"),
     )
 
+    // --- A Big Bash match as one viewer's provider lists it (2026-12-29) ---
+
+    private fun bigBash() = fixture().copy(
+        leagueId = "cricket.bbl",
+        home = SportTeam("1", "Hobart Hurricanes", "HUR", null, null, null, false, "home"),
+        away = SportTeam("2", "Melbourne Stars", "STA", null, null, null, false, "away"),
+    )
+
+    @Test
+    fun channelsWithoutACountryTagSurviveTheLanguageFilter() = runBlocking {
+        val store = FakeStore(
+            channels = listOf(
+                channel(50, "SKY SPORT 1 [1080p]", epgKey = "nz1"),
+                channel(51, "FOX SPORTS 501 [720p]", epgKey = "fox501"),
+                channel(52, "Big Bash League 2026-27 - 16th Match - Hobart Hurricanes v Melbourne Stars"),
+                // "Clean channel names" took the tag off the shown name; the provider's name still has it.
+                channel(53, "SKY SPORT ARENA", epgKey = "it").copy(providerName = "IT: SKY SPORT ARENA"),
+            ),
+            programmes = listOf(
+                programme("nz1", "BBL: Hurricanes v Stars"),
+                programme("fox501", "LIVE: BBL - Hurricanes v Stars 2026"),
+                programme("it", "Cricket: Hurricanes v Stars"),
+            ),
+        )
+
+        val matches = matcher(store).match(bigBash(), languages = setOf(SportLanguage.ENGLISH))
+
+        assertEquals(
+            setOf("SKY SPORT 1 [1080p]", "FOX SPORTS 501 [720p]", "Big Bash League 2026-27 - 16th Match - Hobart Hurricanes v Melbourne Stars"),
+            matches.map { it.channelName }.toSet(),
+        )
+    }
+
+    @Test
+    fun aCommonTeamWordDoesNotUseUpTheGuideSearch() = runBlocking {
+        val earlier = (1..120).map {
+            programme("other$it", "Travel: Hobart and Melbourne").copy(startMs = Noon - 60L * 60L * 1000L)
+        }
+        val store = FakeStore(
+            channels = listOf(channel(54, "SKY SPORTS [1080p]", epgKey = "sky")),
+            programmes = earlier + programme("sky", "Live BBL Hobart.H v Melbourne.S"),
+        )
+
+        val matches = matcher(store).match(bigBash())
+
+        assertEquals(listOf("SKY SPORTS [1080p]"), matches.map { it.channelName })
+    }
+
     private fun matcher(
         store: FakeStore,
         vocab: SportsVocab = this.vocab,
@@ -540,8 +588,10 @@ private class FakeStore(
         when (name) {
             // `title LIKE '%query%'`, case-insensitive for ASCII as SQLite's LIKE is.
             "searchTitles" -> matches(args!![0] as String, includeDescription = false)
+                .sortedBy { it.startMs }.take(args[3] as Int)
             // `title LIKE '%query%' OR description LIKE '%query%'`.
             "searchGuide" -> matches(args!![0] as String, includeDescription = true)
+                .sortedBy { it.startMs }.take(args[3] as Int)
             "programmesForChannel" -> {
                 val key = (args!![0] as String).trim().lowercase()
                 programmes.filter { it.epgChannelId.trim().lowercase() == key }
