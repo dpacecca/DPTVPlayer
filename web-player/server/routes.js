@@ -4,6 +4,7 @@ import { cleanChannelName } from './channel-names.js';
 import { config, oidcEnabled } from './config.js';
 import { XcError, decodeShortEpg, liveStreamUrl, normalizeServer, playerApi, signIn, xmltvUrl } from './xc.js';
 import { inWindow, parseXmltv } from './xmltv.js';
+import { fetchStream } from './streamHeaders.js';
 
 /** Small time-boxed cache, one entry per login and kind. */
 export function cache(ttlMs) {
@@ -169,11 +170,10 @@ export function apiRouter(sessions) {
     req.on('close', () => controller.abort());
     let upstream;
     try {
-      upstream = await fetch(liveStreamUrl(req.login, req.params.id, 'ts'), {
+      ({ answer: upstream } = await fetchStream(liveStreamUrl(req.login, req.params.id, 'ts'), {
         headers: { 'User-Agent': config.userAgent },
-        redirect: 'follow',
         signal: controller.signal,
-      });
+      }));
     } catch (err) {
       if (!controller.signal.aborted) res.status(502).json({ error: `The stream can't be opened (${err.name})` });
       return;

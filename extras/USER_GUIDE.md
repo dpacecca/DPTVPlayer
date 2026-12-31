@@ -579,8 +579,7 @@ receiver on ExoPlayer; off, or while Night mode or leveling is on, DPTVPlayer de
 ### 📺 Picture quality and tunneled playback
 **Where:** Settings → Picture
 **Maximum video quality** caps the picture when a stream offers several sizes; the player's
-**Quality** button picks one for what is playing now. **Start live TV at best quality** (off) plays the
-highest size a live stream offers, within that maximum, and never steps down; ExoPlayer only. **Tunneled playback** (experimental, off) only
+**Quality** button picks one for what is playing now. **Tunneled playback** (experimental, off) only
 appears on a TV that supports it, and switches itself off for good if a channel fails with it.
 
 ---

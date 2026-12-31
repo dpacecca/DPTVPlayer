@@ -6,6 +6,7 @@ import { Readable } from 'node:stream';
 import express from 'express';
 import { config } from './config.js';
 import { createSessions } from './session.js';
+import { fetchStream, streamHeaders } from './streamHeaders.js';
 import { liveStreamUrl } from './xc.js';
 
 /** Long enough to watch one channel; the page asks for a new one when it reconnects. */
@@ -45,8 +46,8 @@ export function hlsRouter(sessions, key) {
   // A key of its own, so that a stream's token can never pass for a session cookie or the reverse.
   const sealer = createSessions(crypto.createHmac('sha256', key).update('hls').digest());
   const owner = (login) => `${login.server}|${login.username}`;
-  const link = (login) => (url, playlist) =>
-    `/api/live/hls?t=${sealer.seal({ url, playlist, owner: owner(login), exp: Date.now() + TOKEN_MS })}`;
+  const link = (login, headers) => (url, playlist) =>
+    `/api/live/hls?t=${sealer.seal({ url, playlist, headers, owner: owner(login), exp: Date.now() + TOKEN_MS })}`;
 
   router.use(sessions.required);
 
@@ -59,6 +60,7 @@ export function hlsRouter(sessions, key) {
     try {
       let url = new URL(liveStreamUrl(req.login, req.params.id, 'ts'));
       const { origin } = url;
+      let extra = {};
       // Redirects on DPTVServer's own address (a reverse proxy's) are followed; the one away from it is read.
       for (let hop = 0; hop < 3 && url.origin === origin; hop += 1) {
         const controller = new AbortController();
@@ -68,11 +70,12 @@ export function hlsRouter(sessions, key) {
           signal: AbortSignal.any([controller.signal, AbortSignal.timeout(TIMEOUT_MS)]),
         });
         controller.abort(); // only the headers matter
+        extra = { ...extra, ...streamHeaders(answer) };
         const location = answer.headers.get('location');
         if (!location) break;
         url = new URL(location, url);
         if (isHttp(url) && url.pathname.toLowerCase().endsWith('.m3u8')) {
-          return res.json({ type: 'hls', url: link(req.login)(url.href, true) });
+          return res.json({ type: 'hls', url: link(req.login, extra)(url.href, true) });
         }
       }
     } catch { /* the stream request reports what is wrong */ }
@@ -86,9 +89,9 @@ export function hlsRouter(sessions, key) {
     res.on('close', () => controller.abort());
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const headers = { 'User-Agent': config.userAgent };
+      const headers = { 'User-Agent': config.userAgent, ...token.headers };
       if (req.headers.range) headers.Range = req.headers.range;
-      const upstream = await fetch(token.url, { headers, redirect: 'follow', signal: controller.signal });
+      const { answer: upstream, url: from } = await fetchStream(token.url, { headers, signal: controller.signal });
       if (!upstream.ok || !upstream.body) return res.status(upstream.status === 200 ? 502 : upstream.status).json({ error: `The provider answered ${upstream.status}` });
       res.setHeader('Cache-Control', 'no-store');
       const type = upstream.headers.get('content-type') || '';
@@ -102,7 +105,7 @@ export function hlsRouter(sessions, key) {
         }
         const text = Buffer.concat(chunks).toString('utf8');
         if (!text.trimStart().startsWith('#EXTM3U')) return res.status(502).json({ error: 'The provider sent no playlist' });
-        res.type('application/vnd.apple.mpegurl').send(rewritePlaylist(text, upstream.url, link(req.login)));
+        res.type('application/vnd.apple.mpegurl').send(rewritePlaylist(text, from, link(req.login, token.headers)));
         return;
       }
       clearTimeout(timer); // a segment may take as long as it takes; leaving the page ends it

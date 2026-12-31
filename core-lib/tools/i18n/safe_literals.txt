@@ -2886,6 +2886,7 @@
 2	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	get_vod_streams
 1	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	has_archive
 1	url	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	http
+1	json	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	http_headers
 2	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	id
 3	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	info
 1	log	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	isXtreamAccount: no (${e.message})
@@ -3576,7 +3577,6 @@
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	last_series_category
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	last_update_check_at
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	list_orders_reset
-1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	live_best_quality
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	live_engine
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	live_latency_custom_secs
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	live_latency_mode

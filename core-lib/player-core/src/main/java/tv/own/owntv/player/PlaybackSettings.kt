@@ -36,7 +36,6 @@ import tv.own.owntv.core.theme.AppFontFamily
 data class PlaybackSettings(
     /** HLS with SDR and HDR variants plays the SDR ones — see [SdrVariants]. */
     val preferSdr: Boolean,
-    val liveBestQuality: Boolean,
     val hwDecoding: Boolean,
     /** Software decoding allowed above 1080p — see [SettingsRepository.softwareDecodeAbove1080p]. */
     val softwareDecodeAbove1080p: Boolean,
@@ -108,7 +107,6 @@ data class PlaybackSettings(
                 s.audioPassthrough, s.nightMode, s.volumeLevelling,
                 s.maxVideoHeight, s.mobileDataMaxVideoHeight, s.tunneledPlayback, s.backgroundPlayback,
                 s.softwareDecodeAbove1080p, s.outputAudioDelays, s.autoFrameRateLive,
-                s.liveBestQuality,
             )
             return combine(sources) { v ->
                 PlaybackSettings(
@@ -148,7 +146,6 @@ data class PlaybackSettings(
                     softwareDecodeAbove1080p = v[33] as Boolean,
                     outputAudioDelays = v[34] as OutputAudioDelays,
                     autoFrameRateLive = v[35] as Boolean,
-                    liveBestQuality = v[36] as Boolean,
                 )
             }.stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, null)
         }

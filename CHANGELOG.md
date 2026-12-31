@@ -64,6 +64,13 @@
 <!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
      upstream history, not DPTVPlayer releases. -->
 
+## v2.16.1
+
+### 🐛 Fixes
+- **📺 Channels from DPTV Server keep their own user agent**
+- **🌐 The web player plays those channels too**
+- **🗑️ Removed "Start live TV at best quality"**
+
 ## v2.16.0
 
 ### ✨ New features
