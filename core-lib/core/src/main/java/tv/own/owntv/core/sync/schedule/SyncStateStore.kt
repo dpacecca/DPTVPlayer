@@ -20,7 +20,7 @@ data class SourceCheckState(
     val validators: Map<String, Validators> = emptyMap(),
     val signal: ChangeSignal? = null,
     val lastCheckAt: Long? = null,
-    /** When a check last saw a change (or the server's own refresh time, for DPTV-Server). */
+    /** When a check last saw a change (or the server's own refresh time, for DPTVServer). */
     val lastChangeAt: Long? = null,
     /** HTTP status of a failed check; 0 for no response. */
     val failureCode: Int? = null,

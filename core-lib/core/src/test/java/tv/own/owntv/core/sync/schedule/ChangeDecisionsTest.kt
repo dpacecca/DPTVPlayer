@@ -7,7 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The change check's decisions (v2.5.3): 304 / ETag / Last-Modified / hash, DPTV-Server, throttles. */
+/** The change check's decisions (v2.5.3): 304 / ETag / Last-Modified / hash, DPTVServer, throttles. */
 class ChangeDecisionsTest {
 
     private val dptvBody = """
@@ -104,7 +104,7 @@ class ChangeDecisionsTest {
         assertEquals(ChangeSignal.FAILED, ChangeDecisions.strongest(listOf(d(Verdict.FAILED, ChangeSignal.FAILED))))
     }
 
-    // --- DPTV-Server ---
+    // --- DPTVServer ---
 
     @Test
     fun theDptvStatusParses() {

@@ -285,7 +285,7 @@ val dataModule = module {
     single { SeriesRepository(get(), get(), get(), get(), get(), get()) }
     // Provider details of a film or show (genres, cast, seasons…), fetched on open and kept in memory (DPTV v2.9.26).
     single { tv.own.owntv.core.repository.ProviderDetailsRepository(get(), get()) }
-    // (DPTV v2.9.31) DPTV-Server's movie categories: sourceDao, movieDao, xtreamClient.
+    // (DPTV v2.9.31) DPTVServer's movie categories: sourceDao, movieDao, xtreamClient.
     single { tv.own.owntv.core.repository.SmartCategoriesRepository(get(), get(), get()) }
     // sourceDao, movieDao, seriesDao, progressDao
     single { LauncherRecommendationPlanner(get(), get(), get(), get(), get(), get()) }
@@ -379,7 +379,7 @@ val dataModule = module {
     single { tv.own.owntv.core.sync.schedule.SyncScheduler(androidContext(), get(), get(), get(), get(), get(), get(), get(), get()) }
     // http, xtream, sourceDao, epgSourceStore, syncScheduler, syncStateStore
     single { tv.own.owntv.core.sync.schedule.ChangeChecker(get(), get(), get(), get(), get(), get()) }
-    // The profile shared through DPTV-Server (DPTV v2.8.0).
+    // The profile shared through DPTVServer (DPTV v2.8.0).
     single { tv.own.owntv.core.sync.profile.ServerProfileSync(androidContext(), get(), get(), get(), get(), get(), get(), get()) }
     // settings, sourceRepository, profileDao, catalogSyncScheduler, epgSyncScheduler, epgSourceStore,
     // epgDao, importFinalizer, syncScheduler — the one-shots plus the fixed times and the change check on start.

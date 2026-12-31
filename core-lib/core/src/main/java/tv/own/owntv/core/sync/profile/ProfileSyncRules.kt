@@ -6,7 +6,7 @@ import org.json.JSONObject
 import tv.own.owntv.core.backup.BackupManager
 
 /**
- * The rules of the DPTV-Server profile sync (DPTV v2.8.0), as pure functions so each is tested.
+ * The rules of the DPTVServer profile sync (DPTV v2.8.0), as pure functions so each is tested.
  *
  * The profile travels as this app's own backup JSON, for one profile and only the sections that
  * are the person rather than the TV: watch history (the last channel is its newest live entry),

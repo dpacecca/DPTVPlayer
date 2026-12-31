@@ -6,7 +6,7 @@ services:
     ports:
       - "3040:3000"
     environment:
-      # Your DPTV-Server; leave empty to type the address on the sign-in page instead.
+      # Your DPTVServer; leave empty to type the address on the sign-in page instead.
       DPTV_SERVER_URL: "http://192.168.1.10:8000"
       TZ: "Pacific/Auckland"
       # Set to "true" when the page is only reached over HTTPS (e.g. a Cloudflare Tunnel).

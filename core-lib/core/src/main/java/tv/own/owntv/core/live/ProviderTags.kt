@@ -29,11 +29,11 @@ object ProviderTags {
     // stays). RAW is already recognized in superscript form (ʳᵃʷ, see isSuperscript) - this is the
     // same word written as plain text, e.g. "Sky Sports Main Event HD & RAW". SD and the numeric
     // resolutions (1080p, 720p, ...) are deliberately left out of this list: those are exactly the
-    // labels DPTV-Server itself appends in brackets (see ProviderTagsTest's
+    // labels DPTVServer itself appends in brackets (see ProviderTagsTest's
     // theResolutionTagDptvServerAppendsStaysInTheName), which must stay in the name, not become a tag.
     private val trailingQuality = Regex("""\s+[\[(]?(4K|UHD|FHD|HD|RAW)[\])]?$""", RegexOption.IGNORE_CASE)
 
-    // DPTV-Server's own resolution tag, appended in brackets to a channel's own name (see
+    // DPTVServer's own resolution tag, appended in brackets to a channel's own name (see
     // theResolutionTagDptvServerAppendsStaysInTheName in the test suite) - set this aside before
     // any cleanup below runs and reattach it unchanged afterward. Without this, a joiner that
     // wasn't dangling in the provider's own name (e.g. "MAIN EVENT ⁴ᵏ & ³⁸⁴⁰ᴾ", not dangling

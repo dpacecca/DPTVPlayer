@@ -7,7 +7,7 @@ import org.json.JSONObject
  * rows so the owner can see on the TV that the server really reports its refreshes.
  */
 enum class ChangeSignal {
-    /** DPTV-Server's own `dptv_sync_status` revisions. */
+    /** DPTVServer's own `dptv_sync_status` revisions. */
     DPTV,
     ETAG,
     LAST_MODIFIED,
@@ -65,7 +65,7 @@ enum class Verdict {
 
 data class ProbeDecision(val verdict: Verdict, val signal: ChangeSignal, val store: Validators?)
 
-/** DPTV-Server's per-type revision. */
+/** DPTVServer's per-type revision. */
 data class DptvRev(val rev: String?, val updatedAt: Long?)
 
 /** The `dptv_sync_status` answer. Times are Unix seconds, as the server sends them. */
@@ -101,7 +101,7 @@ object ChangeDecisions {
     /** Movies and TV Shows re-sync on a change at most this often; the 03:00 run is on top. */
     const val VOD_CHANGE_THROTTLE_MS = 6 * 3_600_000L
 
-    /** How long "this server is / is not DPTV-Server" is trusted before asking again. */
+    /** How long "this server is / is not DPTVServer" is trusted before asking again. */
     const val DPTV_DETECTION_TTL_MS = 24 * 3_600_000L
 
     /** How often the check runs (WorkManager's minimum period). */
@@ -157,7 +157,7 @@ object ChangeDecisions {
             ?: ChangeSignal.NONE
 
     /**
-     * Reads a `dptv_sync_status` body. Null for anything that is not DPTV-Server's answer — other
+     * Reads a `dptv_sync_status` body. Null for anything that is not DPTVServer's answer — other
      * Xtream panels ignore the unknown action and send their usual `user_info` body.
      */
     fun parseDptvStatus(body: String): DptvSyncStatus? = runCatching {
@@ -184,7 +184,7 @@ object ChangeDecisions {
         if (!has(key) || isNull(key)) null else optLong(key, Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE }
 
     /**
-     * What a DPTV-Server status asks for, compared with the revisions stored last time. A type with
+     * What a DPTVServer status asks for, compared with the revisions stored last time. A type with
      * no stored revision is a baseline, not a change: the first check after install must not start
      * three syncs at once.
      */
@@ -214,7 +214,7 @@ object ChangeDecisions {
     fun changeSyncAllowed(kind: ScheduledKind, lastChangeSyncAt: Long?, nowMs: Long): Boolean =
         lastChangeSyncAt == null || nowMs - lastChangeSyncAt >= changeThrottleMs(kind) || nowMs < lastChangeSyncAt
 
-    /** Whether the cached "DPTV-Server or not" answer is still fresh. */
+    /** Whether the cached "DPTVServer or not" answer is still fresh. */
     fun detectionFresh(detectedAt: Long?, nowMs: Long): Boolean =
         detectedAt != null && nowMs - detectedAt in 0 until DPTV_DETECTION_TTL_MS
 }

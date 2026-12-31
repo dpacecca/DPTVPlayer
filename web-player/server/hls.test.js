@@ -43,7 +43,7 @@ before(async () => {
       res.setHeader('Content-Type', 'application/json');
       return res.end(JSON.stringify({ user_info: { auth: 1, status: 'Active', username: 'u' } }));
     }
-    // DPTV-Server sends channel 1 to HLS on another host, channel 2 to TS.
+    // DPTVServer sends channel 1 to HLS on another host, channel 2 to TS.
     const port = fake.address().port;
     if (url.pathname === '/live/u/pw/1.ts') { res.writeHead(302, { Location: `http://localhost:${port}/tv/one.m3u8` }); return res.end(); }
     if (url.pathname === '/live/u/pw/2.ts') { res.writeHead(302, { Location: `http://localhost:${port}/tv/two.ts` }); return res.end(); }

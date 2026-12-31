@@ -112,7 +112,7 @@ class HttpClient(private val client: OkHttpClient) {
     }
 
     /**
-     * (DPTV v2.8.0) One small JSON POST — the profile DPTV-Server keeps for this login. Never throws for
+     * (DPTV v2.8.0) One small JSON POST — the profile DPTVServer keeps for this login. Never throws for
      * an HTTP status (a 409 is an answer); code 0 when no response came. The answer is read up to
      * [maxAnswerBytes]: these replies are a few hundred bytes.
      */

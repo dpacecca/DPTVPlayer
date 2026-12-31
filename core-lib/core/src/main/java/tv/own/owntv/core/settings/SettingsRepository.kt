@@ -437,7 +437,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // Stage (2026-09-30): moved a saved System Sans to Plus Jakarta Sans once. Device-local, never backed up.
         val FONT_JAKARTA_MIGRATED = booleanPreferencesKey("font_jakarta_migrated")
         val LIST_ORDERS_RESET = booleanPreferencesKey("list_orders_reset")
-        /** (DPTV v2.8.0) Share this TV's profile with the other TVs on the same DPTV-Server login. */
+        /** (DPTV v2.8.0) Share this TV's profile with the other TVs on the same DPTVServer login. */
         val PROFILE_SERVER_SYNC = booleanPreferencesKey("profile_server_sync")
         /** (DPTV v2.8.0) Where that sync stands: device state, never backed up (see ProfileSyncState). */
         val PROFILE_SYNC_STATE = stringPreferencesKey("profile_sync_state")
@@ -489,12 +489,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // secret and, like every key not listed in the backup's lists, is never exported.
         val RECORDER_SERVER_URL = stringPreferencesKey("recorder_server_url")
         val RECORDER_API_KEY = stringPreferencesKey("recorder_api_key")
-        // (DPTV v2.9.14) Set when this device signed in to the recorder with its DPTV-Server login:
+        // (DPTV v2.9.14) Set when this device signed in to the recorder with its DPTVServer login:
         // which recorder, login and playlist the key came from. Cleared by any change made in Settings,
         // and RECORDER_SET_BY_HAND then keeps the automatic sign-in away for good.
         val RECORDER_SIGNED_IN_AS = stringPreferencesKey("recorder_signed_in_as")
         val RECORDER_SET_BY_HAND = booleanPreferencesKey("recorder_set_by_hand")
-        // (DPTV v2.9.27) The same recorder's address on the home network, from DPTV-Server: tried first.
+        // (DPTV v2.9.27) The same recorder's address on the home network, from DPTVServer: tried first.
         val RECORDER_LOCAL_URL = stringPreferencesKey("recorder_local_url")
         // Video Player Settings
         val HW_DECODING = booleanPreferencesKey("hw_decoding")
@@ -1720,7 +1720,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     /** The TV Guide also lists channels with no guide data (Order ▾ › Show), so they can be matched from there. */
     // On by default (DPTV-Player v2.1.7): a channel without a guide is still a channel to watch.
-    /** (DPTV v2.8.0) Sync the profile through DPTV-Server; on by default, used only where the server has it. */
+    /** (DPTV v2.8.0) Sync the profile through DPTVServer; on by default, used only where the server has it. */
     val profileServerSync: Flow<Boolean> = prefsFlow { it[Keys.PROFILE_SERVER_SYNC] ?: true }
     suspend fun setProfileServerSync(on: Boolean) {
         context.dataStore.edit { it[Keys.PROFILE_SERVER_SYNC] = on }
@@ -2770,13 +2770,13 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             it[Keys.RECORDER_SERVER_URL] = url.trim()
             it[Keys.RECORDER_SET_BY_HAND] = true
             it.remove(Keys.RECORDER_SIGNED_IN_AS)
-            // An address typed in is the one to use: no home address from DPTV-Server beside it.
+            // An address typed in is the one to use: no home address from DPTVServer beside it.
             it.remove(Keys.RECORDER_LOCAL_URL)
         }
     }
 
     /**
-     * (DPTV v2.9.27) The recorder's home-network address DPTV-Server advertises beside its public one;
+     * (DPTV v2.9.27) The recorder's home-network address DPTVServer advertises beside its public one;
      * blank = none. Not a choice made in Settings, so it never marks the recorder as set by hand.
      */
     suspend fun setRecorderLocalUrl(url: String) {
@@ -2798,7 +2798,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     }
     suspend fun currentRecorderApiKey(): String = context.dataStore.data.first()[Keys.RECORDER_API_KEY] ?: ""
 
-    /** (DPTV v2.9.14) True while the key is one the recorder issued for this device's DPTV-Server login. */
+    /** (DPTV v2.9.14) True while the key is one the recorder issued for this device's DPTVServer login. */
     val recorderSignedInByServer: Flow<Boolean> = prefsFlow { !it[Keys.RECORDER_SIGNED_IN_AS].isNullOrEmpty() }
 
     /** (DPTV v2.9.14) Where the recorder settings came from, for the automatic sign-in. */
@@ -2812,7 +2812,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         )
     }
 
-    /** A key the recorder issued for this device's DPTV-Server login; Settings shows it like a typed one. */
+    /** A key the recorder issued for this device's DPTVServer login; Settings shows it like a typed one. */
     suspend fun setRecorderSignedIn(url: String, key: String, signedInAs: String) {
         context.dataStore.edit {
             it[Keys.RECORDER_SERVER_URL] = url

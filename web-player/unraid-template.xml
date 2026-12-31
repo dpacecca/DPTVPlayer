@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/dpacecca/DPTVPlayer</Support>
   <Project>https://github.com/dpacecca/DPTVPlayer</Project>
-  <Overview>DPTV Web - watch Live TV, browse the TV guide and record (with DPTV-Recorder) in a browser, signed in to DPTV-Server with an XC login. Streams are relayed as MPEG-TS and played with mpegts.js (Chrome, Edge, Firefox).</Overview>
+  <Overview>DPTV Web - watch Live TV, browse the TV guide and record (with DPTV-Recorder) in a browser, signed in to DPTVServer with an XC login. Streams are relayed as MPEG-TS and played with mpegts.js (Chrome, Edge, Firefox).</Overview>
   <Category>MediaApp:Video</Category>
   <WebUI>http://[IP]:[PORT:3000]/</WebUI>
   <TemplateURL/>
@@ -18,7 +18,7 @@
   <PostArgs/>
   <Config Name="WebUI Port" Target="3000" Default="3040" Mode="tcp" Description="Port the web player is served on" Type="Port" Display="always" Required="true" Mask="false">3040</Config>
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/dptv-web" Mode="rw" Description="Keeps the key that seals sign-in cookies, so a restart does not sign everyone out." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/dptv-web</Config>
-  <Config Name="DPTV-Server URL" Target="DPTV_SERVER_URL" Default="" Mode="" Description="Your DPTV-Server, e.g. http://192.168.1.10:8000. Leave empty to type it on the sign-in page." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="DPTVServer URL" Target="DPTV_SERVER_URL" Default="" Mode="" Description="Your DPTVServer, e.g. http://192.168.1.10:8000. Leave empty to type it on the sign-in page." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="DPTV-Recorder URL" Target="RECORDER_URL" Default="" Mode="" Description="Optional: your DPTV-Recorder, e.g. http://192.168.1.10:3000, for recordings (the DVR). Each person can also set their own in the page's Settings." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="DPTV-Recorder API key" Target="RECORDER_API_KEY" Default="" Mode="" Description="An API key from DPTV-Recorder (Settings, Account, API keys). Recordings made through it belong to that recorder user." Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="Secure cookie (HTTPS only)" Target="COOKIE_SECURE" Default="false" Mode="" Description="true when the page is only reached over HTTPS, e.g. through a Cloudflare Tunnel." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
@@ -29,7 +29,7 @@
   <Config Name="SSO client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The provider's Client Secret." Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="SSO only" Target="OIDC_ONLY" Default="false" Mode="" Description="true: no password form, everyone signs in through single sign-on." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
   <Config Name="SSO button label" Target="OIDC_BUTTON_LABEL" Default="Sign in with Authentik" Mode="" Description="The single sign-on button's text." Type="Variable" Display="advanced" Required="false" Mask="false">Sign in with Authentik</Config>
-  <Config Name="Shared DPTV-Server user (SSO)" Target="SSO_XC_USERNAME" Default="" Mode="" Description="Optional: an XC login every single-sign-on user uses until they link their own. Leave empty to ask each person for theirs once." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Shared DPTV-Server password (SSO)" Target="SSO_XC_PASSWORD" Default="" Mode="" Description="That login's password." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
-  <Config Name="User-Agent" Target="USER_AGENT" Default="VLC/3.0.20 LibVLC/3.0.20" Mode="" Description="Sent to DPTV-Server and the provider, as DPTVPlayer does by default." Type="Variable" Display="advanced" Required="false" Mask="false">VLC/3.0.20 LibVLC/3.0.20</Config>
+  <Config Name="Shared DPTVServer user (SSO)" Target="SSO_XC_USERNAME" Default="" Mode="" Description="Optional: an XC login every single-sign-on user uses until they link their own. Leave empty to ask each person for theirs once." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Shared DPTVServer password (SSO)" Target="SSO_XC_PASSWORD" Default="" Mode="" Description="That login's password." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="User-Agent" Target="USER_AGENT" Default="VLC/3.0.20 LibVLC/3.0.20" Mode="" Description="Sent to DPTVServer and the provider, as DPTVPlayer does by default." Type="Variable" Display="advanced" Required="false" Mask="false">VLC/3.0.20 LibVLC/3.0.20</Config>
 </Container>

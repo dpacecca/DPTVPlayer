@@ -27,8 +27,8 @@ import tv.own.owntv.core.parser.XtreamClient
  * times stay as the backup.
  *
  * Signals, best first:
- * 1. DPTV-Server's `dptv_sync_status` — one small JSON with a revision per type. Whether a server
- *    is DPTV-Server is remembered for a day, so other panels are not asked every time.
+ * 1. DPTVServer's `dptv_sync_status` — one small JSON with a revision per type. Whether a server
+ *    is DPTVServer is remembered for a day, so other panels are not asked every time.
  * 2. A conditional HEAD on `get.php` (ETag / Last-Modified; 304, or the values compared here).
  * 3. Conditional GETs on the small category lists (and the live stream list when it is not huge),
  *    hashed as they stream when the server sends no validators at all.
@@ -73,7 +73,7 @@ class ChangeChecker(
             val source = sourceDao.getById(id) ?: return
             if (source.type != SourceType.XTREAM) return
             val outcome = checkPlaylist(source)
-            // A DPTV-Server's guide revision covers the guides served from the same host.
+            // A DPTVServer's guide revision covers the guides served from the same host.
             val host = hostOf(source.url)
             if (host != null && (outcome.dptv != null || outcome.epgChanged)) {
                 epgSourceStore.getAll().filter { hostOf(it.url) == host }.forEach { src ->
@@ -82,7 +82,7 @@ class ChangeChecker(
             }
         } else {
             val src = epgSourceStore.getAll().firstOrNull { it.id == id } ?: return
-            // Is this guide served by a DPTV-Server playlist? Then its status answers for the guide.
+            // Is this guide served by a DPTVServer playlist? Then its status answers for the guide.
             val host = hostOf(src.url)
             val dptvSource = sourceDao.getAllOnce().firstOrNull {
                 it.type == SourceType.XTREAM && hostOf(it.url) == host && state.check(it.id)?.isDptv == true
@@ -101,7 +101,7 @@ class ChangeChecker(
 
     private suspend fun askDptv(source: SourceEntity): DptvAnswer = try {
         val body = http.get(xtream.actionUrl(source, ACTION_DPTV_STATUS), source.userAgent) { input ->
-            // The real answer is a few hundred bytes; a panel that returns something big is not DPTV-Server.
+            // The real answer is a few hundred bytes; a panel that returns something big is not DPTVServer.
             val buf = ByteArray(MAX_STATUS_BYTES)
             var n = 0
             while (n < buf.size) {
@@ -130,10 +130,10 @@ class ChangeChecker(
                 DptvAnswer.NotDptv -> st = st.copy(isDptv = false, dptvCheckedAt = now, dptvRevs = null)
                 is DptvAnswer.Failed -> if (st.isDptv == true) {
                     state.putCheck(st.copy(signal = ChangeSignal.FAILED, failureCode = answer.code, lastCheckAt = now))
-                    SyncCheckLog.event("sync-check: playlist #${source.id} DPTV-Server status failed (HTTP ${answer.code})")
+                    SyncCheckLog.event("sync-check: playlist #${source.id} DPTVServer status failed (HTTP ${answer.code})")
                     return PlaylistOutcome(null, false)
                 } else if (answer.code != 0) {
-                    // An error for an unknown action is still an answer: not DPTV-Server.
+                    // An error for an unknown action is still an answer: not DPTVServer.
                     st = st.copy(isDptv = false, dptvCheckedAt = now, dptvRevs = null)
                 }
             }
@@ -157,7 +157,7 @@ class ChangeChecker(
         )
         val started = act(source.id, triggers - ScheduledKind.EPG, now)
         SyncCheckLog.event(
-            "sync-check: playlist #${source.id} DPTV-Server ${status.version.orEmpty()} " +
+            "sync-check: playlist #${source.id} DPTVServer ${status.version.orEmpty()} " +
                 "changed=${triggers.joinToString(",") { it.name.lowercase() }.ifEmpty { "none" }}" +
                 (if (started.isNotEmpty()) " → sync ${started.joinToString(",") { it.name.lowercase() }}" else ""),
         )
@@ -232,7 +232,7 @@ class ChangeChecker(
                 ),
             )
             val started = if (changed) act(src.id, setOf(ScheduledKind.EPG), now) else emptySet()
-            SyncCheckLog.event("sync-check: guide ${src.id} DPTV-Server changed=$changed" + (if (started.isNotEmpty()) " → sync guide" else ""))
+            SyncCheckLog.event("sync-check: guide ${src.id} DPTVServer changed=$changed" + (if (started.isNotEmpty()) " → sync guide" else ""))
             return
         }
         val validators = old.validators.toMutableMap()
