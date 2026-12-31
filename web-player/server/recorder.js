@@ -14,7 +14,7 @@ import { playerApi, XcError } from './xc.js';
  * Settings (kept in the data folder, sealed with the session key). The key never reaches the browser:
  * every call, and every byte of a recording, goes through this container.
  *
- * (2.9.14) With neither, a login whose DPTV-Server advertises a recorder (server_info.dptv_recorder_url)
+ * (2.9.14) With neither, a login whose DPTVServer advertises a recorder (server_info.dptv_recorder_url)
  * signs in there with that same login (DPTV-Recorder 2.7.0, POST /api/auth/dptv) and keeps the key the
  * recorder issues. One set by hand (here or for everyone) always wins; Remove turns this off for the login.
  */
@@ -124,10 +124,10 @@ export function recorderRouter(sessions) {
     const url = normalizeRecorderUrl(config.recorder.url);
     return url && config.recorder.apiKey ? { url, apiKey: config.recorder.apiKey } : null;
   };
-  /** Logins whose sign-in with DPTV-Server failed lately: tried again after an hour, not on every call. */
+  /** Logins whose sign-in with DPTVServer failed lately: tried again after an hour, not on every call. */
   const autoFailedAt = new Map();
 
-  /** (2.9.14) Signs this login in to the recorder its DPTV-Server advertises; null when there is none. */
+  /** (2.9.14) Signs this login in to the recorder its DPTVServer advertises; null when there is none. */
   async function signInWithServer(login) {
     const key = loginKey(login);
     if (Date.now() - (autoFailedAt.get(key) || 0) < AUTO_RETRY_MS) return null;
@@ -146,16 +146,16 @@ export function recorderRouter(sessions) {
       if (!res.ok || !apiKey.startsWith('dptv_')) throw new Error(`recorder answered ${res.status}`);
       store.set(key, { url, apiKey, auto: true });
       autoFailedAt.delete(key);
-      console.log('[dvr] signed in to DPTV-Recorder with a DPTV-Server login');
+      console.log('[dvr] signed in to DPTV-Recorder with a DPTVServer login');
       return { url, apiKey, auto: true };
     } catch (err) {
       autoFailedAt.set(key, Date.now());
-      console.warn(`[dvr] DPTV-Server sign-in to the recorder skipped (${err instanceof XcError ? err.status : err.message})`);
+      console.warn(`[dvr] DPTVServer sign-in to the recorder skipped (${err instanceof XcError ? err.status : err.message})`);
       return null;
     }
   }
 
-  /** Where this login records: its own recorder, then the container's, then one signed in with DPTV-Server. */
+  /** Where this login records: its own recorder, then the container's, then one signed in with DPTVServer. */
   async function recorderOf(login) {
     const own = store.get(loginKey(login));
     if (own && !own.auto && !own.off) return { ...own, source: 'user' };
@@ -197,7 +197,7 @@ export function recorderRouter(sessions) {
     const rec = await recorderOf(req.login);
     res.json({
       configured: Boolean(rec),
-      /** Where it comes from: this login's own settings, the container's, or signed in with DPTV-Server. */
+      /** Where it comes from: this login's own settings, the container's, or signed in with DPTVServer. */
       source: rec?.source || null,
       url: rec?.url || '',
     });
@@ -215,7 +215,7 @@ export function recorderRouter(sessions) {
 
   router.delete('/config', (req, res) => {
     const own = store.get(loginKey(req.login));
-    // Removing the one signed in with DPTV-Server keeps it off for this login; removing one's own falls back.
+    // Removing the one signed in with DPTVServer keeps it off for this login; removing one's own falls back.
     if (own?.auto) store.set(loginKey(req.login), { off: true });
     else store.remove(loginKey(req.login));
     const env = envRecorder();

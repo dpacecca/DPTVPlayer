@@ -6,7 +6,7 @@ import org.junit.Test
 import tv.own.owntv.core.recording.RecorderSignInRules.Origin
 import tv.own.owntv.core.recording.RecorderSignInRules.Step
 
-/** (DPTV v2.9.14) Signing in to DPTV-Recorder with the DPTV-Server login. */
+/** (DPTV v2.9.14) Signing in to DPTV-Recorder with the DPTVServer login. */
 class RecorderSignInRulesTest {
     private val rec = "http://nas:3000"
     private val me = RecorderSignInRules.signedInAs(rec, "alice", 7)

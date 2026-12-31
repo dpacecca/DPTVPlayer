@@ -21,8 +21,8 @@ class ProviderTagsTest {
     @Test
     fun aJoinerBeforeDptvServersOwnTagStillGoesWithTheTagsItStoodOn() {
         // The real-world case: a provider name ending in two superscript tags joined by "&", with
-        // DPTV-Server's own resolution tag appended afterward - the "&" must not get stranded
-        // between the (now-removed) provider tags and the (untouched) DPTV-Server tag.
+        // DPTVServer's own resolution tag appended afterward - the "&" must not get stranded
+        // between the (now-removed) provider tags and the (untouched) DPTVServer tag.
         val parsed = ProviderTags.parse("VIP: SKY SPORTS MAIN EVENT ⁴ᵏ & ³⁸⁴⁰ᴾ [2160p]")
         assertEquals("VIP: SKY SPORTS MAIN EVENT [2160p]", parsed.name)
         assertNull(parsed.country)
@@ -126,7 +126,7 @@ class ProviderTagsTest {
 
     @Test
     fun theResolutionTagDptvServerAppendsStillStaysNextToARawTag() {
-        // RAW joining the trailing-quality list must not start eating DPTV-Server's own bracket tag.
+        // RAW joining the trailing-quality list must not start eating DPTVServer's own bracket tag.
         assertEquals(ProviderName("CNN [1080p]", emptyList(), null), ProviderTags.parse("CNN [1080p]"))
         assertEquals(ProviderName("CNN [SD]", emptyList(), null), ProviderTags.parse("CNN [SD]"))
     }

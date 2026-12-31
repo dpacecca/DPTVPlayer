@@ -16,7 +16,7 @@ interface BackupExtra {
     suspend fun importBackup(block: JSONObject)
 
     /**
-     * (DPTV v2.8.1) What the profile shared through DPTV-Server carries of this store: by default all of
+     * (DPTV v2.8.1) What the profile shared through DPTVServer carries of this store: by default all of
      * it; a store leaves out what belongs to one TV (ids of its own playlists, its own jobs). Null = none.
      */
     suspend fun exportForSync(): JSONObject? = exportBackup()

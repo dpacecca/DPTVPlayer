@@ -34,14 +34,14 @@ import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.core.sync.schedule.SyncStateStore
 
 /**
- * The profile shared through DPTV-Server (DPTV v2.8.0): every TV signed in with one XC login keeps
+ * The profile shared through DPTVServer (DPTV v2.8.0): every TV signed in with one XC login keeps
  * one watch history, progress, favourites, last channel and Customize between them.
  *
  * A sync reads the server's profile, merges it into this TV when another TV wrote since (the same
  * merge a restore and Local sync use, deletions included), then writes this TV's profile back when it
  * holds something the server has not seen. The write names the revision it merged from; when another
  * TV wrote in between, the server refuses it and the round runs again ([ProfileSyncRules.MaxRounds]).
- * Only for a playlist the change check found to be DPTV-Server; elsewhere it does nothing.
+ * Only for a playlist the change check found to be DPTVServer; elsewhere it does nothing.
  *
  * It runs when the app opens and goes to the background, and after every change check (15 minutes).
  * Never logs a URL or a credential.
@@ -87,7 +87,7 @@ class ServerProfileSync(
         }
     }
 
-    /** The playlist the profile travels through: one of this profile's Xtream playlists on DPTV-Server. */
+    /** The playlist the profile travels through: one of this profile's Xtream playlists on DPTVServer. */
     suspend fun serverSource(profileId: Long): SourceEntity? {
         val linked = sourceDao.allLinks().filter { it.profileId == profileId }.map { it.sourceId }.toSet()
         val previous = ProfileSyncState.decode(settings.profileSyncState.first())?.sourceId
@@ -98,7 +98,7 @@ class ServerProfileSync(
     }
 
     /**
-     * (DPTV v2.9.14) With no recorder set on this TV, sign in to the one DPTV-Server advertises with
+     * (DPTV v2.9.14) With no recorder set on this TV, sign in to the one DPTVServer advertises with
      * the playlist's login, so recording to the server needs no key typed in. A recorder set in
      * Settings by hand is never touched. A key the recorder stops taking is dropped and replaced.
      * Runs whether or not profile sync is on; never logs the key, the login or a URL.

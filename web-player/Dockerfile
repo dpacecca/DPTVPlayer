@@ -6,7 +6,7 @@ RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 COPY web/ ./
 RUN npm run build
 
-# Run the small Node server that signs in to DPTV-Server, relays the guide and the streams, and serves the page.
+# Run the small Node server that signs in to DPTVServer, relays the guide and the streams, and serves the page.
 FROM node:22-alpine
 # The DPTV-Player release this image was built with (the release workflow passes it).
 ARG VERSION=dev

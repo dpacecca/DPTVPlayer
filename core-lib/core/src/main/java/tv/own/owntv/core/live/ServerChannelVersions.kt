@@ -13,7 +13,7 @@ import tv.own.owntv.core.parser.XtreamClient
 import tv.own.owntv.core.sync.schedule.SyncStateStore
 
 /**
- * (DPTV v2.9.18) One version of a channel as DPTV-Server keeps it (DPTV-Server 1.0.15): another copy of
+ * (DPTV v2.9.18) One version of a channel as DPTVServer keeps it (DPTVServer 1.0.15): another copy of
  * the channel from a backup playlist, with the server's last check of it.
  */
 data class ServerVersion(
@@ -28,7 +28,7 @@ data class ServerVersion(
     val main: Boolean,
 )
 
-/** Reading DPTV-Server's versions of a channel and playing one of them: no Android, testable. */
+/** Reading DPTVServer's versions of a channel and playing one of them: no Android, testable. */
 object ServerVersionRules {
     /** Ids the versions play under on this device: never a real channel's id, so each is tuned afresh. */
     private const val SYNTHETIC_BASE = -1_000_000_000L
@@ -83,7 +83,7 @@ object ServerVersionRules {
 }
 
 /**
- * The versions DPTV-Server keeps of a channel from a DPTV-Server playlist (`dptv_versions`), as Sources
+ * The versions DPTVServer keeps of a channel from a DPTVServer playlist (`dptv_versions`), as Sources
  * entries the player tunes like any channel. Empty for other playlists, a server without them, or a
  * channel without backups. Never logs a URL or a login.
  */
@@ -143,6 +143,6 @@ class ServerChannelVersions(
 
     private companion object {
         const val TAG = "ServerVersions"
-        const val SERVER_LABEL = "DPTV-Server"
+        const val SERVER_LABEL = "DPTVServer"
     }
 }

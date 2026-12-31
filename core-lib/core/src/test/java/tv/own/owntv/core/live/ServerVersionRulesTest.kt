@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.core.database.entity.ChannelEntity
 
-/** (DPTV v2.9.18) DPTV-Server's versions of a channel, as the player reads and plays them. */
+/** (DPTV v2.9.18) DPTVServer's versions of a channel, as the player reads and plays them. */
 class ServerVersionRulesTest {
     private val main = ChannelEntity(id = 42, sourceId = 1, name = "Sky Sports F1", streamUrl = "http://dptv:8000/live/alice/pw/100.ts", remoteId = "100")
 

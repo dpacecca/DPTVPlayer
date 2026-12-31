@@ -3,9 +3,9 @@ package tv.own.owntv.core.recording
 import org.json.JSONObject
 
 /**
- * (DPTV v2.9.14) Signing in to DPTV-Recorder with this device's DPTV-Server login.
+ * (DPTV v2.9.14) Signing in to DPTV-Recorder with this device's DPTVServer login.
  *
- * DPTV-Server tells a signed-in player its recorder's address (`server_info.dptv_recorder_url`).
+ * DPTVServer tells a signed-in player its recorder's address (`server_info.dptv_recorder_url`).
  * With no recorder set on this device, the player signs in there with the playlist's login
  * (`POST /api/auth/dptv`) and keeps the key the recorder issues for this device. A recorder set in
  * Settings by hand always wins: once anything is typed there, this never runs again.
@@ -30,7 +30,7 @@ object RecorderSignInRules {
     }
 
     /**
-     * What to do, given the settings, the recorder DPTV-Server advertises (normalised, or null) and
+     * What to do, given the settings, the recorder DPTVServer advertises (normalised, or null) and
      * which login/playlist that answer came for ([signedInAs]).
      */
     fun step(origin: Origin, advertised: String?, signedInAs: String?): Step {
@@ -43,13 +43,13 @@ object RecorderSignInRules {
         return if (origin.signedInAs == signedInAs && origin.key.isNotBlank()) Step.CHECK else Step.SIGN_IN
     }
 
-    /** The recorder DPTV-Server advertises in its `player_api.php` answer, normalised; null when none. */
+    /** The recorder DPTVServer advertises in its `player_api.php` answer, normalised; null when none. */
     fun advertisedRecorder(playerApiAnswer: String): String? = runCatching {
         val info = JSONObject(playerApiAnswer).optJSONObject("server_info") ?: return null
         RemoteRecordings.normalizeBaseUrl(info.optString("dptv_recorder_url", ""))
     }.getOrNull()
 
-    /** (DPTV v2.9.27) The same recorder's home-network address DPTV-Server advertises; null when none. */
+    /** (DPTV v2.9.27) The same recorder's home-network address DPTVServer advertises; null when none. */
     fun advertisedLocalRecorder(playerApiAnswer: String): String? = runCatching {
         val info = JSONObject(playerApiAnswer).optJSONObject("server_info") ?: return null
         RemoteRecordings.normalizeBaseUrl(info.optString("dptv_recorder_local_url", ""))

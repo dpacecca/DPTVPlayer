@@ -38,7 +38,7 @@ class RemoteRecorder(
         val url = RemoteRecordings.normalizeBaseUrl(settings.currentRecorderServerUrl()) ?: return null
         val key = settings.currentRecorderApiKey().trim()
         if (key.isEmpty()) return null
-        // (DPTV v2.9.27) The home address DPTV-Server gave beside the public one, while it answers.
+        // (DPTV v2.9.27) The home address DPTVServer gave beside the public one, while it answers.
         val local = RemoteRecordings.normalizeBaseUrl(settings.currentRecorderLocalUrl())
         return Config(if (local != null && local != url && reachable(local)) local else url, key)
     }

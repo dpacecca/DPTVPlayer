@@ -2372,7 +2372,7 @@
 1	url	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	&stream_id=
 1	url	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	/
 1	regex	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	/(\\d+)(\\.[A-Za-z0-9]+)?(\\?.*)?$
-1	technical	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	DPTV-Server
+1	technical	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	DPTVServer
 1	log	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	ServerVersions
 1	json	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	active
 1	protocol	core/src/main/java/tv/own/owntv/core/live/ServerChannelVersions.kt	dptv_versions
@@ -4478,10 +4478,10 @@
 1	technical	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	series_cats
 1	technical	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-change-check
 1	technical	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-change-check-now
-1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: guide ${src.id} DPTV-Server changed=$changed
+1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: guide ${src.id} DPTVServer changed=$changed
 1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: guide ${src.id} signal=${if (decision.verdict == Verdict.FAILED) "failed(HTTP ${result.code})" else decision.signal.name.lowercase()}
-1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: playlist #${source.id} DPTV-Server ${status.version.orEmpty()}
-1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: playlist #${source.id} DPTV-Server status failed (HTTP ${answer.code})
+1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: playlist #${source.id} DPTVServer ${status.version.orEmpty()}
+1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: playlist #${source.id} DPTVServer status failed (HTTP ${answer.code})
 1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	sync-check: playlist #${source.id} signal=${if (allFailed) "failed(HTTP $lastFailure)" else signal.name.lowercase()}
 1	log	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	verdict=${decision.verdict.name.lowercase()}
 1	technical	core/src/main/java/tv/own/owntv/core/sync/schedule/ChangeChecker.kt	vod_cats

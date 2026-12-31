@@ -72,16 +72,16 @@ data class XtTitleDetails(
 /** (DPTV v2.9.26) One entry of a panel's `seasons` list. */
 data class XtSeasonInfo(val number: Int, val name: String?, val overview: String?, val coverUrl: String?)
 
-/** (DPTV v2.9.31) One of DPTV-Server's movie categories: its films' stream ids, in the server's order. */
+/** (DPTV v2.9.31) One of DPTVServer's movie categories: its films' stream ids, in the server's order. */
 data class XtSmartCategory(val id: String, val name: String, val kind: String, val streamIds: List<String>)
 
 /**
- * (DPTV v2.9.31) A film's release date ("YYYY-MM-DD" or "YYYY") and rating, as DPTV-Server knows them;
+ * (DPTV v2.9.31) A film's release date ("YYYY-MM-DD" or "YYYY") and rating, as DPTVServer knows them;
  * (v2.10.1) its "Title (year)" and the stream ids of its other copies (the same film listed again).
  */
 data class XtSmartFilm(val release: String?, val rating: Double?, val title: String? = null, val others: List<String> = emptyList())
 
-/** (DPTV v2.9.31) DPTV-Server's `dptv_smart_categories` answer. */
+/** (DPTV v2.9.31) DPTVServer's `dptv_smart_categories` answer. */
 data class XtSmartCatalog(val categories: List<XtSmartCategory>, val films: Map<String, XtSmartFilm>)
 
 /**
@@ -288,7 +288,7 @@ class XtreamClient(private val http: HttpClient) {
     }
 
     /** (DPTV v2.9.26) A film's details from `get_vod_info`; null when the panel says nothing useful. */
-    /** (DPTV v2.9.31) DPTV-Server's movie categories; null from any other server (it refuses the action). */
+    /** (DPTV v2.9.31) DPTVServer's movie categories; null from any other server (it refuses the action). */
     suspend fun getSmartCategories(s: SourceEntity): XtSmartCatalog? =
         http.get(api(s, "dptv_smart_categories"), s.userAgent) { input -> readSmartCategories(input) }
 

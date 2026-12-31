@@ -10,10 +10,10 @@ import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.parser.XtreamClient
 
 /**
- * (DPTV v2.9.31) DPTV-Server's movie categories — Trending this week, New releases, one per genre and
+ * (DPTV v2.9.31) DPTVServer's movie categories — Trending this week, New releases, one per genre and
  * one per decade — with their films resolved to this device's movies.
  *
- * Asked of every Xtream playlist in use; a server that is not DPTV-Server refuses the action and simply
+ * Asked of every Xtream playlist in use; a server that is not DPTVServer refuses the action and simply
  * contributes nothing. Kept in memory for half an hour per set of playlists.
  */
 class SmartCategoriesRepository(

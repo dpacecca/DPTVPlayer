@@ -60,7 +60,7 @@ export function Settings({ recorder, onRecorder, user, sso, version, onClose, on
           <h3>Recording server</h3>
           <p className="muted">
             DPTV-Recorder records for you, whether this page is open or not - the same server DPTV-Player on
-            your TV uses. With a DPTV-Server that names its recorder this is set up for you; otherwise make an API
+            your TV uses. With a DPTVServer that names its recorder this is set up for you; otherwise make an API
             key in DPTV-Recorder → Settings → Account → API keys.
           </p>
           {recorder?.source === 'server' && (
@@ -69,8 +69,8 @@ export function Settings({ recorder, onRecorder, user, sso, version, onClose, on
           {recorder?.source === 'user' && <p className="note">Connected to <span className="mono">{recorder.url}</span>.</p>}
           {recorder?.source === 'dptv' && (
             <p className="note">
-              Signed in with your DPTV-Server login to <span className="mono">{recorder.url}</span>, the recorder your
-              DPTV-Server names. Enter your own below to use a different one, or Remove to stop recording.
+              Signed in with your DPTVServer login to <span className="mono">{recorder.url}</span>, the recorder your
+              DPTVServer names. Enter your own below to use a different one, or Remove to stop recording.
             </p>
           )}
           <form className="form" onSubmit={save}>
@@ -94,7 +94,7 @@ export function Settings({ recorder, onRecorder, user, sso, version, onClose, on
           <h3>Account</h3>
           <p className="muted">Signed in as <b>{user}</b>.</p>
           <div className="row-actions">
-            {sso && <button className="btn ghost" onClick={onChangeLogin}>Change DPTV-Server login</button>}
+            {sso && <button className="btn ghost" onClick={onChangeLogin}>Change DPTVServer login</button>}
             <button className="btn ghost danger" onClick={onSignOut}>Sign out</button>
           </div>
         </section>

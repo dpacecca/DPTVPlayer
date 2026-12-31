@@ -7,7 +7,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** (DPTV v2.8.0) The DPTV-Server profile sync's rules. */
+/** (DPTV v2.8.0) The DPTVServer profile sync's rules. */
 class ProfileSyncRulesTest {
 
     private fun backup(profileId: Long, name: String, history: List<String>) = JSONObject()
