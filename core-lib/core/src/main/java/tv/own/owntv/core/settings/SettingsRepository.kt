@@ -444,7 +444,6 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // Stage (2026-10-02): the TV app's new-UI defaults written once (applyStageDefaults). Device-local.
         val STAGE_DEFAULTS_APPLIED = booleanPreferencesKey("stage_defaults_applied")
         val PREFER_SDR = booleanPreferencesKey("prefer_sdr")
-        val LIVE_BEST_QUALITY = booleanPreferencesKey("live_best_quality")
         // The HDR switch Prefer SDR replaced (core 1.0.72). Read once by migrateHdrToPreferSdr, then removed.
         val LEGACY_HDR_ENABLED = booleanPreferencesKey("hdr_enabled")
         // Films and series. Live TV has its own switch below, which reads this one until it is set.
@@ -2686,16 +2685,6 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     }
 
     /**
-     * Live streams that carry several qualities play the highest one from the first segment, within the
-     * maximum-quality limits, and never step down. ExoPlayer only.
-     */
-    val liveBestQuality: Flow<Boolean> = prefsFlow { it[Keys.LIVE_BEST_QUALITY] ?: false }
-
-    suspend fun setLiveBestQuality(enabled: Boolean) {
-        context.dataStore.edit { it[Keys.LIVE_BEST_QUALITY] = enabled }
-    }
-
-    /**
      * Multiview — up to four live channels on screen at once. Off by default: it costs one provider
      * connection per tile, so it is never something the app starts doing on its own.
      */
@@ -3594,7 +3583,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.TIMESHIFT_WINDOW_MINUTES)
         val bools = listOf(
             Keys.GUIDE_SHOW_EMPTY, Keys.GUIDE_PREVIEW, Keys.PROFILE_SERVER_SYNC,
-            Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.PREFER_SDR, Keys.LIVE_BEST_QUALITY, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
+            Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
             Keys.VOD_PREFER_EXO, Keys.MEASURED_STREAM_STATS, Keys.DETAILED_DIAGNOSTICS, Keys.DIRECT_TUNE, Keys.LIVE_LEFT_RIGHT_REWINDS, Keys.EXTERNAL_PLAYER,
             Keys.EXTERNAL_PLAYER_LIVE, Keys.EXTERNAL_PLAYER_MOVIES, Keys.EXTERNAL_PLAYER_SERIES, Keys.UPDATE_CHECK_ON_START, Keys.SURROUND_SOUND, Keys.AUTO_PLAY_NEXT, Keys.PROXY_ENABLED,
             Keys.WEATHER_ENABLED, Keys.WEATHER_FAHRENHEIT, Keys.RESUME_LAST_CHANNEL, Keys.METADATA_ENABLED, Keys.CH_NAV_ENABLED, Keys.PLAYER_SWAP_CHANNEL_KEYS, Keys.PLAYER_NUMBER_KEYS_TUNE,

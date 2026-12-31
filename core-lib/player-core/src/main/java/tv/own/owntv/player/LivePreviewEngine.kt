@@ -277,7 +277,6 @@ class LivePreviewEngine(
     @Volatile private var softwareAbove1080p = false
     /** Settings → "Prefer SDR when a stream offers both". */
     @Volatile private var preferSdr = false
-    @Volatile private var bestQuality = false
     /** What the current player's decoder order was built with; [play] drops a player built otherwise. */
     @Volatile private var builtHwDecoding = true
 
@@ -363,11 +362,6 @@ class LivePreviewEngine(
         // takes effect; the factory is fixed at construction.
         playbackSettings.field { it.softwareDecodeAbove1080p }.onEach { softwareAbove1080p = it }.launchIn(settingsScope)
         playbackSettings.field { it.preferSdr }.onEach { preferSdr = it }.launchIn(settingsScope)
-        // A track-selection rule like the quality limits, so it applies in place.
-        playbackSettings.field { it.liveBestQuality }.onEach {
-            bestQuality = it
-            applyMaxVideoHeight()
-        }.launchIn(settingsScope)
         playbackSettings.field { it.hwDecoding }.onEach { on ->
             val changed = hwDecodingEnabled != on
             hwDecodingEnabled = on
@@ -1857,8 +1851,6 @@ class LivePreviewEngine(
         p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
             .apply {
                 if (height == null) clearVideoSizeConstraints() else setMaxVideoSize(Int.MAX_VALUE, height)
-                // Highest bitrate inside the limit above; a Quality-menu pick below still wins.
-                setForceHighestSupportedBitrate(bestQuality)
                 clearOverridesOfType(C.TRACK_TYPE_VIDEO)
                 pick?.let { VideoQuality.overrideFor(p.currentTracks, it) }?.let { addOverride(it) }
             }
