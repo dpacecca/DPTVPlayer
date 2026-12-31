@@ -55,6 +55,7 @@ internal val SETTING_LINE: Map<String, Int> = mapOf(
     "vp_vod_reconnects" to R.string.settings_line_vod_reconnects,
     "vp_hw" to R.string.settings_line_hw,
     "vp_hdr" to R.string.settings_line_prefer_sdr,
+    "vp_best_quality" to R.string.sport_line_live_best_quality,
     "vp_max_quality" to R.string.settings_line_max_quality,
     "vp_tunneled" to R.string.settings_line_tunneled,
     "vp_zoom" to R.string.settings_line_zoom,

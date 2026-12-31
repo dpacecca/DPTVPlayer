@@ -196,6 +196,7 @@ internal val VIDEO_QUICK_ROWS: List<VideoQuickRef> = listOf(
     VideoQuickRef("vp_external", SECTION_PLAYER, OwnTVIcon.PLAY, R.string.settings_external_player, R.string.settings_external_player_row_description),
     VideoQuickRef("vp_hw", SECTION_PICTURE, OwnTVIcon.VIDEO, R.string.settings_hardware_decoding, R.string.settings_hardware_decoding_description),
     VideoQuickRef("vp_hdr", SECTION_PICTURE, OwnTVIcon.VIDEO, R.string.settings_quick_prefer_sdr, R.string.settings_prefer_sdr_description),
+    VideoQuickRef("vp_best_quality", SECTION_PICTURE, OwnTVIcon.VIDEO, R.string.sport_live_best_quality, R.string.sport_live_best_quality_description),
     VideoQuickRef("vp_max_quality", SECTION_PICTURE, OwnTVIcon.VIDEO, R.string.settings_max_video_quality, R.string.settings_max_video_quality_description),
     VideoQuickRef("vp_tunneled", SECTION_PICTURE, OwnTVIcon.VIDEO, R.string.settings_tunneled_playback, R.string.settings_tunneled_playback_description),
     VideoQuickRef("vp_zoom", SECTION_PICTURE, OwnTVIcon.ASPECT, R.string.settings_default_zoom, R.string.settings_default_zoom_description),
@@ -286,6 +287,10 @@ internal fun videoQuickBinding(key: String, vm: SettingsViewModel): VideoQuickBi
         "vp_hdr" -> {
             val on by vm.preferSdr.collectAsStateWithLifecycle()
             toggle(onOff(on), on) { vm.setPreferSdr(!on) }
+        }
+        "vp_best_quality" -> {
+            val on by vm.liveBestQuality.collectAsStateWithLifecycle()
+            toggle(onOff(on), on) { vm.setLiveBestQuality(!on) }
         }
         "vp_max_quality" -> {
             val height by vm.maxVideoHeight.collectAsStateWithLifecycle()
@@ -648,6 +653,7 @@ internal fun VideoPlayerGroupRows(
     val liveTuneTimeout by vm.liveTuneTimeoutSecs.collectAsStateWithLifecycle()
     // The playback settings that Quick and Settings search also offer. Their rows live here, so these
     // groups are the one complete list; a pin or a search result is a shortcut to the same value.
+    val liveBestQuality by vm.liveBestQuality.collectAsStateWithLifecycle()
     val hdr by vm.preferSdr.collectAsStateWithLifecycle()
     val autoFrameRateFilms by vm.autoFrameRateFilms.collectAsStateWithLifecycle()
     val autoFrameRateLive by vm.autoFrameRateLive.collectAsStateWithLifecycle()
@@ -905,6 +911,14 @@ internal fun VideoPlayerGroupRows(
             desc = stringResource(R.string.settings_prefer_sdr_description),
             value = SettingValue.Switch(hdr),
             onClick = { vm.setPreferSdr(!hdr) },
+        )
+        Row2(
+            quickKey = "vp_best_quality",
+            icon = OwnTVIcon.VIDEO,
+            title = stringResource(R.string.sport_live_best_quality),
+            desc = stringResource(R.string.sport_live_best_quality_description),
+            value = SettingValue.Switch(liveBestQuality),
+            onClick = { vm.setLiveBestQuality(!liveBestQuality) },
         )
         // N11 — the Settings limit; the player's Quality button picks within a stream.
         Row2(
