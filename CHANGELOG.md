@@ -69,6 +69,7 @@
 ### 🐛 Fixes
 - **📺 Channels from DPTV Server keep their own user agent**
 - **🌐 The web player plays those channels too**
+- **✏️ DPTVServer is written without the hyphen**
 - **🗑️ Removed "Start live TV at best quality"**
 
 ## v2.16.0
