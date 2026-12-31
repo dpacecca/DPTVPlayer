@@ -289,6 +289,13 @@ class SettingsViewModel(
         viewModelScope.launch { settings.setLivePreviewAudio(enabled) }
     }
 
+    val liveBestQuality: StateFlow<Boolean> = settings.liveBestQuality
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun setLiveBestQuality(enabled: Boolean) {
+        viewModelScope.launch { settings.setLiveBestQuality(enabled) }
+    }
+
     val preferSdr: StateFlow<Boolean> = settings.preferSdr
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 

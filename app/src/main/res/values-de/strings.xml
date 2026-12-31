@@ -175,6 +175,10 @@
     <string name="sport_settings_trending_english">Nur englische Titel</string>
     <string name="sport_settings_trending_english_description">Nur Titel zeigen, die ursprünglich auf Englisch gedreht wurden.</string>
     <!-- More › Playback log (v2.5.2): Live TV playback diagnostics, newest first. -->
+    <string name="sport_live_best_quality">Live-TV in bester Qualität starten</string>
+    <string name="sport_live_best_quality_description">Spielt die höchste Qualität, die ein Stream anbietet, innerhalb der Höchstgrenze darunter, und schaltet nicht herunter. Sender öffnen eventuell langsamer oder puffern bei schwacher Verbindung.</string>
+    <string name="sport_line_live_best_quality">Immer die höchste Qualität eines Live-Streams abspielen.</string>
+    <string name="sport_live_best_quality_keywords">beste Qualität höchste Auflösung Bitrate 1080p hd</string>
     <string name="sport_playback_log">Wiedergabeprotokoll</string>
     <string name="sport_playback_log_description">Live-TV-Wiedergabe, neueste zuerst: Senderwechsel, Startzeiten und Wiederverbindungen. Stream-Adressen und Zugangsdaten sind ausgeblendet.</string>
     <string name="sport_playback_log_channel_changes">Senderwechsel</string>
