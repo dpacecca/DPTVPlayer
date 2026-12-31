@@ -87,13 +87,15 @@ internal class XtreamSyncer(
                         num: Int?,
                         archive: Boolean,
                         archiveDays: Int,
-                        directSource: String? ->
+                        directSource: String?,
+                        httpHeaders: String? ->
                         seenCategory(categoryId)
                         tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, ChannelEntity(
                             sourceId = s.id, categoryId = catMap[categoryId], name = name,
                             logoUrl = icon, streamUrl = xtream.liveUrl(s, streamId),
                             epgChannelId = epgChannelId, number = num, remoteId = streamId,
                             sortOrder = order++,
+                            httpHeaders = httpHeaders,
                             catchup = archive, catchupDays = archiveDays,
                             // Stored, never tuned — the last-resort retry only. See the field's KDoc for
                             // why preferring it over `liveUrl` would break working channels.

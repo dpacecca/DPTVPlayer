@@ -8,6 +8,7 @@ import android.util.Log
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import tv.own.owntv.core.database.entity.SourceEntity
+import tv.own.owntv.core.network.StreamHeaders
 import tv.own.owntv.core.network.HttpClient
 import java.io.InputStream
 import java.net.URLEncoder
@@ -164,7 +165,7 @@ class XtreamClient(private val http: HttpClient) {
         streamLive(
             s = s,
             categoryId = categoryId,
-            transform = { streamId, name, icon, epgChannelId, itemCategoryId, num, archive, archiveDays, directSource ->
+            transform = { streamId, name, icon, epgChannelId, itemCategoryId, num, archive, archiveDays, directSource, httpHeaders ->
                 XtLiveStream(
                     streamId, name, icon, epgChannelId, itemCategoryId, num, archive, archiveDays, directSource,
                 )
@@ -186,6 +187,7 @@ class XtreamClient(private val http: HttpClient) {
             archive: Boolean,
             archiveDays: Int,
             directSource: String?,
+            httpHeaders: String?,
         ) -> T?,
         onItem: suspend (T) -> Unit,
         onProgress: ((Long, Long?) -> Unit)? = null,
@@ -1344,6 +1346,22 @@ class XtreamClient(private val http: HttpClient) {
         const val HLS_PROBE_BYTES = 512
     }
 
+    /** `{"User-Agent": "…"}` as the stored `Key: Value` lines, or null for none. */
+    private fun readHeaderObject(reader: JsonReader): String? {
+        if (reader.peek() != JsonToken.BEGIN_OBJECT) {
+            reader.skipValue()
+            return null
+        }
+        val headers = LinkedHashMap<String, String>()
+        reader.beginObject()
+        while (reader.hasNext()) {
+            val name = reader.nextName()
+            reader.nextScalarStringOrNull()?.let { headers[name] = it }
+        }
+        reader.endObject()
+        return StreamHeaders.encode(headers)
+    }
+
     private fun <T : Any> readLiveStreamAs(
         reader: JsonReader,
         transform: (
@@ -1356,6 +1374,7 @@ class XtreamClient(private val http: HttpClient) {
             archive: Boolean,
             archiveDays: Int,
             directSource: String?,
+            httpHeaders: String?,
         ) -> T?,
     ): T? {
         if (reader.peek() != JsonToken.BEGIN_OBJECT) {
@@ -1371,6 +1390,7 @@ class XtreamClient(private val http: HttpClient) {
         var archive = false
         var archiveDays = 0
         var directSource: String? = null
+        var httpHeaders: String? = null
 
         reader.beginObject()
         while (reader.hasNext()) {
@@ -1389,12 +1409,14 @@ class XtreamClient(private val http: HttpClient) {
                 // reachable inside their network. Kept strictly as a last-resort retry (see
                 // `ChannelEntity.directSource`), and blank — which is what most panels send — is null.
                 "direct_source" -> directSource = reader.nextScalarStringOrNull()?.takeIf { it.isNotBlank() }
+                // DPTV Server's own field: the request headers the source playlist asks for.
+                "http_headers" -> httpHeaders = readHeaderObject(reader)
                 else -> reader.skipValue()
             }
         }
         reader.endObject()
         return streamId?.let {
-            transform(it, name, icon, epgChannelId, categoryId, num, archive, archiveDays, directSource)
+            transform(it, name, icon, epgChannelId, categoryId, num, archive, archiveDays, directSource, httpHeaders)
         }
     }
 
