@@ -26,7 +26,7 @@ class XtreamLiveHeadersTest {
                 .body(json.toResponseBody()).build()
         }.build()
         val source = SourceEntity(
-            profileId = 1, name = "s", type = SourceType.XTREAM, url = "http://server.test",
+            name = "s", type = SourceType.XTREAM, url = "http://server.test",
             username = "u", password = "p",
         )
         val read = mutableListOf<String?>()

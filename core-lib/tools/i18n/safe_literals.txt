@@ -2886,6 +2886,7 @@
 2	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	get_vod_streams
 1	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	has_archive
 1	url	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	http
+1	json	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	http_headers
 2	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	id
 3	protocol	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	info
 1	log	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	isXtreamAccount: no (${e.message})
