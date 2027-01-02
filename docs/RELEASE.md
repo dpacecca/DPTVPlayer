@@ -15,7 +15,7 @@
 ## Versionierung
 
 - CI injiziert `VERSION_CODE`/`VERSION_NAME` aus dem Git-Tag
-  (`.github/workflows/android.yml`).
+  (`.gitea/workflows/android.yml`).
 - Lokale Fallbacks: versionCode 99999 / versionName 99.99.99 — Debug-APKs sind
   damit immer „neuer" als Releases (kein Downgrade-Fehler, kein Update-Angebot).
   Kehrseite: ein Release installiert NICHT über einen Debug-Build — erst deinstallieren
