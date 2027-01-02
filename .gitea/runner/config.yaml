@@ -5,7 +5,8 @@ runner:
   capacity: 1
   timeout: 3h
 container:
-  # The volumes a workflow may mount. Without these the SDK and Gradle caches are ignored.
+  # The volumes a workflow may mount. Without these the SDK, Gradle and JDK caches are ignored.
   valid_volumes:
     - dptv-android-sdk
     - dptv-gradle
+    - dptv-toolcache
