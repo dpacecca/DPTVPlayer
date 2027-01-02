@@ -83,3 +83,12 @@ New knowledge belongs in `docs/`, never in `HANDOFF.md` or in the root.
 After each merge, and for each build it starts: check every 5 minutes, fix any
 errors and keep retrying until released. Do not stop at the first failure.
 This covers GitHub checks and the Gitea builds on git.pacecca.com.
+
+## 9. Gitea is primary (user rule, 2027-01-02)
+
+- Branches, pull requests, merges, builds and releases happen in Gitea
+  (`git.pacecca.com/damian/...`).
+- GitHub is the backup: the Gitea workflows sync `master` to it. Do not push
+  branches, open pull requests or merge on GitHub.
+- APK releases are still copied to `DPTVPlayer-releases` on GitHub, which the
+  in-app updater reads.
