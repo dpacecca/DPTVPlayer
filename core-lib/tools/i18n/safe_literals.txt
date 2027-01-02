@@ -560,14 +560,35 @@
 1	sql	core/src/main/java/tv/own/owntv/core/content/SearchReader.kt	$it*
 1	technical	core/src/main/java/tv/own/owntv/core/content/SearchReader.kt	[^\\p{L}\\p{Nd}]+
 1	empty	core/src/main/java/tv/own/owntv/core/customize/BulkRenameSession.kt	\0
+1	empty	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	\0
 1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	$SEPARATORS(?<![\\p{L}\\p{N}])(?:$words)$SEPARATORS$
 1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	(?:$SEPARATORS$|(?=$SEPARATORS$TRAILING_BRACKET_TAG$SEPARATORS$))
 1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	(?:$SEPARATORS(?<![\\p{L}\\p{N}])(?![\\[(])(?:$QUALITY_TOKENS))+
-1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	VIP|PRIME|NOW|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	(?:CA|US|UK)\\s+(?:EN|FR|ES)
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	4K|4M|8K|UHD|FHD|HD|SD|3D|VIP|MULTI|TOP|AMZ|NF|NETFLIX|D\\+|DSNP|DISNEY\\+|OSN\\+?|ATVP|ATV\\+|APTV\\+|A\\+|
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	AUS
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	CAN
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	EN
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	EN|ENG|FR|DE|ES|PT|NL|PL|TR|AR|IN|SC
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	ESP
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	FRA
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	GER
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	HBO|HMAX|MAX|PCOK|HULU|PRMT|PARAMOUNT\\+|P\\+|SKY|CRNCH|DSC\\+|NICK|SHWT|MRVL|UNV|DO|XXX|GAY|
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	ITA
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	UK
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	USA
+1	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	VIP|PRIME|NOW|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES|ADULT|NBA|NFL|NHL|F1|CHAMP|L1|L2|RK|RWS|DSTV|
 1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	[\\[(][^\\[\\]()]*[\\])]
 1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	[\\s|:\\-–—·]*
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	\\s+HEVC$
 1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^$SEPARATORS(?:$words)(?![\\p{L}\\p{N}])$SEPARATORS
-1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	|
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^(?:\\|?(?:$COUNTRY_CODES)\\s*\\||\\[(?:$COUNTRY_CODES)]|\\((?:$COUNTRY_CODES)\\))$SEPARATORS
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^[A-Z]{2}:
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*(?:$DASH_TOKENS)(?:-(?:$DASH_TOKENS))*\\s+-\\s+
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*(?:VIP|PRIME|NOW|TV|CABLE)\\s*:[\\s|:\\-–—·]*
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*(?:VIP|PRIME|NOW|TV|CABLE|4K)\\s*:\\s*
+1	regex	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*\\|?\\s*[A-Z0-9+]{1,8}\\s*\\|\\s*
+2	technical	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	|
 2	json	core/src/main/java/tv/own/owntv/core/customize/CustomizationJson.kt	catNames
 2	json	core/src/main/java/tv/own/owntv/core/customize/CustomizationJson.kt	catPos
 2	json	core/src/main/java/tv/own/owntv/core/customize/CustomizationJson.kt	customCats
@@ -1073,6 +1094,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC LIMIT :limit
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT COALESCE(MAX(catchupDays), 0) FROM channels WHERE sourceId IN (:sourceIds) AND catchup = 1
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT COALESCE(providerName, name) FROM channels WHERE sourceId = :sourceId ORDER BY sortOrder LIMIT :limit
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT COUNT(*) FROM channels WHERE categoryId = :categoryId
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT COUNT(*) FROM channels WHERE sourceId = :sourceId
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT COUNT(*) FROM channels WHERE sourceId IN (:sourceIds)
@@ -2769,9 +2791,11 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/parser/M3uParser.kt	x-tvg-url
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	$s $v
 1	regex	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	(?i)(?:\\bS(?:eason)?\\s*\\.?\\s*\\d+|\\bE(?:p(?:isode)?)?\\.?\\s*\\d+|\\b\\d+\\s*x\\s*\\d+)
+1	regex	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	(?i)(?:\\bS(?:eason)?\\s*\\.?\\s*|\\b(?=\\d+\\s*x\\s*\\d))(\\d+)
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	E${episode + 1}
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	S${season + 1}
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	S${season + 1} E${episode + 1}
+1	regex	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	\\d{5,}
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	hours
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	onscreen
 1	technical	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	seconds

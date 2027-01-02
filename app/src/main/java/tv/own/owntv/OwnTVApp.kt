@@ -148,29 +148,31 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
                 )
             }
         }
-        // "Clean channel names" (the prefix and quality-tag cleanup) had no switch in the app and was off for
-        // every playlist, so it never ran. Turn it on once for the playlists that exist, and refresh them so
-        // their names are cleaned now; a playlist added later starts with it on, and the Names button on
-        // Settings > Sources turns it off again.
+        // "Clean names" tidies channel, film, series and group names as a playlist syncs. Once per install,
+        // the playlists that exist are refreshed so their names are cleaned now, not at the next change; one
+        // from before the option had a switch is first turned on (it never could be). A playlist added later
+        // starts with it on, and the Names button on Settings > Sources turns it off.
         appScope.launch {
             runCatching {
                 val prefs = getSharedPreferences("one_time_upgrades", MODE_PRIVATE)
-                if (!prefs.getBoolean("channel_names_default_on", false)) {
+                if (!prefs.getBoolean("library_names_cleaned", false)) {
                     val koin = GlobalContext.get()
                     val dao = koin.get<tv.own.owntv.core.database.dao.SourceDao>()
                     val finalizer = koin.get<tv.own.owntv.core.sync.ImportFinalizer>()
                     val scheduler = koin.get<tv.own.owntv.core.sync.work.CatalogSyncScheduler>()
-                    dao.getAllOnce().filter { !it.cleanChannelNames }.forEach { s ->
-                        dao.updateChannelNameCleanup(s.id, true, s.channelNameStrip)
+                    val turnOn = !prefs.getBoolean("channel_names_default_on", false)
+                    dao.getAllOnce().forEach { s ->
+                        if (turnOn && !s.cleanChannelNames) dao.updateChannelNameCleanup(s.id, true, s.channelNameStrip)
+                        else if (!s.cleanChannelNames) return@forEach
                         val counts = finalizer.contentCounts(s.id)
                         scheduler.enqueueSync(
                             s.id,
-                            reason = "channel_names_default",
+                            reason = "library_names",
                             contentTypes = tv.own.owntv.core.sync.SyncContentTypes.enabledOf(s),
                             baseItemCount = counts.channels + counts.movies + counts.series,
                         )
                     }
-                    prefs.edit().putBoolean("channel_names_default_on", true).apply()
+                    prefs.edit().putBoolean("channel_names_default_on", true).putBoolean("library_names_cleaned", true).apply()
                 }
             }
         }

@@ -28,6 +28,18 @@ data class EpgDetails(
 
 /** Pure rules for [EpgDetails]; the streaming reader feeds them raw element text. */
 internal object XmltvDetailRules {
+    /** A run of digits this long is a database id ("EP012345678", "609178259"), not an episode number. */
+    private val ID_DIGITS = Regex("""\d{5,}""")
+
+    /** Season numbers from here on are years ("S2026E609"): a listing date, not a season anyone counts. */
+    private const val FIRST_YEAR_SEASON = 100
+
+    private val SEASON_NUMBER = Regex("""(?i)(?:\bS(?:eason)?\s*\.?\s*|\b(?=\d+\s*x\s*\d))(\d+)""")
+
+    private fun isEpisodeText(v: String): Boolean =
+        ONSCREEN_EPISODE.containsMatchIn(v) && !ID_DIGITS.containsMatchIn(v) &&
+            SEASON_NUMBER.findAll(v).none { (it.groupValues[1].toIntOrNull() ?: 0) >= FIRST_YEAR_SEASON }
+
     /** A broadcaster's own episode text that names a season or an episode: "S2E5", "Season 1", "Ep 12", "E7", "1x03". */
     private val ONSCREEN_EPISODE = Regex("""(?i)(?:\bS(?:eason)?\s*\.?\s*\d+|\bE(?:p(?:isode)?)?\.?\s*\d+|\b\d+\s*x\s*\d+)""")
 
@@ -64,7 +76,7 @@ internal object XmltvDetailRules {
      * `<episode-num system="xmltv_ns">0.2.0/1</episode-num>` (zero-based season.episode.part) → "S1 E3";
      * `system="onscreen"` is kept as the broadcaster writes it, when it reads as an episode ("S2E5",
      * "Ep 12", "1x03"): a bare number or a stray ".146." that some providers put there on sport and
-     * news is not one, and showed as an episode on programmes that have none. Any other system is ignored.
+     * news is not one, nor is a database id or a year standing as the season, and showed as an episode on programmes that have none. Any other system is ignored.
      */
     fun episode(system: String?, value: String?): String? {
         val v = value?.trim()?.takeIf { it.isNotEmpty() } ?: return null
@@ -73,6 +85,7 @@ internal object XmltvDetailRules {
                 val parts = v.split('.')
                 val season = parts.getOrNull(0)?.substringBefore('/')?.trim()?.toIntOrNull()
                 val episode = parts.getOrNull(1)?.substringBefore('/')?.trim()?.toIntOrNull()
+                if ((season ?: 0) >= FIRST_YEAR_SEASON || (episode ?: 0) >= 10_000) return null
                 when {
                     season != null && episode != null -> "S${season + 1} E${episode + 1}"
                     episode != null -> "E${episode + 1}"
@@ -80,7 +93,7 @@ internal object XmltvDetailRules {
                     else -> null
                 }
             }
-            "onscreen" -> v.takeIf { ONSCREEN_EPISODE.containsMatchIn(it) }
+            "onscreen" -> v.takeIf(::isEpisodeText)
             else -> null
         }
     }

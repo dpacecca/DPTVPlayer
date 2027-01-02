@@ -14,7 +14,7 @@ package tv.own.owntv.player
  *
  * Anything below 480p is reported as its true height ("360p"), never rounded up to a standard.
  */
-internal fun classifyResolution(width: Int, height: Int): String? {
+fun classifyResolution(width: Int, height: Int): String? {
     if (height <= 0) return null
     val effective = if (width > 0) maxOf(height, (width * 9) / 16) else height
     return when {

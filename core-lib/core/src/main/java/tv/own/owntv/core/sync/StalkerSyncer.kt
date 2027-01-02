@@ -412,14 +412,14 @@ internal class StalkerSyncer(
             fetchPage = { catId, page -> auth.withAuthRetry(creds) { client.getVodPage(it.apiBase, creds.mac, it.token, creds.userAgent, catId, page) } },
             split = split,
             map = { item, catDbId, order ->
-                MovieEntity(
+                tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, MovieEntity(
                     sourceId = s.id, categoryId = catDbId, name = item.name,
                     posterUrl = item.poster, rating = item.rating, plot = item.plot,
                     // Portal command — resolved to a real URL at play time (create_link, type=vod) in D-2.
                     streamUrl = item.cmd ?: "", containerExt = null, remoteId = item.id,
                     // Portal `added` date when the panel exposes one; null falls through to playlist order.
                     addedAt = item.addedAt, sortOrder = order,
-                )
+                ))
             },
         )
 
@@ -445,13 +445,13 @@ internal class StalkerSyncer(
         )
 
     /** A SHOW row only — episodes are listed lazily when a show is opened. */
-    private fun showRow(s: SourceEntity, item: StalkerClient.VodItem, catDbId: Long?, order: Int) = SeriesEntity(
+    private fun showRow(s: SourceEntity, item: StalkerClient.VodItem, catDbId: Long?, order: Int) = tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, SeriesEntity(
         sourceId = s.id, categoryId = catDbId, name = item.name,
         posterUrl = item.poster, plot = item.plot, rating = item.rating,
         year = item.year, remoteId = item.id, sortOrder = order,
         // Portal `added` date when the panel exposes one; null falls through to playlist order.
         addedAt = item.addedAt,
-    )
+    ))
 
     /**
      * The shows the film walk set aside, stored as series under the film categories they were found
@@ -888,12 +888,12 @@ internal class StalkerSyncer(
             s, MediaType.MOVIE, SyncPhase.MOVIES.name, "movies", "movies_fts", support.movieAdapter, budget, yieldToUser,
             fetchPage = { catId, page -> auth.withAuthRetry(creds) { client.getVodPage(it.apiBase, creds.mac, it.token, creds.userAgent, catId, page) } },
             map = { item, catDbId, order ->
-                MovieEntity(
+                tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, MovieEntity(
                     sourceId = s.id, categoryId = catDbId, name = item.name,
                     posterUrl = item.poster, rating = item.rating, plot = item.plot,
                     streamUrl = item.cmd ?: "", containerExt = null, remoteId = item.id,
                     addedAt = item.addedAt, sortOrder = order,
-                )
+                ))
             },
             shows = shows,
         )

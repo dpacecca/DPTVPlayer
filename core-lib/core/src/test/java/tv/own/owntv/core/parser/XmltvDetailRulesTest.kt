@@ -76,4 +76,16 @@ class XmltvDetailRulesTest {
         // The standard form is unchanged.
         assertEquals("S1 E3", XmltvDetailRules.episode("xmltv_ns", "0.2.0/1"))
     }
+
+    @Test
+    fun `ids and year seasons are not episodes`() {
+        assertNull(XmltvDetailRules.episode("onscreen", "EP012345678"))
+        assertNull(XmltvDetailRules.episode("onscreen", "S2026E609"))
+        assertNull(XmltvDetailRules.episode("onscreen", "2026x05"))
+        assertNull(XmltvDetailRules.episode("onscreen", "Season 2026 Episode 4"))
+        // xmltv_ns with the year as its (zero-based) season.
+        assertNull(XmltvDetailRules.episode("xmltv_ns", "2025.608.0/1"))
+        assertEquals("S12 E104", XmltvDetailRules.episode("xmltv_ns", "11.103.0/1"))
+        assertEquals("Ep 1204", XmltvDetailRules.episode("onscreen", "Ep 1204"))
+    }
 }

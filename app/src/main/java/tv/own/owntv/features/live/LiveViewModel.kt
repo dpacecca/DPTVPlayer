@@ -19,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -1177,6 +1178,28 @@ class LiveViewModel(
      *  The shell renders the ExoPlayer surface instead of mpv's when this is set. */
     val liveOnExo: StateFlow<Boolean> = live.liveOnExo
 
+    /**
+     * Notes each live channel's picture size once it has held for a moment (a channel change can leave the
+     * previous size up briefly). Both engines are read; each says which channel it holds, and anything that
+     * is not a live channel is ignored by the store.
+     */
+    private suspend fun recordPlayedResolutions() {
+        val store = PlayedResolutions.get(appContext)
+        val lowSpec = tv.own.owntv.core.player.PlayerBudget.of(appContext).lowSpec
+        kotlinx.coroutines.flow.combine(previewEngine.videoSize, player.videoSize) { a, b -> a to b }.collectLatest {
+            kotlinx.coroutines.delay(RESOLUTION_SETTLE_MS)
+            previewEngine.videoSize.value?.let { (w, h) ->
+                store.record(
+                    previewEngine.currentMeta.value.contentKey, tv.own.owntv.player.classifyResolution(w, h),
+                    capped = lowSpec && !liveOnExo.value,
+                )
+            }
+            player.videoSize.value?.let { (w, h) ->
+                store.record(player.currentMediaContentKey, tv.own.owntv.player.classifyResolution(w, h), capped = false)
+            }
+        }
+    }
+
     // Apply the "Preview audio" toggle to a preview that is ALREADY playing — it used to take effect only
     // on the next tune, so turning it off left the current channel audible until focus moved. Never while
     // promoted to full-screen (_liveOnExo): that stream is meant to be heard.
@@ -1189,6 +1212,8 @@ class LiveViewModel(
             }
         }
         viewModelScope.launch { player.archiveEnded.collect { continueAfterCatchup() } }
+        // Remember what each channel really plays at, for the tag in the list and the guide.
+        viewModelScope.launch { recordPlayedResolutions() }
         viewModelScope.launch { player.archiveStalled.collect { liveAfterStall() } }
         // T17 / decision 5: on a 2 GB TV the preview pane decodes at most 720p — a second full-size
         // decoder re-tuning on every focus step is the heaviest background cost there. Lifted the moment
@@ -2135,6 +2160,9 @@ class LiveViewModel(
         const val HISTORY_DEBOUNCE_MS = 5_000L
         /** The preview pane's video ceiling on a 2 GB TV (T17). */
         const val PREVIEW_MAX_HEIGHT = 720
+
+        /** How long a picture size must hold before it is taken as the channel's. */
+        const val RESOLUTION_SETTLE_MS = 3_000L
         const val TAG = "OwnTVHome"
         // In-player channel lists: one category is normally far smaller, but cap the uncategorized
         // → All Channels fallback so a huge playlist can't be pulled into memory on every tune.

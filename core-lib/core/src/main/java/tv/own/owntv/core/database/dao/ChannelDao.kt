@@ -37,6 +37,10 @@ data class ChannelWithWatchedAt(
  */
 @Dao
 interface ChannelDao {
+    /** Channel names as the provider wrote them, for the Names dialog's preview. */
+    @Query("SELECT COALESCE(providerName, name) FROM channels WHERE sourceId = :sourceId ORDER BY sortOrder LIMIT :limit")
+    suspend fun sampleProviderNames(sourceId: Long, limit: Int): List<String>
+
     /** Batch insert; the sync layer calls this in chunks (~500) inside a transaction. */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(channels: List<ChannelEntity>)

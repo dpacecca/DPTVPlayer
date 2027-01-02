@@ -1644,17 +1644,23 @@
     <!-- Translators: Button on a playlist row: open the "Clean channel names" option for this playlist. Keep it short. -->
     <string name="settings_sources_clean_names">Names</string>
     <!-- Translators: Dialog title for a playlist's channel-name options. 'name' is the playlist name. -->
-    <string name="settings_sources_clean_names_title">Channel names in “<xliff:g id="name">%1$s</xliff:g>”</string>
+    <string name="settings_sources_clean_names_title">Names in “<xliff:g id="name">%1$s</xliff:g>”</string>
     <!-- Translators: Description in the channel-name dialog. "Customize" is the app's Customize screen. -->
-    <string name="settings_sources_clean_names_description">Shorter channel names on every screen. The guide still matches the names your provider sends, and channels you renamed in Customize keep your name. Saving refreshes the playlist.</string>
+    <string name="settings_sources_clean_names_description">Shorter channel, film, series and group names. The guide still matches the names your provider sends, and names you changed in Customize stay. Saving refreshes the playlist.</string>
     <!-- Translators: Switch in the channel-name dialog that turns the cleanup on or off for this playlist. -->
-    <string name="settings_sources_clean_names_toggle">Clean channel names</string>
+    <string name="settings_sources_clean_names_toggle">Clean names</string>
     <!-- Translators: Line under the "Clean channel names" switch. The quoted names are examples; translate "News One" freely but keep the country code and quality tag. -->
-    <string name="settings_sources_clean_names_example">Removes a country prefix and a quality tag at the end: “UK| News One HD” shows as “News One”</string>
-    <!-- Translators: Label of a text field in the channel-name dialog: extra words to remove from the start or end of every channel name. -->
+    <string name="settings_sources_clean_names_example">“UK| News One HD” shows as “News One”, and the film “4K-AMZ - Harbour” as “Harbour”</string>
+    <!-- Translators: Label of a text field in the channel-name dialog: extra words to remove from the start or end of every name. -->
     <string name="settings_sources_clean_names_custom">Also remove</string>
     <!-- Translators: Placeholder of the "Also remove" field. Keep the semicolon: it separates the words. -->
     <string name="settings_sources_clean_names_custom_hint">Words separated by ;  e.g. VIP; Backup</string>
+    <!-- Translators: Heading in the channel-name dialog over examples of how names will change. -->
+    <string name="settings_sources_clean_names_preview">Preview of your channel names</string>
+    <!-- Translators: One example in that preview. %1$s is the name as the provider sends it, %2$s the cleaned name. -->
+    <string name="settings_sources_clean_names_preview_row"><xliff:g id="before">%1$s</xliff:g>  →  <xliff:g id="after">%2$s</xliff:g></string>
+    <!-- Translators: Shown under the preview heading when no channel name would change. -->
+    <string name="settings_sources_clean_names_preview_none">No channel name would change</string>
     <!-- Translators: Button inside the Info popup: measure the playlist again. -->
     <string name="settings_sources_retest">Re-test</string>
     <!-- Translators: Button or switch beside Re-test for a playlist: let Multiview and recordings open more streams than the provider's stated limit. -->

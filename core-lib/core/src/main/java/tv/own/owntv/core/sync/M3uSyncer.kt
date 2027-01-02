@@ -139,13 +139,13 @@ internal class M3uSyncer(
                 val key = type to group
                 if (groupToCategoryId.containsKey(key) || !pendingCategoryKeys.add(key)) return
                 pendingCategories.add(
-                    CategoryEntity(
+                    tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, CategoryEntity(
                         sourceId = s.id,
                         mediaType = type,
                         name = group,
                         remoteId = group,
                         sortOrder = categoryOrder++,
-                    ),
+                    )),
                 )
             }
 
@@ -247,7 +247,7 @@ internal class M3uSyncer(
                 val movies = movieBuffer.map { item ->
                     val entry = item.entry
                     val group = entry.groupTitle
-                    MovieEntity(
+                    tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, MovieEntity(
                         sourceId = s.id,
                         categoryId = group?.let { groupToCategoryId[MediaType.MOVIE to it] },
                         name = entry.name,
@@ -258,7 +258,7 @@ internal class M3uSyncer(
                         httpHeaders = StreamHeaders.encode(entry.headers),
                         drmConfig = DrmConfig.encode(entry.drm),
                         manifestType = ManifestType.encode(entry.manifestType),
-                    )
+                    ))
                 }
                 movies.forEach { seenMovieKeys.add(it.remoteId!!) }
                 val legacyKeys = movieBuffer.map { legacyStableKey(legacyMovieKeyCounters, it.entry.name, it.entry.groupTitle) }
@@ -341,14 +341,14 @@ internal class M3uSyncer(
                     // Accumulator entries are unique per show name, so name|group needs no counter.
                     val key = "${show.name}$KEY_SEPARATOR${show.group.orEmpty()}"
                     seenSeriesKeys.add(key)
-                    val entity = SeriesEntity(
+                    val entity = tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, SeriesEntity(
                         sourceId = s.id,
                         categoryId = show.group?.let { groupToCategoryId[MediaType.SERIES to it] },
                         name = show.name,
                         posterUrl = show.logo,
                         remoteId = key,
                         sortOrder = show.order,
-                    )
+                    ))
                     // The series hash folds in the episode list: a playlist that only adds S01E06
                     // must count as changed even though the show row itself is identical.
                     val hash = Objects.hash(entity.computeContentHash(), entity.sortOrder, episodesHash(show))

@@ -335,8 +335,10 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
 
         namesFor?.let { src ->
+            val samples by androidx.compose.runtime.produceState(emptyList<String>(), src.id) { value = vm.channelNameSamples(src.id) }
             ChannelNamesDialog(
                 source = src,
+                samples = samples,
                 onSave = { enabled, strip -> vm.setChannelNames(src, enabled, strip); namesFor = null },
                 onDismiss = { namesFor = null },
             )
@@ -608,9 +610,16 @@ internal val SOURCE_NAMES_SEARCH_ROWS: List<Int> = listOf(R.string.settings_sour
  * remove as well. Saving refreshes the playlist, because the names are written when it syncs.
  */
 @Composable
-private fun ChannelNamesDialog(source: SourceEntity, onSave: (Boolean, String) -> Unit, onDismiss: () -> Unit) {
+private fun ChannelNamesDialog(source: SourceEntity, samples: List<String>, onSave: (Boolean, String) -> Unit, onDismiss: () -> Unit) {
     var enabled by remember { mutableStateOf(source.cleanChannelNames) }
     var words by remember { mutableStateOf(source.channelNameStrip.orEmpty()) }
+    // A few of this playlist's own names, as the switch and the words above would show them.
+    val changed = remember(samples, enabled, words) {
+        if (!enabled) emptyList() else {
+            val cleanup = tv.own.owntv.core.customize.ChannelNameCleanup.of(words)
+            samples.asSequence().map { it to cleanup.clean(it) }.filter { it.first != it.second }.take(3).toList()
+        }
+    }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { focus.requestFocus() } }
     tv.own.owntv.ui.stage.StagePopup(
@@ -637,6 +646,23 @@ private fun ChannelNamesDialog(source: SourceEntity, onSave: (Boolean, String) -
             modifier = Modifier.fillMaxWidth().padding(top = 14.mpx),
             surface = tv.own.owntv.core.theme.GlassSurface.DIALOGS,
         )
+        if (samples.isNotEmpty()) {
+            val style = tv.own.owntv.ui.theme.stageText(16, 500)
+            Text(
+                stringResource(R.string.settings_sources_clean_names_preview),
+                style = tv.own.owntv.ui.theme.stageText(16, 800), color = tv.own.owntv.ui.theme.StageColors.Text,
+                modifier = Modifier.padding(top = 18.mpx, bottom = 4.mpx),
+            )
+            if (changed.isEmpty()) {
+                Text(stringResource(R.string.settings_sources_clean_names_preview_none), style = style, color = tv.own.owntv.ui.theme.StageColors.Muted)
+            } else changed.forEach { (before, after) ->
+                Text(
+                    stringResource(R.string.settings_sources_clean_names_preview_row, before, after),
+                    style = style, color = tv.own.owntv.ui.theme.StageColors.Muted,
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
+            }
+        }
     }
 }
 

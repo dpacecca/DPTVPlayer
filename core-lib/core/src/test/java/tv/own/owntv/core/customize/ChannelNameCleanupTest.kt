@@ -22,6 +22,23 @@ class ChannelNameCleanupTest {
     }
 
     @Test
+    fun `event marks before a bar are not countries and stay`() {
+        for (mark in listOf("NEXT", "Next", "Live", "LIVE", "End", "ENDED", "NFL", "UEFA")) {
+            assertEquals("$mark | Reds vs. Blues", clean("$mark | Reds vs. Blues"))
+        }
+        assertEquals("Reds vs. Blues", clean("GB| Reds vs. Blues"))
+    }
+
+    @Test
+    fun `sport, adult and country-language labels ending in a colon are removed`() {
+        assertEquals("Club TV", clean("NBA: Club TV"))
+        assertEquals("Harbour United", clean("L1: Harbour United"))
+        assertEquals("Sports One [720p]", clean("CA EN: Sports One [720p]"))
+        assertEquals("Late Night", clean("ADULT: Late Night"))
+        assertEquals("F1-TV", clean("F1: F1-TV"))
+    }
+
+    @Test
     fun `channel label prefixes are removed`() {
         assertEquals("News One", clean("VIP: News One"))
         assertEquals("Kids", clean("TV: Kids"))
@@ -180,5 +197,47 @@ class ChannelNameCleanupTest {
     fun `blank custom text is the built-in rules`() {
         assertEquals("News One", ChannelNameCleanup.of("  ;  ").clean("UK: News One HD"))
         assertEquals("VIP News One", ChannelNameCleanup.of("").clean("VIP News One"))
+    }
+}
+
+/** The same switch on film and series titles and on group names. Names are made-up examples. */
+class LibraryNameCleanupTest {
+
+    private val builtIn = ChannelNameCleanup.of(null)
+
+    @Test
+    fun `provider tags come off the start of a title and the rest stays`() {
+        assertEquals("Campus Drivers (2026) (FR)", builtIn.cleanTitle("4K-AMZ - Campus Drivers (2026) (FR)"))
+        assertEquals("Harbour Lights", builtIn.cleanTitle("EN| Harbour Lights"))
+        assertEquals("Harbour Lights", builtIn.cleanTitle("|MULTI| 4K | Harbour Lights"))
+        assertEquals("Harbour Lights (4K)", builtIn.cleanTitle("VIP: Harbour Lights (4K)"))
+        assertEquals("Harbour Lights", builtIn.cleanTitle("4K-OSN+ - Harbour Lights"))
+        assertEquals("Harbour Lights", builtIn.cleanTitle("D+ - VIP: Harbour Lights"))
+        for (tag in listOf("TOP", "EN-TOP", "UNV", "NF-DO", "4K-A+", "DSC+", "NICK", "4K-MRVL", "SHWT", "XXX", "XXX-GAY")) {
+            assertEquals("Harbour Lights (2026)", builtIn.cleanTitle("$tag - Harbour Lights (2026)"))
+        }
+        assertEquals("Harbour Lights (2026)", builtIn.cleanTitle("NF - Harbour Lights (2026) HEVC"))
+    }
+
+    @Test
+    fun `a title's own words are not taken for a tag`() {
+        for (title in listOf("IT: Chapter Two", "F1 - The Movie", "ALIEN - Romulus", "MAD MAX - Fury Road", "1917 - Behind the Lines", "LOL - Last Laugh", "Top Gun - Return", "Him | Her", "Now: Then", "Mission: Impossible", "NF -", "EN|")) {
+            assertEquals(title, builtIn.cleanTitle(title))
+        }
+    }
+
+    @Test
+    fun `the user's words come off titles too`() {
+        assertEquals("Harbour Lights", ChannelNameCleanup.of("ZZTV").cleanTitle("ZZTV - Harbour Lights"))
+    }
+
+    @Test
+    fun `group names lose only VIP-style tags`() {
+        assertEquals("Sport", builtIn.cleanGroup("VIP: Sport"))
+        assertEquals("Movies", builtIn.cleanGroup("PRIME: NOW: Movies"))
+        assertEquals("UK| Sky Max", builtIn.cleanGroup("UK| Sky Max"))
+        assertEquals("SPORTS: Football", builtIn.cleanGroup("SPORTS: Football"))
+        assertEquals("4K | Films", builtIn.cleanGroup("4K | Films"))
+        assertEquals("Sport", ChannelNameCleanup.of("ZZTV").cleanGroup("ZZTV Sport"))
     }
 }
