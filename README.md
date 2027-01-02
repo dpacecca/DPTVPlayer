@@ -130,26 +130,7 @@ upstream OwnTV's public Maven repository — **no account or token needed**.
 Command line: `./gradlew assembleDebug` (`gradlew.bat` on Windows). The APK lands in
 `app/build/outputs/apk/`.
 
-## 🤝 Contributing
-
-Bug reports and ideas are welcome — open an issue or a pull request. Please keep the project's
-live-TV-and-sports positioning and match the existing code style. Agent rules live in
-[AGENTS.md](AGENTS.md); the docs map is at [docs/INDEX.md](docs/INDEX.md).
-
-<!-- i18n-contribution:start -->
-## Help translate OwnTV
-
-If your language is already available, contribute interface translations across OwnTV's six Android resource components on [Hosted Weblate](https://hosted.weblate.org/projects/owntv/). If it is not listed, [open a language request ticket](https://github.com/ahXN00/OwnTV/issues/new?template=feature_request.yml&title=%5BLanguage%5D%20Add%20) first. A maintainer will review the request, register the locale, and prepare its base translation files on Hosted Weblate. Once the language appears on Hosted Weblate, you can start translating it there. The strings themselves live in [OwnTV's core library repository](https://github.com/ahXN00/OwnTV_Core), together with the language contributor guide covering identifiers, validation, and promotion policy.
-<!-- i18n-contribution:end -->
-
 ## 🙏 Credits
-
-<img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
-
-DPTVPlayer speaks 25 languages through translations made on
-[**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
-Thank you to Weblate and to every translator. (Strings live upstream — translation happens on the
-OwnTV project and merges down.)
 
 <img src="extras/partner-logos/tmdb_logo.svg" alt="TMDB" width="200">
 
