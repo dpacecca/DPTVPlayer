@@ -22,6 +22,11 @@ on:
         options: [ none, patch, minor, major ]
         default: none
 
+# Jobs in a container default to sh; these steps are bash.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
