@@ -4,8 +4,8 @@
 # A release is created here in Gitea and copied to dpacecca/DPTVPlayer-releases on GitHub,
 # which the in-app updater reads.
 #
-# The Android SDK, the Gradle home and the JDK are Docker volumes on the runner's host, so they
-# are downloaded once. The runner must allow them: see .gitea/runner/config.yaml.
+# The Android SDK and the Gradle home are Docker volumes on the runner's host, so they are
+# downloaded once. The runner already keeps the JDK in its own act-toolcache volume. The runner must allow them: see .gitea/runner/config.yaml.
 name: Android CI
 
 on:
@@ -35,7 +35,6 @@ jobs:
       volumes:
         - dptv-android-sdk:/opt/android-sdk
         - dptv-gradle:/opt/gradle-home
-        - dptv-toolcache:/opt/hostedtoolcache   # the JDK from setup-java
     env:
       ANDROID_HOME: /opt/android-sdk
       ANDROID_SDK_ROOT: /opt/android-sdk
