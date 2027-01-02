@@ -78,7 +78,7 @@ class BackupManager(
     }
 
     /**
-     * Writes the chosen [sections] into [folder] as `owntv-backup.own`; returns the file path.
+     * Writes the chosen [sections] into [folder] as [BACKUP_FILENAME]; returns the file path.
      *
      * The output is a [BackupContainer]: the same backup JSON this class has always produced, plus
      * the Glass effect wallpaper's actual bytes when one is set. Exporting bare `.json` is gone (the
@@ -1680,13 +1680,13 @@ class BackupManager(
             raw?.takeIf { it.isNotBlank() }?.let { name -> SourceType.entries.firstOrNull { it.name == name } }
 
         /** What export writes since v4.2 — a [BackupContainer], not a bare JSON file. */
-        const val BACKUP_FILENAME = "owntv-backup.own"
+        const val BACKUP_FILENAME = "dptvplayer-backup.dptv"
 
         /** The pre-4.2 name. Export never produces it any more; restore still accepts such files. */
         const val LEGACY_BACKUP_FILENAME = "owntv-backup.json"
 
         /** File-picker filter for restore: the new container plus every legacy `.json` in the wild. */
-        val RESTORE_EXTENSIONS = setOf("own", "json")
+        val RESTORE_EXTENSIONS = setOf("dptv", "own", "json")   // "own": backups made before the rename
 
         /**
          * Biggest wallpaper we will carry inside a backup (see `currentWallpaper`). Held below the

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.annotation.StringRes
 import org.json.JSONObject
 import tv.own.owntv.core.R
+import tv.own.owntv.core.backup.BackupManager
 import tv.own.owntv.core.model.SourceType
 
 /**
@@ -521,7 +522,7 @@ internal object CompanionHtml {
         val choose = if (backup) c.chooseBackup else c.chooseImage
         val endpoint = if (backup) "/backup" else "/background"
         val contentType = if (backup) "application/json" else "text/plain"
-        val accept = if (backup) ".own,.json,application/json,application/octet-stream" else "image/*"
+        val accept = if (backup) ".dptv,.own,.json,application/json,application/octet-stream" else "image/*"
         return """
             <div class="card">
               <h1>${heading.h()}</h1>
@@ -693,7 +694,7 @@ internal object CompanionHtml {
         return page(context, c.downloadTitle, """
             <div class="card"><h1>${c.downloadHeading.h()}</h1>
               <p>${c.downloadDescription.h()}</p>
-              <a class="go" href="/backup.own?pin=$pin" download="owntv-backup.own" style="display:block;text-align:center;text-decoration:none">${c.downloadBackup.h()}</a>
+              <a class="go" href="/backup.own?pin=$pin" download="${BackupManager.BACKUP_FILENAME}" style="display:block;text-align:center;text-decoration:none">${c.downloadBackup.h()}</a>
             </div>
         """.trimIndent())
     }

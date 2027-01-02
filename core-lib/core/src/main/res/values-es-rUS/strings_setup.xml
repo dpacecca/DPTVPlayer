@@ -208,7 +208,7 @@
     <string name="companion_saved_image_link">Enviar otra imagen</string>
     <string name="companion_backup_page_title">DPTVPlayer — Restaurar copia de seguridad</string>
     <string name="companion_backup_heading">Restaurar una copia de seguridad</string>
-    <string name="companion_backup_description">Elige un archivo de copia de seguridad de DPTVPlayer (.own o un archivo .json antiguo) y presiona Enviar. Se transferirá al TV; toma el control remoto y elige allí qué deseas restaurar.</string>
+    <string name="companion_backup_description">Elige un archivo de copia de seguridad de DPTVPlayer (.dptv o un archivo .json antiguo) y presiona Enviar. Se transferirá al TV; toma el control remoto y elige allí qué deseas restaurar.</string>
     <string name="companion_backup_file">Archivo de copia de seguridad</string>
     <string name="companion_choose_backup">Primero elige un archivo de copia de seguridad.</string>
     <string name="companion_playlist_file">O sube un archivo de lista</string>
@@ -225,7 +225,7 @@
     <string name="companion_image_too_large">Esa imagen es demasiado grande (máximo 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Descargar copia de seguridad</string>
     <string name="companion_download_heading">Descargar tu copia de seguridad</string>
-    <string name="companion_download_description">Tu TV preparó un archivo de copia de seguridad de DPTVPlayer. Toca el botón para guardarlo en este dispositivo (owntv-backup.own). Guárdalo en un lugar seguro; podrás restaurar la copia de seguridad más adelante.</string>
+    <string name="companion_download_description">Tu TV preparó un archivo de copia de seguridad de DPTVPlayer. Toca el botón para guardarlo en este dispositivo (dptvplayer-backup.dptv). Guárdalo en un lugar seguro; podrás restaurar la copia de seguridad más adelante.</string>
     <string name="companion_download_backup">Descargar copia de seguridad</string>
     <string name="companion_error_bad_request">Solicitud incorrecta</string>
     <string name="companion_error_body_too_large">El cuerpo de la solicitud es demasiado grande.</string>

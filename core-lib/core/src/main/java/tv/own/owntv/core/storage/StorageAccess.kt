@@ -54,9 +54,19 @@ object StorageAccess {
         }
     }
 
+    /**
+     * The app's folder under [base]. An install that already has files in the folder's old name keeps
+     * using it: downloads and recordings are remembered by their full path.
+     */
+    internal fun appFolder(base: File): File {
+        val old = File(base, "OwnTV")
+        val dir = if (old.list().isNullOrEmpty()) File(base, "DPTVPlayer") else old
+        return dir.apply { mkdirs() }
+    }
+
     /** App-specific external dir — always writable, no permission. Visible under Android/data/<pkg>/files. */
     fun defaultRoot(context: Context): File =
-        File(context.getExternalFilesDir(null) ?: context.filesDir, "OwnTV").apply { mkdirs() }
+        appFolder(context.getExternalFilesDir(null) ?: context.filesDir)
 
     /** The effective base folder: the configured path if usable, else the default. */
     fun resolveRoot(context: Context, configured: String?): File {
@@ -102,7 +112,7 @@ object StorageAccess {
             val removable = dir.absolutePath != internal
             StorageRoot(
                 kind = if (removable) RootKind.REMOVABLE else RootKind.INTERNAL,
-                file = File(dir, "OwnTV").apply { mkdirs() },
+                file = appFolder(dir),
                 // …/<volume>/Android/data/<pkg>/files — four levels up is the volume itself.
                 volumeName = dir.parentFile?.parentFile?.parentFile?.parentFile?.name
                     ?.takeIf { removable && it.isNotBlank() },

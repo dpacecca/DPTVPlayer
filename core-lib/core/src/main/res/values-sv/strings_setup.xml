@@ -205,7 +205,7 @@
     <string name="companion_saved_image_link">Skicka en annan bild</string>
     <string name="companion_backup_page_title">DPTVPlayer – Återställ säkerhetskopia</string>
     <string name="companion_backup_heading">Återställ en säkerhetskopia</string>
-    <string name="companion_backup_description">Välj en säkerhetskopia från DPTVPlayer (.own eller en äldre .json-fil) och tryck på Skicka. Den överförs till tv:n – ta fjärrkontrollen och välj vad som ska återställas där.</string>
+    <string name="companion_backup_description">Välj en säkerhetskopia från DPTVPlayer (.dptv eller en äldre .json-fil) och tryck på Skicka. Den överförs till tv:n – ta fjärrkontrollen och välj vad som ska återställas där.</string>
     <string name="companion_backup_file">Säkerhetskopia</string>
     <string name="companion_choose_backup">Välj först en säkerhetskopia.</string>
     <string name="companion_playlist_file">Eller ladda upp en spellistefil</string>
@@ -222,7 +222,7 @@
     <string name="companion_image_too_large">Bilden är för stor (högst 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer – Ladda ned säkerhetskopia</string>
     <string name="companion_download_heading">Ladda ned din säkerhetskopia</string>
-    <string name="companion_download_description">Din tv har förberett en säkerhetskopia från DPTVPlayer. Tryck på knappen för att spara den på den här enheten (owntv-backup.own). Förvara den på ett säkert ställe – du kan återställa från den senare.</string>
+    <string name="companion_download_description">Din tv har förberett en säkerhetskopia från DPTVPlayer. Tryck på knappen för att spara den på den här enheten (dptvplayer-backup.dptv). Förvara den på ett säkert ställe – du kan återställa från den senare.</string>
     <string name="companion_download_backup">Ladda ned säkerhetskopia</string>
     <string name="companion_error_bad_request">Felaktig begäran</string>
     <string name="companion_error_body_too_large">Begärans innehåll är för stort.</string>

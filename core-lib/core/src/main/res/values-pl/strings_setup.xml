@@ -211,7 +211,7 @@
     <string name="companion_saved_image_link">Wyślij inny obraz</string>
     <string name="companion_backup_page_title">DPTVPlayer — przywróć kopię zapasową</string>
     <string name="companion_backup_heading">Przywróć kopię zapasową</string>
-    <string name="companion_backup_description">Wybierz plik kopii zapasowej DPTVPlayer (.own lub starszy .json) i naciśnij Wyślij. Zostanie przesłany do telewizora — weź pilot i wybierz tam elementy, które chcesz przywrócić.</string>
+    <string name="companion_backup_description">Wybierz plik kopii zapasowej DPTVPlayer (.dptv lub starszy .json) i naciśnij Wyślij. Zostanie przesłany do telewizora — weź pilot i wybierz tam elementy, które chcesz przywrócić.</string>
     <string name="companion_backup_file">Plik kopii zapasowej</string>
     <string name="companion_choose_backup">Najpierw wybierz plik kopii zapasowej.</string>
     <string name="companion_playlist_file">Albo prześlij plik playlisty</string>
@@ -228,7 +228,7 @@
     <string name="companion_image_too_large">Ten obraz jest za duży (maks. 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — pobierz kopię zapasową</string>
     <string name="companion_download_heading">Pobierz swoją kopię zapasową</string>
-    <string name="companion_download_description">Telewizor przygotował plik kopii zapasowej DPTVPlayer. Dotknij przycisku, aby zapisać go na tym urządzeniu (owntv-backup.own). Przechowuj go w bezpiecznym miejscu — później możesz z niego przywrócić dane.</string>
+    <string name="companion_download_description">Telewizor przygotował plik kopii zapasowej DPTVPlayer. Dotknij przycisku, aby zapisać go na tym urządzeniu (dptvplayer-backup.dptv). Przechowuj go w bezpiecznym miejscu — później możesz z niego przywrócić dane.</string>
     <string name="companion_download_backup">Pobierz kopię zapasową</string>
     <string name="companion_error_bad_request">Nieprawidłowe żądanie</string>
     <string name="companion_error_body_too_large">Treść żądania jest za duża.</string>

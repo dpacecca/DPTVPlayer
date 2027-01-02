@@ -210,7 +210,7 @@
     <string name="companion_saved_image_link">Másik kép küldése</string>
     <string name="companion_backup_page_title">DPTVPlayer — Mentés visszaállítása</string>
     <string name="companion_backup_heading">Mentés visszaállítása</string>
-    <string name="companion_backup_description">Válassz egy DPTVPlayer-mentésfájlt (.own, vagy egy régebbi .json fájlt), és nyomd meg a Küldés gombot. Átkerül a TV-re — vedd kézbe a távirányítót, és ott válaszd ki, mit állítson vissza.</string>
+    <string name="companion_backup_description">Válassz egy DPTVPlayer-mentésfájlt (.dptv, vagy egy régebbi .json fájlt), és nyomd meg a Küldés gombot. Átkerül a TV-re — vedd kézbe a távirányítót, és ott válaszd ki, mit állítson vissza.</string>
     <string name="companion_backup_file">Mentésfájl</string>
     <string name="companion_choose_backup">Előbb válassz egy mentésfájlt.</string>
     <string name="companion_playlist_file">Vagy tölts fel egy lejátszásilista-fájlt</string>
@@ -227,7 +227,7 @@
     <string name="companion_image_too_large">Ez a kép túl nagy (legfeljebb 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Mentés letöltése</string>
     <string name="companion_download_heading">Töltsd le a mentésedet</string>
-    <string name="companion_download_description">A TV-d elkészített egy DPTVPlayer-mentésfájlt. Koppints a gombra, hogy elmentsd erre az eszközre (owntv-backup.own). Tartsd biztonságos helyen — később visszaállíthatod belőle az adataidat.</string>
+    <string name="companion_download_description">A TV-d elkészített egy DPTVPlayer-mentésfájlt. Koppints a gombra, hogy elmentsd erre az eszközre (dptvplayer-backup.dptv). Tartsd biztonságos helyen — később visszaállíthatod belőle az adataidat.</string>
     <string name="companion_download_backup">Mentés letöltése</string>
     <string name="companion_error_bad_request">Hibás kérés</string>
     <string name="companion_error_body_too_large">A kérés törzse túl nagy.</string>

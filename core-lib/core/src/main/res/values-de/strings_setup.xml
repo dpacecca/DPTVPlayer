@@ -205,7 +205,7 @@
     <string name="companion_saved_image_link">Anderes Bild senden</string>
     <string name="companion_backup_page_title">DPTVPlayer — Sicherung wiederherstellen</string>
     <string name="companion_backup_heading">Eine Sicherung wiederherstellen</string>
-    <string name="companion_backup_description">Wähle eine DPTVPlayer-Sicherungsdatei (.own oder eine ältere .json-Datei) aus und drücke auf „Senden“. Sie wird auf den TV übertragen — nimm die Fernbedienung und wähle dort aus, was wiederhergestellt werden soll.</string>
+    <string name="companion_backup_description">Wähle eine DPTVPlayer-Sicherungsdatei (.dptv oder eine ältere .json-Datei) aus und drücke auf „Senden“. Sie wird auf den TV übertragen — nimm die Fernbedienung und wähle dort aus, was wiederhergestellt werden soll.</string>
     <string name="companion_backup_file">Sicherungsdatei</string>
     <string name="companion_choose_backup">Wähle zuerst eine Sicherungsdatei aus.</string>
     <string name="companion_playlist_file">Oder eine Playlist-Datei hochladen</string>
@@ -222,7 +222,7 @@
     <string name="companion_image_too_large">Dieses Bild ist zu groß (max. 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Sicherung herunterladen</string>
     <string name="companion_download_heading">Deine Sicherung herunterladen</string>
-    <string name="companion_download_description">Ihr Fernseher hat eine DPTVPlayer-Sicherungsdatei vorbereitet. Tippen Sie auf die Schaltfläche, um sie auf diesem Gerät zu speichern (owntv-backup.own). Bewahren Sie sie an einem sicheren Ort auf — Sie können Ihre Daten später daraus wiederherstellen.</string>
+    <string name="companion_download_description">Ihr Fernseher hat eine DPTVPlayer-Sicherungsdatei vorbereitet. Tippen Sie auf die Schaltfläche, um sie auf diesem Gerät zu speichern (dptvplayer-backup.dptv). Bewahren Sie sie an einem sicheren Ort auf — Sie können Ihre Daten später daraus wiederherstellen.</string>
     <string name="companion_download_backup">Sicherung herunterladen</string>
     <string name="companion_select_description">Wähle aus, was der TV anzeigen soll. Angehakte Einträge bleiben erhalten.</string>
     <string name="companion_select_search">Suchen</string>

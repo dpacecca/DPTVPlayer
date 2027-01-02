@@ -208,7 +208,7 @@
     <string name="companion_saved_image_link">Invia un\'altra immagine</string>
     <string name="companion_backup_page_title">DPTVPlayer — Ripristina backup</string>
     <string name="companion_backup_heading">Ripristina un backup</string>
-    <string name="companion_backup_description">Scegli un file di backup di DPTVPlayer (.own oppure un precedente .json) e premi Invia. Verrà trasferito alla TV: prendi il telecomando e scegli lì cosa ripristinare.</string>
+    <string name="companion_backup_description">Scegli un file di backup di DPTVPlayer (.dptv oppure un precedente .json) e premi Invia. Verrà trasferito alla TV: prendi il telecomando e scegli lì cosa ripristinare.</string>
     <string name="companion_backup_file">File di backup</string>
     <string name="companion_choose_backup">Prima scegli un file di backup.</string>
     <string name="companion_playlist_file">Oppure carica un file di playlist</string>
@@ -225,7 +225,7 @@
     <string name="companion_image_too_large">L\'immagine è troppo grande (massimo 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Scarica backup</string>
     <string name="companion_download_heading">Scarica il tuo backup</string>
-    <string name="companion_download_description">La TV ha preparato un file di backup di DPTVPlayer. Tocca il pulsante per salvarlo su questo dispositivo (owntv-backup.own). Conservalo in un luogo sicuro: potrai ripristinarlo in seguito.</string>
+    <string name="companion_download_description">La TV ha preparato un file di backup di DPTVPlayer. Tocca il pulsante per salvarlo su questo dispositivo (dptvplayer-backup.dptv). Conservalo in un luogo sicuro: potrai ripristinarlo in seguito.</string>
     <string name="companion_download_backup">Scarica backup</string>
     <string name="companion_error_bad_request">Richiesta non valida</string>
     <string name="companion_error_body_too_large">Il corpo della richiesta è troppo grande.</string>

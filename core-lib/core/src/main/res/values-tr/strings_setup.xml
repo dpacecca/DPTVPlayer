@@ -205,7 +205,7 @@
     <string name="companion_saved_image_link">Farklı bir görsel gönder</string>
     <string name="companion_backup_page_title">DPTVPlayer — Yedeklemeyi geri yükle</string>
     <string name="companion_backup_heading">Bir yedeklemeyi geri yükleyin</string>
-    <string name="companion_backup_description">Bir DPTVPlayer yedekleme dosyası (.own veya eski bir .json dosyası) seçip Gönder düğmesine basın. Dosya TV\'ye aktarılır — uzaktan kumandayı alın ve orada nelerin geri yükleneceğini seçin.</string>
+    <string name="companion_backup_description">Bir DPTVPlayer yedekleme dosyası (.dptv veya eski bir .json dosyası) seçip Gönder düğmesine basın. Dosya TV\'ye aktarılır — uzaktan kumandayı alın ve orada nelerin geri yükleneceğini seçin.</string>
     <string name="companion_backup_file">Yedekleme dosyası</string>
     <string name="companion_choose_backup">Lütfen önce bir yedekleme dosyası seçin.</string>
     <string name="companion_playlist_file">Ya da bir oynatma listesi dosyası yükleyin</string>
@@ -222,7 +222,7 @@
     <string name="companion_image_too_large">Bu görsel çok büyük (en fazla 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Yedeklemeyi indir</string>
     <string name="companion_download_heading">Yedeklemenizi indirin</string>
-    <string name="companion_download_description">TV\'niz bir DPTVPlayer yedekleme dosyası hazırladı. Bu cihaza (owntv-backup.own) kaydetmek için düğmeye dokunun. Dosyayı güvenli bir yerde saklayın — daha sonra bu dosyadan geri yükleme yapabilirsiniz.</string>
+    <string name="companion_download_description">TV\'niz bir DPTVPlayer yedekleme dosyası hazırladı. Bu cihaza (dptvplayer-backup.dptv) kaydetmek için düğmeye dokunun. Dosyayı güvenli bir yerde saklayın — daha sonra bu dosyadan geri yükleme yapabilirsiniz.</string>
     <string name="companion_download_backup">Yedeklemeyi indir</string>
     <string name="companion_error_bad_request">Hatalı istek</string>
     <string name="companion_error_body_too_large">İstek gövdesi çok büyük.</string>
