@@ -12,7 +12,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import tv.own.owntv.core.customize.CustomizeKeys
 import tv.own.owntv.core.customize.SectionCustomizations
-import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.DPTVDatabase
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.EpgChannelEntity
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
@@ -26,7 +26,7 @@ import tv.own.owntv.core.database.entity.SourceEntity
 @RunWith(AndroidJUnit4::class)
 class EpgAutoMatcherTest {
 
-    private lateinit var db: OwnTVDatabase
+    private lateinit var db: DPTVDatabase
     private lateinit var matcher: EpgAutoMatcher
 
     private val playlist = 1L

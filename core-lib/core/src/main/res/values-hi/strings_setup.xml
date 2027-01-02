@@ -205,7 +205,7 @@
     <string name="companion_saved_image_link">कोई दूसरा चित्र भेजें</string>
     <string name="companion_backup_page_title">DPTVPlayer — बैकअप रीस्टोर करें</string>
     <string name="companion_backup_heading">बैकअप रीस्टोर करें</string>
-    <string name="companion_backup_description">कोई DPTVPlayer बैकअप फ़ाइल (.own या पुरानी .json) चुनें और भेजें दबाएँ। उसे टीवी पर भेज दिया जाएगा — रिमोट कंट्रोल उठाएँ और वहाँ चुनें कि क्या रीस्टोर करना है।</string>
+    <string name="companion_backup_description">कोई DPTVPlayer बैकअप फ़ाइल (.dptv या पुरानी .json) चुनें और भेजें दबाएँ। उसे टीवी पर भेज दिया जाएगा — रिमोट कंट्रोल उठाएँ और वहाँ चुनें कि क्या रीस्टोर करना है।</string>
     <string name="companion_backup_file">बैकअप फ़ाइल</string>
     <string name="companion_choose_backup">कृपया पहले कोई बैकअप फ़ाइल चुनें।</string>
     <string name="companion_playlist_file">या कोई प्लेलिस्ट फ़ाइल अपलोड करें</string>
@@ -222,7 +222,7 @@
     <string name="companion_image_too_large">वह चित्र बहुत बड़ा है (अधिकतम 25 MB)।</string>
     <string name="companion_download_page_title">DPTVPlayer — बैकअप डाउनलोड करें</string>
     <string name="companion_download_heading">अपना बैकअप डाउनलोड करें</string>
-    <string name="companion_download_description">आपके टीवी ने DPTVPlayer बैकअप फ़ाइल तैयार की है। इसे इस डिवाइस पर सहेजने के लिए बटन पर टैप करें (owntv-बैकअप.own)। इसे किसी सुरक्षित जगह पर रखें — आप बाद में इससे रीस्टोर कर सकते हैं।</string>
+    <string name="companion_download_description">आपके टीवी ने DPTVPlayer बैकअप फ़ाइल तैयार की है। इसे इस डिवाइस पर सहेजने के लिए बटन पर टैप करें (owntv-बैकअप.dptv)। इसे किसी सुरक्षित जगह पर रखें — आप बाद में इससे रीस्टोर कर सकते हैं।</string>
     <string name="companion_download_backup">बैकअप डाउनलोड करें</string>
     <string name="companion_error_bad_request">अमान्य अनुरोध</string>
     <string name="companion_error_body_too_large">रिक्वेस्ट बॉडी बहुत बड़ी है।</string>

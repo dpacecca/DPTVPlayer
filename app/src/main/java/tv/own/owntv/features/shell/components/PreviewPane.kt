@@ -20,10 +20,10 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.ui.components.BrandLockup
 import tv.own.owntv.ui.theme.Dimens
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
- * Layer 4 — preview / detail / player pane. Idle state shows OwnTV branding and a hint, per the plan.
+ * Layer 4 — preview / detail / player pane. Idle state shows DPTVPlayer branding and a hint, per the plan.
  * Live preview playback, movie/series detail, and the fullscreen handoff land in phases 7–10.
  */
 @Composable
@@ -31,7 +31,7 @@ fun PreviewPane(
     hint: String,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(
         modifier = modifier
             .fillMaxSize()

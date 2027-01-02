@@ -14,7 +14,7 @@ import android.content.Context
  */
 object FfmpegAudioSetting {
 
-    private const val PREFS_NAME = "owntv_audio_engine"
+    private const val PREFS_NAME = "dptv_audio_engine"
     private const val KEY_FFMPEG_AUDIO = "ffmpeg_audio"
 
     /** What this process plays with. False until [load] runs, which means "off". */

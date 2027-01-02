@@ -44,7 +44,7 @@ data class SeriesRecording(val rule: RecordingRuleEntity, val channelLogoUrl: St
  * [RecordingDao] is the single source of truth; nothing here holds a queue.
  *
  * Recordings are written to `TV/` inside the same root downloads use (D1) — one folder the user
- * chose, three folders OwnTV keeps inside it.
+ * chose, three folders DPTVPlayer keeps inside it.
  */
 class RecordingManager(
     private val context: Context,

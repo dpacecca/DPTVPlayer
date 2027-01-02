@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import tv.own.owntv.R
 import tv.own.owntv.core.settings.RemoteShortcutAction
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.format.localizedInteger
 
 @Composable
@@ -38,30 +38,30 @@ internal fun remoteButtonLabel(keyCode: Int): String = when {
     }
 }
 
-internal fun remoteButtonIcon(keyCode: Int, fallbackAction: RemoteShortcutAction): OwnTVIcon = when {
+internal fun remoteButtonIcon(keyCode: Int, fallbackAction: RemoteShortcutAction): DPTVIcon = when {
     keyCode in AndroidKeyEvent.KEYCODE_0..AndroidKeyEvent.KEYCODE_9 ||
-        keyCode in AndroidKeyEvent.KEYCODE_NUMPAD_0..AndroidKeyEvent.KEYCODE_NUMPAD_9 -> OwnTVIcon.MORE
+        keyCode in AndroidKeyEvent.KEYCODE_NUMPAD_0..AndroidKeyEvent.KEYCODE_NUMPAD_9 -> DPTVIcon.MORE
     else -> when (keyCode) {
-        AndroidKeyEvent.KEYCODE_CHANNEL_UP -> OwnTVIcon.REMOTE_CHANNEL_UP
-        AndroidKeyEvent.KEYCODE_CHANNEL_DOWN -> OwnTVIcon.REMOTE_CHANNEL_DOWN
-        AndroidKeyEvent.KEYCODE_MEDIA_REWIND -> OwnTVIcon.REWIND
-        AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> OwnTVIcon.FORWARD
-        AndroidKeyEvent.KEYCODE_MEDIA_PREVIOUS -> OwnTVIcon.SKIP_PREVIOUS
-        AndroidKeyEvent.KEYCODE_MEDIA_NEXT -> OwnTVIcon.SKIP_NEXT
-        AndroidKeyEvent.KEYCODE_LAST_CHANNEL -> OwnTVIcon.HISTORY
+        AndroidKeyEvent.KEYCODE_CHANNEL_UP -> DPTVIcon.REMOTE_CHANNEL_UP
+        AndroidKeyEvent.KEYCODE_CHANNEL_DOWN -> DPTVIcon.REMOTE_CHANNEL_DOWN
+        AndroidKeyEvent.KEYCODE_MEDIA_REWIND -> DPTVIcon.REWIND
+        AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> DPTVIcon.FORWARD
+        AndroidKeyEvent.KEYCODE_MEDIA_PREVIOUS -> DPTVIcon.SKIP_PREVIOUS
+        AndroidKeyEvent.KEYCODE_MEDIA_NEXT -> DPTVIcon.SKIP_NEXT
+        AndroidKeyEvent.KEYCODE_LAST_CHANNEL -> DPTVIcon.HISTORY
         AndroidKeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
         AndroidKeyEvent.KEYCODE_MEDIA_PLAY,
-        -> OwnTVIcon.PLAY
-        AndroidKeyEvent.KEYCODE_MEDIA_PAUSE -> OwnTVIcon.PAUSE
-        AndroidKeyEvent.KEYCODE_GUIDE -> OwnTVIcon.EPG
-        AndroidKeyEvent.KEYCODE_INFO -> OwnTVIcon.INFO
-        AndroidKeyEvent.KEYCODE_MENU -> OwnTVIcon.MENU
-        AndroidKeyEvent.KEYCODE_CAPTIONS -> OwnTVIcon.SUBTITLE
+        -> DPTVIcon.PLAY
+        AndroidKeyEvent.KEYCODE_MEDIA_PAUSE -> DPTVIcon.PAUSE
+        AndroidKeyEvent.KEYCODE_GUIDE -> DPTVIcon.EPG
+        AndroidKeyEvent.KEYCODE_INFO -> DPTVIcon.INFO
+        AndroidKeyEvent.KEYCODE_MENU -> DPTVIcon.MENU
+        AndroidKeyEvent.KEYCODE_CAPTIONS -> DPTVIcon.SUBTITLE
         AndroidKeyEvent.KEYCODE_PROG_RED,
         AndroidKeyEvent.KEYCODE_PROG_GREEN,
         AndroidKeyEvent.KEYCODE_PROG_YELLOW,
         AndroidKeyEvent.KEYCODE_PROG_BLUE,
-        -> OwnTVIcon.LIVE_DOT
+        -> DPTVIcon.LIVE_DOT
         else -> remoteActionIcon(fallbackAction)
     }
 }
@@ -98,26 +98,26 @@ internal fun remoteActionLabel(action: RemoteShortcutAction): String = stringRes
     },
 )
 
-internal fun remoteActionIcon(action: RemoteShortcutAction): OwnTVIcon = when (action) {
-    RemoteShortcutAction.OPEN_HOME -> OwnTVIcon.HOME
-    RemoteShortcutAction.OPEN_LIVE_TV, RemoteShortcutAction.RETURN_TO_LIVE -> OwnTVIcon.LIVE_TV
-    RemoteShortcutAction.OPEN_MOVIES -> OwnTVIcon.MOVIES
-    RemoteShortcutAction.OPEN_SERIES -> OwnTVIcon.SERIES
-    RemoteShortcutAction.OPEN_DOWNLOADS -> OwnTVIcon.DOWNLOADS
-    RemoteShortcutAction.OPEN_GUIDE -> OwnTVIcon.EPG
-    RemoteShortcutAction.OPEN_SEARCH -> OwnTVIcon.SEARCH
-    RemoteShortcutAction.OPEN_SETTINGS -> OwnTVIcon.SETTINGS
-    RemoteShortcutAction.OPEN_PROFILE_SWITCHER -> OwnTVIcon.PERSON
-    RemoteShortcutAction.OPEN_PLAYLIST_SWITCHER -> OwnTVIcon.PLAYLIST
-    RemoteShortcutAction.CONTINUE_LAST_WATCHED, RemoteShortcutAction.PLAY_PAUSE -> OwnTVIcon.PLAY
-    RemoteShortcutAction.FOCUS_NOW_PLAYING -> OwnTVIcon.FOCUS_HIGHLIGHT
-    RemoteShortcutAction.EXPAND_NOW_PLAYING -> OwnTVIcon.EXPAND
-    RemoteShortcutAction.ENTER_MINI_PLAYER -> OwnTVIcon.PIP
-    RemoteShortcutAction.ENTER_AUDIO_MODE, RemoteShortcutAction.OPEN_AUDIO_CONTROLS -> OwnTVIcon.AUDIO
-    RemoteShortcutAction.PAGE_TOWARD_FIRST, RemoteShortcutAction.JUMP_TO_FIRST -> OwnTVIcon.SKIP_PREVIOUS
-    RemoteShortcutAction.PAGE_TOWARD_LAST, RemoteShortcutAction.JUMP_TO_LAST -> OwnTVIcon.SKIP_NEXT
-    RemoteShortcutAction.OPEN_SUBTITLE_CONTROLS -> OwnTVIcon.SUBTITLE
-    RemoteShortcutAction.OPEN_ASPECT_CONTROLS -> OwnTVIcon.ASPECT
-    RemoteShortcutAction.TOGGLE_PLAYBACK_INFO -> OwnTVIcon.INFO
-    RemoteShortcutAction.PREVIOUS_CHANNEL -> OwnTVIcon.HISTORY
+internal fun remoteActionIcon(action: RemoteShortcutAction): DPTVIcon = when (action) {
+    RemoteShortcutAction.OPEN_HOME -> DPTVIcon.HOME
+    RemoteShortcutAction.OPEN_LIVE_TV, RemoteShortcutAction.RETURN_TO_LIVE -> DPTVIcon.LIVE_TV
+    RemoteShortcutAction.OPEN_MOVIES -> DPTVIcon.MOVIES
+    RemoteShortcutAction.OPEN_SERIES -> DPTVIcon.SERIES
+    RemoteShortcutAction.OPEN_DOWNLOADS -> DPTVIcon.DOWNLOADS
+    RemoteShortcutAction.OPEN_GUIDE -> DPTVIcon.EPG
+    RemoteShortcutAction.OPEN_SEARCH -> DPTVIcon.SEARCH
+    RemoteShortcutAction.OPEN_SETTINGS -> DPTVIcon.SETTINGS
+    RemoteShortcutAction.OPEN_PROFILE_SWITCHER -> DPTVIcon.PERSON
+    RemoteShortcutAction.OPEN_PLAYLIST_SWITCHER -> DPTVIcon.PLAYLIST
+    RemoteShortcutAction.CONTINUE_LAST_WATCHED, RemoteShortcutAction.PLAY_PAUSE -> DPTVIcon.PLAY
+    RemoteShortcutAction.FOCUS_NOW_PLAYING -> DPTVIcon.FOCUS_HIGHLIGHT
+    RemoteShortcutAction.EXPAND_NOW_PLAYING -> DPTVIcon.EXPAND
+    RemoteShortcutAction.ENTER_MINI_PLAYER -> DPTVIcon.PIP
+    RemoteShortcutAction.ENTER_AUDIO_MODE, RemoteShortcutAction.OPEN_AUDIO_CONTROLS -> DPTVIcon.AUDIO
+    RemoteShortcutAction.PAGE_TOWARD_FIRST, RemoteShortcutAction.JUMP_TO_FIRST -> DPTVIcon.SKIP_PREVIOUS
+    RemoteShortcutAction.PAGE_TOWARD_LAST, RemoteShortcutAction.JUMP_TO_LAST -> DPTVIcon.SKIP_NEXT
+    RemoteShortcutAction.OPEN_SUBTITLE_CONTROLS -> DPTVIcon.SUBTITLE
+    RemoteShortcutAction.OPEN_ASPECT_CONTROLS -> DPTVIcon.ASPECT
+    RemoteShortcutAction.TOGGLE_PLAYBACK_INFO -> DPTVIcon.INFO
+    RemoteShortcutAction.PREVIOUS_CHANNEL -> DPTVIcon.HISTORY
 }

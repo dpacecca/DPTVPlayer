@@ -1,7 +1,7 @@
 package tv.own.owntv.features.sport
 
 /**
- * Timing rules for the Sport section (v5.2 port of OwnTV's live refresh, auto rebuild and Home
+ * Timing rules for the Sport section (v5.2 port of DPTVPlayer's live refresh, auto rebuild and Home
  * "Sports" row), as pure functions of the boards and the clock so they can be unit-tested. The
  * view model owns the loops; this only decides *what* is due.
  */
@@ -66,7 +66,7 @@ object SportsSchedule {
     /**
      * Home's Sports row: every live game and every game kicking off within [HomeSoonMs] from
      * [fixtures] (the Favourites aggregate — active leagues plus followed teams and athletes). Live
-     * first, the user's favourite teams' games first within that ([mine], v2.6.0, as OwnTV's Sports
+     * first, the user's favourite teams' games first within that ([mine], v2.6.0, as DPTVPlayer's Sports
      * Hub does), then by kick-off, then in the user's league order ([leagueRank]); at most
      * [HomeMaxCards]. Empty means the row is not drawn.
      */

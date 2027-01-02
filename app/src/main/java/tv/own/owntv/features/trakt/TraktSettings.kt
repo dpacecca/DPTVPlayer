@@ -19,8 +19,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVTextField
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.StagePopup
@@ -110,15 +110,15 @@ fun TraktDialog(onClose: () -> Unit) {
         buttons = {
             StageButton(
                 text = stringResource(if (starting) R.string.sport_jf_signing_in else R.string.sport_jf_sign_in),
-                icon = OwnTVIcon.CHECK, tinted = true,
+                icon = DPTVIcon.CHECK, tinted = true,
                 onClick = { if (!starting) vm.start(clientId, secret) },
             )
             StageButton(text = stringResource(R.string.common_cancel), onClick = onClose)
         },
     ) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.mpx)) {
-            OwnTVTextField(value = clientId, onValueChange = { clientId = it.trim() }, label = stringResource(R.string.sport_trakt_client_id), focusRequester = first)
-            OwnTVTextField(value = secret, onValueChange = { secret = it.trim() }, label = stringResource(R.string.sport_trakt_client_secret), isPassword = true)
+            DPTVTextField(value = clientId, onValueChange = { clientId = it.trim() }, label = stringResource(R.string.sport_trakt_client_id), focusRequester = first)
+            DPTVTextField(value = secret, onValueChange = { secret = it.trim() }, label = stringResource(R.string.sport_trakt_client_secret), isPassword = true)
             val message = when (val s = signIn) {
                 is TraktViewModel.SignIn.Failed -> if (s.code == 0) stringResource(R.string.sport_trakt_error_reach) else stringResource(R.string.sport_trakt_error_app, s.code)
                 TraktViewModel.SignIn.Expired -> stringResource(R.string.sport_trakt_error_expired)

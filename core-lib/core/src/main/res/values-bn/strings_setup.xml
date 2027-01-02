@@ -205,7 +205,7 @@
     <string name="companion_saved_image_link">অন্য একটি ছবি পাঠান</string>
     <string name="companion_backup_page_title">DPTVPlayer — ব্যাকআপ পুনরুদ্ধার করুন</string>
     <string name="companion_backup_heading">একটি ব্যাকআপ পুনরুদ্ধার করুন</string>
-    <string name="companion_backup_description">একটি DPTVPlayer ব্যাকআপ ফাইল (.own, অথবা পুরোনো .json) বেছে নিয়ে পাঠান চাপুন। এটি TV-তে পাঠানো হবে — রিমোট হাতে নিয়ে সেখানে কী পুনরুদ্ধার করবেন তা বেছে নিন।</string>
+    <string name="companion_backup_description">একটি DPTVPlayer ব্যাকআপ ফাইল (.dptv, অথবা পুরোনো .json) বেছে নিয়ে পাঠান চাপুন। এটি TV-তে পাঠানো হবে — রিমোট হাতে নিয়ে সেখানে কী পুনরুদ্ধার করবেন তা বেছে নিন।</string>
     <string name="companion_backup_file">ব্যাকআপ ফাইল</string>
     <string name="companion_choose_backup">অনুগ্রহ করে প্রথমে একটি ব্যাকআপ ফাইল বেছে নিন।</string>
     <string name="companion_playlist_file">অথবা একটি প্লেলিস্ট ফাইল আপলোড করুন</string>
@@ -222,7 +222,7 @@
     <string name="companion_image_too_large">ছবিটি খুব বড় (সর্বোচ্চ 25 MB)।</string>
     <string name="companion_download_page_title">DPTVPlayer — ব্যাকআপ ডাউনলোড করুন</string>
     <string name="companion_download_heading">আপনার ব্যাকআপ ডাউনলোড করুন</string>
-    <string name="companion_download_description">আপনার টিভি একটি DPTVPlayer ব্যাকআপ ফাইল প্রস্তুত করেছে। এই ডিভাইসে এটি সংরক্ষণ করতে বোতামটি ট্যাপ করুন (owntv-backup.own)। এটি নিরাপদ কোনো জায়গায় রাখুন — পরে এটি থেকে পুনরুদ্ধার করতে পারবেন।</string>
+    <string name="companion_download_description">আপনার টিভি একটি DPTVPlayer ব্যাকআপ ফাইল প্রস্তুত করেছে। এই ডিভাইসে এটি সংরক্ষণ করতে বোতামটি ট্যাপ করুন (dptvplayer-backup.dptv)। এটি নিরাপদ কোনো জায়গায় রাখুন — পরে এটি থেকে পুনরুদ্ধার করতে পারবেন।</string>
     <string name="companion_download_backup">ব্যাকআপ ডাউনলোড করুন</string>
     <string name="companion_error_bad_request">অনুরোধটি সঠিক নয়</string>
     <string name="companion_error_body_too_large">অনুরোধের মূল অংশটি খুব বড়।</string>

@@ -12,7 +12,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
 import tv.own.owntv.core.network.SpeedPhase
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import java.text.NumberFormat
 
 /** This screen's rows as Settings search finds them. */
@@ -55,7 +55,7 @@ fun SpeedTestScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         val runTitle = stringResource(if (state.running) R.string.settings_speed_test_stop else R.string.settings_speed_test_run)
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = runTitle,
             desc = status,
             value = null,
@@ -68,25 +68,25 @@ fun SpeedTestScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 ?: stringResource(R.string.settings_speed_test_ping_value, ping)
         } ?: notTested
         StageSettingRow(
-            icon = OwnTVIcon.CLOCK, title = latencyTitle, desc = stringResource(R.string.settings_speed_test_latency_desc),
+            icon = DPTVIcon.CLOCK, title = latencyTitle, desc = stringResource(R.string.settings_speed_test_latency_desc),
             value = SettingValue.Action(latency), onClick = { vm.toggle() },
             help = SettingHelp(latencyTitle, stringResource(R.string.settings_speed_test_latency_desc), hints = settingHints(null, pinnable = false)),
         )
         val downTitle = stringResource(R.string.settings_speed_test_download)
         StageSettingRow(
-            icon = OwnTVIcon.DOWNLOADS, title = downTitle, desc = stringResource(R.string.settings_speed_test_download_desc),
+            icon = DPTVIcon.DOWNLOADS, title = downTitle, desc = stringResource(R.string.settings_speed_test_download_desc),
             value = SettingValue.Action(downloadText), onClick = { vm.toggle() },
             help = SettingHelp(downTitle, stringResource(R.string.settings_speed_test_download_desc), hints = settingHints(null, pinnable = false)),
         )
         val upTitle = stringResource(R.string.settings_speed_test_upload)
         StageSettingRow(
-            icon = OwnTVIcon.TREND, title = upTitle, desc = stringResource(R.string.settings_speed_test_upload_desc),
+            icon = DPTVIcon.TREND, title = upTitle, desc = stringResource(R.string.settings_speed_test_upload_desc),
             value = SettingValue.Action(uploadText), onClick = { vm.toggle() },
             help = SettingHelp(upTitle, stringResource(R.string.settings_speed_test_upload_desc), hints = settingHints(null, pinnable = false)),
         )
         val needTitle = stringResource(R.string.settings_speed_test_needs)
         StageSettingRow(
-            icon = OwnTVIcon.INFO, title = needTitle, desc = stringResource(R.string.settings_speed_test_needs_desc),
+            icon = DPTVIcon.INFO, title = needTitle, desc = stringResource(R.string.settings_speed_test_needs_desc),
             value = null, onClick = {},
             help = SettingHelp(needTitle, stringResource(R.string.settings_speed_test_needs_desc), hints = settingHints(null, pinnable = false)),
         )

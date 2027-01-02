@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /** Compact, non-focusable source label used only when a section has multiple active playlists. */
 @Composable
@@ -27,7 +27,7 @@ fun ProviderChip(
     maxWidth: Dp = 120.dp,
     compact: Boolean = false,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val description = stringResource(R.string.content_provider_name, name)
     Text(
         text = name,

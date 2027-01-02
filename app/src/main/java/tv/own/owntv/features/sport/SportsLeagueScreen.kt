@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageRow
 import tv.own.owntv.ui.stage.StageTab
 import tv.own.owntv.ui.theme.StageColors
@@ -41,7 +41,7 @@ import tv.own.owntv.ui.theme.stageText
 private enum class LeagueTab { TABLE, FIXTURES, RESULTS }
 
 /**
- * A league (v2.6.0, OwnTV's league page): its name and Follow, the tabs, the table on the left and
+ * A league (v2.6.0, DPTVPlayer's league page): its name and Follow, the tabs, the table on the left and
  * the games on the right ("Australia 24–22 New Zealand"). OK on a game opens its match page.
  */
 @Composable
@@ -93,7 +93,7 @@ internal fun SportsLeagueScreen(
                 }
             }
             val following = leagueId in activeLeagues
-            SportsChip(stringResource(if (following) R.string.sport_following else R.string.sport_follow), on = following, icon = OwnTVIcon.STAR) {
+            SportsChip(stringResource(if (following) R.string.sport_following else R.string.sport_follow), on = following, icon = DPTVIcon.STAR) {
                 vm.toggleLeagueFollowed(leagueId)
             }
         }

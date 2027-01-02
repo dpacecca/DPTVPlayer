@@ -26,9 +26,9 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.metadata.MetadataConfig
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVTextField
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVTextField
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
@@ -116,7 +116,7 @@ private fun metadataTierLabelRes(tier: tv.own.owntv.core.metadata.MetadataConfig
 
 @Composable
 fun MetadataSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val vm: SettingsViewModel = koinViewModel()
     val mode by vm.metadataMode.collectAsStateWithLifecycle()
     val storedKey by vm.tmdbApiKey.collectAsStateWithLifecycle()
@@ -222,7 +222,7 @@ fun MetadataSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val sourceTitle = stringResource(R.string.settings_metadata_source)
         val sourceValue = SettingValue.Choice(stringResource(metadataModeLabelRes(mode)))
         StageSettingRow(
-            icon = OwnTVIcon.MOVIES,
+            icon = DPTVIcon.MOVIES,
             title = sourceTitle,
             desc = stringResource(R.string.settings_line_metadata_source),
             value = sourceValue,
@@ -235,7 +235,7 @@ fun MetadataSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             val langTitle = stringResource(R.string.settings_metadata_language)
             val langValue = SettingValue.Choice(tmdbLangName(language))
             StageSettingRow(
-                icon = OwnTVIcon.LANGUAGE,
+                icon = DPTVIcon.LANGUAGE,
                 title = langTitle,
                 desc = stringResource(R.string.settings_line_metadata_language),
                 value = langValue,
@@ -250,7 +250,7 @@ fun MetadataSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 if (tier == MetadataConfig.Tier.DEFAULT_WORKER) stringResource(R.string.settings_shared) else stringResource(metadataTierLabelRes(tier)),
             )
             StageSettingRow(
-                icon = OwnTVIcon.GEAR,
+                icon = DPTVIcon.GEAR,
                 title = advTitle,
                 desc = stringResource(R.string.settings_line_metadata_advanced),
                 value = advValue,
@@ -260,7 +260,7 @@ fun MetadataSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             )
             val testLabel = stringResource(R.string.settings_metadata_test_connection)
             StageFieldRow(
-                icon = OwnTVIcon.SEARCH,
+                icon = DPTVIcon.SEARCH,
                 label = testLabel,
                 value = testTitle,
                 onValueChange = { testTitle = it },
@@ -401,7 +401,7 @@ fun MetadataSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 private fun MetadataTestLabel(state: SettingsViewModel.MetadataTestState) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val (text, color) = when (state) {
         is SettingsViewModel.MetadataTestState.Ok -> stringResource(
             R.string.settings_metadata_match_result,
@@ -454,15 +454,15 @@ private fun AdvancedMetadataPopup(
         },
     ) {
         Row2(
-            icon = OwnTVIcon.SHARE,
+            icon = DPTVIcon.SHARE,
             title = stringResource(R.string.settings_metadata_key_from_phone),
             desc = stringResource(R.string.settings_metadata_key_from_phone_desc),
             modifier = Modifier.focusRequester(firstFocus),
             onClick = onRemote,
         )
         Column(Modifier.padding(top = 10.mpx), verticalArrangement = Arrangement.spacedBy(12.mpx)) {
-            OwnTVTextField(value = key, onValueChange = onKeyChange, label = stringResource(R.string.settings_tmdb_api_key), placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth())
-            OwnTVTextField(value = url, onValueChange = onUrlChange, label = stringResource(R.string.settings_worker_server_url), placeholder = "https://your-worker.example.workers.dev", modifier = Modifier.fillMaxWidth())
+            DPTVTextField(value = key, onValueChange = onKeyChange, label = stringResource(R.string.settings_tmdb_api_key), placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth())
+            DPTVTextField(value = url, onValueChange = onUrlChange, label = stringResource(R.string.settings_worker_server_url), placeholder = "https://your-worker.example.workers.dev", modifier = Modifier.fillMaxWidth())
         }
     }
 }

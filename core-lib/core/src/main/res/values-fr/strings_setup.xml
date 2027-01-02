@@ -208,7 +208,7 @@
     <string name="companion_saved_image_link">Envoyer une autre image</string>
     <string name="companion_backup_page_title">DPTVPlayer — Restaurer une sauvegarde</string>
     <string name="companion_backup_heading">Restaurer une sauvegarde</string>
-    <string name="companion_backup_description">Choisissez un fichier de sauvegarde DPTVPlayer (.own ou un ancien fichier .json) et appuyez sur Envoyer. Il est transféré vers la TV — prenez la télécommande et choisissez-y les éléments à restaurer.</string>
+    <string name="companion_backup_description">Choisissez un fichier de sauvegarde DPTVPlayer (.dptv ou un ancien fichier .json) et appuyez sur Envoyer. Il est transféré vers la TV — prenez la télécommande et choisissez-y les éléments à restaurer.</string>
     <string name="companion_backup_file">Fichier de sauvegarde</string>
     <string name="companion_choose_backup">Choisissez d’abord un fichier de sauvegarde.</string>
     <string name="companion_playlist_file">Ou importez un fichier de playlist</string>
@@ -225,7 +225,7 @@
     <string name="companion_image_too_large">Cette image est trop volumineuse (25 Mo maximum).</string>
     <string name="companion_download_page_title">DPTVPlayer — Télécharger la sauvegarde</string>
     <string name="companion_download_heading">Télécharger votre sauvegarde</string>
-    <string name="companion_download_description">Votre téléviseur a préparé un fichier de sauvegarde DPTVPlayer. Appuyez sur le bouton pour l’enregistrer sur cet appareil (owntv-backup.own). Conservez-le en lieu sûr — vous pourrez effectuer une restauration à partir de ce fichier ultérieurement.</string>
+    <string name="companion_download_description">Votre téléviseur a préparé un fichier de sauvegarde DPTVPlayer. Appuyez sur le bouton pour l’enregistrer sur cet appareil (dptvplayer-backup.dptv). Conservez-le en lieu sûr — vous pourrez effectuer une restauration à partir de ce fichier ultérieurement.</string>
     <string name="companion_download_backup">Télécharger la sauvegarde</string>
     <string name="companion_error_bad_request">Requête incorrecte</string>
     <string name="companion_error_body_too_large">Le corps de la requête est trop volumineux.</string>

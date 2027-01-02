@@ -17,7 +17,7 @@ import tv.own.owntv.features.autostart.AutoStart
 import tv.own.owntv.features.autostart.AutoStartOptions
 import tv.own.owntv.features.autostart.AutoStartPolicy
 import tv.own.owntv.features.autostart.AutoStartStore
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 
 /** Settings › App › Auto start on boot and on wake-up: both switches, and whether they can work yet. */
 @Stable
@@ -61,7 +61,7 @@ internal fun rememberAutoStartSettingsState(): AutoStartSettingsState {
 @Composable
 internal fun autoStartRootRows(state: AutoStartSettingsState): List<RootRow> = autoStartSwitches(state).map { s ->
     RootRow(
-        s.key, TileTone.SECONDARY, OwnTVIcon.POWER,
+        s.key, TileTone.SECONDARY, DPTVIcon.POWER,
         title = stringResource(s.title), desc = stringResource(s.desc),
         chip = stringResource(if (s.on) R.string.common_on else R.string.common_off),
         chipTone = if (s.on) TileTone.PRIMARY else TileTone.SECONDARY,
@@ -76,7 +76,7 @@ internal fun autoStartSearchEntries(state: AutoStartSettingsState): List<Setting
     val keywords = stringResource(R.string.settings_search_keywords_auto_start)
     return autoStartSwitches(state).map { s ->
         SettingsSearchEntry(
-            group, stringResource(s.title), keywords, OwnTVIcon.POWER, TileTone.SECONDARY,
+            group, stringResource(s.title), keywords, DPTVIcon.POWER, TileTone.SECONDARY,
             chip = stringResource(if (s.on) R.string.common_on else R.string.common_off),
             chipTone = if (s.on) TileTone.PRIMARY else TileTone.SECONDARY,
             showChevron = false,

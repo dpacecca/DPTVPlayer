@@ -12,7 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 
 /**
  * Settings › Layout › Browsing lists as a Stage page (owner, P12: six switches are not a popup): what
@@ -42,20 +42,20 @@ fun BrowsingListsSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifie
         val cat = stringResource(R.string.settings_browsing_last_category)
         val catHelp = stringResource(R.string.settings_browsing_last_category_description)
         StageSettingsHeading(cat, 3, first = true)
-        BrowsingSwitch(OwnTVIcon.LIVE_TV, live, cat, catHelp, catLive, Modifier.focusRequester(first)) { vm.setRememberCategoryLive(!catLive) }
-        BrowsingSwitch(OwnTVIcon.MOVIES, movies, cat, catHelp, catMovies) { vm.setRememberCategoryMovies(!catMovies) }
-        BrowsingSwitch(OwnTVIcon.SERIES, series, cat, catHelp, catSeries) { vm.setRememberCategorySeries(!catSeries) }
+        BrowsingSwitch(DPTVIcon.LIVE_TV, live, cat, catHelp, catLive, Modifier.focusRequester(first)) { vm.setRememberCategoryLive(!catLive) }
+        BrowsingSwitch(DPTVIcon.MOVIES, movies, cat, catHelp, catMovies) { vm.setRememberCategoryMovies(!catMovies) }
+        BrowsingSwitch(DPTVIcon.SERIES, series, cat, catHelp, catSeries) { vm.setRememberCategorySeries(!catSeries) }
         val item = stringResource(R.string.settings_browsing_last_item)
         val itemHelp = stringResource(R.string.settings_browsing_last_item_description)
         StageSettingsHeading(item, 3)
-        BrowsingSwitch(OwnTVIcon.LIVE_TV, live, item, itemHelp, itemLive) { vm.setRememberLastLive(!itemLive) }
-        BrowsingSwitch(OwnTVIcon.MOVIES, movies, item, itemHelp, itemMovies) { vm.setRememberLastMovies(!itemMovies) }
-        BrowsingSwitch(OwnTVIcon.SERIES, series, item, itemHelp, itemSeries) { vm.setRememberLastSeries(!itemSeries) }
+        BrowsingSwitch(DPTVIcon.LIVE_TV, live, item, itemHelp, itemLive) { vm.setRememberLastLive(!itemLive) }
+        BrowsingSwitch(DPTVIcon.MOVIES, movies, item, itemHelp, itemMovies) { vm.setRememberLastMovies(!itemMovies) }
+        BrowsingSwitch(DPTVIcon.SERIES, series, item, itemHelp, itemSeries) { vm.setRememberLastSeries(!itemSeries) }
     }
 }
 
 @Composable
-private fun BrowsingSwitch(icon: OwnTVIcon, title: String, part: String, help: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun BrowsingSwitch(icon: DPTVIcon, title: String, part: String, help: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val value = SettingValue.Switch(on)
     StageSettingRow(
         icon = icon,

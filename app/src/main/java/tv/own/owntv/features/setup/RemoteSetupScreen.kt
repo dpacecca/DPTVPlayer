@@ -34,7 +34,7 @@ import tv.own.owntv.features.settings.SettingPanelHeading
 import tv.own.owntv.features.settings.SettingValue
 import tv.own.owntv.features.settings.StageFullPage
 import tv.own.owntv.features.settings.StageSettingRow
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.companionLockedText
 import tv.own.owntv.ui.components.displayText
 import tv.own.owntv.ui.theme.StageColors
@@ -91,7 +91,7 @@ fun RemoteSetupScreen(
             CompanionServerState.Locked -> companionLockedText() to true
         }
         StageSettingRow(
-            icon = OwnTVIcon.PHONE,
+            icon = DPTVIcon.PHONE,
             title = stringResource(R.string.settings_remote_waiting),
             desc = line,
             value = if (problem) null else SettingValue.Custom {
@@ -101,7 +101,7 @@ fun RemoteSetupScreen(
             help = help,
         )
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = stringResource(R.string.settings_remote_new_pin),
             desc = stringResource(R.string.settings_line_remote_new_pin),
             value = null,

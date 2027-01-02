@@ -46,7 +46,7 @@ import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.features.epg.GuideVideo
 import tv.own.owntv.features.live.LiveViewModel
 import tv.own.owntv.ui.components.ChannelLogoTile
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.trapVerticalFocusExit
 import tv.own.owntv.ui.stage.StageFocus
 import tv.own.owntv.ui.stage.StageKeyHints
@@ -72,7 +72,7 @@ private val TierGuide = Color(0xFF9FE07E)
 private val TierEvent = Color(0xFF7FD3FF)
 
 /**
- * A match (v2.6.0, OwnTV's Sports Hub match page). Left: the crumb, the score header (crests, score,
+ * A match (v2.6.0, DPTVPlayer's Sports Hub match page). Left: the crumb, the score header (crests, score,
  * LIVE, day, round and venue), Follow for either side, then the Line-ups, Table and Broadcasts tabs. Right:
  * *Watch live* — the user's channels showing it, found by [SportsMatcher] across channel names and
  * guide text, each with why it is listed. OK on a channel previews it above the list (DPTV's rule:
@@ -157,7 +157,7 @@ internal fun SportsMatchScreen(
             Column(Modifier.width(915.mpx).fillMaxHeight()) {
                 Box(Modifier.height(75.mpx).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.mpx)) {
-                        OwnTVIcon(OwnTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(21.mpx))
+                        DPTVIcon(DPTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(21.mpx))
                         Text(stringResource(R.string.sport_title), style = stageText(21, 600), color = stageAccent.accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(sep + leagueLabel(fixture.leagueId), style = stageText(21, 400), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
@@ -194,7 +194,7 @@ internal fun SportsMatchScreen(
                                     RecordPlan.Status.SCHEDULED -> stringResource(R.string.sport_record_scheduled, plan.channelName.orEmpty())
                                     RecordPlan.Status.NO_CHANNEL -> stringResource(R.string.sport_record_try_again)
                                 }
-                                SportsChip(label, on = plan != null && plan.status != RecordPlan.Status.NO_CHANNEL, icon = OwnTVIcon.LIVE_DOT) { vm.toggleRecord(fixture) }
+                                SportsChip(label, on = plan != null && plan.status != RecordPlan.Status.NO_CHANNEL, icon = DPTVIcon.LIVE_DOT) { vm.toggleRecord(fixture) }
                             }
                             FollowChips(fixture, followedTeams, followedPlayers, vm)
                         }
@@ -214,7 +214,7 @@ internal fun SportsMatchScreen(
                             // One focusable row per broadcaster, so the remote scrolls a long list; OK does nothing.
                             items(fixture.broadcasts.distinct().sortedBy { it.lowercase() }, key = { "b-$it" }) { name ->
                                 StageRow(onClick = {}, height = 51.mpx, modifier = Modifier.fillMaxWidth(), horizontalPadding = 12.mpx) { focused ->
-                                    OwnTVIcon(OwnTVIcon.LIVE_TV, StageColors.Dim, Modifier.size(20.mpx))
+                                    DPTVIcon(DPTVIcon.LIVE_TV, StageColors.Dim, Modifier.size(20.mpx))
                                     Text(name, style = stageText(18, 600), color = if (focused) StageColors.Text else StageColors.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
@@ -377,13 +377,13 @@ private fun FollowChips(f: Fixture, followedTeams: Set<String>, followedPlayers:
     Row(horizontalArrangement = Arrangement.spacedBy(9.mpx)) {
         listOfNotNull(f.home, f.away).forEach { team ->
             val on = SportsPrefs.teamKey(f.leagueId, team.abbreviation) in followedTeams
-            SportsChip(team.abbreviation, on = on, icon = OwnTVIcon.STAR) { vm.toggleTeamFollowed(f.leagueId, team.abbreviation, team.name) }
+            SportsChip(team.abbreviation, on = on, icon = DPTVIcon.STAR) { vm.toggleTeamFollowed(f.leagueId, team.abbreviation, team.name) }
         }
         if (f.home == null && f.format == FixtureFormat.VERSUS) {
             f.entries.filter { it.id != null && !it.id.startsWith("-") }.take(2).forEach { e ->
                 val id = e.id ?: return@forEach
                 val on = SportsPrefs.playerKey(f.leagueId, id) in followedPlayers
-                SportsChip(e.name, on = on, icon = OwnTVIcon.STAR) { vm.togglePlayerFollowed(f.leagueId, id) }
+                SportsChip(e.name, on = on, icon = DPTVIcon.STAR) { vm.togglePlayerFollowed(f.leagueId, id) }
             }
         }
     }
@@ -499,16 +499,16 @@ private fun MatchChannelRow(m: ChannelMatch, playing: Boolean, onClick: () -> Un
             val epg = m.epgTitle
             val (color, icon, text) = when {
                 playing -> Triple(StageColors.Muted, null, stringResource(R.string.sport_playing_now))
-                epg != null -> Triple(TierGuide, OwnTVIcon.EPG, stringResource(R.string.sport_reason_guide, epg))
-                m.isExact -> Triple(TierEvent, OwnTVIcon.LIVE_TV, stringResource(R.string.sport_reason_event))
+                epg != null -> Triple(TierGuide, DPTVIcon.EPG, stringResource(R.string.sport_reason_guide, epg))
+                m.isExact -> Triple(TierEvent, DPTVIcon.LIVE_TV, stringResource(R.string.sport_reason_event))
                 else -> Triple(StageColors.Muted, null, stringResource(R.string.sport_reason_likely))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(7.mpx), verticalAlignment = Alignment.CenterVertically) {
-                if (icon != null) OwnTVIcon(icon, color, Modifier.size(17.mpx))
+                if (icon != null) DPTVIcon(icon, color, Modifier.size(17.mpx))
                 Text(text, style = stageText(17, 600), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (playing) OwnTVIcon(OwnTVIcon.CHECK, stageAccent.accent, Modifier.size(22.mpx))
+        if (playing) DPTVIcon(DPTVIcon.CHECK, stageAccent.accent, Modifier.size(22.mpx))
         else SportLanguages.languageOfChannel(m.channelName)?.let { StageTag(stringResource(it.labelRes)) }
     }
 }

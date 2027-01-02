@@ -310,7 +310,7 @@ class CompanionHttpServer(
                 return sendHtml(socket, 200, CompanionHtml.pinPage(pageContext, pinMismatchMessage(pageContext)))
             }
 
-            // --- local sync (LOCAL_SYNC mode) — no web page: the other OwnTV app talks here directly.
+            // --- local sync (LOCAL_SYNC mode) — no web page: the other DPTVPlayer app talks here directly.
 
             // Who is this? Answered to a device holding the PIN or an already-issued pairing secret,
             // so a phone can show "Living Room TV" before anyone commits to anything.
@@ -376,7 +376,7 @@ class CompanionHttpServer(
             // Backup download (BACKUP_DOWNLOAD mode) — PIN required, streams the exported container.
             // `/backup.json` stays routed here: the old path costs nothing to keep and a remote browser that
             // bookmarked it still works. What it serves is whatever export produced — a `.own` file.
-            if (method == "GET" && (path == "/backup.own" || path == "/backup.json")) {
+            if (method == "GET" && (path == "/backup.dptv" || path == "/backup.json")) {
                 val headerPin = headers["x-companion-pin"].orEmpty()
                 val caller = syncCaller(queryPin.ifBlank { headerPin })
                     ?: return sendText(socket, 401, localized(R.string.companion_error_unauthorized))

@@ -202,7 +202,7 @@
     <string name="companion_saved_image_link">別の画像を送信</string>
     <string name="companion_backup_page_title">DPTVPlayer — バックアップを復元</string>
     <string name="companion_backup_heading">バックアップを復元</string>
-    <string name="companion_backup_description">DPTVPlayerのバックアップファイル（.ownまたは旧形式の.json）を選択し、［送信］を押してください。TVに転送されたら、リモコンを手に取り、TV側で復元する項目を選択してください。</string>
+    <string name="companion_backup_description">DPTVPlayerのバックアップファイル（.dptvまたは旧形式の.json）を選択し、［送信］を押してください。TVに転送されたら、リモコンを手に取り、TV側で復元する項目を選択してください。</string>
     <string name="companion_backup_file">バックアップファイル</string>
     <string name="companion_choose_backup">先にバックアップファイルを選択してください。</string>
     <string name="companion_playlist_file">またはプレイリストファイルをアップロード</string>
@@ -219,7 +219,7 @@
     <string name="companion_image_too_large">その画像は大きすぎます（最大25 MB）。</string>
     <string name="companion_download_page_title">DPTVPlayer — バックアップをダウンロード</string>
     <string name="companion_download_heading">バックアップをダウンロード</string>
-    <string name="companion_download_description">テレビでDPTVPlayerのバックアップファイルを準備しました。ボタンをタップして、このデバイスに保存してください（owntv-backup.own）。後で復元できるよう、安全な場所に保管してください。</string>
+    <string name="companion_download_description">テレビでDPTVPlayerのバックアップファイルを準備しました。ボタンをタップして、このデバイスに保存してください（dptvplayer-backup.dptv）。後で復元できるよう、安全な場所に保管してください。</string>
     <string name="companion_download_backup">バックアップをダウンロード</string>
     <string name="companion_error_bad_request">不正なリクエスト</string>
     <string name="companion_error_body_too_large">リクエスト本文が大きすぎます。</string>

@@ -84,7 +84,7 @@ rep(
 # the row, directly above the key field so the connection is obvious
 rep(
     """            Spacer(Modifier.height(12.dp))
-            OwnTVTextField(
+            DPTVTextField(
                 value = key,
                 onValueChange = { key = it },
                 label = stringResource(R.string.settings_tmdb_api_key),""",
@@ -92,14 +92,14 @@ rep(
             // Typing a 32-character key with a D-pad is the real reason people stay on the shared
             // service, so offer the phone handover right above the field it fills.
             Row2(
-                icon = OwnTVIcon.SETTINGS,
+                icon = DPTVIcon.SETTINGS,
                 title = stringResource(R.string.settings_metadata_key_from_phone),
                 desc = stringResource(R.string.settings_metadata_key_from_phone_desc),
                 chevron = true,
                 onClick = { showPhoneHandover = true },
             )
             Spacer(Modifier.height(12.dp))
-            OwnTVTextField(
+            DPTVTextField(
                 value = key,
                 onValueChange = { key = it },
                 label = stringResource(R.string.settings_tmdb_api_key),""",

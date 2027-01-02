@@ -17,7 +17,7 @@ import tv.own.owntv.core.theme.PopupSizeScale
 import tv.own.owntv.core.theme.ThemeMode
 
 /**
- * Available OwnTV themes. Persisted via DataStore and selectable from Settings → Theme.
+ * Available DPTVPlayer themes. Persisted via DataStore and selectable from Settings → Theme.
  * SYSTEM follows the platform dark/light setting.
  */
 enum class ThemeMode { SYSTEM, DARK, LIGHT }
@@ -34,8 +34,8 @@ val LocalFocusBorderWidth = staticCompositionLocalOf { Dimens.FocusBorderWidth }
 /** The offered ring widths in dp — thin, normal, thick, extra thick. 2 dp is the shipped default. */
 val FocusBorderWidthChoices = listOf(1, 2, 4, 6)
 
-/** Map the resolved OwnTV tokens onto a tv-material3 M3 [ColorScheme]. */
-private fun schemeFrom(c: OwnTVColors): ColorScheme =
+/** Map the resolved DPTVPlayer tokens onto a tv-material3 M3 [ColorScheme]. */
+private fun schemeFrom(c: DPTVColors): ColorScheme =
     if (c.isDark) {
         darkColorScheme(
             primary = c.primary,
@@ -85,7 +85,7 @@ private fun schemeFrom(c: OwnTVColors): ColorScheme =
     }
 
 @Composable
-fun OwnTVTheme(
+fun DPTVTheme(
     themeMode: ThemeMode,
     accent: AccentColor,
     systemInDarkTheme: Boolean,
@@ -131,9 +131,9 @@ fun OwnTVTheme(
     }
 }
 
-/** Convenience accessor: `OwnTVTheme.colors.focusBorder`. */
-object OwnTVTheme {
-    val colors: OwnTVColors
+/** Convenience accessor: `DPTVTheme.colors.focusBorder`. */
+object DPTVTheme {
+    val colors: DPTVColors
         @Composable
         @ReadOnlyComposable
         get() = LocalOwnTVColors.current

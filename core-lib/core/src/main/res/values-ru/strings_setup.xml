@@ -211,7 +211,7 @@
     <string name="companion_saved_image_link">Отправить другое изображение</string>
     <string name="companion_backup_page_title">DPTVPlayer — восстановление резервной копии</string>
     <string name="companion_backup_heading">Восстановление резервной копии</string>
-    <string name="companion_backup_description">Выберите файл резервной копии DPTVPlayer (.own или более старый .json) и нажмите «Отправить». Он будет передан на телевизор — возьмите пульт ДУ и выберите там, какие данные восстановить.</string>
+    <string name="companion_backup_description">Выберите файл резервной копии DPTVPlayer (.dptv или более старый .json) и нажмите «Отправить». Он будет передан на телевизор — возьмите пульт ДУ и выберите там, какие данные восстановить.</string>
     <string name="companion_backup_file">Файл резервной копии</string>
     <string name="companion_choose_backup">Сначала выберите файл резервной копии.</string>
     <string name="companion_playlist_file">Или загрузите файл плейлиста</string>
@@ -228,7 +228,7 @@
     <string name="companion_image_too_large">Это изображение слишком большое (не более 25 МБ).</string>
     <string name="companion_download_page_title">DPTVPlayer — скачать резервную копию</string>
     <string name="companion_download_heading">Скачивание резервной копии</string>
-    <string name="companion_download_description">На вашем телевизоре подготовлен файл резервной копии DPTVPlayer. Нажмите кнопку, чтобы сохранить его на этом устройстве (owntv-backup.own). Храните его в надёжном месте — позже с его помощью можно выполнить восстановление.</string>
+    <string name="companion_download_description">На вашем телевизоре подготовлен файл резервной копии DPTVPlayer. Нажмите кнопку, чтобы сохранить его на этом устройстве (dptvplayer-backup.dptv). Храните его в надёжном месте — позже с его помощью можно выполнить восстановление.</string>
     <string name="companion_download_backup">Скачать резервную копию</string>
     <string name="companion_error_bad_request">Некорректный запрос</string>
     <string name="companion_error_body_too_large">Тело запроса слишком большое.</string>

@@ -51,7 +51,7 @@ class UpdateManager(
         /** Internal storage cannot hold the APK twice (download + install session). */
         data class NotEnoughSpace(val requiredBytes: Long) : Failure
 
-        /** The file that arrived is truncated or not a readable OwnTV package — never install it. */
+        /** The file that arrived is truncated or not a readable DPTVPlayer package — never install it. */
         data object DamagedDownload : Failure
 
         /** The system installer refused the package; [message] is its own wording when it gave one. */
@@ -147,7 +147,7 @@ class UpdateManager(
         scope.launch {
             runCatching {
                 val dir = File(context.filesDir, "updates").apply { mkdirs() }
-                val out = File(dir, "owntv-update.apk")
+                val out = File(dir, "dptv-update.apk")
                 out.delete() // never build on top of a previous half-download
                 val request = Request.Builder().url(info.apkUrl).header("User-Agent", "OwnTV").build()
                 try {
@@ -311,7 +311,7 @@ class UpdateManager(
 
     companion object {
         private const val TAG = "UpdateManager"
-        private const val SESSION_ENTRY = "owntv-update"
+        private const val SESSION_ENTRY = "dptv-update"
         private const val INSTALL_STATUS_ACTION = "tv.own.owntv.UPDATE_INSTALL_STATUS"
     }
 }

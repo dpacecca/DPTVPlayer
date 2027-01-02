@@ -167,7 +167,7 @@ class AutoRefresh(
     }
 
     companion object {
-        private const val TAG = "OwnTVHome"
+        private const val TAG = "DPTVHome"
         /** The work reason the sync workers recognise as automatic, and hold back during playback. */
         const val REASON = "auto_refresh"
     }

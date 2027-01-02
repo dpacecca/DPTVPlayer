@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 /**
- * The Sport hub's rows (v2.6.0, OwnTV's Sports Hub): Live now, Starting soon and the latest results,
+ * The Sport hub's rows (v2.6.0, DPTVPlayer's Sports Hub): Live now, Starting soon and the latest results,
  * from the user's fixtures and the chips chosen on top. Pure, so the filtering and order are tested.
  *
  * Chips: none chosen = everything. A chosen sport passes its games (only its chosen leagues when any

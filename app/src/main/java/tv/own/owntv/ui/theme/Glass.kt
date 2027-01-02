@@ -134,7 +134,7 @@ val LocalGlass = compositionLocalOf { GlassConfig() }
 val LocalContentScrolled = compositionLocalOf { false }
 
 /**
- * Which [GlassSurface] an ambient action control (e.g. `OwnTVButton`) should frost with, or null to
+ * Which [GlassSurface] an ambient action control (e.g. `DPTVButton`) should frost with, or null to
  * stay flat. Used by the shared action pill so a button frosts with whatever surface its host renders
  * on — `DIALOGS` inside a popup, `CARDS` on a settings panel — without each call site passing a flag.
  *
@@ -391,7 +391,7 @@ fun Modifier.glass(
     // No glass for this surface → keep the solid fill and avoid subscribing solid chrome to scroll.
     if (!config.isGlassy(surface)) return this.background(baseFill, shape)
 
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     // The luminous rim IS the focus ring in glass mode — the solid-mode border is skipped entirely
     // (see FocusableSurface). So it has to follow the user's focus highlight (#121), not the accent.
     // With no highlight chosen, focusBorder == primary and the rim renders exactly as before.

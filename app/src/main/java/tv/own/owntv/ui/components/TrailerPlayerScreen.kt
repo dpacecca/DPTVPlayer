@@ -189,7 +189,7 @@ private fun TrailerPlayerContent(videoKey: String, title: String?, onExit: () ->
                 }
             }
         }
-        // OwnTV supplies the TV-safe D-pad controls; do not make WebView render a second control layer.
+        // DPTVPlayer supplies the TV-safe D-pad controls; do not make WebView render a second control layer.
         runCatching { playerView.initialize(listener, playerOptions) }.onFailure { failed = true }
         onDispose { player = null; runCatching { playerView.release() } }
     }
@@ -220,7 +220,7 @@ private fun TrailerPlayerContent(videoKey: String, title: String?, onExit: () ->
     // did, and every decoded frame was then copied through the GPU instead ("no buffers currently
     // available in the reader queue" / "CopySharedImage: Source shared image is not accessable") and
     // dropped frames continuously. The HUD is drawn over the video, never under it.
-    OwnTVPopup(onDismissRequest = onExit, stageLayout = true, stageScaled = false) {
+    DPTVPopup(onDismissRequest = onExit, stageLayout = true, stageScaled = false) {
         LaunchedEffect(Unit) { runCatching { playFocus.requestFocus() } }
         BackHandler { onExit() }
         BoxWithConstraints(
@@ -264,7 +264,7 @@ private fun TrailerPlayerContent(videoKey: String, title: String?, onExit: () ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(28.mpx)) {
                         StageButton(
                             text = null, round = true, iconFilled = true,
-                            icon = if (playing) OwnTVIcon.PAUSE else OwnTVIcon.PLAY,
+                            icon = if (playing) DPTVIcon.PAUSE else DPTVIcon.PLAY,
                             onClick = { keyStamp++; player?.let { if (playing) it.pause() else it.play() } },
                             modifier = Modifier.focusRequester(playFocus),
                         )
@@ -312,7 +312,7 @@ private const val HUD_FIRST_HIDE_MS = 8_000L
 @Composable
 private fun TrailerBlockedDialog(onOpen: () -> Unit, onCancel: () -> Unit) {
     val openFocus = remember { FocusRequester() }
-    OwnTVPopup(onDismissRequest = onCancel, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onCancel, stageLayout = true) {
         LaunchedEffect(Unit) { runCatching { openFocus.requestFocus() } }
         BackHandler { onCancel() }
         Box(
@@ -334,7 +334,7 @@ private fun TrailerBlockedDialog(onOpen: () -> Unit, onCancel: () -> Unit) {
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(14.mpx)) {
                     StageButton(
-                        stringResource(R.string.player_trailer_open_youtube), onClick = onOpen, icon = OwnTVIcon.EXTERNAL,
+                        stringResource(R.string.player_trailer_open_youtube), onClick = onOpen, icon = DPTVIcon.EXTERNAL,
                         height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.focusRequester(openFocus),
                     )
                     StageButton(stringResource(R.string.common_cancel), onClick = onCancel, height = 56.mpx, textSize = 19)

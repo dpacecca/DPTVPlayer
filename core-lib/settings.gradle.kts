@@ -34,14 +34,14 @@ dependencyResolutionManagement {
         // does not rebuild. (This fork's own core artifacts publish to
         // core-lib/ (built in-tree) via tools/publish_pages.py.)
         maven {
-            name = "OwnTVUpstream"
+            name = "DPTVUpstream"
             url = uri("https://ahxn00.github.io/OwnTV_Core/maven")
             content { includeGroup("tv.own.owntv") }
         }
     }
 }
 
-rootProject.name = "OwnTVCore"
+rootProject.name = "DPTVCore"
 // Shared engine: data, sync, parsers, Room, backup, EPG, and every user-visible string. No UI
 // framework beyond Compose runtime, so the same module backs the TV app and the mobile app.
 include(":core")

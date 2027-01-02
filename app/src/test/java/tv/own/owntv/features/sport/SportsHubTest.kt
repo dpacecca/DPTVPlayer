@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The hub's rows and chips (v2.6.0, OwnTV's Sports Hub) and the team search behind My teams. */
+/** The hub's rows and chips (v2.6.0, DPTVPlayer's Sports Hub) and the team search behind My teams. */
 class SportsHubTest {
 
     private val now = System.currentTimeMillis()

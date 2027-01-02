@@ -211,7 +211,7 @@
     <string name="companion_saved_image_link">Odeslat jiný obrázek</string>
     <string name="companion_backup_page_title">DPTVPlayer — Obnovení ze zálohy</string>
     <string name="companion_backup_heading">Obnovit zálohu</string>
-    <string name="companion_backup_description">Vyberte soubor zálohy DPTVPlayer (.own nebo starší .json) a stiskněte Odeslat. Přenese se do televizoru — vezměte dálkový ovladač a vyberte tam, co chcete obnovit.</string>
+    <string name="companion_backup_description">Vyberte soubor zálohy DPTVPlayer (.dptv nebo starší .json) a stiskněte Odeslat. Přenese se do televizoru — vezměte dálkový ovladač a vyberte tam, co chcete obnovit.</string>
     <string name="companion_backup_file">Soubor zálohy</string>
     <string name="companion_choose_backup">Nejprve vyberte soubor zálohy.</string>
     <string name="companion_playlist_file">Nebo nahrajte soubor se seznamem</string>
@@ -228,7 +228,7 @@
     <string name="companion_image_too_large">Tento obrázek je příliš velký (max. 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Stáhnout zálohu</string>
     <string name="companion_download_heading">Stáhnout zálohu</string>
-    <string name="companion_download_description">Televizor připravil soubor zálohy DPTVPlayer. Klepnutím na tlačítko jej uložte do tohoto zařízení (owntv-backup.own). Uchovávejte jej na bezpečném místě — později z něj můžete provést obnovení.</string>
+    <string name="companion_download_description">Televizor připravil soubor zálohy DPTVPlayer. Klepnutím na tlačítko jej uložte do tohoto zařízení (dptvplayer-backup.dptv). Uchovávejte jej na bezpečném místě — později z něj můžete provést obnovení.</string>
     <string name="companion_download_backup">Stáhnout zálohu</string>
     <string name="companion_error_bad_request">Chybný požadavek</string>
     <string name="companion_error_body_too_large">Tělo požadavku je příliš velké.</string>

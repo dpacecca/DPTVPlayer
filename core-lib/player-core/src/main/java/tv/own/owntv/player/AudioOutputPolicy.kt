@@ -98,7 +98,7 @@ object AudioOutputPolicy {
  * take passthrough away.
  */
 @UnstableApi
-class OwnTVRenderersFactory(
+class DPTVRenderersFactory(
     context: Context,
     private val forceStereo: Boolean,
     /** A/V-sync offset applied to whichever sink is built — see [AudioDelayClock]. Null = none. */

@@ -27,7 +27,7 @@ import kotlin.math.abs
  * Auto frame rate (AFR) — switch the DISPLAY to a refresh rate that matches the video, so 24/25/50 fps
  * content stops juddering on a fixed 60Hz output.
  *
- * Two independent mechanisms exist on Android and OwnTV uses both:
+ * Two independent mechanisms exist on Android and DPTVPlayer uses both:
  *
  * 1. `Surface.setFrameRate()` (API 30+) — a *hint* attached to the video surface. Cheap and seamless,
  *    but it does nothing at all on Android 10 and below. See [MpvVideoSurface] and ExoPlayer's
@@ -269,28 +269,28 @@ object FrameRateController {
     }
 
     /**
-     * Android TV's own **Match content frame rate** setting (API 31+), and what OwnTV does with it.
+     * Android TV's own **Match content frame rate** setting (API 31+), and what DPTVPlayer does with it.
      *
-     * **The decision, stated plainly: the system setting wins.** When the OS is set to *Never*, OwnTV
+     * **The decision, stated plainly: the system setting wins.** When the OS is set to *Never*, DPTVPlayer
      * does not change the display mode even if its own Auto frame rate is on — [pickMode] returns null,
      * which every caller already treats as "leave the display alone". When the OS is set to *Seamless
-     * only*, OwnTV restricts itself to modes the panel can move to without re-handshaking HDMI. Anything
+     * only*, DPTVPlayer restricts itself to modes the panel can move to without re-handshaking HDMI. Anything
      * else — *Always*, an unknown value, or an Android version that has no such setting — behaves exactly
      * as before.
      *
      * Why that way round rather than letting the app's toggle override the system's:
      *
      *  - The two settings are not peers. The system one is a statement about **this television**: the
-     *    user has been through an HDMI handshake they disliked and told the platform to stop. OwnTV's is
+     *    user has been through an HDMI handshake they disliked and told the platform to stop. DPTVPlayer's is
      *    a statement about **this app's content**. "Match the frame rate, when the TV allows it" is a
      *    coherent reading of both; "match it even though you were told not to" is not.
      *  - The platform already enforces it on the *other* AFR mechanism. `Surface.setFrameRate()` (see
      *    the class comment, mechanism 1) is silently ignored when the preference is *Never*. Without
-     *    this check OwnTV would be doing through `preferredDisplayModeId` precisely what the platform
+     *    this check DPTVPlayer would be doing through `preferredDisplayModeId` precisely what the platform
      *    refuses to do through the supported API — a back door, and one whose black gap the user has
      *    already objected to.
      *  - It costs the user nothing they cannot undo: the OS setting is two screens away in Android TV's
-     *    own display settings, and turning it back to *Always* restores OwnTV's full behaviour with no
+     *    own display settings, and turning it back to *Always* restores DPTVPlayer's full behaviour with no
      *    change needed here.
      *
      * Because the gate lives in [pickMode], the "Auto frame rate would help here" prompt goes quiet too

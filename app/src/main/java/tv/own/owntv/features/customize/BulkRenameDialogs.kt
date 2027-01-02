@@ -3,7 +3,7 @@ package tv.own.owntv.features.customize
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.stageText
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -58,8 +58,8 @@ import tv.own.owntv.core.customize.BulkPreviewRow
 import tv.own.owntv.core.customize.BulkRenameSession
 import tv.own.owntv.core.customize.RenameRules
 import tv.own.owntv.features.settings.PickerDialog
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
 import tv.own.owntv.ui.components.TextInputDialog
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.modalScrim
@@ -114,19 +114,19 @@ private fun BulkRenameChoicePopup(session: BulkRenameSession) {
         title = stringResource(R.string.settings_bulk_rename_title),
         body = pluralStringResource(R.plurals.settings_bulk_rename_selected, count, count),
         width = 760.mpx,
-        buttons = { OwnTVButton(stringResource(R.string.common_cancel), onClick = { session.close() }, style = OwnTVButtonStyle.SECONDARY) },
+        buttons = { DPTVButton(stringResource(R.string.common_cancel), onClick = { session.close() }, style = DPTVButtonStyle.SECONDARY) },
     ) {
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.settings_bulk_rename_add_rule), onClick = { session.openBuilder() },
-            modifier = Modifier.focusRequester(addFocus), leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.ADD) },
+            modifier = Modifier.focusRequester(addFocus), leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.ADD) },
         )
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.settings_bulk_rename_auto_cleanup), onClick = { session.autoCleanup() },
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.SPARKLE) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.SPARKLE) },
         )
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.settings_bulk_rename_restore_original), onClick = { session.requestRestore() },
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.REFRESH) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.REFRESH) },
         )
     }
 }
@@ -206,8 +206,8 @@ private fun BulkRuleBuilderDialog(session: BulkRenameSession) {
         body = stringResource(R.string.settings_bulk_rename_rules_description),
         width = 1240.mpx,
         buttons = {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = { session.backToChoice() }, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(stringResource(R.string.settings_bulk_rename_apply), onClick = { submit() })
+            DPTVButton(stringResource(R.string.common_cancel), onClick = { session.backToChoice() }, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(R.string.settings_bulk_rename_apply), onClick = { submit() })
         },
     ) {
                 Column(
@@ -223,25 +223,25 @@ private fun BulkRuleBuilderDialog(session: BulkRenameSession) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.mpx),
                         ) {
-                            OwnTVButton(
+                            DPTVButton(
                                 label = stringResource(
                                     if (rule.action == RenameRules.Action.ADD) R.string.settings_bulk_rename_action_add
                                     else R.string.settings_bulk_rename_action_remove,
                                 ) + " ▾",
                                 onClick = { editing = i to RuleField.TYPE },
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                                 modifier = Modifier.width(180.mpx),
                             )
-                            OwnTVButton(
+                            DPTVButton(
                                 label = stringResource(
                                     if (rule.placement == RenameRules.Placement.PREFIX) R.string.settings_bulk_rename_before
                                     else R.string.settings_bulk_rename_after,
                                 ) + " ▾",
                                 onClick = { editing = i to RuleField.PLACEMENT },
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                                 modifier = Modifier.width(180.mpx),
                             )
-                            OwnTVButton(
+                            DPTVButton(
                                 label = rule.autoLabel?.let { label ->
                                     stringResource(
                                         when (label) {
@@ -252,27 +252,27 @@ private fun BulkRuleBuilderDialog(session: BulkRenameSession) {
                                     )
                                 } ?: rule.value.ifBlank { stringResource(R.string.settings_bulk_rename_value_example) },
                                 onClick = { editing = i to RuleField.VALUE },
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                                 modifier = Modifier.weight(1f),
                             )
-                            OwnTVButton(
+                            DPTVButton(
                                 "✕",
                                 onClick = {
                                     val next = draft.toMutableList().apply { removeAt(i) }
                                     draft = next
                                     pendingRowFocus = if (next.isEmpty()) -1 else i.coerceAtMost(next.lastIndex)
                                 },
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                             )
                         }
                     }
-                    OwnTVButton(
+                    DPTVButton(
                         stringResource(R.string.settings_bulk_rename_add_another_rule),
                         onClick = {
                             pendingRowFocus = draft.size
                             draft = draft + RenameRules.Rule(RenameRules.Action.ADD, RenameRules.Placement.PREFIX, "")
                         },
-                        style = OwnTVButtonStyle.SECONDARY,
+                        style = DPTVButtonStyle.SECONDARY,
                         modifier = Modifier.fillMaxWidth().focusRequester(addRuleFocus),
                     )
                 }
@@ -410,11 +410,11 @@ private fun BulkReviewDialog(session: BulkRenameSession) {
                                    }
                                }
                                if (!r.unchanged) {
-                                   OwnTVButton(
+                                   DPTVButton(
                                        stringResource(R.string.settings_bulk_rename_apply), onClick = { session.applyRows(setOf(r.key)) }, compact = true,
                                        modifier = if (index == firstChanged) Modifier.focusRequester(firstApplyFocus) else Modifier,
                                    )
-                                   OwnTVButton(stringResource(R.string.settings_bulk_rename_decline), onClick = { session.declineRows(setOf(r.key)) }, style = OwnTVButtonStyle.SECONDARY, compact = true)
+                                   DPTVButton(stringResource(R.string.settings_bulk_rename_decline), onClick = { session.declineRows(setOf(r.key)) }, style = DPTVButtonStyle.SECONDARY, compact = true)
                                }
                            }
                        }
@@ -463,17 +463,17 @@ private fun BulkReviewDialog(session: BulkRenameSession) {
                            )
                        }
                        Spacer(Modifier.height(14.mpx))
-                       OwnTVButton(
-                           stringResource(R.string.settings_bulk_rename_apply_all), onClick = { session.applyAll() }, icon = OwnTVIcon.PLAY,
+                       DPTVButton(
+                           stringResource(R.string.settings_bulk_rename_apply_all), onClick = { session.applyAll() }, icon = DPTVIcon.PLAY,
                            modifier = Modifier.fillMaxWidth().then(if (firstChanged == -1) Modifier.focusRequester(firstApplyFocus) else Modifier),
                            compact = true,
                        )
                        Spacer(Modifier.height(8.mpx))
-                       OwnTVButton(stringResource(R.string.settings_bulk_rename_decline_all), onClick = { session.declineAll() }, style = OwnTVButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth(), compact = true)
+                       DPTVButton(stringResource(R.string.settings_bulk_rename_decline_all), onClick = { session.declineAll() }, style = DPTVButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth(), compact = true)
                        Spacer(Modifier.height(8.mpx))
-                       OwnTVButton(stringResource(R.string.settings_bulk_rename_edit_rules), onClick = { session.editRules() }, style = OwnTVButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth(), compact = true)
+                       DPTVButton(stringResource(R.string.settings_bulk_rename_edit_rules), onClick = { session.editRules() }, style = DPTVButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth(), compact = true)
                        Spacer(Modifier.height(8.mpx))
-                       OwnTVButton(stringResource(R.string.common_done), onClick = { session.done() }, style = OwnTVButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth(), compact = true)
+                       DPTVButton(stringResource(R.string.common_done), onClick = { session.done() }, style = DPTVButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth(), compact = true)
                    }
                }
 

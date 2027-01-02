@@ -23,7 +23,7 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 
@@ -45,7 +45,7 @@ fun ChannelLogoTile(
     logoUrl: String?,
     modifier: Modifier = Modifier,
     imageModifier: Modifier = Modifier.fillMaxSize(),
-    fill: Color = OwnTVTheme.colors.surfaceContainerLowest,
+    fill: Color = DPTVTheme.colors.surfaceContainerLowest,
     contentScale: ContentScale = ContentScale.Fit,
     fallback: @Composable () -> Unit,
 ) {
@@ -72,7 +72,7 @@ fun ChannelLogoTile(
         pending = null
     }
 
-    val surfaceLuminance = OwnTVTheme.colors.surface.luminance()
+    val surfaceLuminance = DPTVTheme.colors.surface.luminance()
     val needsPlate = ink != LOGO_INK_NONE && contrastRatio(Color(ink).luminance(), surfaceLuminance) < MIN_CONTRAST
     val background = when {
         !showLogo -> fill

@@ -23,8 +23,8 @@ import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.core.util.FriendlySyncFailure
 import tv.own.owntv.core.util.classifySyncFailure
 import tv.own.owntv.ui.components.displayText
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.formatCount
 
 /** Semi-automatic EPG flow after a playlist import: ask → sync with a live programme count → done. */
@@ -84,7 +84,7 @@ fun EpgSyncDialog(
                     tv.own.owntv.ui.stage.StageButton(stringResource(R.string.settings_sync_now), onClick = onSync, height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.focusRequester(focus))
                 }
                 is EpgSyncUi.Syncing -> if (onBackground != null) {
-                    tv.own.owntv.ui.stage.StageButton(stringResource(R.string.settings_run_background), onClick = onBackground, icon = OwnTVIcon.PLAY, height = 56.mpx, textSize = 19, modifier = Modifier.focusRequester(focus))
+                    tv.own.owntv.ui.stage.StageButton(stringResource(R.string.settings_run_background), onClick = onBackground, icon = DPTVIcon.PLAY, height = 56.mpx, textSize = 19, modifier = Modifier.focusRequester(focus))
                 }
                 is EpgSyncUi.Done -> tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_done), onClick = onDismiss, height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.focusRequester(focus))
                 is EpgSyncUi.Failed -> tv.own.owntv.ui.stage.StageButton(stringResource(R.string.content_close), onClick = onDismiss, height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.focusRequester(focus))
@@ -93,7 +93,7 @@ fun EpgSyncDialog(
         },
     ) {
         if (state is EpgSyncUi.Syncing) Row(verticalAlignment = Alignment.CenterVertically) {
-            OwnTVSpinner(sizeDp = 36)
+            DPTVSpinner(sizeDp = 36)
             Spacer(Modifier.width(20.mpx))
             Text(
                 if (state.count > 0) formatCount(state.count) else stringResource(R.string.settings_connecting),

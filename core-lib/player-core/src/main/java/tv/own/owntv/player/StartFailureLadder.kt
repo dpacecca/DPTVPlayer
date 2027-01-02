@@ -1,7 +1,7 @@
 package tv.own.owntv.player
 
 /**
- * The first rungs of mpv's "playback didn't start" ladder, run by [OwnTVPlayer] when an END_FILE arrives
+ * The first rungs of mpv's "playback didn't start" ladder, run by [DPTVPlayer] when an END_FILE arrives
  * before the item ever played. These rungs only change the request (another URL form, the same request
  * again, a tolerant demuxer), so which one applies is a pure decision. The rescue rungs after them — decoder
  * rescues, the User-Agent retry, ExoPlayer, the error — act as they decide and stay in the player.
@@ -39,12 +39,12 @@ internal object StartFailureLadder {
         // A panel that answered with an HTTP refusal will answer the identical request the same way; cut the
         // repeats short so the fallbacks that DO change the request run instead of a storm — for a film as
         // much as a channel: a dead film link took six opens before its error. A *busy* answer (458/429/408)
-        // is not a refusal and keeps its full ladder — see [OwnTVPlayer.httpRefusalKind].
+        // is not a refusal and keeps its full ladder — see [DPTVPlayer.httpRefusalKind].
         i.autoRetries < i.maxRetries && i.hasUrl &&
-            !((OwnTVPlayer.isHardHttpRefusal(i.lastMpvError) || (!i.live && OwnTVPlayer.isSessionLimitRefusal(i.lastMpvError))) &&
-                i.autoRetries >= OwnTVPlayer.HARD_REFUSAL_MAX_RETRIES) -> Rung.AUTO_RETRY
+            !((DPTVPlayer.isHardHttpRefusal(i.lastMpvError) || (!i.live && DPTVPlayer.isSessionLimitRefusal(i.lastMpvError))) &&
+                i.autoRetries >= DPTVPlayer.HARD_REFUSAL_MAX_RETRIES) -> Rung.AUTO_RETRY
         !i.triedTolerantDemux && i.hasUrl &&
-            OwnTVPlayer.ladderRungUseful(OwnTVPlayer.LadderRung.TOLERANT_DEMUX, i.lastMpvError, i.live) -> Rung.TOLERANT_DEMUX
+            DPTVPlayer.ladderRungUseful(DPTVPlayer.LadderRung.TOLERANT_DEMUX, i.lastMpvError, i.live) -> Rung.TOLERANT_DEMUX
         else -> null
     }
 }

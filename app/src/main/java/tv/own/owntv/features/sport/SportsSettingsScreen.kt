@@ -51,8 +51,8 @@ import tv.own.owntv.features.settings.StageSettingRow
 import tv.own.owntv.features.settings.StageSettingsHeading
 import tv.own.owntv.features.settings.StageSettingsNote
 import tv.own.owntv.features.settings.settingHelp
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.StageCompanionStatus
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.stage.StageButton
@@ -68,7 +68,7 @@ import tv.own.owntv.ui.theme.stageText
 private enum class SportSettingsPage { MAIN, LEAGUES, TEAMS, LANGUAGES, PLAYLISTS, ABOUT }
 
 /**
- * Settings › Sport (v2.6.0), drawn as every Settings page is, after OwnTV's Settings › Sports: Sports
+ * Settings › Sport (v2.6.0), drawn as every Settings page is, after DPTVPlayer's Settings › Sports: Sports
  * and leagues (two panes, a league search, Hold OK to put sports and leagues in order), My teams
  * (search the chosen leagues' teams), Live sports on Home and Manage on phone; then DPTV's channel
  * options — the channel languages and the ones never shown, the playlists, strict filtering — and the
@@ -134,7 +134,7 @@ private val SportSettingsPage.titleRes: Int get() = when (this) {
 /** One row with its panel text, as every Settings page builds them. */
 @Composable
 private fun SettingRow(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     title: String,
     desc: String?,
     value: SettingValue?,
@@ -174,19 +174,19 @@ private fun MainRows(vm: SportsViewModel, open: (SportSettingsPage) -> Unit, onP
     StageSettingsHeading(stringResource(R.string.sport_settings_what), 4, first = true)
     val sports = SportsHub.chipSports(active, sportOrder)
     SettingRow(
-        OwnTVIcon.SPORT, stringResource(R.string.sport_settings_leagues_title),
+        DPTVIcon.SPORT, stringResource(R.string.sport_settings_leagues_title),
         (sports.take(4).map { sportLabel(it) } + pluralStringResource(R.plurals.sport_league_count, active.size, active.size)).joinToString(sep),
         SettingValue.Opens(stringResource(R.string.common_edit)),
     ) { open(SportSettingsPage.LEAGUES) }
     SettingRow(
-        OwnTVIcon.STAR, stringResource(R.string.sport_my_teams),
+        DPTVIcon.STAR, stringResource(R.string.sport_my_teams),
         followed.map { names[it] ?: it.substringAfter('|') }.sorted().joinToString(", ").ifBlank { teamsLine },
         SettingValue.Opens(followed.size.toString()),
     ) { open(SportSettingsPage.TEAMS) }
-    SettingRow(OwnTVIcon.HOME, stringResource(R.string.sport_home_row_setting), stringResource(R.string.sport_home_row_setting_description), SettingValue.Switch(homeRow)) {
+    SettingRow(DPTVIcon.HOME, stringResource(R.string.sport_home_row_setting), stringResource(R.string.sport_home_row_setting_description), SettingValue.Switch(homeRow)) {
         vm.setHubVisible(!homeRow)
     }
-    SettingRow(OwnTVIcon.PHONE, stringResource(R.string.sport_manage_on_phone), stringResource(R.string.sport_manage_on_phone_description), SettingValue.Opens(null), onClick = onPhone)
+    SettingRow(DPTVIcon.PHONE, stringResource(R.string.sport_manage_on_phone), stringResource(R.string.sport_manage_on_phone_description), SettingValue.Opens(null), onClick = onPhone)
 
     StageSettingsHeading(stringResource(R.string.sport_settings_watching), 3)
     val langLabel = when {
@@ -196,13 +196,13 @@ private fun MainRows(vm: SportsViewModel, open: (SportSettingsPage) -> Unit, onP
     val hiddenLine = if (hidden.isEmpty()) stringResource(R.string.sport_language_subtitle) else {
         stringResource(R.string.sport_languages_hidden_line, SportLanguages.order.filter { it in hidden }.map { stringResource(it.labelRes) }.joinToString(", "))
     }
-    SettingRow(OwnTVIcon.LANGUAGE, stringResource(R.string.sport_settings_languages), hiddenLine, SettingValue.Opens(langLabel)) { open(SportSettingsPage.LANGUAGES) }
+    SettingRow(DPTVIcon.LANGUAGE, stringResource(R.string.sport_settings_languages), hiddenLine, SettingValue.Opens(langLabel)) { open(SportSettingsPage.LANGUAGES) }
     val chosen = playlists.filter { it.id in chosenLists }
     SettingRow(
-        OwnTVIcon.PLAYLIST, stringResource(R.string.sport_playlists_heading), null,
+        DPTVIcon.PLAYLIST, stringResource(R.string.sport_playlists_heading), null,
         SettingValue.Opens(if (chosen.isEmpty()) stringResource(R.string.sport_playlists_all) else chosen.joinToString(", ") { it.name }),
     ) { open(SportSettingsPage.PLAYLISTS) }
-    SettingRow(OwnTVIcon.SORT, stringResource(R.string.sport_strict_filter), stringResource(R.string.sport_strict_description), SettingValue.Switch(strict)) {
+    SettingRow(DPTVIcon.SORT, stringResource(R.string.sport_strict_filter), stringResource(R.string.sport_strict_description), SettingValue.Switch(strict)) {
         vm.toggleStrictChannels()
     }
 
@@ -213,23 +213,23 @@ private fun MainRows(vm: SportsViewModel, open: (SportSettingsPage) -> Unit, onP
         else -> stringResource(R.string.sport_option_seconds, liveSeconds)
     }
     SettingRow(
-        OwnTVIcon.CLOCK, stringResource(R.string.sport_live_refresh), stringResource(R.string.sport_live_refresh_description),
+        DPTVIcon.CLOCK, stringResource(R.string.sport_live_refresh), stringResource(R.string.sport_live_refresh_description),
         SettingValue.Stepper(liveLabel), onStep = { vm.stepLiveRefresh(it) },
     ) { vm.stepLiveRefresh(1) }
     val rebuildLabel = if (rebuildMinutes <= 0) stringResource(R.string.sport_option_off) else stringResource(R.string.sport_option_minutes, rebuildMinutes)
     SettingRow(
-        OwnTVIcon.REFRESH, stringResource(R.string.sport_auto_rebuild), stringResource(R.string.sport_auto_rebuild_description),
+        DPTVIcon.REFRESH, stringResource(R.string.sport_auto_rebuild), stringResource(R.string.sport_auto_rebuild_description),
         SettingValue.Stepper(rebuildLabel), onStep = { vm.stepAutoRebuild(it) },
     ) { vm.stepAutoRebuild(1) }
     SettingRow(
-        OwnTVIcon.REFRESH, stringResource(R.string.sport_rebuild_now), stringResource(R.string.sport_rebuild_now_description),
+        DPTVIcon.REFRESH, stringResource(R.string.sport_rebuild_now), stringResource(R.string.sport_rebuild_now_description),
         SettingValue.Action(stringResource(if (rebuilt) R.string.sport_rebuild_done else R.string.sport_rebuild_action)),
     ) {
         vm.refreshAll()
         vm.rebuildNow()
         rebuilt = true
     }
-    SettingRow(OwnTVIcon.INFO, stringResource(R.string.sport_about), stringResource(R.string.sport_about_summary), SettingValue.Opens(null)) { open(SportSettingsPage.ABOUT) }
+    SettingRow(DPTVIcon.INFO, stringResource(R.string.sport_about), stringResource(R.string.sport_about_summary), SettingValue.Opens(null)) { open(SportSettingsPage.ABOUT) }
 }
 
 /** One reorderable list in Sports and leagues: the sports, or one sport's chosen leagues. */
@@ -268,7 +268,7 @@ private fun LeaguePicker(vm: SportsViewModel, rowsFocus: FocusRequester, modifie
         ) {
             val searchTitle = stringResource(R.string.sport_settings_search_leagues)
             StageFieldRow(
-                icon = OwnTVIcon.SEARCH, label = searchTitle, value = query, onValueChange = { query = it },
+                icon = DPTVIcon.SEARCH, label = searchTitle, value = query, onValueChange = { query = it },
                 help = settingHelp(null, searchTitle, null, null, pinnable = false), placeholder = searchTitle,
             )
             sports.forEach { s ->
@@ -282,7 +282,7 @@ private fun LeaguePicker(vm: SportsViewModel, rowsFocus: FocusRequester, modifie
                     }
                     val names = sports.map { sportLabel(it) }
                     StageSettingRow(
-                        icon = OwnTVIcon.SPORT, title = label, desc = null, value = value,
+                        icon = DPTVIcon.SPORT, title = label, desc = null, value = value,
                         onClick = {
                             query = ""
                             runCatching { leaguesFocus.requestFocus() }
@@ -332,7 +332,7 @@ private fun LeaguePicker(vm: SportsViewModel, rowsFocus: FocusRequester, modifie
                         if (on) h.copy(hints = h.hints.dropLast(1) + (holdOk to move) + back) else h
                     }
                     StageSettingRow(
-                        icon = OwnTVIcon.SPORT, title = name, desc = desc, value = value,
+                        icon = DPTVIcon.SPORT, title = name, desc = desc, value = value,
                         onClick = { vm.toggleLeagueFollowed(l.id) },
                         // Only a chosen league has a place in the order, and only with another to swap with.
                         // Never null: switching between a plain and a long-click handler drops the focus.
@@ -393,7 +393,7 @@ private fun MovePopup(list: MoveList, title: String, onDone: () -> Unit, onCance
                         if (to in order.indices) order = order.toMutableList().apply { add(to, removeAt(pos)) }
                         true
                     },
-                    leading = { _ -> StagePopupIcon(OwnTVIcon.MOVE, if (carried) accent else StageColors.Dim) },
+                    leading = { _ -> StagePopupIcon(DPTVIcon.MOVE, if (carried) accent else StageColors.Dim) },
                 )
             }
         }
@@ -415,14 +415,14 @@ private fun TeamRows(vm: SportsViewModel) {
     }
     val searchTitle = stringResource(R.string.sport_search_teams)
     StageFieldRow(
-        icon = OwnTVIcon.SEARCH, label = searchTitle, value = query, onValueChange = { query = it },
+        icon = DPTVIcon.SEARCH, label = searchTitle, value = query, onValueChange = { query = it },
         help = settingHelp(null, searchTitle, stringResource(R.string.sport_search_teams_description), null, pinnable = false), placeholder = searchTitle,
     )
     val found by produceState(emptyList<SportsTeamSearch.Hit>(), query) { value = vm.searchTeams(query) }
     if (SportsTeamSearch.searchable(query) && found.isEmpty()) StageSettingsNote(stringResource(R.string.sport_search_teams_none), null)
     found.forEach { hit ->
         val on = hit.key in followed
-        SettingRow(OwnTVIcon.STAR, hit.team.name, leagueLabel(hit.leagueId), SettingValue.Switch(on)) {
+        SettingRow(DPTVIcon.STAR, hit.team.name, leagueLabel(hit.leagueId), SettingValue.Switch(on)) {
             vm.toggleTeamFollowed(hit.leagueId, hit.team.abbreviation, hit.team.name)
         }
     }
@@ -430,7 +430,7 @@ private fun TeamRows(vm: SportsViewModel) {
         StageSettingsHeading(stringResource(R.string.sport_my_teams), followed.size)
         followed.sortedBy { (names[it] ?: it).lowercase() }.forEach { key ->
             val leagueId = key.substringBefore('|')
-            SettingRow(OwnTVIcon.STAR, names[key] ?: key.substringAfter('|'), leagueLabel(leagueId), SettingValue.Switch(true)) { vm.unfollowTeam(key) }
+            SettingRow(DPTVIcon.STAR, names[key] ?: key.substringAfter('|'), leagueLabel(leagueId), SettingValue.Switch(true)) { vm.unfollowTeam(key) }
         }
     } else if (!SportsTeamSearch.searchable(query)) {
         StageSettingsNote(stringResource(R.string.sport_my_teams_empty), stringResource(R.string.sport_my_teams_description))
@@ -442,15 +442,15 @@ private fun TeamRows(vm: SportsViewModel) {
 private fun LanguageRows(vm: SportsViewModel) {
     val preferred by vm.preferredLanguages.collectAsStateWithLifecycle()
     val hidden by vm.hiddenLanguages.collectAsStateWithLifecycle()
-    SettingRow(OwnTVIcon.LANGUAGE, stringResource(R.string.sport_language_all), null, SettingValue.Switch(preferred.isEmpty())) { vm.setPreferredLanguages(emptySet()) }
+    SettingRow(DPTVIcon.LANGUAGE, stringResource(R.string.sport_language_all), null, SettingValue.Switch(preferred.isEmpty())) { vm.setPreferredLanguages(emptySet()) }
     SportLanguages.order.filter { it !in hidden }.forEach { language ->
-        SettingRow(OwnTVIcon.LANGUAGE, stringResource(language.labelRes), null, SettingValue.Switch(language in preferred)) {
+        SettingRow(DPTVIcon.LANGUAGE, stringResource(language.labelRes), null, SettingValue.Switch(language in preferred)) {
             vm.setPreferredLanguages(toggleLanguage(preferred, language))
         }
     }
     StageSettingsHeading(stringResource(R.string.sport_language_hide), hidden.size)
     SportLanguages.order.forEach { language ->
-        SettingRow(OwnTVIcon.EYE_OFF, stringResource(language.labelRes), null, SettingValue.Switch(language in hidden)) { vm.toggleLanguageHidden(language) }
+        SettingRow(DPTVIcon.EYE_OFF, stringResource(language.labelRes), null, SettingValue.Switch(language in hidden)) { vm.toggleLanguageHidden(language) }
     }
 }
 
@@ -459,9 +459,9 @@ private fun LanguageRows(vm: SportsViewModel) {
 private fun PlaylistRows(vm: SportsViewModel) {
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val chosen by vm.channelPlaylists.collectAsStateWithLifecycle()
-    SettingRow(OwnTVIcon.PLAYLIST, stringResource(R.string.sport_playlists_all), null, SettingValue.Switch(chosen.isEmpty())) { vm.clearPlaylistFilter() }
+    SettingRow(DPTVIcon.PLAYLIST, stringResource(R.string.sport_playlists_all), null, SettingValue.Switch(chosen.isEmpty())) { vm.clearPlaylistFilter() }
     playlists.forEach { p ->
-        SettingRow(OwnTVIcon.PLAYLIST, p.name, null, SettingValue.Switch(p.id in chosen)) { vm.togglePlaylist(p.id) }
+        SettingRow(DPTVIcon.PLAYLIST, p.name, null, SettingValue.Switch(p.id in chosen)) { vm.togglePlaylist(p.id) }
     }
 }
 
@@ -496,7 +496,7 @@ private fun PhonePicker(vm: SportsViewModel, onDismiss: () -> Unit) {
             else -> Unit
         }
     }
-    OwnTVPopup(onDismissRequest = close, stageLayout = true) {
+    DPTVPopup(onDismissRequest = close, stageLayout = true) {
         Box(Modifier.fillMaxSize().background(StageColors.Scrim)) {
             Column(
                 Modifier.padding(start = 560.mpx, top = 150.mpx, bottom = 24.mpx).width(720.mpx).trapAllFocusExit().focusGroup(),

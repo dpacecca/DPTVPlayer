@@ -18,8 +18,8 @@ import androidx.test.platform.app.InstrumentationRegistry
  */
 fun ownTVTestDatabase(
     context: Context = InstrumentationRegistry.getInstrumentation().targetContext,
-): OwnTVDatabase =
-    Room.inMemoryDatabaseBuilder(context, OwnTVDatabase::class.java)
+): DPTVDatabase =
+    Room.inMemoryDatabaseBuilder(context, DPTVDatabase::class.java)
         .setDriver(BundledSQLiteDriver())
         .allowMainThreadQueries()
         .build()

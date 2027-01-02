@@ -36,11 +36,11 @@ import tv.own.owntv.core.player.SurroundMode
  * which mpv can't do without GL-compositing the whole 4K frame (the heavy path we removed).
  *
  * It is a **handoff**, not a sidecar: mpv is stopped first, so the provider only ever sees one connection
- * (IPTV panels routinely cap VOD at one). [OwnTVPlayer] owns this and mirrors its state into the same
+ * (IPTV panels routinely cap VOD at one). [DPTVPlayer] owns this and mirrors its state into the same
  * StateFlows the HUD already observes, so the player UI is unchanged. All methods run on the main thread.
  *
  * It also serves as the **VOD engine fallback**: when mpv terminally fails to play a VOD (demuxer reject,
- * decoder stall, retry budget exhausted), [OwnTVPlayer] retries the same item here once ([start] with
+ * decoder stall, retry budget exhausted), [DPTVPlayer] retries the same item here once ([start] with
  * `fallback = true`) before surfacing an error — some devices/streams play on ExoPlayer's MediaCodec
  * path where mpv's can't. In fallback mode no subtitle is auto-selected and errors are worded as
  * engine failures rather than subtitle failures.
@@ -51,10 +51,10 @@ class ExoSubtitleEngine(
     private val streamingHttp: tv.own.owntv.core.network.StreamingHttpClient,
     private val budget: PlayerBudget,
     private val callbacks: Callbacks,
-    /** [OwnTVPlayer]'s A/V-sync offset, so a film on this engine honours it like mpv does. */
+    /** [DPTVPlayer]'s A/V-sync offset, so a film on this engine honours it like mpv does. */
     private val audioDelay: AudioDelayClock,
 ) {
-    /** Hooks back into [OwnTVPlayer]'s StateFlows (all fire on the main thread). */
+    /** Hooks back into [DPTVPlayer]'s StateFlows (all fire on the main thread). */
     interface Callbacks {
         fun onPlayingChanged(playing: Boolean)
         fun onBuffering(buffering: Boolean)
@@ -64,7 +64,7 @@ class ExoSubtitleEngine(
         fun onFirstFrame()
         fun onCues(cues: List<Cue>)
         fun onAudioTracks(tracks: List<TrackOption>)
-        /** Text/image subtitle tracks from the active file — [OwnTVPlayer] shows these in the HUD while
+        /** Text/image subtitle tracks from the active file — [DPTVPlayer] shows these in the HUD while
          *  this engine owns playback as a VOD engine (mpv never probed the file, so its list is empty). */
         fun onTextTracks(tracks: List<TrackOption>)
         /** Whether any subtitle track (text or image) is selected — however it came to be: a pick in the
@@ -374,7 +374,7 @@ class ExoSubtitleEngine(
         fallback: Boolean = false,
         // External subtitle files to side-load from the first prepare (engine toggle carry-over, §10);
         // [selectExternalLabel] names the one to select, or null to attach them all unselected.
-        sideloadSubs: List<OwnTVPlayer.ExternalSub> = emptyList(),
+        sideloadSubs: List<DPTVPlayer.ExternalSub> = emptyList(),
         selectExternalLabel: String? = null,
         /** Decode this item on a software decoder — see [ownTVRenderers]. */
         preferSoftware: Boolean = false,
@@ -512,7 +512,7 @@ class ExoSubtitleEngine(
 
     /** Re-attach previously downloaded subtitles WITHOUT changing the current selection (plan §9 —
      *  they show in the Subtitles list; the user re-picks). No-op when nothing new to attach. */
-    fun restoreExternalSubtitles(subs: List<OwnTVPlayer.ExternalSub>) {
+    fun restoreExternalSubtitles(subs: List<DPTVPlayer.ExternalSub>) {
         val p = player ?: return
         val url = currentUrl ?: return
         var added = false
@@ -582,23 +582,23 @@ class ExoSubtitleEngine(
      *  the renderer factory is fixed at construction, so a change forces a rebuild in [start]. */
     private var softwarePreferred = false
     private var isArchiveItem = false
-    /** Mirrors Settings → Picture → Hardware decoding, pushed in by [OwnTVPlayer]. */
+    /** Mirrors Settings → Picture → Hardware decoding, pushed in by [DPTVPlayer]. */
     @Volatile var hwDecodingEnabled = true
-    /** Mirrors Settings → Picture → Software decoding above 1080p, pushed in by [OwnTVPlayer]. */
+    /** Mirrors Settings → Picture → Software decoding above 1080p, pushed in by [DPTVPlayer]. */
     @Volatile var softwareAbove1080p = false
-    /** Mirrors Settings → Picture → Prefer SDR, pushed in by [OwnTVPlayer]. */
+    /** Mirrors Settings → Picture → Prefer SDR, pushed in by [DPTVPlayer]. */
     @Volatile var preferSdr = false
     private var builtForSoftware = false
 
     /** The per-source User-Agent and the per-channel headers of the item mpv handed over, pushed in by
-     *  [OwnTVPlayer] (F16). Without them a stream that only opens with a custom UA/Referer on mpv would
+     *  [DPTVPlayer] (F16). Without them a stream that only opens with a custom UA/Referer on mpv would
      *  fail the moment the engine fallback took over. */
     @Volatile var userAgent: String? = null
     @Volatile var httpHeaders: Map<String, String> = emptyMap()
-    /** This item's Widevine/ClearKey licence details (#115), pushed in by [OwnTVPlayer]; null for the
+    /** This item's Widevine/ClearKey licence details (#115), pushed in by [DPTVPlayer]; null for the
      *  unprotected majority. Only this engine can honour it — mpv has no CDM to license the stream. */
     @Volatile var drmConfig: tv.own.owntv.core.drm.DrmConfig? = null
-    /** The container this item DECLARED (v43), pushed in by [OwnTVPlayer]; null = infer from the URL,
+    /** The container this item DECLARED (v43), pushed in by [DPTVPlayer]; null = infer from the URL,
      *  which is what every item did before. A protected film published at an extensionless DASH URL
      *  needs this for exactly the reason a live channel does. */
     @Volatile var manifestType: tv.own.owntv.core.player.ManifestType? = null
@@ -861,7 +861,7 @@ class ExoSubtitleEngine(
 
     private val boost = VolumeBoost { android.util.Log.i(TAG, it) }
 
-    /** Called on a ~0.5s tick by [OwnTVPlayer] while active, so the HUD scrubber advances. */
+    /** Called on a ~0.5s tick by [DPTVPlayer] while active, so the HUD scrubber advances. */
     fun emitPositionDuration() {
         val p = player ?: return
         val dur = p.duration.let { if (it == C.TIME_UNSET) 0L else it }
@@ -883,25 +883,25 @@ class ExoSubtitleEngine(
         }
     }
 
-    /** The user's Auto / Stereo only / Surround choice, pushed in by [OwnTVPlayer]; read at build time. */
+    /** The user's Auto / Stereo only / Surround choice, pushed in by [DPTVPlayer]; read at build time. */
     @Volatile var surroundMode: SurroundMode = SurroundMode.AUTO
 
-    /** N8 + P14 — may this engine bitstream Dolby/DTS, pushed in by [OwnTVPlayer]; read at build time. */
+    /** N8 + P14 — may this engine bitstream Dolby/DTS, pushed in by [DPTVPlayer]; read at build time. */
     @Volatile var passthroughAllowed = true
 
-    /** D-M5 — Settings → background playback, pushed in by [OwnTVPlayer]; read at build time. On, the player
+    /** D-M5 — Settings → background playback, pushed in by [DPTVPlayer]; read at build time. On, the player
      *  keeps the CPU and Wi-Fi awake while playing, so a phone with its screen off can still reconnect. */
     @Volatile var backgroundPlayback = true
 
-    /** Settings → Picture → Auto frame rate, pushed in by [OwnTVPlayer]; read at build time. */
+    /** Settings → Picture → Auto frame rate, pushed in by [DPTVPlayer]; read at build time. */
     @Volatile var autoFrameRateEnabled = false
 
-    /** N18 — films' buffer and network timeout (0 = Auto), pushed in by [OwnTVPlayer]. Both are baked
+    /** N18 — films' buffer and network timeout (0 = Auto), pushed in by [DPTVPlayer]. Both are baked
      *  into the player at build, so a change rebuilds it on the next [start] — see [FilmNetwork]. */
     @Volatile var filmBufferSecs: Int = 0
     @Volatile var filmTimeoutSecs: Int = 0
 
-    /** N18 — Settings → Reconnect attempts, pushed in by [OwnTVPlayer]; read at each drop. */
+    /** N18 — Settings → Reconnect attempts, pushed in by [DPTVPlayer]; read at each drop. */
     @Volatile var filmReconnects: Int = 1
 
     /** In-place reopens this item has used, and the position of the last — reset on every [start]. */
@@ -909,12 +909,12 @@ class ExoSubtitleEngine(
     private var reconnectAtMs = 0L
 
     /** Settings → Sound & subtitles → Preferred audio / subtitle language (ISO code, blank = no preference).
-     *  Pushed in by [OwnTVPlayer]; applied at build time and in place from [start]. */
+     *  Pushed in by [DPTVPlayer]; applied at build time and in place from [start]. */
     @Volatile var prefAudioLang: String = ""
 
     @Volatile var prefSubLang: String = ""
 
-    /** N11 — the Settings limit for this item (lines, null = none), pushed in by [OwnTVPlayer] before
+    /** N11 — the Settings limit for this item (lines, null = none), pushed in by [DPTVPlayer] before
      *  [start]; and a Quality-menu pick, which [start] forgets for a different file. */
     @Volatile var qualityCap: Int? = null
         set(value) { field = value; applyVideoQuality() }
@@ -960,7 +960,7 @@ class ExoSubtitleEngine(
      *  the owner restarts it here with `preferSoftware`. [fromStart] when the item must restart at 0
      *  rather than resume (a catch-up archive has no Range support, so re-opening at an offset fails).
      *
-     *  This is ExoPlayer's own software rung, the mirror of mpv's [OwnTVPlayer] rescue ladder: without
+     *  This is ExoPlayer's own software rung, the mirror of mpv's [DPTVPlayer] rescue ladder: without
      *  it a file that only a software decoder can handle left the preferred engine immediately, even
      *  though the very next thing tried (mpv in software) proved software decoding was the answer. */
     var onSoftwareRescue: ((url: String, fromStart: Boolean) -> Unit)? = null

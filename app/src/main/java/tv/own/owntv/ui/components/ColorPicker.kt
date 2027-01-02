@@ -33,7 +33,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import tv.own.owntv.core.theme.GlassSurface
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * The D-pad HSV color picker shared by every "pick a color" dialog — the accent picker in Settings
@@ -59,7 +59,7 @@ private val HueSpectrum: List<Color> = (0..360 step 30).map {
  */
 @Composable
 fun HueBar(hue: Float, modifier: Modifier = Modifier, onHue: (Float) -> Unit) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     var editing by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
     val ring = when {
@@ -121,7 +121,7 @@ fun SatValSquare(
     modifier: Modifier = Modifier,
     onChange: (Float, Float) -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     var editing by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
     val ring = when {
@@ -184,7 +184,7 @@ fun ColorSwatch(
     modifier: Modifier = Modifier,
     sizeDp: Int = 44,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     FocusableSurface(
         onClick = onClick,
         modifier = modifier.size((sizeDp + 14).dp),

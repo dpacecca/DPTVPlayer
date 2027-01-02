@@ -20,7 +20,7 @@ import kotlinx.coroutines.delay
 
 /**
  * A small in-app toast: a transient, themed message pinned to the bottom-center of the screen — nicer than a
- * system [android.widget.Toast] on a TV (legible app font, OwnTV colors). Auto-dismisses after ~2.2s, or
+ * system [android.widget.Toast] on a TV (legible app font, DPTVPlayer colors). Auto-dismisses after ~2.2s, or
  * after the duration [InAppToastState.show] was given for a message too long to read in that time.
  *
  * Usage: `val toast = rememberInAppToast()` near the top of a screen; call `toast.show("…")` from a click

@@ -105,7 +105,7 @@ derives from the Application object.
 unconditionally calls `updateLocaleListFromAppContext(...)`, which **resets `Locale.getDefault()` to the
 device locale on every system configuration change** unless the Application context carries your
 locale. That affects `java.text`, `java.time`, `String.format` and every `Locale.getDefault()` reader.
-So `OwnTVApp.onConfigurationChanged(newConfig)` must re-read `LocaleStore.readBlocking()` and call
+So `DPTVApp.onConfigurationChanged(newConfig)` must re-read `LocaleStore.readBlocking()` and call
 `AppLocale.applyGlobally(tag)` after `super.onConfigurationChanged(newConfig)`.
 
 Do not remove Application wrapping without an equally verified replacement covering configuration

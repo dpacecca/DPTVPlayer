@@ -70,7 +70,7 @@ class ResponseDeadline(
         const val MISSED = 2
 
         val SCHEDULER: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r ->
-            Thread(r, "owntv-response-deadline").apply { isDaemon = true }
+            Thread(r, "dptv-response-deadline").apply { isDaemon = true }
         }
     }
 }

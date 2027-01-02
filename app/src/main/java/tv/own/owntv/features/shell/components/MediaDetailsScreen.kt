@@ -76,7 +76,7 @@ data class MediaDetailsUi(
 /** (DPTV v2.10.1) A button on the details page: Play, Play trailer, Add to favourites… */
 data class DetailsAction(
     val label: String,
-    val icon: tv.own.owntv.ui.components.OwnTVIcon,
+    val icon: tv.own.owntv.ui.components.DPTVIcon,
     val enabled: Boolean = true,
     val onClick: () -> Unit,
 )
@@ -120,7 +120,7 @@ fun MediaDetailsScreen(
         }
     }
     val page = stageTone(Color(0xFF070B0E), LocalStagePalette.current.page)
-    tv.own.owntv.ui.components.OwnTVPopup(onDismissRequest = onExit, stageLayout = true, stageScaled = false) {
+    tv.own.owntv.ui.components.DPTVPopup(onDismissRequest = onExit, stageLayout = true, stageScaled = false) {
         LaunchedEffect(Unit) {
             kotlinx.coroutines.delay(60)
             if (actions.isEmpty() || !runCatching { firstAction.requestFocus() }.getOrDefault(false)) runCatching { focus.requestFocus() }

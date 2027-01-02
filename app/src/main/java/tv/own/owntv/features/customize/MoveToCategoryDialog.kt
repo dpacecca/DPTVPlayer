@@ -3,7 +3,7 @@ package tv.own.owntv.features.customize
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.stageText
 import androidx.compose.foundation.layout.heightIn
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +28,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.ui.theme.mpx
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.modalScrim
 import tv.own.owntv.core.theme.GlassSurface
@@ -67,8 +67,8 @@ fun MoveToCategoryDialog(
         body = stringResource(R.string.settings_move_category_description, originName),
         width = 880.mpx,
         buttons = {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(
+            DPTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(
                 stringResource(R.string.settings_move_category_action),
                 onClick = { selectedTarget?.let { onMove(it, keepInOrigin) } },
                 enabled = selectedTarget != null,
@@ -87,7 +87,7 @@ fun MoveToCategoryDialog(
                     title = stringResource(R.string.settings_move_category_new),
                     onClick = onNewCategory,
                     modifier = Modifier.focusRequester(newCatFocus),
-                    leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.ADD) },
+                    leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.ADD) },
                 )
             }
             items(moveTargets, key = { it.id }) { target ->

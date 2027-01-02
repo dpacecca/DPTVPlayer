@@ -99,9 +99,9 @@ import tv.own.owntv.ui.components.ChannelGenre
 import tv.own.owntv.core.model.ContentMenu
 import tv.own.owntv.ui.components.MenuAction
 import tv.own.owntv.ui.components.arranged
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.ProviderChip
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.SearchBar
 import tv.own.owntv.ui.components.TextInputDialog
 import tv.own.owntv.ui.components.formatCount
@@ -780,13 +780,13 @@ fun LiveScreen(
                     )
                     tv.own.owntv.ui.stage.StageTool(
                         text = null,
-                        icon = OwnTVIcon.SORT,
+                        icon = DPTVIcon.SORT,
                         value = if (sortMode == tv.own.owntv.core.settings.SettingsRepository.SortMode.ALPHA) stringResource(R.string.settings_sort_alpha) else stringResource(R.string.content_epg_sort_provider),
                         onClick = vm::toggleSort,
                     )
                     tv.own.owntv.ui.stage.StageTool(
                         text = stringResource(R.string.content_live_guide_view),
-                        icon = OwnTVIcon.GRID,
+                        icon = DPTVIcon.GRID,
                         onClick = onOpenGuide,
                     )
                 }
@@ -1240,30 +1240,30 @@ private fun ChannelContextMenu(
     // Group ids = the mockup's four groups, in its order.
     val watch = 0; val chan = 1; val guide = 2; val organise = 3
     val actions = buildList {
-        if (channel.catchup) add(MenuAction("catchup", stringResource(R.string.content_catchup), OwnTVIcon.REWIND, group = watch, onClick = onCatchup))
+        if (channel.catchup) add(MenuAction("catchup", stringResource(R.string.content_catchup), DPTVIcon.REWIND, group = watch, onClick = onCatchup))
         // Record this channel from now. The guide's Record needs a programme, so a channel
         // the provider publishes no guide for can only be recorded from here. While it records, the
         // same row stops it — pressing Record again would start a second copy on another connection.
-        add(MenuAction("record", stringResource(if (isRecording) R.string.recording_stop else R.string.recording_record), OwnTVIcon.REC, group = watch, onClick = onRecord))
-        add(MenuAction("schedule_record", stringResource(R.string.recording_schedule), OwnTVIcon.CLOCK, group = watch, onClick = onScheduleRecord))
+        add(MenuAction("record", stringResource(if (isRecording) R.string.recording_stop else R.string.recording_record), DPTVIcon.REC, group = watch, onClick = onRecord))
+        add(MenuAction("schedule_record", stringResource(R.string.recording_schedule), DPTVIcon.CLOCK, group = watch, onClick = onScheduleRecord))
         if (onAddToMultiview != null) {
-            add(MenuAction("add_to_multiview", stringResource(R.string.multiview_add_to), OwnTVIcon.MULTIVIEW, group = watch, onClick = onAddToMultiview))
+            add(MenuAction("add_to_multiview", stringResource(R.string.multiview_add_to), DPTVIcon.MULTIVIEW, group = watch, onClick = onAddToMultiview))
         }
         // Always offered, regardless of the Live TV external-player default — this is the per-channel
         // escape hatch for a stream neither in-app engine can open (same as Movies/Series/Downloads).
-        add(MenuAction("play_external", stringResource(R.string.content_play_external_short), OwnTVIcon.EXTERNAL, group = watch, onClick = onPlayExternal))
-        add(MenuAction("favourite", if (isFavorite) stringResource(R.string.content_remove_favourite) else stringResource(R.string.content_add_favourite), OwnTVIcon.FAVORITE, group = chan, onClick = onToggleFavorite))
-        add(MenuAction("rename", stringResource(R.string.content_rename), OwnTVIcon.PENCIL, group = chan, onClick = onRename))
-        add(MenuAction("hide", stringResource(R.string.content_hide_channel), OwnTVIcon.EYE_OFF, group = chan, onClick = onHide))
-        if (isHistory) add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = chan, onClick = onRemoveFromHistory))
-        add(MenuAction("match_epg", stringResource(R.string.content_match_epg), OwnTVIcon.EPG, group = guide, onClick = onMatchEpg))
-        add(MenuAction("epg_offset", stringResource(R.string.content_epg_time_offset), OwnTVIcon.CLOCK, group = guide, onClick = onEpgOffset))
+        add(MenuAction("play_external", stringResource(R.string.content_play_external_short), DPTVIcon.EXTERNAL, group = watch, onClick = onPlayExternal))
+        add(MenuAction("favourite", if (isFavorite) stringResource(R.string.content_remove_favourite) else stringResource(R.string.content_add_favourite), DPTVIcon.FAVORITE, group = chan, onClick = onToggleFavorite))
+        add(MenuAction("rename", stringResource(R.string.content_rename), DPTVIcon.PENCIL, group = chan, onClick = onRename))
+        add(MenuAction("hide", stringResource(R.string.content_hide_channel), DPTVIcon.EYE_OFF, group = chan, onClick = onHide))
+        if (isHistory) add(MenuAction("remove_history", stringResource(R.string.content_remove_history), DPTVIcon.HISTORY, group = chan, onClick = onRemoveFromHistory))
+        add(MenuAction("match_epg", stringResource(R.string.content_match_epg), DPTVIcon.EPG, group = guide, onClick = onMatchEpg))
+        add(MenuAction("epg_offset", stringResource(R.string.content_epg_time_offset), DPTVIcon.CLOCK, group = guide, onClick = onEpgOffset))
         if (canMove) {
-            add(MenuAction("move", stringResource(R.string.content_move), OwnTVIcon.MOVE, group = organise, onClick = onMove))
-            add(MenuAction("move_to_category", stringResource(R.string.content_move_to_category), OwnTVIcon.FOLDER, group = organise, onClick = onMoveToCategory))
+            add(MenuAction("move", stringResource(R.string.content_move), DPTVIcon.MOVE, group = organise, onClick = onMove))
+            add(MenuAction("move_to_category", stringResource(R.string.content_move_to_category), DPTVIcon.FOLDER, group = organise, onClick = onMoveToCategory))
         }
         if (onRemoveFromCategory != null) {
-            add(MenuAction("remove_from_category", stringResource(R.string.content_remove_from_category), OwnTVIcon.CLOSE, group = organise, onClick = onRemoveFromCategory))
+            add(MenuAction("remove_from_category", stringResource(R.string.content_remove_from_category), DPTVIcon.CLOSE, group = organise, onClick = onRemoveFromCategory))
         }
     }
     val values = mapOf("catchup" to catchupValue, "match_epg" to matchValue, "epg_offset" to offsetValue)
@@ -1273,7 +1273,7 @@ private fun ChannelContextMenu(
         stringResource(R.string.content_menu_group_guide_data),
         stringResource(R.string.content_menu_group_organise),
     ).map { it.uppercase(androidx.compose.ui.text.intl.Locale.current.platformLocale) }
-    tv.own.owntv.ui.components.OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    tv.own.owntv.ui.components.DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         BoxWithConstraints(
             Modifier.fillMaxSize().background(tv.own.owntv.ui.theme.StageColors.Scrim).longPressMenuGuard(),
         ) {
@@ -1302,7 +1302,7 @@ private fun ChannelContextMenu(
                     tv.own.owntv.ui.stage.StageMenuItem(
                         text = action.label,
                         icon = action.icon,
-                        iconFilled = action.icon == OwnTVIcon.REC,
+                        iconFilled = action.icon == DPTVIcon.REC,
                         value = values[action.key],
                         onClick = action.onClick,
                         modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
@@ -1367,7 +1367,7 @@ private fun CatchupDialog(
         buttons = { tv.own.owntv.ui.stage.StageButton(stringResource(R.string.content_close), onClick = onDismiss, height = 56.mpx, textSize = 19) },
     ) {
         when (val progs = list) {
-            null -> Box(Modifier.fillMaxWidth().height(100.mpx), contentAlignment = Alignment.Center) { OwnTVSpinner(sizeDp = 28) }
+            null -> Box(Modifier.fillMaxWidth().height(100.mpx), contentAlignment = Alignment.Center) { DPTVSpinner(sizeDp = 28) }
             else -> if (progs.isEmpty()) {
                 // No guide for this channel. The archive still exists, so offer times to jump to; only
                 // fall back to the "match your EPG" note when there is no archive window either.
@@ -1388,7 +1388,7 @@ private fun CatchupDialog(
                         tv.own.owntv.ui.stage.StagePopupOption(
                             title = p.title, subtitle = formatCatchupTime(p.startMs, p.stopMs, formatTime), onClick = { onPick(p) },
                             modifier = if (p == progs.first()) Modifier.focusRequester(firstFocus) else Modifier,
-                            leading = { tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.OwnTVIcon.CATCHUP) },
+                            leading = { tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.DPTVIcon.CATCHUP) },
                         )
                     }
                 }
@@ -1429,7 +1429,7 @@ internal fun EpgMatchDialog(
     }
 
     // The Stage picker: a menu panel over the scrim, focus trapped inside, the list capped so Close stays reachable.
-    tv.own.owntv.ui.components.OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    tv.own.owntv.ui.components.DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         androidx.compose.foundation.layout.Box(
             Modifier.fillMaxSize().background(tv.own.owntv.ui.theme.StageColors.Scrim),
             contentAlignment = Alignment.Center,
@@ -1451,7 +1451,7 @@ internal fun EpgMatchDialog(
                 Spacer(Modifier.height(12.mpx))
                 val list = results
                 when {
-                    list == null -> androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(120.mpx), contentAlignment = Alignment.Center) { OwnTVSpinner(sizeDp = 24) }
+                    list == null -> androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(120.mpx), contentAlignment = Alignment.Center) { DPTVSpinner(sizeDp = 24) }
                     list.isEmpty() -> Text(
                         if (query.isBlank()) stringResource(R.string.content_no_epg_data) else stringResource(R.string.content_no_guide_channels, query),
                         style = tv.own.owntv.ui.theme.stageText(18, 500), color = tv.own.owntv.ui.theme.StageColors.Muted,
@@ -1523,9 +1523,9 @@ internal fun EpgOffsetDialog(
             contentAlignment = Alignment.Center,
         ) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 22.mpx), verticalAlignment = Alignment.CenterVertically) {
-                tv.own.owntv.ui.components.OwnTVIcon(tv.own.owntv.ui.components.OwnTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(26.mpx).graphicsLayer { rotationZ = 180f })
+                tv.own.owntv.ui.components.DPTVIcon(tv.own.owntv.ui.components.DPTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(26.mpx).graphicsLayer { rotationZ = 180f })
                 Text(liveEpgShiftLabel(minutes), style = tv.own.owntv.ui.theme.stageText(36, 800), color = tv.own.owntv.ui.theme.stageAccent.accent, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f))
-                tv.own.owntv.ui.components.OwnTVIcon(tv.own.owntv.ui.components.OwnTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(26.mpx))
+                tv.own.owntv.ui.components.DPTVIcon(tv.own.owntv.ui.components.DPTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(26.mpx))
             }
         }
         Text(

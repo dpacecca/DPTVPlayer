@@ -14,12 +14,12 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val Context.pairedDeviceStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_paired_devices")
+private val Context.pairedDeviceStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_paired_devices")
 private val DEVICES_KEY = stringPreferencesKey("devices")
 private val SELF_ID_KEY = stringPreferencesKey("selfId")
 
 /**
- * Another OwnTV device this one has been paired with.
+ * Another DPTVPlayer device this one has been paired with.
  *
  * [secret] is what replaces the six-digit PIN on every sync after the first. Whichever device hosted
  * the pairing minted it and remembers it as an accepted credential; the device that connected

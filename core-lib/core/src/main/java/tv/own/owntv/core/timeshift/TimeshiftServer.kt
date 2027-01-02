@@ -53,14 +53,14 @@ object TimeshiftServer {
         socket?.takeIf { !it.isClosed }?.let { return it.localPort }
         val server = ServerSocket(0, BACKLOG, InetAddress.getByName(HOST))
         socket = server
-        thread(name = "owntv-timeshift-server", isDaemon = true) {
+        thread(name = "dptv-timeshift-server", isDaemon = true) {
             while (!server.isClosed) {
                 val client = try {
                     server.accept()
                 } catch (_: SocketException) {
                     break
                 }
-                thread(name = "owntv-timeshift-client", isDaemon = true) { serve(client) }
+                thread(name = "dptv-timeshift-client", isDaemon = true) { serve(client) }
             }
         }
         return server.localPort

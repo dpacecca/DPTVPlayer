@@ -12,7 +12,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
 /**
- * The Sport calendar's rules (v2.6.2, from OwnTV's SportsCalendar): the month grid, the games filed by
+ * The Sport calendar's rules (v2.6.2, from DPTVPlayer's SportsCalendar): the month grid, the games filed by
  * the device's own day, and when a league's month is worth fetching again. Pure, so each is tested.
  */
 object SportsCalendar {

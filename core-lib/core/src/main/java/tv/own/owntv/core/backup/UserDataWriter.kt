@@ -1,6 +1,6 @@
 package tv.own.owntv.core.backup
 
-import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.DPTVDatabase
 import tv.own.owntv.core.database.dao.CustomCategoryDao
 import tv.own.owntv.core.database.dao.FavoriteDao
 import tv.own.owntv.core.database.dao.HistoryDao
@@ -23,7 +23,7 @@ import tv.own.owntv.core.model.MediaType
  * turning "the playlist was refreshed" into "delete this everywhere" would lose real data.
  */
 class UserDataWriter(
-    private val db: OwnTVDatabase,
+    private val db: DPTVDatabase,
     private val favoriteDao: FavoriteDao,
     private val historyDao: HistoryDao,
     private val progressDao: ProgressDao,

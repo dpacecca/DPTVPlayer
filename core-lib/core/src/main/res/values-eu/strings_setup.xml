@@ -210,7 +210,7 @@
     <string name="companion_saved_image_link">Bidali beste irudi bat</string>
     <string name="companion_backup_page_title">DPTVPlayer — Leheneratu babeskopia</string>
     <string name="companion_backup_heading">Leheneratu babeskopia bat</string>
-    <string name="companion_backup_description">Aukeratu DPTVPlayer babeskopia-fitxategi bat (.own, edo .json zaharrago bat) eta sakatu Bidali. Telebistara transferitzen da — hartu urrutiko agintea eta aukeratu bertan zer leheneratu.</string>
+    <string name="companion_backup_description">Aukeratu DPTVPlayer babeskopia-fitxategi bat (.dptv, edo .json zaharrago bat) eta sakatu Bidali. Telebistara transferitzen da — hartu urrutiko agintea eta aukeratu bertan zer leheneratu.</string>
     <string name="companion_backup_file">Babeskopia-fitxategia</string>
     <string name="companion_choose_backup">Aukeratu babeskopia-fitxategi bat lehenik.</string>
     <string name="companion_playlist_file">Edo igo erreprodukzio-zerrendaren fitxategi bat</string>
@@ -227,7 +227,7 @@
     <string name="companion_image_too_large">Irudi hori handiegia da (gehienez 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — Deskargatu babeskopia</string>
     <string name="companion_download_heading">Deskargatu zure babeskopia</string>
-    <string name="companion_download_description">Zure telebistak DPTVPlayer babeskopia-fitxategi bat prestatu du. Sakatu botoia gailu honetan gordetzeko (owntv-backup.own). Gorde leku seguru batean — geroago leheneratu dezakezu.</string>
+    <string name="companion_download_description">Zure telebistak DPTVPlayer babeskopia-fitxategi bat prestatu du. Sakatu botoia gailu honetan gordetzeko (dptvplayer-backup.dptv). Gorde leku seguru batean — geroago leheneratu dezakezu.</string>
     <string name="companion_download_backup">Deskargatu babeskopia</string>
     <string name="companion_error_bad_request">Eskaera okerra</string>
     <string name="companion_error_body_too_large">Eskaeraren gorputza handiegia da.</string>

@@ -11,7 +11,7 @@ import tv.own.owntv.features.settings.SettingHelp
 import tv.own.owntv.features.settings.SettingValue
 import tv.own.owntv.features.settings.StageFullPage
 import tv.own.owntv.features.settings.StageSettingRow
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 
 /**
  * Playlists › Add a source (P10B-08): **From your phone** (fill the form on another device over the LAN)
@@ -42,7 +42,7 @@ fun AddSourceChooserScreen(
     ) {
         val phone = stringResource(R.string.setup_from_phone)
         StageSettingRow(
-            icon = OwnTVIcon.PHONE,
+            icon = DPTVIcon.PHONE,
             title = phone,
             desc = stringResource(R.string.settings_line_add_from_phone),
             value = SettingValue.Opens(null),
@@ -51,7 +51,7 @@ fun AddSourceChooserScreen(
         )
         val here = stringResource(R.string.settings_add_type_here)
         StageSettingRow(
-            icon = OwnTVIcon.PENCIL,
+            icon = DPTVIcon.PENCIL,
             title = here,
             desc = stringResource(R.string.settings_line_add_type_here),
             value = SettingValue.Opens(null),

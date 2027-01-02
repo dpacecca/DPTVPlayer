@@ -25,7 +25,8 @@ import tv.own.owntv.core.i18n.LocaleStore
  */
 internal object EpgSyncNotifications {
 
-    private const val CHANNEL_ID = "owntv_epg_sync"
+    private const val CHANNEL_ID = "dptv_epg_sync"
+    private const val OLD_CHANNEL_ID = "owntv_epg_sync"
 
     /**
      * One notification per source, because two feeds can sync at once — the work is unique per
@@ -98,7 +99,9 @@ internal object EpgSyncNotifications {
         if (key == lastChannelLocaleKey) return
         synchronized(channelLock) {
             if (key == lastChannelLocaleKey) return
-            manager.createNotificationChannel(
+            tv.own.owntv.core.migrate.LegacyNames.replaceChannel(
+                manager,
+                OLD_CHANNEL_ID,
                 NotificationChannel(
                     CHANNEL_ID,
                     localized.getString(R.string.common_nav_guide),

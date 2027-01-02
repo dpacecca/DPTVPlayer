@@ -57,7 +57,7 @@ class RailCountsViewModel(
     progressDao: ProgressDao,
     profileDao: ProfileDao,
     categoryDao: CategoryDao,
-    // (OwnTV) A rename in Customize shows on the rail's last-watched lines too.
+    // (DPTVPlayer) A rename in Customize shows on the rail's last-watched lines too.
     customize: tv.own.owntv.core.customize.CustomizationStore,
 ) : ViewModel() {
 

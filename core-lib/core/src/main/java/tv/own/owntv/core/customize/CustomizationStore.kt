@@ -21,7 +21,7 @@ import tv.own.owntv.core.database.entity.matchName
 import tv.own.owntv.core.database.entity.SeriesEntity
 import tv.own.owntv.core.model.MediaType
 
-private val Context.customizeStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_customizations")
+private val Context.customizeStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_customizations")
 
 /**
  * Stable identity for a category/channel that survives re-sync (content rows are clear-then-insert,

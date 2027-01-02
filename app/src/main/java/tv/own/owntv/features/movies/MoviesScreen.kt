@@ -133,7 +133,7 @@ import tv.own.owntv.ui.components.InAppToast
 import tv.own.owntv.ui.components.rememberInAppToast
 import tv.own.owntv.core.model.ContentMenu
 import tv.own.owntv.ui.components.MenuAction
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.ResumeDialog
 import tv.own.owntv.ui.components.SetTmdbNameDialog
 import tv.own.owntv.ui.components.TrailerPlayerScreen
@@ -279,9 +279,9 @@ fun MoviesScreen(
         if (!cinematic || smartCats.isEmpty()) emptyList()
         else buildList {
             // (v2.10.1) Trending and New releases live in Discover only; each entry has its own icon.
-            add(tv.own.owntv.features.live.LiveRailItem(DiscoverKey, title = discoverTitle, icon = OwnTVIcon.SPARKLE))
-            if (smartCats.any { it.kind == "genre" }) add(tv.own.owntv.features.live.LiveRailItem(smartKey(GenreGroup), title = byGenreTitle, icon = OwnTVIcon.TAGS))
-            if (smartCats.any { it.kind == "decade" }) add(tv.own.owntv.features.live.LiveRailItem(smartKey(DecadeGroup), title = byDecadeTitle, icon = OwnTVIcon.CALENDAR))
+            add(tv.own.owntv.features.live.LiveRailItem(DiscoverKey, title = discoverTitle, icon = DPTVIcon.SPARKLE))
+            if (smartCats.any { it.kind == "genre" }) add(tv.own.owntv.features.live.LiveRailItem(smartKey(GenreGroup), title = byGenreTitle, icon = DPTVIcon.TAGS))
+            if (smartCats.any { it.kind == "decade" }) add(tv.own.owntv.features.live.LiveRailItem(smartKey(DecadeGroup), title = byDecadeTitle, icon = DPTVIcon.CALENDAR))
         }
     }
     val railItems = remember(baseRail, smartRail) {
@@ -886,7 +886,7 @@ fun MoviesScreen(
                             onEditingChange = { searchEditing = it },
                         )
                         VodSortTool(sortMode, Modifier.focusRequester(sortFocus)) { sortOpen = true }
-                        StageTool(text = stringResource(R.string.content_category_browser_title), icon = OwnTVIcon.LIST, onClick = { categoriesOpen = true })
+                        StageTool(text = stringResource(R.string.content_category_browser_title), icon = DPTVIcon.LIST, onClick = { categoriesOpen = true })
                         Spacer(Modifier.weight(1f))
                         StageKeyHints(listOf(playHint, optionsHint, "◀" to stringResource(R.string.content_category_browser_title)))
                     }
@@ -939,7 +939,7 @@ fun MoviesScreen(
                                                     else -> false
                                                 }
                                             },
-                                    ) { VodPosterArt(posterOf(movie), OwnTVIcon.MOVIES) }
+                                    ) { VodPosterArt(posterOf(movie), DPTVIcon.MOVIES) }
                                 }
                             }
                         }
@@ -998,11 +998,11 @@ fun MoviesScreen(
                         modifier = Modifier.weight(1f).focusRequester(listSearchFocus).then(searchLeft),
                         onEditingChange = { searchEditing = it },
                     )
-                    StageTool(text = null, icon = OwnTVIcon.SORT, value = vodSortLabel(sortMode), trailingIcon = OwnTVIcon.CHEVRON_DOWN, onClick = { sortOpen = true }, modifier = Modifier.focusRequester(sortFocus))
+                    StageTool(text = null, icon = DPTVIcon.SORT, value = vodSortLabel(sortMode), trailingIcon = DPTVIcon.CHEVRON_DOWN, onClick = { sortOpen = true }, modifier = Modifier.focusRequester(sortFocus))
                     StageSegmented(
                         options = listOf(stringResource(R.string.settings_view_grid), stringResource(R.string.settings_view_list)),
                         selected = if (viewMode == SettingsRepository.VodViewMode.LIST) 1 else 0,
-                        icons = listOf(OwnTVIcon.GRID, OwnTVIcon.LIST),
+                        icons = listOf(DPTVIcon.GRID, DPTVIcon.LIST),
                         onSelect = { i -> if ((i == 1) != (viewMode == SettingsRepository.VodViewMode.LIST)) vm.toggleViewMode() },
                     )
                 }
@@ -1035,7 +1035,7 @@ fun MoviesScreen(
                                     title = movie.name,
                                     line = vodLine(movie.year, movie.rating, movie.durationSecs),
                                     posterUrl = posterOf(movie),
-                                    placeholder = OwnTVIcon.MOVIES,
+                                    placeholder = DPTVIcon.MOVIES,
                                     progress = if (done || prog == null || prog.durationMs <= 0) null else prog.positionMs.toFloat() / prog.durationMs,
                                     mark = playlistMarks[movie.sourceId],
                                     onClick = { startMovie(movie) },
@@ -1103,7 +1103,7 @@ fun MoviesScreen(
                                         .onPreviewKeyEvent { e ->
                                             if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { openMenu(movie, index); true } else false
                                         },
-                                ) { VodPosterArt(posterOf(movie), OwnTVIcon.MOVIES) }
+                                ) { VodPosterArt(posterOf(movie), DPTVIcon.MOVIES) }
                             }
                         }
                     }
@@ -1185,34 +1185,34 @@ fun MoviesScreen(
         val inHistory by androidx.compose.runtime.produceState(selectedKey == LiveKey.History, m.id) { value = vm.isInHistory(m) }
         val canMove = selectedKey is LiveKey.Folder || selectedKey is LiveKey.Custom || selectedKey == LiveKey.Favorites
         val actions = buildList {
-            add(MenuAction("play_trailer", stringResource(R.string.content_play_trailer), OwnTVIcon.PLAY_CIRCLE, group = VodGroupWatch) {
+            add(MenuAction("play_trailer", stringResource(R.string.content_play_trailer), DPTVIcon.PLAY_CIRCLE, group = VodGroupWatch) {
                 trailerKey?.let { contextMovie = null; trailerTitle = m.name; trailerVideoKey = it }
             })
             // One-off external playback, independent of the global "External player" toggle.
-            add(MenuAction("play_external", stringResource(R.string.content_play_external_short), OwnTVIcon.EXTERNAL, group = VodGroupWatch) {
+            add(MenuAction("play_external", stringResource(R.string.content_play_external_short), DPTVIcon.EXTERNAL, group = VodGroupWatch) {
                 contextMovie = null; vm.playExternal(m)
             })
-            add(MenuAction("favourite", stringResource(if (favoriteIds.contains(m.id)) R.string.content_remove_favourite else R.string.content_add_favourite), OwnTVIcon.FAVORITE, group = VodGroupLibrary) {
+            add(MenuAction("favourite", stringResource(if (favoriteIds.contains(m.id)) R.string.content_remove_favourite else R.string.content_add_favourite), DPTVIcon.FAVORITE, group = VodGroupLibrary) {
                 vm.toggleFavorite(m); contextMovie = null
             })
-            add(MenuAction("mark_watched", stringResource(if (watched) R.string.content_mark_unwatched else R.string.content_mark_watched), OwnTVIcon.CHECK, group = VodGroupLibrary) {
+            add(MenuAction("mark_watched", stringResource(if (watched) R.string.content_mark_unwatched else R.string.content_mark_watched), DPTVIcon.CHECK, group = VodGroupLibrary) {
                 if (watched) vm.markMovieUnwatched(m) else vm.markMovieWatched(m)
                 contextMovie = null
             })
-            add(MenuAction("download", stringResource(R.string.content_download), OwnTVIcon.DOWNLOADS, group = VodGroupLibrary) {
+            add(MenuAction("download", stringResource(R.string.content_download), DPTVIcon.DOWNLOADS, group = VodGroupLibrary) {
                 contextMovie = null
                 // Idempotent (§11.1): don't re-queue an existing download — nudge to the Downloads menu.
                 if (alreadyDownloaded) toast.show(alreadyDownloadedMessage) else vm.download(m)
             })
-            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = VodGroupLibrary) {
+            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), DPTVIcon.HISTORY, group = VodGroupLibrary) {
                 vm.removeFromHistory(m.id); contextMovie = null
             })
             if (canMove) {
-                add(MenuAction("move", stringResource(R.string.content_move), OwnTVIcon.MOVE, group = VodGroupOrganise) {
+                add(MenuAction("move", stringResource(R.string.content_move), DPTVIcon.MOVE, group = VodGroupOrganise) {
                     contextMovie = null; vm.enterMoveMode(m, selectedKey)
                 })
                 // "Move to category…" (issue #87): send this movie into a user's combined category.
-                add(MenuAction("move_to_category", stringResource(R.string.content_move_to_category), OwnTVIcon.FOLDER, group = VodGroupOrganise) {
+                add(MenuAction("move_to_category", stringResource(R.string.content_move_to_category), DPTVIcon.FOLDER, group = VodGroupOrganise) {
                     moveOriginKey = when (val k = selectedKey) {
                         is LiveKey.Folder -> vm.folderKey(k.id)
                         is LiveKey.Custom -> k.id
@@ -1224,22 +1224,22 @@ fun MoviesScreen(
                     contextMovie = null
                 })
             }
-            add(MenuAction("hide", stringResource(R.string.common_hide), OwnTVIcon.EYE_OFF, group = VodGroupOrganise) { vm.hideMovie(m); contextMovie = null })
-            add(MenuAction("tmdb_details", stringResource(R.string.content_movie_details), OwnTVIcon.INFO, group = VodGroupDetails) {
+            add(MenuAction("hide", stringResource(R.string.common_hide), DPTVIcon.EYE_OFF, group = VodGroupOrganise) { vm.hideMovie(m); contextMovie = null })
+            add(MenuAction("tmdb_details", stringResource(R.string.content_movie_details), DPTVIcon.INFO, group = VodGroupDetails) {
                 if (cacheForM != null) { contextMovie = null; detailsMovie = m }
             })
             // Update details (§11.2 U5a) and Set TMDB name (U5b): only while enrichment is on.
             if (metadataMode.enrich) {
-                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), OwnTVIcon.REFRESH, group = VodGroupDetails) {
+                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), DPTVIcon.REFRESH, group = VodGroupDetails) {
                     contextMovie = null
                     toast.show(refetchingTmdbMessage)
                     vm.refetchMovieMeta(m)
                 })
-                add(MenuAction("set_tmdb_name", stringResource(R.string.content_set_tmdb_name), OwnTVIcon.PENCIL, group = VodGroupDetails) {
+                add(MenuAction("set_tmdb_name", stringResource(R.string.content_set_tmdb_name), DPTVIcon.PENCIL, group = VodGroupDetails) {
                     contextMovie = null; setTmdbNameMovie = m
                 })
             }
-            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), OwnTVIcon.SUBTITLE, group = VodGroupDetails) {
+            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), DPTVIcon.SUBTITLE, group = VodGroupDetails) {
                 if (contextMovieSubs.isNotEmpty()) showDeleteSubs = true
             })
         }
@@ -1341,29 +1341,29 @@ fun MoviesScreen(
         val inHistory by androidx.compose.runtime.produceState(false, m.id) { value = vm.isInHistory(m) }
         val watched = movieProgress[m.id]?.let { vm.isMovieCompleted(it) } == true
         val actions = buildList {
-            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_play), OwnTVIcon.PLAY) {
+            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_play), DPTVIcon.PLAY) {
                 if (film.sources.size > 1) choosingSource = true else { filmPage = null; startMovie(raw) }
             })
-            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_play_trailer), OwnTVIcon.PLAY_CIRCLE, enabled = trailerKey != null) {
+            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_play_trailer), DPTVIcon.PLAY_CIRCLE, enabled = trailerKey != null) {
                 trailerKey?.let { filmPage = null; trailerTitle = m.name; trailerVideoKey = it }
             })
             add(tv.own.owntv.features.shell.components.DetailsAction(
-                stringResource(if (favoriteIds.contains(m.id)) R.string.vod_action_remove_my_list else R.string.vod_action_add_my_list), OwnTVIcon.FAVORITE,
+                stringResource(if (favoriteIds.contains(m.id)) R.string.vod_action_remove_my_list else R.string.vod_action_add_my_list), DPTVIcon.FAVORITE,
             ) { vm.toggleFavorite(m) })
             add(tv.own.owntv.features.shell.components.DetailsAction(
-                stringResource(if (watched) R.string.content_mark_unwatched else R.string.content_mark_watched), OwnTVIcon.CHECK,
+                stringResource(if (watched) R.string.content_mark_unwatched else R.string.content_mark_watched), DPTVIcon.CHECK,
             ) { if (watched) vm.markMovieUnwatched(m) else vm.markMovieWatched(m) })
-            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_download), OwnTVIcon.DOWNLOADS) {
+            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_download), DPTVIcon.DOWNLOADS) {
                 if (downloadStates[raw.id] != null) toast.show(alreadyDownloadedMessage) else vm.download(raw)
             })
-            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, enabled = inHistory) {
+            add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_remove_history), DPTVIcon.HISTORY, enabled = inHistory) {
                 vm.removeFromHistory(m.id)
             })
             if (metadataMode.enrich) {
-                add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_refetch_tmdb), OwnTVIcon.REFRESH) {
+                add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_refetch_tmdb), DPTVIcon.REFRESH) {
                     toast.show(refetchingTmdbMessage); vm.refetchMovieMeta(raw)
                 })
-                add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_set_tmdb_name), OwnTVIcon.PENCIL) {
+                add(tv.own.owntv.features.shell.components.DetailsAction(stringResource(R.string.content_set_tmdb_name), DPTVIcon.PENCIL) {
                     filmPage = null; setTmdbNameMovie = raw
                 })
             }
@@ -1373,7 +1373,7 @@ fun MoviesScreen(
             onExit = { choosingSource = false; filmPage = null },
             actions = actions,
             choices = if (!choosingSource) null else film.sources.map { src ->
-                tv.own.owntv.features.shell.components.DetailsAction(src.name, OwnTVIcon.PLAY) {
+                tv.own.owntv.features.shell.components.DetailsAction(src.name, DPTVIcon.PLAY) {
                     choosingSource = false; filmPage = null; startMovie(src)
                 }
             },

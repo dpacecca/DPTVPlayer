@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageFocus
 import tv.own.owntv.ui.stage.StageKeyHints
 import tv.own.owntv.ui.stage.StagePill
@@ -53,7 +53,7 @@ internal class WizardAction(val label: String, val onClick: () -> Unit, val focu
 internal enum class WizardStep { LANGUAGE, DISPLAY, PROFILE, PLAYLIST, READY }
 
 /**
- * Every setup step's frame (P10B-W1 … W9): the Stage background, the OwnTV lockup top left, the step
+ * Every setup step's frame (P10B-W1 … W9): the Stage background, the DPTVPlayer lockup top left, the step
  * dots top right, one glass panel (1040 wide, centred, from y 170) with a 42 px title, 19 px text and the
  * step's rows or cards, then [back] bottom-left and [next] bottom-right, and the key hints at the bottom.
  * Back on the remote calls [back] (or [onBack] where the step has no Back button).
@@ -74,14 +74,14 @@ internal fun WizardFrame(
     if (onBack != null) BackHandler { onBack() }
     val a = stageAccent
     BoxWithConstraints(Modifier.fillMaxSize().stageBackground(a.accent)) {
-        // The OwnTV lockup: the play mark on its cream tile, the name beside it.
+        // The DPTVPlayer lockup: the play mark on its cream tile, the name beside it.
         Row(
             Modifier.padding(start = 64.mpx, top = 56.mpx),
             horizontalArrangement = Arrangement.spacedBy(14.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(44.mpx).background(LockupTile, RoundedCornerShape(12.mpx)), contentAlignment = Alignment.Center) {
-                OwnTVIcon(OwnTVIcon.PLAY, LockupMark, Modifier.size(22.mpx))
+                DPTVIcon(DPTVIcon.PLAY, LockupMark, Modifier.size(22.mpx))
             }
             Text(stringResource(R.string.app_name), style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -111,7 +111,7 @@ internal fun WizardFrame(
                     Spacer(Modifier.weight(1f))
                     if (next != null) {
                         StagePill(
-                            next.label, onClick = next.onClick, trailingIcon = OwnTVIcon.CHEVRON, enabled = next.enabled,
+                            next.label, onClick = next.onClick, trailingIcon = DPTVIcon.CHEVRON, enabled = next.enabled,
                             modifier = next.focus?.let { Modifier.focusRequester(it) } ?: Modifier,
                         )
                     }
@@ -158,7 +158,7 @@ private val WizardStep.labelRes: Int get() = when (this) {
 }
 
 /** One choice card of a step (`.tile2`, W4 / W7): icon, 23 px title, 16 px line; focused = FX. */
-internal class WizardCard(val icon: OwnTVIcon, val title: String, val line: String, val onClick: () -> Unit)
+internal class WizardCard(val icon: DPTVIcon, val title: String, val line: String, val onClick: () -> Unit)
 
 /**
  * The cards side by side, equal widths and heights, 16 apart; the first takes [firstFocus]. Each card is
@@ -181,7 +181,7 @@ internal fun WizardCards(cards: List<WizardCard>, firstFocus: FocusRequester? = 
                     .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier),
             ) { focused ->
                 Column(Modifier.fillMaxWidth().padding(24.mpx)) {
-                    OwnTVIcon(card.icon, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
+                    DPTVIcon(card.icon, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
                     Text(card.title, style = stageText(23, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 18.mpx))
                     Text(card.line, style = stageText(16, 500).copy(lineHeight = 23.mpxLine()), color = StageColors.Muted, modifier = Modifier.padding(top = 6.mpx))
                 }

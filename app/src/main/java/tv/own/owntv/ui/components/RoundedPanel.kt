@@ -18,9 +18,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tv.own.owntv.core.theme.GlassSurface
-import tv.own.owntv.core.theme.OwnTVPalette
+import tv.own.owntv.core.theme.DPTVPalette
 import tv.own.owntv.ui.theme.LocalGlass
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.drawRadialGlow
 import tv.own.owntv.ui.theme.drawVerticalFade
 import tv.own.owntv.ui.theme.glass
@@ -30,15 +30,15 @@ import tv.own.owntv.ui.theme.glass
 // values are core's, because the mobile app paints the same three regions.
 val RailPanelFill: Color
     @Composable @ReadOnlyComposable get() =
-        Color(if (OwnTVTheme.colors.isDark) OwnTVPalette.DarkRailPanel else OwnTVPalette.LightRailPanel)
+        Color(if (DPTVTheme.colors.isDark) DPTVPalette.DarkRailPanel else DPTVPalette.LightRailPanel)
 
 val ContentPanelFill: Color
     @Composable @ReadOnlyComposable get() =
-        Color(if (OwnTVTheme.colors.isDark) OwnTVPalette.DarkContentPanel else OwnTVPalette.LightContentPanel)
+        Color(if (DPTVTheme.colors.isDark) DPTVPalette.DarkContentPanel else DPTVPalette.LightContentPanel)
 
 val PreviewPanelFill: Color
     @Composable @ReadOnlyComposable get() =
-        Color(if (OwnTVTheme.colors.isDark) OwnTVPalette.DarkPreviewPanel else OwnTVPalette.LightPreviewPanel)
+        Color(if (DPTVTheme.colors.isDark) DPTVPalette.DarkPreviewPanel else DPTVPalette.LightPreviewPanel)
 
 /**
  * Phase 6 — a rounded visual container matching the new-shell mockup's "panel 2/3/4" look: large rounded
@@ -66,7 +66,7 @@ fun RoundedPanel(
     surface: GlassSurface = GlassSurface.PANELS,
     content: @Composable () -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val shape = RoundedCornerShape(radius)
     val glassy = LocalGlass.current.isGlassy(surface)
     val bg = fillColor ?: colors.surfaceContainerLowest
@@ -106,7 +106,7 @@ fun Modifier.roundedPanel(
     fillColor: Color? = null,
     surface: GlassSurface = GlassSurface.PANELS,
 ): Modifier {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val shape = RoundedCornerShape(radius)
     val glassy = LocalGlass.current.isGlassy(surface)
     val bg = fillColor ?: colors.surfaceContainerLowest

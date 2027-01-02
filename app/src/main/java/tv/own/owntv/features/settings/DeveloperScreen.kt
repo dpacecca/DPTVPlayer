@@ -23,7 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 
 /**
  * Maintainer-only tools, opened from More › Developer (as on the phone). Reached only when
@@ -50,7 +50,7 @@ fun DeveloperScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         Text("Developer", style = stageText(42, 800), color = StageColors.Text, modifier = Modifier.padding(bottom = 20.mpx))
         StageSettingRow(
-            icon = OwnTVIcon.SHARE,
+            icon = DPTVIcon.SHARE,
             title = "Rebuild Now Trending",
             desc = "Forces a fresh TMDB trending download for every playlist, ignoring the multi-day fetch timer.",
             value = if (devRebuild == HomeSettingsViewModel.DevRebuildState.STARTED) SettingValue.Action(stringResource(R.string.settings_rebuilding)) else null,
@@ -58,7 +58,7 @@ fun DeveloperScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier.focusRequester(firstFocus),
         )
         StageSettingRow(
-            icon = OwnTVIcon.PALETTE,
+            icon = DPTVIcon.PALETTE,
             title = "Stage specimen",
             desc = "Every Stage component on one page, for checking against the mockup references.",
             value = SettingValue.Opens(null),

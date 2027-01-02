@@ -72,7 +72,7 @@ sealed interface StreamInfoValue {
         val readaheadSeconds: Double? = null,
         val playlistOverride: Boolean = false,
     ) : StreamInfoValue
-    /** Only for genuinely unknown technical/provider text; fixed OwnTV prose must not use this. */
+    /** Only for genuinely unknown technical/provider text; fixed DPTVPlayer prose must not use this. */
     data class Raw(val text: String) : StreamInfoValue
 }
 

@@ -98,16 +98,16 @@ class LiveReconnectLadderTest {
         // Live HLS keeps the shipped reconnect options: dropping them was an unproven experiment and one
         // provider's mpv playback stopped working under it.
         assertEquals(
-            OwnTVPlayer.STREAM_RECONNECT_OPTIONS,
-            OwnTVPlayer.streamLavfOptionsFor("http://panel/live/7.m3u8?token=x", live = true, hls = true),
+            DPTVPlayer.STREAM_RECONNECT_OPTIONS,
+            DPTVPlayer.streamLavfOptionsFor("http://panel/live/7.m3u8?token=x", live = true, hls = true),
         )
         assertEquals(
-            "${OwnTVPlayer.STREAM_RECONNECT_OPTIONS},${OwnTVPlayer.LIVE_TS_RECONNECT_OPTIONS}",
-            OwnTVPlayer.streamLavfOptionsFor("http://panel/live/7.ts", live = true, hls = false),
+            "${DPTVPlayer.STREAM_RECONNECT_OPTIONS},${DPTVPlayer.LIVE_TS_RECONNECT_OPTIONS}",
+            DPTVPlayer.streamLavfOptionsFor("http://panel/live/7.ts", live = true, hls = false),
         )
         assertEquals(
-            OwnTVPlayer.STREAM_RECONNECT_OPTIONS,
-            OwnTVPlayer.streamLavfOptionsFor("http://panel/movie/7.m3u8", live = false, hls = false),
+            DPTVPlayer.STREAM_RECONNECT_OPTIONS,
+            DPTVPlayer.streamLavfOptionsFor("http://panel/movie/7.m3u8", live = false, hls = false),
         )
     }
 
@@ -115,25 +115,25 @@ class LiveReconnectLadderTest {
     fun `a ts in the host name or the query is not a raw TS stream`() {
         // An extensionless HLS URL on such a host got reconnect_at_eof and re-fetched its manifest forever.
         assertEquals(
-            OwnTVPlayer.STREAM_RECONNECT_OPTIONS,
-            OwnTVPlayer.streamLavfOptionsFor("http://line.tsnet.tv/live/u/p/7", live = true, hls = false),
+            DPTVPlayer.STREAM_RECONNECT_OPTIONS,
+            DPTVPlayer.streamLavfOptionsFor("http://line.tsnet.tv/live/u/p/7", live = true, hls = false),
         )
-        assertFalse(OwnTVPlayer.hasTsPath("http://line.tsnet.tv:8080/live/u/p/7"))
-        assertFalse(OwnTVPlayer.hasTsPath("http://panel/play?file=7.ts"))
-        assertFalse(OwnTVPlayer.hasTsPath("http://panel.ts"))
-        assertTrue(OwnTVPlayer.hasTsPath("http://line.tsnet.tv/live/u/p/7.TS?token=a.ts"))
-        assertTrue(OwnTVPlayer.hasTsPath("https://panel:443/timeshift/u/p/60/2026-10-15:20-00/7.ts"))
+        assertFalse(DPTVPlayer.hasTsPath("http://line.tsnet.tv:8080/live/u/p/7"))
+        assertFalse(DPTVPlayer.hasTsPath("http://panel/play?file=7.ts"))
+        assertFalse(DPTVPlayer.hasTsPath("http://panel.ts"))
+        assertTrue(DPTVPlayer.hasTsPath("http://line.tsnet.tv/live/u/p/7.TS?token=a.ts"))
+        assertTrue(DPTVPlayer.hasTsPath("https://panel:443/timeshift/u/p/60/2026-10-15:20-00/7.ts"))
     }
 
     @Test
     fun `live raw TS retries 458 in FFmpeg, and gives up inside the open timeout`() {
-        val opts = OwnTVPlayer.LIVE_TS_RECONNECT_OPTIONS
+        val opts = DPTVPlayer.LIVE_TS_RECONNECT_OPTIONS
         // `[…]` keeps FFmpeg's comma list as one mpv value; unquoted, `458` would become a key of its own.
         assertTrue(opts.contains("reconnect_on_http_error=[5xx,458]"))
         // FFmpeg sleeps 0, 1, 3, 7… s between tries (delay = 1 + 2 × previous).
         val retries = Regex("reconnect_max_retries=(\\d+)").find(opts)!!.groupValues[1].toInt()
         val sleptMs = generateSequence(0) { 1 + 2 * it }.take(retries).sum() * 1000L
-        assertTrue("$sleptMs ms", sleptMs < OwnTVPlayer.LIVE_OPEN_TIMEOUT_MS)
+        assertTrue("$sleptMs ms", sleptMs < DPTVPlayer.LIVE_OPEN_TIMEOUT_MS)
     }
 
     @Test
@@ -141,13 +141,13 @@ class LiveReconnectLadderTest {
         // The permanent-black-screen case: mpv reconnected to the same 1.8 KB manifest forever because
         // the URL said `.ts`. Nothing about the URL changes — only what we learned about the panel.
         assertEquals(
-            "${OwnTVPlayer.STREAM_RECONNECT_OPTIONS},${OwnTVPlayer.LIVE_TS_RECONNECT_OPTIONS}",
-            OwnTVPlayer.streamLavfOptionsFor("http://panel/live/7.ts", live = true, hls = false),
+            "${DPTVPlayer.STREAM_RECONNECT_OPTIONS},${DPTVPlayer.LIVE_TS_RECONNECT_OPTIONS}",
+            DPTVPlayer.streamLavfOptionsFor("http://panel/live/7.ts", live = true, hls = false),
         )
         // Learned to be HLS → the manifest's EOF is legitimate, so no reconnect_at_eof.
         assertEquals(
-            OwnTVPlayer.STREAM_RECONNECT_OPTIONS,
-            OwnTVPlayer.streamLavfOptionsFor("http://panel/live/7.ts", live = true, hls = true),
+            DPTVPlayer.STREAM_RECONNECT_OPTIONS,
+            DPTVPlayer.streamLavfOptionsFor("http://panel/live/7.ts", live = true, hls = true),
         )
     }
 
@@ -175,12 +175,12 @@ class LiveReconnectLadderTest {
         // A panel that refuses outright cannot be talked round by the same request, so only one repeat
         // is allowed — enough for the format/User-Agent fallbacks, which need autoRetries >= 1, to
         // still get their turn.
-        assertTrue(OwnTVPlayer.isHardHttpRefusal("ffmpeg: http: HTTP error 403 Forbidden"))
-        assertTrue(OwnTVPlayer.isHardHttpRefusal("ffmpeg: http: HTTP error 404 Not Found"))
-        assertFalse(OwnTVPlayer.isHardHttpRefusal("ffmpeg: http: HTTP error 502 Bad Gateway"))
-        assertFalse(OwnTVPlayer.isHardHttpRefusal("stream: Failed to open http://panel/live/7.ts."))
-        assertFalse(OwnTVPlayer.isHardHttpRefusal(null))
-        assertEquals(1, OwnTVPlayer.HARD_REFUSAL_MAX_RETRIES)
+        assertTrue(DPTVPlayer.isHardHttpRefusal("ffmpeg: http: HTTP error 403 Forbidden"))
+        assertTrue(DPTVPlayer.isHardHttpRefusal("ffmpeg: http: HTTP error 404 Not Found"))
+        assertFalse(DPTVPlayer.isHardHttpRefusal("ffmpeg: http: HTTP error 502 Bad Gateway"))
+        assertFalse(DPTVPlayer.isHardHttpRefusal("stream: Failed to open http://panel/live/7.ts."))
+        assertFalse(DPTVPlayer.isHardHttpRefusal(null))
+        assertEquals(1, DPTVPlayer.HARD_REFUSAL_MAX_RETRIES)
     }
 
     @Test
@@ -189,40 +189,40 @@ class LiveReconnectLadderTest {
         // a rate limit and a request timeout all mean the stream is fine and we should ask again after
         // a back-off — which is what the ExoPlayer side already does via LiveStreamQuirks.isSessionLimit.
         // Treating them as hard refusals made mpv give up on panels ExoPlayer reconnects to.
-        assertEquals(OwnTVPlayer.HttpRefusal.BUSY, OwnTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 458 <none>"))
-        assertEquals(OwnTVPlayer.HttpRefusal.BUSY, OwnTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 429 Too Many Requests"))
-        assertEquals(OwnTVPlayer.HttpRefusal.BUSY, OwnTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 408 Request Timeout"))
-        assertEquals(OwnTVPlayer.HttpRefusal.HARD, OwnTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 401 Unauthorized"))
-        assertEquals(OwnTVPlayer.HttpRefusal.NONE, OwnTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 503 Unavailable"))
-        assertEquals(OwnTVPlayer.HttpRefusal.NONE, OwnTVPlayer.httpRefusalKind(null))
+        assertEquals(DPTVPlayer.HttpRefusal.BUSY, DPTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 458 <none>"))
+        assertEquals(DPTVPlayer.HttpRefusal.BUSY, DPTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 429 Too Many Requests"))
+        assertEquals(DPTVPlayer.HttpRefusal.BUSY, DPTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 408 Request Timeout"))
+        assertEquals(DPTVPlayer.HttpRefusal.HARD, DPTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 401 Unauthorized"))
+        assertEquals(DPTVPlayer.HttpRefusal.NONE, DPTVPlayer.httpRefusalKind("ffmpeg: http: HTTP error 503 Unavailable"))
+        assertEquals(DPTVPlayer.HttpRefusal.NONE, DPTVPlayer.httpRefusalKind(null))
     }
 
     @Test
     fun `a film refused as account in use takes no rung, live keeps its ladder`() {
         val busy = "ffmpeg: http: HTTP error 458"
-        for (rung in OwnTVPlayer.LadderRung.entries) {
-            assertFalse(rung.name, OwnTVPlayer.ladderRungUseful(rung, busy, live = false))
-            assertTrue(rung.name, OwnTVPlayer.ladderRungUseful(rung, busy, live = true))
+        for (rung in DPTVPlayer.LadderRung.entries) {
+            assertFalse(rung.name, DPTVPlayer.ladderRungUseful(rung, busy, live = false))
+            assertTrue(rung.name, DPTVPlayer.ladderRungUseful(rung, busy, live = true))
         }
-        assertTrue(OwnTVPlayer.isSessionLimitRefusal(busy))
-        assertFalse(OwnTVPlayer.isSessionLimitRefusal("ffmpeg: http: HTTP error 404 Not Found"))
+        assertTrue(DPTVPlayer.isSessionLimitRefusal(busy))
+        assertFalse(DPTVPlayer.isSessionLimitRefusal("ffmpeg: http: HTTP error 404 Not Found"))
     }
 
     @Test
     fun `a refused file skips the rungs that assume it was delivered`() {
         // M4: a dead film link walked the tolerant-demux and decoder rungs — ~6 opens before its error.
-        val rungs = OwnTVPlayer.LadderRung.entries
-        fun useful(rung: OwnTVPlayer.LadderRung, error: String?) = OwnTVPlayer.ladderRungUseful(rung, error)
+        val rungs = DPTVPlayer.LadderRung.entries
+        fun useful(rung: DPTVPlayer.LadderRung, error: String?) = DPTVPlayer.ladderRungUseful(rung, error)
         for (code in listOf("401 Unauthorized", "403 Forbidden", "404 Not Found", "410 Gone")) {
             val e = "ffmpeg: http: HTTP error $code"
-            assertFalse(code, useful(OwnTVPlayer.LadderRung.TOLERANT_DEMUX, e))
-            assertFalse(code, useful(OwnTVPlayer.LadderRung.DECODE_RESCUE, e))
+            assertFalse(code, useful(DPTVPlayer.LadderRung.TOLERANT_DEMUX, e))
+            assertFalse(code, useful(DPTVPlayer.LadderRung.DECODE_RESCUE, e))
         }
         // Another identity can talk a WAF round; nothing turns a missing file into a present one.
-        assertTrue(useful(OwnTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 401 Unauthorized"))
-        assertTrue(useful(OwnTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 403 Forbidden"))
-        assertFalse(useful(OwnTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 404 Not Found"))
-        assertFalse(useful(OwnTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 410 Gone"))
+        assertTrue(useful(DPTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 401 Unauthorized"))
+        assertTrue(useful(DPTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 403 Forbidden"))
+        assertFalse(useful(DPTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 404 Not Found"))
+        assertFalse(useful(DPTVPlayer.LadderRung.UA_RETRY, "ffmpeg: http: HTTP error 410 Gone"))
         // Busy, server-side and non-HTTP failures keep the whole ladder.
         for (e in listOf("ffmpeg: http: HTTP error 458 <none>", "ffmpeg: http: HTTP error 503 Unavailable",
             "ffmpeg/demuxer: mpegts: Invalid data found", null)) {
@@ -236,11 +236,11 @@ class LiveReconnectLadderTest {
         // asked for staler signed segment URLs. Live HLS must carry no demuxer option at all.
         assertEquals(
             "",
-            OwnTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = false, tolerant = false),
+            DPTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = false, tolerant = false),
         )
         assertEquals(
             "fflags=+nobuffer+genpts",
-            OwnTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = true, tolerant = false),
+            DPTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = true, tolerant = false),
         )
     }
 
@@ -251,30 +251,30 @@ class LiveReconnectLadderTest {
         // retry — the first open of any stream must stay strict.
         assertEquals(
             "fflags=+discardcorrupt+genpts,err_detect=ignore_err",
-            OwnTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = false, tolerant = true),
+            DPTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = false, tolerant = true),
         )
         // Combined with the fast-zap trimmed probe: one fflags list, both option sets kept.
         assertEquals(
             "fflags=+nobuffer+genpts+discardcorrupt,err_detect=ignore_err",
-            OwnTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = true, tolerant = true),
+            DPTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = true, tolerant = true),
         )
-        assertEquals(3, OwnTVPlayer.TOLERANT_DEMUX_AFTER_RECONNECTS)
+        assertEquals(3, DPTVPlayer.TOLERANT_DEMUX_AFTER_RECONNECTS)
     }
 
     @Test
     fun `mpv live opening loop is bounded`() {
-        assertEquals(10_000L, OwnTVPlayer.LIVE_OPEN_TIMEOUT_MS)
+        assertEquals(10_000L, DPTVPlayer.LIVE_OPEN_TIMEOUT_MS)
     }
 
     @Test
     fun `an early end-file hard-resets a VOD but never a live channel`() {
-        assertTrue(OwnTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = false, expectingPlayback = true, isLive = false))
-        assertFalse(OwnTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = false, expectingPlayback = true, isLive = true))
+        assertTrue(DPTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = false, expectingPlayback = true, isLive = false))
+        assertFalse(DPTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = false, expectingPlayback = true, isLive = true))
     }
 
     @Test
     fun `an end-file after the file loaded is never an early end-file`() {
-        assertFalse(OwnTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = true, expectingPlayback = true, isLive = false))
-        assertFalse(OwnTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = false, expectingPlayback = false, isLive = false))
+        assertFalse(DPTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = true, expectingPlayback = true, isLive = false))
+        assertFalse(DPTVPlayer.shouldHardResetOnEarlyEndFile(fileLoaded = false, expectingPlayback = false, isLive = false))
     }
 }

@@ -56,8 +56,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.longPressMenuGuard
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.stage.StageKeyHints
@@ -73,7 +73,7 @@ import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.stageText
 
 /**
- * The Sport calendar (v2.6.2, OwnTV's calendar data with DPTV's own page): the month on the left, the
+ * The Sport calendar (v2.6.2, DPTVPlayer's calendar data with DPTV's own page): the month on the left, the
  * day on the right. Moving between dates shows each day's games at once; OK on a day goes into its
  * games, and Back goes back to the dates (Back on the dates returns to the hub). ◀ on a month's first
  * day and ▶ on its last turn the month. OK on a game opens its match page; Hold OK records it (now, or
@@ -170,11 +170,11 @@ internal fun SportsCalendarScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.mpx),
             ) {
-                SportsChip("", false, Modifier.focusRequester(barFocus), icon = OwnTVIcon.PAGE_TOWARD_FIRST) {
+                SportsChip("", false, Modifier.focusRequester(barFocus), icon = DPTVIcon.PAGE_TOWARD_FIRST) {
                     vm.showCalendarMonth(month.minusMonths(1))
                 }
                 Text(monthTitle, style = stageText(26, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 6.mpx))
-                SportsChip("", false, icon = OwnTVIcon.PAGE_TOWARD_LAST) { vm.showCalendarMonth(month.plusMonths(1)) }
+                SportsChip("", false, icon = DPTVIcon.PAGE_TOWARD_LAST) { vm.showCalendarMonth(month.plusMonths(1)) }
                 SportsChip(stringResource(R.string.content_epg_today), false) {
                     vm.showCalendarMonth(YearMonth.from(today), today)
                     setList(false)
@@ -183,7 +183,7 @@ internal fun SportsCalendarScreen(
                 Spacer(Modifier.weight(1f))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.mpx)) {
                     item { SportsChip(stringResource(R.string.content_epg_all), filter.isAll) { filter = SportsHub.Filter() } }
-                    item { SportsChip(stringResource(R.string.sport_my_teams), filter.myTeams, icon = OwnTVIcon.STAR) { filter = filter.copy(myTeams = !filter.myTeams) } }
+                    item { SportsChip(stringResource(R.string.sport_my_teams), filter.myTeams, icon = DPTVIcon.STAR) { filter = filter.copy(myTeams = !filter.myTeams) } }
                     items(chipSports, key = { it.name }) { s ->
                         SportsChip(sportEmoji(s) + " " + sportLabel(s), s in filter.sports) {
                             filter = if (s in filter.sports) filter.copy(sports = filter.sports - s) else filter.copy(sports = filter.sports + s)
@@ -353,7 +353,7 @@ private fun DayCell(
         Column(Modifier.fillMaxSize().padding(horizontal = 12.mpx, vertical = 10.mpx)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(date.dayOfMonth.toString(), style = stageText(26, 800), color = text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                if (mine) OwnTVIcon(OwnTVIcon.STAR, SportsStar, Modifier.size(20.mpx))
+                if (mine) DPTVIcon(DPTVIcon.STAR, SportsStar, Modifier.size(20.mpx))
             }
             Row(Modifier.padding(top = 10.mpx), horizontalArrangement = Arrangement.spacedBy(5.mpx)) {
                 repeat(minOf(count, 4)) { Box(Modifier.size(9.mpx).background(if (focused) a.onAccent else a.accent, CircleShape)) }
@@ -409,7 +409,7 @@ private fun CalendarGameRow(
                 pairText(f, dash)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.mpx)) {
-                if (mine) OwnTVIcon(OwnTVIcon.STAR, SportsStar, Modifier.size(20.mpx))
+                if (mine) DPTVIcon(DPTVIcon.STAR, SportsStar, Modifier.size(20.mpx))
                 Text(title, style = stageText(21, 700), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val detail = when (plan?.status) {
@@ -444,7 +444,7 @@ private fun CalendarGameMenu(
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }
     BackHandler { onDismiss() }
-    OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         Box(Modifier.fillMaxSize().background(StageColors.Scrim).longPressMenuGuard(), contentAlignment = Alignment.Center) {
             StageMenu(Modifier.width(600.mpx).trapAllFocusExit().focusGroup()) {
                 StageMenuHeader(pairText(fixture, stringResource(R.string.sport_pair_dash)), leagueLabel(fixture.leagueId))
@@ -457,7 +457,7 @@ private fun CalendarGameMenu(
                 }
                 StageMenuItem(
                     text = label,
-                    icon = OwnTVIcon.LIVE_DOT,
+                    icon = DPTVIcon.LIVE_DOT,
                     value = value,
                     onClick = { onRecord(); onDismiss() },
                     modifier = Modifier.focusRequester(first),
@@ -466,7 +466,7 @@ private fun CalendarGameMenu(
                     val following = SportsPrefs.teamKey(fixture.leagueId, team.abbreviation) in followedTeams
                     StageMenuItem(
                         text = teamLabel(team),
-                        icon = OwnTVIcon.STAR,
+                        icon = DPTVIcon.STAR,
                         iconFilled = following,
                         value = stringResource(if (following) R.string.sport_following else R.string.sport_follow),
                         onClick = { onFollowTeam(team); onDismiss() },

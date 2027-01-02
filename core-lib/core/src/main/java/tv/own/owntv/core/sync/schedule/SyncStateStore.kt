@@ -114,6 +114,6 @@ class SyncStateStore(context: Context) {
         }.toMap()
 
     private companion object {
-        const val FILE = "owntv_sync_state"
+        const val FILE = "dptv_sync_state"
     }
 }

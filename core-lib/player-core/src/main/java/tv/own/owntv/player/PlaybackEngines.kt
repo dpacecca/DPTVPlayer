@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
  */
 @UnstableApi
 class PlaybackEngines(
-    private val player: OwnTVPlayer,
+    private val player: DPTVPlayer,
     private val livePreview: LivePreviewEngine,
     private val pool: LiveEnginePool,
     private val heroPreview: HeroPreviewEngine? = null,
@@ -136,6 +136,6 @@ class PlaybackEngines(
         }
 
         private const val MEMORY_POLL_MS = 5_000L
-        private const val TAG = "OwnTV-Memory"
+        private const val TAG = "DPTV-Memory"
     }
 }

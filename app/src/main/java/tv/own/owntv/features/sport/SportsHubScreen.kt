@@ -56,8 +56,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.longPressMenuGuard
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.stage.StageFocus
@@ -76,7 +76,7 @@ import tv.own.owntv.ui.theme.stageText
 private const val SportChips = 8
 
 /**
- * The Sport hub (v2.6.0, OwnTV's Sports Hub): title and today's counts, the chips (All, ★ My teams,
+ * The Sport hub (v2.6.0, DPTVPlayer's Sports Hub): title and today's counts, the chips (All, ★ My teams,
  * the chosen sports, ⟳ refresh, ⚙ Settings › Sport), the chosen sports' leagues, then *Live now* with
  * the featured first card, *Starting soon* and the latest results. OK opens a match; Hold OK follows
  * either side. Hold OK on a league chip opens the league's page. With nothing chosen, a note says
@@ -172,7 +172,7 @@ internal fun SportsHubScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.mpx),
                 ) {
                     item { SportsChip(stringResource(R.string.content_epg_all), filter.isAll, Modifier.focusRequester(chipFocus)) { filter = SportsHub.Filter() } }
-                    item { SportsChip(stringResource(R.string.sport_my_teams), filter.myTeams, icon = OwnTVIcon.STAR) { filter = filter.copy(myTeams = !filter.myTeams) } }
+                    item { SportsChip(stringResource(R.string.sport_my_teams), filter.myTeams, icon = DPTVIcon.STAR) { filter = filter.copy(myTeams = !filter.myTeams) } }
                     items(shownSports, key = { it.name }) { s ->
                         SportsChip(sportEmoji(s) + " " + sportLabel(s), s in filter.sports) {
                             filter = if (s in filter.sports) {
@@ -186,10 +186,10 @@ internal fun SportsHubScreen(
                         item { SportsChip("+" + (chipSports.size - SportChips), false, dim = true) { showAllSports = true } }
                     }
                     // (v2.6.2) The month ahead, a day at a time.
-                    item { SportsChip(stringResource(R.string.sport_calendar), false, Modifier.focusRequester(focusOf(HubCalendarKey)), icon = OwnTVIcon.EPG, onClick = onOpenCalendar) }
+                    item { SportsChip(stringResource(R.string.sport_calendar), false, Modifier.focusRequester(focusOf(HubCalendarKey)), icon = DPTVIcon.EPG, onClick = onOpenCalendar) }
                     // ⟳ fetches every board again; ⚙ is Settings › Sport (the old in-Sport dialog).
-                    item { SportsChip("", false, icon = OwnTVIcon.REFRESH) { vm.refreshAll() } }
-                    item { SportsChip(stringResource(R.string.sport_settings), false, Modifier.focusRequester(focusOf(HubSettingsKey)), icon = OwnTVIcon.SETTINGS, onClick = onOpenSettings) }
+                    item { SportsChip("", false, icon = DPTVIcon.REFRESH) { vm.refreshAll() } }
+                    item { SportsChip(stringResource(R.string.sport_settings), false, Modifier.focusRequester(focusOf(HubSettingsKey)), icon = DPTVIcon.SETTINGS, onClick = onOpenSettings) }
                 }
             }
 
@@ -391,7 +391,7 @@ internal fun MatchCard(
             .width((if (featured) 648 else 324).mpx)
             .height(if (featured) 216.mpx else 204.mpx)
             .onPreviewKeyEvent { e ->
-                // The Play key opens the match too, as on OwnTV.
+                // The Play key opens the match too, as on DPTVPlayer.
                 val playKey = e.key == Key.MediaPlay || e.key == Key.MediaPlayPause
                 if (playKey && e.type == KeyEventType.KeyUp) onClick()
                 playKey
@@ -487,7 +487,7 @@ private fun CardFooter(venue: String?, followed: Boolean) {
     Spacer(Modifier.height(12.mpx))
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.mpx)) {
         Text(venue.orEmpty(), style = stageText(16, 500), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-        if (followed) OwnTVIcon(OwnTVIcon.STAR, SportsStar, Modifier.size(20.mpx))
+        if (followed) DPTVIcon(DPTVIcon.STAR, SportsStar, Modifier.size(20.mpx))
     }
 }
 
@@ -508,7 +508,7 @@ internal fun FollowMenu(
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }
     androidx.activity.compose.BackHandler { onDismiss() }
-    OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         Box(Modifier.fillMaxSize().background(StageColors.Scrim).longPressMenuGuard(), contentAlignment = Alignment.Center) {
             StageMenu(Modifier.width(560.mpx).trapAllFocusExit().focusGroup()) {
                 StageMenuHeader(pairText(fixture, stringResource(R.string.sport_pair_dash)), leagueLabel(fixture.leagueId))
@@ -518,7 +518,7 @@ internal fun FollowMenu(
                     val following = SportsPrefs.teamKey(fixture.leagueId, team.abbreviation) in followedTeams
                     StageMenuItem(
                         text = teamLabel(team),
-                        icon = OwnTVIcon.STAR,
+                        icon = DPTVIcon.STAR,
                         iconFilled = following,
                         value = stringResource(if (following) R.string.sport_following else R.string.sport_follow),
                         onClick = { onFollowTeam(team); onDismiss() },
@@ -531,7 +531,7 @@ internal fun FollowMenu(
                         val following = SportsPrefs.playerKey(fixture.leagueId, id) in followedPlayers
                         StageMenuItem(
                             text = e.name,
-                            icon = OwnTVIcon.STAR,
+                            icon = DPTVIcon.STAR,
                             iconFilled = following,
                             value = stringResource(if (following) R.string.sport_following else R.string.sport_follow),
                             onClick = { onFollowPlayer(id); onDismiss() },
@@ -541,7 +541,7 @@ internal fun FollowMenu(
                 }
                 StageMenuItem(
                     text = stringResource(R.string.sport_open_league),
-                    icon = OwnTVIcon.SPORT,
+                    icon = DPTVIcon.SPORT,
                     value = leagueLabel(fixture.leagueId),
                     onClick = { onDismiss(); onOpenLeague() },
                     modifier = firstMod(),

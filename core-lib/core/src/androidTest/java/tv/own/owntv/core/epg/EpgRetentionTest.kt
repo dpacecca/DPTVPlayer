@@ -10,7 +10,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.DPTVDatabase
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 import tv.own.owntv.core.model.SourceType
@@ -31,7 +31,7 @@ import tv.own.owntv.core.database.entity.SourceEntity
 @RunWith(AndroidJUnit4::class)
 class EpgRetentionTest {
 
-    private lateinit var db: OwnTVDatabase
+    private lateinit var db: DPTVDatabase
 
     private val now = System.currentTimeMillis()
     private val hour = 60L * 60 * 1000

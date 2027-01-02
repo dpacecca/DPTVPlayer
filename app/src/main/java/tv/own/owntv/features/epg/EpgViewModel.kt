@@ -996,7 +996,7 @@ class EpgViewModel(
 
     /**
      * Provider and A–Z are Live TV's own lists: in a folder, a custom category or Favourites the guide
-     * takes the order the Live TV queries give, moved channels in their place (OwnTV, v2.7.0); elsewhere,
+     * takes the order the Live TV queries give, moved channels in their place (DPTVPlayer, v2.7.0); elsewhere,
      * All included, the playlist's order or plain A–Z as sorted. Only the category on screen is read.
      */
     private suspend fun inLiveTvOrder(

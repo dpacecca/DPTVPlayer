@@ -55,7 +55,7 @@ internal fun keyToDigit(key: Key): Char? = when (key) {
 }
 
 /** Compute the next index for a CH+/- delta within a bounded zap list. Handles negative deltas
- *  (CH+ = -1, CH- = +1 in the OwnTV convention) and wraps around both ends so the user never
+ *  (CH+ = -1, CH- = +1 in the DPTVPlayer convention) and wraps around both ends so the user never
  *  dead-ends (last → first, first → last).
  *
  *  Returns null when there is no valid navigation target:

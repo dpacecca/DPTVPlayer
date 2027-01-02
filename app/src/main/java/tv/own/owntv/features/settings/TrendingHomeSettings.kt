@@ -26,7 +26,7 @@ import tv.own.owntv.R
 import tv.own.owntv.core.metadata.HomeTrendingConfig
 import tv.own.owntv.core.metadata.HomeTrendingCountry
 import tv.own.owntv.core.metadata.HomeTrendingSource
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
@@ -73,7 +73,7 @@ fun TrendingHomeSettingsGroup(vm: SettingsViewModel, onOpen: (String) -> Unit) {
     val sourceTitle = stringResource(R.string.sport_settings_trending_source)
     val sourceValue = SettingValue.Choice(sourceLabel(config.source))
     StageSettingRow(
-        icon = OwnTVIcon.MOVIES,
+        icon = DPTVIcon.MOVIES,
         title = sourceTitle,
         desc = null,
         value = sourceValue,
@@ -90,7 +90,7 @@ fun TrendingHomeSettingsGroup(vm: SettingsViewModel, onOpen: (String) -> Unit) {
         if (config.country.isBlank()) stringResource(R.string.sport_settings_trending_country_auto, countryLabel(resolved)) else countryLabel(resolved),
     )
     StageSettingRow(
-        icon = OwnTVIcon.LANGUAGE,
+        icon = DPTVIcon.LANGUAGE,
         title = countryTitle,
         desc = null,
         value = countryValue,
@@ -108,7 +108,7 @@ fun TrendingHomeSettingsGroup(vm: SettingsViewModel, onOpen: (String) -> Unit) {
         else pluralStringResource(R.plurals.sport_settings_trending_services_count, config.providerIds.size, config.providerIds.size),
     )
     StageSettingRow(
-        icon = OwnTVIcon.PLAYLIST,
+        icon = DPTVIcon.PLAYLIST,
         title = servicesTitle,
         desc = null,
         value = servicesValue,
@@ -123,7 +123,7 @@ fun TrendingHomeSettingsGroup(vm: SettingsViewModel, onOpen: (String) -> Unit) {
     val englishTitle = stringResource(R.string.sport_settings_trending_english)
     val englishValue = SettingValue.Switch(config.englishOnly)
     StageSettingRow(
-        icon = OwnTVIcon.LANGUAGE,
+        icon = DPTVIcon.LANGUAGE,
         title = englishTitle,
         desc = null,
         value = englishValue,

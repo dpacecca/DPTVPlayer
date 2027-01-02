@@ -37,10 +37,10 @@ import tv.own.owntv.core.sync.SyncResult
 import tv.own.owntv.core.util.classifySyncFailure
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.compactCount
 import tv.own.owntv.ui.components.displayText
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.glass
 
 /**
@@ -72,7 +72,7 @@ fun SyncStatusPill(modifier: Modifier = Modifier) {
     val lastCompleted by catalogTracker.lastCompleted.collectAsStateWithLifecycle()
     val lastTrendingCompleted by trendingTracker.lastCompleted.collectAsStateWithLifecycle()
 
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
 
     val completedQueue = remember { mutableStateListOf<SyncActivityTracker.CompletedSync>() }
     var currentCompleted by remember { mutableStateOf<SyncActivityTracker.CompletedSync?>(null) }
@@ -156,7 +156,7 @@ fun SyncStatusPill(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OwnTVSpinner(sizeDp = 14)
+                DPTVSpinner(sizeDp = 14)
                 Text(
                     line.text(),
                     style = stageText(16, 600),

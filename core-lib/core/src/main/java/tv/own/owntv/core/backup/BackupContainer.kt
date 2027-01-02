@@ -35,13 +35,13 @@ import java.util.zip.ZipOutputStream
  * container is only ever a wrapper around it.
  *
  * Reading is format-sniffing, never extension-trusting: [probe] looks at the first bytes, so a legacy
- * `.json` (or a `.own` a user renamed) restores through the same call.
+ * `.json` (or a `.dptv` a user renamed) restores through the same call.
  *
  * Logging rule, inherited from [BackupCrypto]: nothing here logs the passphrase, key or plaintext.
  */
 object BackupContainer {
     /** File magic for an ENCRYPTED container. Plain containers are ordinary ZIPs and have none. */
-    private val MAGIC = "OWNTVBK1".toByteArray(Charsets.US_ASCII)
+    private val MAGIC = "DPTVBK01".toByteArray(Charsets.US_ASCII)
     private val ZIP_MAGIC = byteArrayOf(0x50, 0x4B, 0x03, 0x04) // "PK"
 
     const val JSON_ENTRY = "backup.json"

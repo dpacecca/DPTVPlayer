@@ -3,7 +3,7 @@ package tv.own.owntv.features.epg
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** OK in the guide (v2.6.0, after OwnTV v5.2.1 #300): preview first, OK again watches; any programme of a channel not in the preview previews it first (OwnTV's rule). */
+/** OK in the guide (v2.6.0, after DPTVPlayer v5.2.1 #300): preview first, OK again watches; any programme of a channel not in the preview previews it first (DPTVPlayer's rule). */
 class GuideOkActionTest {
     private val now = 10_000L
 

@@ -61,7 +61,7 @@ import tv.own.owntv.core.nav.MainSection
 import tv.own.owntv.core.settings.SettingsRepository.NavLength
 import tv.own.owntv.core.settings.SettingsRepository.NavSize
 import tv.own.owntv.ui.components.BrandMark
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.Wordmark
 import tv.own.owntv.ui.components.rememberAppliedIcon
 import tv.own.owntv.ui.stage.StageFocus
@@ -75,7 +75,7 @@ import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.stageText
 import java.text.NumberFormat
 
-/** What the Stage rail shows right now: the Navigation setting plus where focus is (see OwnTVShell). */
+/** What the Stage rail shows right now: the Navigation setting plus where focus is (see DPTVShell). */
 enum class RailState {
     /** A 7 px accent glow at the screen edge; the items stay focusable so ◀ can still reach them. */
     HIDDEN,
@@ -272,7 +272,7 @@ fun StageRail(
             RailBrand(open)
             if (nowPlaying != null) {
                 RailItem(
-                    icon = if (nowPlaying.audioMode) OwnTVIcon.EQ else OwnTVIcon.PLAY,
+                    icon = if (nowPlaying.audioMode) DPTVIcon.EQ else DPTVIcon.PLAY,
                     label = stringResource(R.string.shell_now_playing),
                     trailing = if (nowPlaying.audioMode && counts) stringResource(R.string.shell_now_playing_audio) else null,
                     detail = null,
@@ -304,19 +304,19 @@ fun StageRail(
     }
 }
 
-private val MainSection.stageIcon: OwnTVIcon
+private val MainSection.stageIcon: DPTVIcon
     get() = when (this) {
-        MainSection.SEARCH -> OwnTVIcon.SEARCH
-        MainSection.HOME -> OwnTVIcon.HOME
-        MainSection.LIVE_TV -> OwnTVIcon.LIVE_TV
-        MainSection.EPG -> OwnTVIcon.EPG
-        MainSection.DVR -> OwnTVIcon.REC
-        MainSection.SPORT -> OwnTVIcon.SPORT
-        MainSection.MOVIES -> OwnTVIcon.MOVIES
-        MainSection.SERIES -> OwnTVIcon.SERIES
-        MainSection.JELLYFIN -> OwnTVIcon.LAYERS
-        MainSection.DOWNLOADS -> OwnTVIcon.DOWNLOADS
-        MainSection.MORE, MainSection.SETTINGS -> OwnTVIcon.TILES
+        MainSection.SEARCH -> DPTVIcon.SEARCH
+        MainSection.HOME -> DPTVIcon.HOME
+        MainSection.LIVE_TV -> DPTVIcon.LIVE_TV
+        MainSection.EPG -> DPTVIcon.EPG
+        MainSection.DVR -> DPTVIcon.REC
+        MainSection.SPORT -> DPTVIcon.SPORT
+        MainSection.MOVIES -> DPTVIcon.MOVIES
+        MainSection.SERIES -> DPTVIcon.SERIES
+        MainSection.JELLYFIN -> DPTVIcon.LAYERS
+        MainSection.DOWNLOADS -> DPTVIcon.DOWNLOADS
+        MainSection.MORE, MainSection.SETTINGS -> DPTVIcon.TILES
     }
 
 /** `.edge`: 7 × 150 at the screen edge, accent, glowing 22 px at 80% and 60 px at 35%, 90% opaque. */
@@ -367,7 +367,7 @@ private fun RailSeparator(open: Boolean) {
  */
 @Composable
 private fun RailItem(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     label: String,
     trailing: String?,
     detail: String?,
@@ -394,7 +394,7 @@ private fun RailItem(
             else -> StageColors.NavText
         }
         if (!open) {
-            OwnTVIcon(icon, iconTint, Modifier.size(27.mpx))
+            DPTVIcon(icon, iconTint, Modifier.size(27.mpx))
             if (active && !focused) RailActiveDot(Modifier.align(Alignment.CenterEnd).offset(x = 9.mpx))
             return@StageSurface
         }
@@ -403,7 +403,7 @@ private fun RailItem(
             horizontalArrangement = Arrangement.spacedBy(18.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(icon, iconTint, Modifier.size(26.mpx))
+            DPTVIcon(icon, iconTint, Modifier.size(26.mpx))
             Column(Modifier.weight(1f)) {
                 Text(
                     label,
@@ -487,7 +487,7 @@ private fun RailProfile(open: Boolean, name: String, line: String?, avatarId: In
 @Composable
 internal fun RailAvatar(initial: String, size: Int = 46, textSize: Int = 20, avatarId: Int = -1, imagePath: String = "") {
     if (avatarId != -1 || imagePath.isNotBlank()) {
-        tv.own.owntv.ui.components.OwnTVAvatar(avatarId = avatarId, imagePath = imagePath, modifier = Modifier.size(size.mpx).clip(CircleShape))
+        tv.own.owntv.ui.components.DPTVAvatar(avatarId = avatarId, imagePath = imagePath, modifier = Modifier.size(size.mpx).clip(CircleShape))
         return
     }
     Box(

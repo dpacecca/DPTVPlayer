@@ -23,7 +23,7 @@ import java.util.concurrent.Executors
 object PlaybackErrorLog {
     private const val MAX = 25
     private const val FILE_NAME = "playback_errors.json"
-    private const val EXPORT_NAME = "owntv-playback-report.txt"
+    private const val EXPORT_NAME = "dptvplayer-playback-report.txt"
 
     /** What an entry is. The log used to hold hard failures only, which is exactly why a "the picture
      *  judders / the sound drifts" report produced an empty log (F18). */
@@ -111,7 +111,7 @@ object PlaybackErrorLog {
 
     private const val TAG = "PlaybackErrorLog"
 
-    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "owntv-errorlog").apply { isDaemon = true } }
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "dptv-errorlog").apply { isDaemon = true } }
 
     private fun file(context: Context) = File(context.filesDir, FILE_NAME)
 
@@ -294,7 +294,7 @@ object PlaybackErrorLog {
         val appContext = context.applicationContext
         val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
         val text = buildString {
-            appendLine("OwnTV playback report")
+            appendLine("DPTVPlayer playback report")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             appendLine("Exported ${stamp.format(java.util.Date())}")
             appendLine()
@@ -342,7 +342,7 @@ object PlaybackErrorLog {
     }
 
     /**
-     * Scoped-storage writer. Reuses OwnTV's existing report instead of creating `(1)`, `(2)`, … files.
+     * Scoped-storage writer. Reuses DPTVPlayer's existing report instead of creating `(1)`, `(2)`, … files.
      *
      * `@RequiresApi` states what the single caller above already guarantees with its `SDK_INT >= Q`
      * check. It is documentation that lint can read: AGP 9.4's lint no longer follows that guard

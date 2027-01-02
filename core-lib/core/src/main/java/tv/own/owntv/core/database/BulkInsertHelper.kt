@@ -13,7 +13,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 class BulkInsertHelper(
-    private val db: OwnTVDatabase,
+    private val db: DPTVDatabase,
 ) {
     /** Writers currently inside [withOptimizedBulkInsert] for one table, plus its active bulk mode. */
     private class TableBulkState {
@@ -122,7 +122,7 @@ class BulkInsertHelper(
         // Restore the canonical Room-expected set, not the pre-drop snapshot: if the DB was already
         // drifted when the snapshot was taken, the snapshot would preserve the gap and the next
         // migration's schema validation would crash the app.
-        val canonical = OwnTVDatabase.EXPECTED_NON_UNIQUE_INDEXES[state.table].orEmpty()
+        val canonical = DPTVDatabase.EXPECTED_NON_UNIQUE_INDEXES[state.table].orEmpty()
         db.useWriterConnection { connection ->
             if (!ftsOnly) {
                 canonical.forEach { connection.execSQL(it) }
@@ -197,7 +197,7 @@ class BulkInsertHelper(
         // that map would have its indexes dropped and never restored — silently, until the next
         // migration's schema validation crash-loops the app on upgrade (the 4.1.0 failure mode).
         // Deriving the set makes that combination impossible to express.
-        internal val KNOWN_TABLES: Set<String> get() = OwnTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.keys
+        internal val KNOWN_TABLES: Set<String> get() = DPTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.keys
         // Deliberately wider than KNOWN_TABLES: these are analyzed but never bulk-dropped.
         private val KNOWN_ANALYZE_TABLES: Set<String> get() = KNOWN_TABLES + setOf("categories", "epg_channels")
         private val KNOWN_FTS = setOf("channels_fts", "movies_fts", "series_fts")

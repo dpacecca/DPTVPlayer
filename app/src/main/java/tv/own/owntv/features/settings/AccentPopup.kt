@@ -48,8 +48,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.em
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVPopup
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVPopup
+import tv.own.owntv.ui.components.DPTVTextField
 import tv.own.owntv.ui.components.hsvToHex
 import tv.own.owntv.ui.components.modalScrim
 import tv.own.owntv.ui.components.trapAllFocusExit
@@ -104,7 +104,7 @@ fun StageColorPopup(
     val firstFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { firstFocus.requestFocus() } }
 
-    OwnTVPopup(onDismissRequest = cancel, stageLayout = true) {
+    DPTVPopup(onDismissRequest = cancel, stageLayout = true) {
         BackHandler { cancel() }
         Box(
             Modifier.fillMaxSize().modalScrim().trapAllFocusExit().focusGroup(),
@@ -148,7 +148,7 @@ fun StageColorPopup(
                         Swatch(current, stringResource(R.string.settings_accent_yours), chosen = true, onClick = {})
                     }
                     SectionLabel(stringResource(R.string.settings_hex_code))
-                    OwnTVTextField(
+                    DPTVTextField(
                         value = hexInput,
                         onValueChange = { s ->
                             hexInput = s.removePrefix("#").take(6)

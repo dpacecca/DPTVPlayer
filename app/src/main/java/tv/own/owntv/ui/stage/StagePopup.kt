@@ -32,8 +32,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
 import androidx.tv.material3.Text
 import tv.own.owntv.ui.components.LocalTvImeMetrics
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
@@ -63,7 +63,7 @@ fun StagePopup(
     eyebrow: String? = LocalPopupEyebrow.current,
     /** The eyebrow in accent ("✦ Auto-match EPG · 41 channels matched"), with an optional glyph. */
     eyebrowAccent: Boolean = false,
-    eyebrowIcon: OwnTVIcon? = null,
+    eyebrowIcon: DPTVIcon? = null,
     body: String? = null,
     width: Dp = 880.mpx,
     scroll: Boolean = true,
@@ -71,7 +71,7 @@ fun StagePopup(
     buttons: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
-    OwnTVPopup(onDismissRequest = onDismiss, dismissOnBackPress = dismissOnBackPress, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, dismissOnBackPress = dismissOnBackPress, stageLayout = true) {
         val ime = LocalTvImeMetrics.current
         val density = LocalDensity.current
         BoxWithConstraints(
@@ -165,11 +165,11 @@ private fun stagePopupTypography(): androidx.tv.material3.Typography {
 }
 
 @Composable
-private fun StagePopupHeading(title: String?, eyebrow: String?, accent: Boolean, icon: OwnTVIcon?, body: String?) {
+private fun StagePopupHeading(title: String?, eyebrow: String?, accent: Boolean, icon: DPTVIcon?, body: String?) {
     val a = stageAccent
     if (eyebrow != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) OwnTVIcon(icon, if (accent) a.accent else StageColors.Dim, Modifier.size(20.mpx))
+            if (icon != null) DPTVIcon(icon, if (accent) a.accent else StageColors.Dim, Modifier.size(20.mpx))
             Text(
                 eyebrow,
                 style = if (accent) stageText(19, 700) else stageText(15, 800, 0.12.em),
@@ -279,14 +279,14 @@ fun StagePopupCheck(on: Boolean, focused: Boolean) {
         },
         contentAlignment = Alignment.Center,
     ) {
-        if (on) OwnTVIcon(OwnTVIcon.CHECK, if (focused) a.accent else a.onAccent, Modifier.size(17.mpx))
+        if (on) DPTVIcon(DPTVIcon.CHECK, if (focused) a.accent else a.onAccent, Modifier.size(17.mpx))
     }
 }
 
 /** A popup row's icon, 21 px in text colour, as the Navigation popup draws them. */
 @Composable
-fun StagePopupIcon(icon: OwnTVIcon, tint: Color = StageColors.Text) {
-    OwnTVIcon(icon, tint, Modifier.size(21.mpx))
+fun StagePopupIcon(icon: DPTVIcon, tint: Color = StageColors.Text) {
+    DPTVIcon(icon, tint, Modifier.size(21.mpx))
 }
 
 /** The 1 px line between a popup's parts. */

@@ -88,7 +88,7 @@ import tv.own.owntv.features.shell.components.VodTitleInfo
 import tv.own.owntv.features.shell.components.vodRating
 import tv.own.owntv.features.shell.components.vodRuntime
 import tv.own.owntv.ui.components.BlurredPoster
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.format.localizedInteger
 import tv.own.owntv.ui.stage.PlaylistMark
 import tv.own.owntv.ui.stage.StageKeyHints
@@ -371,7 +371,7 @@ fun SearchScreen(
                         is Entry.Heading -> GroupHeading(e.text, Modifier.padding(top = if (i == 0) 0.mpx else 18.mpx))
                         is Entry.AllChannels -> StageTool(
                             text = pluralStringResource(R.plurals.search_all_channels, e.count, e.count),
-                            icon = OwnTVIcon.LIST,
+                            icon = DPTVIcon.LIST,
                             // The first channel keeps its row (same key) with only Live TV on, so focus moves
                             // onto it first rather than up onto the filter buttons.
                             onClick = {
@@ -429,7 +429,7 @@ fun SearchScreen(
                             line = vodRowLine(e.movie.year, e.movie.rating, e.movie.categoryId?.let { categoryNames[it] }),
                             tags = emptyList(), mark = marks[e.movie.sourceId],
                             onClick = { goTo(e) },
-                            leading = { SmallPoster(e.movie.posterUrl, OwnTVIcon.MOVIES) },
+                            leading = { SmallPoster(e.movie.posterUrl, DPTVIcon.MOVIES) },
                             modifier = rowModifier,
                         )
                         is Entry.Series -> SearchRow(
@@ -437,7 +437,7 @@ fun SearchScreen(
                             line = vodRowLine(e.series.year, e.series.rating, e.series.categoryId?.let { categoryNames[it] }),
                             tags = emptyList(), mark = marks[e.series.sourceId],
                             onClick = { goTo(e) },
-                            leading = { SmallPoster(e.series.posterUrl, OwnTVIcon.SERIES) },
+                            leading = { SmallPoster(e.series.posterUrl, DPTVIcon.SERIES) },
                             modifier = rowModifier,
                         )
                     }
@@ -605,10 +605,10 @@ private fun SearchRow(
 
 /** A result's poster, 50 × 74, radius 8. */
 @Composable
-private fun SmallPoster(url: String?, placeholder: OwnTVIcon) {
+private fun SmallPoster(url: String?, placeholder: DPTVIcon) {
     Box(Modifier.size(50.mpx, 74.mpx).clip(RoundedCornerShape(8.mpx)).background(StageColors.Ink.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
         if (!url.isNullOrBlank()) AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        else OwnTVIcon(placeholder, StageColors.Dim, Modifier.size(22.mpx))
+        else DPTVIcon(placeholder, StageColors.Dim, Modifier.size(22.mpx))
     }
 }
 
@@ -702,9 +702,9 @@ private fun Launcher(
         Row(horizontalArrangement = Arrangement.spacedBy(10.mpx)) {
             SearchIntent.entries.forEach { i ->
                 val icon = when (i) {
-                    SearchIntent.CONTINUE -> OwnTVIcon.PLAY
-                    SearchIntent.UNWATCHED -> OwnTVIcon.SPARKLE
-                    SearchIntent.CHANNELS -> OwnTVIcon.LIVE_TV
+                    SearchIntent.CONTINUE -> DPTVIcon.PLAY
+                    SearchIntent.UNWATCHED -> DPTVIcon.SPARKLE
+                    SearchIntent.CHANNELS -> DPTVIcon.LIVE_TV
                 }
                 StageTool(
                     text = i.displayLabel(), icon = icon, onClick = { onIntent(i) },
@@ -718,7 +718,7 @@ private fun Launcher(
                 recent.forEach { term -> RecentRow(term) { onRecent(term) } }
             }
             StageTool(
-                text = stringResource(R.string.search_clear_recent), icon = OwnTVIcon.TRASH, onClick = onClearRecent,
+                text = stringResource(R.string.search_clear_recent), icon = DPTVIcon.TRASH, onClick = onClearRecent,
                 modifier = Modifier.padding(top = 8.mpx),
             )
         }
@@ -735,7 +735,7 @@ private fun RecentRow(term: String, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(OwnTVIcon.HISTORY, if (focused) a.onAccent else StageColors.Muted, Modifier.size(20.mpx))
+            DPTVIcon(DPTVIcon.HISTORY, if (focused) a.onAccent else StageColors.Muted, Modifier.size(20.mpx))
             Text(term, style = stageText(18.5f, 600), color = if (focused) a.onAccent else stageTone(Color(0xFFCDD7D3), StageColors.ItemText), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -746,7 +746,7 @@ private fun RecentRow(term: String, onClick: () -> Unit) {
 private fun LauncherCard(modifier: Modifier = Modifier) {
     Column(modifier.stageGlass(30.mpx).padding(horizontal = 38.mpx, vertical = 34.mpx)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-            OwnTVIcon(OwnTVIcon.SEARCH, stageAccent.accent, Modifier.size(20.mpx))
+            DPTVIcon(DPTVIcon.SEARCH, stageAccent.accent, Modifier.size(20.mpx))
             Text(stringResource(R.string.search_title), style = stageText(19, 700), color = stageAccent.accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(

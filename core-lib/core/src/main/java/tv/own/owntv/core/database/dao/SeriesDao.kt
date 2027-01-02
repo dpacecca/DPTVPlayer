@@ -352,7 +352,7 @@ interface SeriesDao {
     @Query("SELECT COUNT(*) FROM episodes WHERE seriesId = :seriesId")
     suspend fun episodeCount(seriesId: Long): Int
 
-    /** Provider seasons OwnTV has actually stored; specials (season 0) are not advertised as a season. */
+    /** Provider seasons DPTVPlayer has actually stored; specials (season 0) are not advertised as a season. */
     @Query("SELECT COUNT(DISTINCT seasonNumber) FROM episodes WHERE seriesId = :seriesId AND seasonNumber > 0")
     suspend fun storedSeasonCount(seriesId: Long): Int
 

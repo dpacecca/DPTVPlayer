@@ -76,9 +76,9 @@ import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.features.home.durationText
 import tv.own.owntv.features.live.LivePlate
 import tv.own.owntv.ui.components.ChannelLogoTile
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.longPressMenuGuard
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
@@ -140,11 +140,11 @@ internal fun GuideVideo(
     ) {
         if (channel != null) {
             ChannelLogoTile(logoUrl = channel.displayLogoUrl, modifier = Modifier.size(200.mpx), fill = Color.Transparent) {
-                OwnTVIcon(OwnTVIcon.LIVE_TV, tint = StageColors.Dim, modifier = Modifier.size(48.mpx))
+                DPTVIcon(DPTVIcon.LIVE_TV, tint = StageColors.Dim, modifier = Modifier.size(48.mpx))
             }
         }
         if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize())
-        if (showVideo && previewState == tv.own.owntv.player.LivePreviewEngine.State.LOADING) OwnTVSpinner(sizeDp = 24)
+        if (showVideo && previewState == tv.own.owntv.player.LivePreviewEngine.State.LOADING) DPTVSpinner(sizeDp = 24)
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.58f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.72f))))
         Box(Modifier.fillMaxSize().drawBehind { drawInnerRing(Color.White.copy(alpha = 0.08f), 1.mpx.toPx(), r.toPx()) })
         if (channel != null) {
@@ -293,7 +293,7 @@ internal fun GuideRuler(
     windowStart: Long,
     windowEnd: Long,
     now: Long,
-    /** Read while placing the labels (OwnTV #266), so a scroll moves them without recomposing. */
+    /** Read while placing the labels (DPTVPlayer #266), so a scroll moves them without recomposing. */
     scrollPx: () -> Int,
     modifier: Modifier = Modifier,
 ) {
@@ -379,8 +379,8 @@ internal fun GuideChannelLabel(channel: ChannelEntity, name: String, dot: Color?
                     )
                 }
                 tv.own.owntv.features.live.playedResolutionTag(channel)?.let { tv.own.owntv.ui.stage.StageTag(it) }
-                // (OwnTV #305) The Rewind mark when the channel has catch-up, as in the channel lists.
-                if (channel.catchup) OwnTVIcon(OwnTVIcon.REWIND, if (selected) a.accent else StageColors.Dim, Modifier.size(18.mpx))
+                // (DPTVPlayer #305) The Rewind mark when the channel has catch-up, as in the channel lists.
+                if (channel.catchup) DPTVIcon(DPTVIcon.REWIND, if (selected) a.accent else StageColors.Dim, Modifier.size(18.mpx))
             }
         }
     }
@@ -487,7 +487,7 @@ internal fun Modifier.guideNowLine(accent: Color): Modifier = drawBehind {
 @Composable
 internal fun GuideMenuHost(x: Float, top: Dp, width: Dp, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     BackHandler { onDismiss() }
-    OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         BoxWithConstraints(Modifier.fillMaxSize().background(StageColors.Scrim).longPressMenuGuard()) {
             StageMenu(
                 Modifier
@@ -631,7 +631,7 @@ internal fun GuideProgrammeMenu(
         if (recordFirst) {
             StageGroupLabel(stringResource(R.string.content_menu_group_record).uppercase(locale))
             StageMenuItem(
-                text = actions.recordLabel, icon = OwnTVIcon.REC, iconFilled = true,
+                text = actions.recordLabel, icon = DPTVIcon.REC, iconFilled = true,
                 enabled = actions.onRecord != null,
                 onClick = { actions.onRecord?.invoke(); onDismiss() },
                 modifier = if (recordFocus) Modifier.focusRequester(focus) else Modifier,
@@ -640,7 +640,7 @@ internal fun GuideProgrammeMenu(
         StageGroupLabel(stringResource(R.string.content_menu_group_new).uppercase(locale))
         StageMenuItem(
             text = stringResource(if (actions.reminderSet) R.string.content_reminder_set else R.string.content_remind_me),
-            icon = OwnTVIcon.BELL,
+            icon = DPTVIcon.BELL,
             value = if (actions.reminderSet) null else tv.own.owntv.features.live.reminderLeadText(leadMinutes),
             checked = actions.reminderSet,
             enabled = actions.onReminder != null,
@@ -649,12 +649,12 @@ internal fun GuideProgrammeMenu(
         )
         StageGroupLabel(stringResource(R.string.content_menu_group_watch).uppercase(locale))
         StageMenuItem(
-            text = stringResource(R.string.content_epg_watch_channel), icon = OwnTVIcon.LIVE_TV,
+            text = stringResource(R.string.content_epg_watch_channel), icon = DPTVIcon.LIVE_TV,
             onClick = { onDismiss(); actions.onWatchChannel() },
             modifier = if (!recordFocus && actions.onReminder == null) Modifier.focusRequester(focus) else Modifier,
         )
         StageMenuItem(
-            text = stringResource(R.string.content_epg_watch_start), icon = OwnTVIcon.REWIND,
+            text = stringResource(R.string.content_epg_watch_start), icon = DPTVIcon.REWIND,
             value = if (actions.onWatchFromStart == null && actions.startsAt > System.currentTimeMillis()) {
                 stringResource(R.string.content_epg_after_time, formatTime(actions.startsAt))
             } else null,
@@ -663,7 +663,7 @@ internal fun GuideProgrammeMenu(
         )
         // Steps through the three choices in place: the value is the setting, and the menu stays open.
         StageMenuItem(
-            text = stringResource(R.string.settings_catchup_player) + "…", icon = OwnTVIcon.EXTERNAL,
+            text = stringResource(R.string.settings_catchup_player) + "…", icon = DPTVIcon.EXTERNAL,
             value = playerLabel,
             onClick = {
                 val all = SettingsRepository.CatchupPlayer.entries
@@ -673,37 +673,37 @@ internal fun GuideProgrammeMenu(
         if (!recordFirst) {
             StageGroupLabel(stringResource(R.string.content_menu_group_record).uppercase(locale))
             StageMenuItem(
-                text = actions.recordLabel, icon = OwnTVIcon.REC, iconFilled = true,
+                text = actions.recordLabel, icon = DPTVIcon.REC, iconFilled = true,
                 enabled = actions.onRecord != null,
                 onClick = { actions.onRecord?.invoke(); onDismiss() },
             )
         }
         StageMenuItem(
             text = stringResource(if (actions.seriesActive) R.string.recording_stop_series else R.string.recording_record_series),
-            icon = OwnTVIcon.REC, iconFilled = true,
+            icon = DPTVIcon.REC, iconFilled = true,
             enabled = actions.onSeries != null,
             onClick = { actions.onSeries?.invoke(); onDismiss() },
         )
         StageMenuItem(
-            text = stringResource(R.string.recording_from_archive), icon = OwnTVIcon.REWIND,
+            text = stringResource(R.string.recording_from_archive), icon = DPTVIcon.REWIND,
             enabled = actions.onRecordFromCatchup != null,
             onClick = { actions.onRecordFromCatchup?.invoke(); onDismiss() },
         )
         StageGroupLabel(stringResource(R.string.content_menu_group_channel).uppercase(locale))
         StageMenuItem(
             text = stringResource(if (actions.isFavorite) R.string.content_epg_remove_favourite else R.string.content_epg_add_favourite),
-            icon = OwnTVIcon.FAVORITE,
+            icon = DPTVIcon.FAVORITE,
             onClick = { actions.onFavorite(); onDismiss() },
         )
         if (actions.onAutoMatch != null) {
-            StageMenuItem(text = stringResource(R.string.content_epg_match_button), icon = OwnTVIcon.SPARKLE, onClick = { onDismiss(); actions.onAutoMatch.invoke() })
+            StageMenuItem(text = stringResource(R.string.content_epg_match_button), icon = DPTVIcon.SPARKLE, onClick = { onDismiss(); actions.onAutoMatch.invoke() })
         }
         if (actions.onPickEpg != null) {
-            StageMenuItem(text = stringResource(R.string.content_epg_pick_manually), icon = OwnTVIcon.EPG, onClick = { onDismiss(); actions.onPickEpg.invoke() })
+            StageMenuItem(text = stringResource(R.string.content_epg_pick_manually), icon = DPTVIcon.EPG, onClick = { onDismiss(); actions.onPickEpg.invoke() })
         }
         if (actions.onEpgOffset != null) {
             StageMenuItem(
-                text = stringResource(R.string.content_epg_time_offset), icon = OwnTVIcon.CLOCK, value = actions.epgOffsetValue,
+                text = stringResource(R.string.content_epg_time_offset), icon = DPTVIcon.CLOCK, value = actions.epgOffsetValue,
                 onClick = { onDismiss(); actions.onEpgOffset.invoke() },
             )
         }
@@ -718,14 +718,14 @@ internal fun GuideRecordMenu(title: String, actions: GuideProgrammeActions, onDi
     GuideMenuHost(x = 956f, top = 440.mpx, width = 470.mpx, onDismiss = onDismiss) {
         StageMenuHeader(title = title, subtitle = null)
         StageMenuItem(
-            text = actions.recordLabel, icon = OwnTVIcon.REC, iconFilled = true, enabled = actions.onRecord != null,
+            text = actions.recordLabel, icon = DPTVIcon.REC, iconFilled = true, enabled = actions.onRecord != null,
             onClick = { actions.onRecord?.invoke(); onDismiss() },
             modifier = Modifier.focusRequester(focus),
         )
         if (actions.onSeries != null) {
             StageMenuItem(
                 text = stringResource(if (actions.seriesActive) R.string.recording_stop_series else R.string.recording_record_series),
-                icon = OwnTVIcon.REC, iconFilled = true,
+                icon = DPTVIcon.REC, iconFilled = true,
                 onClick = { actions.onSeries.invoke(); onDismiss() },
             )
         }
@@ -757,12 +757,12 @@ internal fun GuideOrderMenu(
         // SHOW, as the Series page's order menu has it: a filter, not an order (owner, 2026-09-30).
         StageGroupLabel(stringResource(R.string.content_menu_group_show).uppercase(androidx.compose.ui.text.intl.Locale.current.platformLocale))
         StageMenuItem(
-            text = stringResource(R.string.content_epg_show_empty), icon = OwnTVIcon.EYE_OFF,
+            text = stringResource(R.string.content_epg_show_empty), icon = DPTVIcon.EYE_OFF,
             value = stringResource(if (showEmpty) R.string.common_on else R.string.common_off),
             onClick = { onShowEmpty(!showEmpty); onDismiss() },
         )
         StageMenuItem(
-            text = stringResource(R.string.content_epg_show_preview), icon = OwnTVIcon.VIDEO,
+            text = stringResource(R.string.content_epg_show_preview), icon = DPTVIcon.VIDEO,
             value = stringResource(if (showPreview) R.string.common_on else R.string.common_off),
             onClick = { onShowPreview(!showPreview); onDismiss() },
         )
@@ -794,24 +794,24 @@ internal fun GuideChannelMenu(
             subtitle = stringResource(R.string.content_epg_no_programme),
         )
         StageGroupLabel(stringResource(R.string.content_menu_group_watch).uppercase(locale))
-        StageMenuItem(text = stringResource(R.string.content_epg_watch_channel), icon = OwnTVIcon.LIVE_TV, onClick = { onDismiss(); onWatch() }, modifier = Modifier.focusRequester(focus))
+        StageMenuItem(text = stringResource(R.string.content_epg_watch_channel), icon = DPTVIcon.LIVE_TV, onClick = { onDismiss(); onWatch() }, modifier = Modifier.focusRequester(focus))
         StageGroupLabel(stringResource(R.string.content_menu_group_channel).uppercase(locale))
         StageMenuItem(
             text = stringResource(if (isFavorite) R.string.content_epg_remove_favourite else R.string.content_epg_add_favourite),
-            icon = OwnTVIcon.FAVORITE, onClick = { onFavorite(); onDismiss() },
+            icon = DPTVIcon.FAVORITE, onClick = { onFavorite(); onDismiss() },
         )
-        StageMenuItem(text = stringResource(R.string.content_epg_match_button), icon = OwnTVIcon.SPARKLE, onClick = { onDismiss(); onAutoMatch() })
-        StageMenuItem(text = stringResource(R.string.content_epg_pick_manually), icon = OwnTVIcon.EPG, onClick = { onDismiss(); onPickEpg() })
-        StageMenuItem(text = stringResource(R.string.content_epg_time_offset), icon = OwnTVIcon.CLOCK, value = epgOffsetValue, onClick = { onDismiss(); onEpgOffset() })
+        StageMenuItem(text = stringResource(R.string.content_epg_match_button), icon = DPTVIcon.SPARKLE, onClick = { onDismiss(); onAutoMatch() })
+        StageMenuItem(text = stringResource(R.string.content_epg_pick_manually), icon = DPTVIcon.EPG, onClick = { onDismiss(); onPickEpg() })
+        StageMenuItem(text = stringResource(R.string.content_epg_time_offset), icon = DPTVIcon.CLOCK, value = epgOffsetValue, onClick = { onDismiss(); onEpgOffset() })
     }
 }
 
 /** Provider, A–Z, Catch-up first, Favourites first. Channel number went (owner): it is the provider's order. */
 private val GuideSortOrder = listOf(
-    SettingsRepository.GuideSort.PROVIDER to OwnTVIcon.SORT,
-    SettingsRepository.GuideSort.ALPHA to OwnTVIcon.SORT,
-    SettingsRepository.GuideSort.CATCHUP to OwnTVIcon.REWIND,
-    SettingsRepository.GuideSort.FAVORITES to OwnTVIcon.FAVORITE,
+    SettingsRepository.GuideSort.PROVIDER to DPTVIcon.SORT,
+    SettingsRepository.GuideSort.ALPHA to DPTVIcon.SORT,
+    SettingsRepository.GuideSort.CATCHUP to DPTVIcon.REWIND,
+    SettingsRepository.GuideSort.FAVORITES to DPTVIcon.FAVORITE,
 )
 
 @Composable
@@ -833,7 +833,7 @@ internal fun GuideDayMenu(days: List<Long>, currentDay: Long, onPick: (Long) -> 
     GuideMenuHost(x = 250f, top = 520.mpx, width = 400.mpx, onDismiss = onDismiss) {
         days.forEach { day ->
             StageMenuItem(
-                text = guideDayLabel(day), icon = OwnTVIcon.CALENDAR, checked = day == currentDay,
+                text = guideDayLabel(day), icon = DPTVIcon.CALENDAR, checked = day == currentDay,
                 onClick = { onPick(day); onDismiss() },
                 modifier = if (day == currentDay) Modifier.focusRequester(focus) else Modifier,
             )
@@ -870,8 +870,8 @@ internal fun GuideCatchupChooser(onInternal: () -> Unit, onExternal: () -> Unit,
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     GuideMenuHost(x = 750f, top = 440.mpx, width = 470.mpx, onDismiss = onDismiss) {
         StageMenuHeader(title = stringResource(R.string.settings_catchup_player), subtitle = stringResource(R.string.content_epg_player_choice_description))
-        StageMenuItem(text = stringResource(R.string.content_epg_own_player), icon = OwnTVIcon.PLAY, onClick = { onDismiss(); onInternal() }, modifier = Modifier.focusRequester(focus))
-        StageMenuItem(text = stringResource(R.string.content_epg_external_player), icon = OwnTVIcon.EXTERNAL, onClick = { onDismiss(); onExternal() })
+        StageMenuItem(text = stringResource(R.string.content_epg_own_player), icon = DPTVIcon.PLAY, onClick = { onDismiss(); onInternal() }, modifier = Modifier.focusRequester(focus))
+        StageMenuItem(text = stringResource(R.string.content_epg_external_player), icon = DPTVIcon.EXTERNAL, onClick = { onDismiss(); onExternal() })
     }
 }
 
@@ -907,7 +907,7 @@ internal fun GuideReviewPopup(
     var focusedRow by remember { mutableStateOf(0) }
     var listFocused by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { acceptFocus(0).requestFocus() } }
-    OwnTVPopup(onDismissRequest = onDone, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDone, stageLayout = true) {
         BoxWithConstraints(Modifier.fillMaxSize().background(StageColors.Scrim)) {
             Column(
                 Modifier
@@ -919,7 +919,7 @@ internal fun GuideReviewPopup(
                     .focusGroup(),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-                    OwnTVIcon(OwnTVIcon.SPARKLE, a.accent, Modifier.size(18.mpx))
+                    DPTVIcon(DPTVIcon.SPARKLE, a.accent, Modifier.size(18.mpx))
                     Text(
                         listOfNotNull(
                             stringResource(R.string.content_epg_match_button),
@@ -1028,10 +1028,10 @@ private fun GuideReviewRow(
 .padding(horizontal = 9.mpx, vertical = 4.mpx),
             )
         }
-        StageTool(text = stringResource(R.string.content_epg_accept), icon = OwnTVIcon.CHECK, onClick = onAccept, modifier = Modifier.focusRequester(acceptFocus))
+        StageTool(text = stringResource(R.string.content_epg_accept), icon = DPTVIcon.CHECK, onClick = onAccept, modifier = Modifier.focusRequester(acceptFocus))
         // ▶ from any row's Skip reaches Accept all (Done for a single match): no scrolling past thousands of rows.
         StageTool(
-            text = stringResource(R.string.content_epg_skip), icon = OwnTVIcon.CLOSE, onClick = onSkip,
+            text = stringResource(R.string.content_epg_skip), icon = DPTVIcon.CLOSE, onClick = onSkip,
             modifier = Modifier.focusProperties { right = bulkFocus },
         )
     }
@@ -1060,7 +1060,7 @@ internal fun ReminderPrompt(
     LaunchedEffect(reminder.id) { kotlinx.coroutines.delay(60); runCatching { focus.requestFocus() } }
     BackHandler { onDismiss() }
     val eyebrow = reminderEyebrow(reminder)
-    OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         Box(Modifier.fillMaxSize().background(StageColors.Scrim), contentAlignment = Alignment.Center) {
             Column(
                 Modifier
@@ -1071,7 +1071,7 @@ internal fun ReminderPrompt(
                     .focusGroup(),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-                    OwnTVIcon(OwnTVIcon.BELL, a.accent, Modifier.size(18.mpx))
+                    DPTVIcon(DPTVIcon.BELL, a.accent, Modifier.size(18.mpx))
                     Text(eyebrow, style = stageText(18, 700, 0.02.em), color = a.accent, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 Text(
@@ -1080,7 +1080,7 @@ internal fun ReminderPrompt(
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.mpx)) {
                     StageButton(
-                        stringResource(R.string.content_epg_watch_channel), onClick = onWatch, icon = OwnTVIcon.LIVE_TV,
+                        stringResource(R.string.content_epg_watch_channel), onClick = onWatch, icon = DPTVIcon.LIVE_TV,
                         height = 56.mpx, textSize = 19, modifier = Modifier.focusRequester(focus),
                     )
                     StageButton(stringResource(R.string.common_dismiss), onClick = onDismiss, height = 56.mpx, textSize = 19)

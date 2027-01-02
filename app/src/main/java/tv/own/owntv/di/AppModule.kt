@@ -226,7 +226,7 @@ val appModule = module {
     singleOf(::SportsCalendarRepository)
     singleOf(::SportRecordingPlanner)
     viewModelOf(::SportsViewModel)
-    // Settings › Remote shortcuts › Player buttons (OwnTV #287).
+    // Settings › Remote shortcuts › Player buttons (DPTVPlayer #287).
     viewModelOf(::PlayerButtonsSettingsViewModel)
     viewModel { tv.own.owntv.features.settings.SpeedTestViewModel(tv.own.owntv.core.network.SpeedTest(get<okhttp3.OkHttpClient>())) }
 }

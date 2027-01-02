@@ -54,9 +54,9 @@ import coil3.compose.AsyncImage
 import tv.own.owntv.R
 import tv.own.owntv.core.player.PlayerControl
 import tv.own.owntv.core.player.ControlCluster
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.animationsOn
 
 /**
@@ -103,7 +103,7 @@ internal fun TopBar(
       // Left half. Equal weight to the right half, so [centre] sits on the real midpoint of the screen
       // rather than the midpoint of whatever space the title happened to leave over.
       Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-        CircleButton(OwnTVIcon.BACK, size = 40, onClick = onBack)
+        CircleButton(DPTVIcon.BACK, size = 40, onClick = onBack)
         Spacer(Modifier.width(14.dp))
         // Live: the channel logo sits with the channel NAME (identity), not with the programme — so the
         // whole "which channel am I on" group reads as one unit however wide the TV is.
@@ -335,19 +335,19 @@ internal fun CenterControls(
             Spacer(Modifier.height(12.dp))
         }
         TransportCapsule {
-            if (nav.hasPrev) CircleButton(OwnTVIcon.SKIP_PREVIOUS, size = 44) { player.previous() }
+            if (nav.hasPrev) CircleButton(DPTVIcon.SKIP_PREVIOUS, size = 44) { player.previous() }
             when {
-                rewindMode -> CircleButton(OwnTVIcon.REWIND, size = 44) { onRewindLive() } // step back into the archive
-                !isLive -> CircleButton(OwnTVIcon.REWIND, size = 44) { player.seekBy(-seekStep) }
+                rewindMode -> CircleButton(DPTVIcon.REWIND, size = 44) { onRewindLive() } // step back into the archive
+                !isLive -> CircleButton(DPTVIcon.REWIND, size = 44) { player.seekBy(-seekStep) }
             }
-            CircleButton(if (isPlaying) OwnTVIcon.PAUSE else OwnTVIcon.PLAY, size = 64, primary = true, modifier = Modifier.focusRequester(playFocus)) { player.togglePlayPause() }
+            CircleButton(if (isPlaying) DPTVIcon.PAUSE else DPTVIcon.PLAY, size = 64, primary = true, modifier = Modifier.focusRequester(playFocus)) { player.togglePlayPause() }
             when {
-                rewindMode && timeshifting -> CircleButton(OwnTVIcon.FORWARD, size = 44) { onForwardLive?.invoke() } // toward live
-                !isLive && !rewindMode -> CircleButton(OwnTVIcon.FORWARD, size = 44) { player.seekBy(seekStep) }
+                rewindMode && timeshifting -> CircleButton(DPTVIcon.FORWARD, size = 44) { onForwardLive?.invoke() } // toward live
+                !isLive && !rewindMode -> CircleButton(DPTVIcon.FORWARD, size = 44) { player.seekBy(seekStep) }
             }
             // "Go to live" is no longer a transport button: it is the Go Live pill at the head of the
             // dock's left cluster, beside the timeline it acts on.
-            if (nav.hasNext) CircleButton(OwnTVIcon.SKIP_NEXT, size = 44) { player.next() }
+            if (nav.hasNext) CircleButton(DPTVIcon.SKIP_NEXT, size = 44) { player.next() }
         }
     }
 }
@@ -440,29 +440,29 @@ internal fun BottomBar(
                         PlayerControl.SPEED ->
                             SpeedButton(label = speedLabel, active = speedLabel != stringResource(R.string.player_speed_normal_short), toolLabel = stringResource(R.string.player_tool_speed)) { onOpenDialog(HudDialog.SPEED) }
                         PlayerControl.SUBTITLES ->
-                            CtrlButton(OwnTVIcon.SUBTITLE, badge = subCount.takeIf { it > 0 }, label = stringResource(R.string.player_tool_subtitles)) { onOpenDialog(HudDialog.SUBS) }
+                            CtrlButton(DPTVIcon.SUBTITLE, badge = subCount.takeIf { it > 0 }, label = stringResource(R.string.player_tool_subtitles)) { onOpenDialog(HudDialog.SUBS) }
                         PlayerControl.AUDIO ->
-                            CtrlButton(OwnTVIcon.AUDIO, badge = audioCount.takeIf { it > 1 }, label = stringResource(R.string.player_tool_audio)) { onOpenDialog(HudDialog.AUDIO) }
+                            CtrlButton(DPTVIcon.AUDIO, badge = audioCount.takeIf { it > 1 }, label = stringResource(R.string.player_tool_audio)) { onOpenDialog(HudDialog.AUDIO) }
                         // Favorite the current channel/movie/series without leaving the stream (coral
                         // heart = on, the same colour the marker has on posters and in browse rows).
                         PlayerControl.FAVOURITE -> if (onToggleFavorite != null) {
-                            CtrlButton(OwnTVIcon.FAVORITE, active = favorite, activeTint = OwnTVTheme.colors.favorite, label = stringResource(R.string.player_tool_favorite)) { onToggleFavorite() }
+                            CtrlButton(DPTVIcon.FAVORITE, active = favorite, activeTint = DPTVTheme.colors.favorite, label = stringResource(R.string.player_tool_favorite)) { onToggleFavorite() }
                         }
                         // "Go back to…" — jump straight to a time in this channel's archive. Only on
                         // catch-up channels. CATCHUP (a TV with a replay loop): REWIND is already the
                         // transport button beside it, and a plain clock would not say which of the
                         // two time controls this is.
                         PlayerControl.CATCH_UP -> if (onOpenJumpBack != null) {
-                            CtrlButton(OwnTVIcon.CATCHUP, label = stringResource(R.string.player_tool_catchup)) { onOpenJumpBack() }
+                            CtrlButton(DPTVIcon.CATCHUP, label = stringResource(R.string.player_tool_catchup)) { onOpenJumpBack() }
                         }
                         // N2 — back to the channel watched before; present only once there is one.
                         PlayerControl.PREVIOUS_CHANNEL -> if (onPreviousChannel != null) {
-                            CtrlButton(OwnTVIcon.HISTORY, label = stringResource(R.string.player_previous_channel)) { onPreviousChannel() }
+                            CtrlButton(DPTVIcon.HISTORY, label = stringResource(R.string.player_previous_channel)) { onPreviousChannel() }
                         }
                         // The same channel in another quality, category or playlist. Live only; the
                         // list is read when it opens.
                         PlayerControl.SOURCES -> if (hasSources) {
-                            CtrlButton(OwnTVIcon.PLAYLIST, label = stringResource(R.string.player_tool_sources)) { onOpenDialog(HudDialog.SOURCES) }
+                            CtrlButton(DPTVIcon.PLAYLIST, label = stringResource(R.string.player_tool_sources)) { onOpenDialog(HudDialog.SOURCES) }
                         }
                         // Belongs to the tools cluster; `clusterFor` never hands them to this loop.
                         PlayerControl.BRIGHTNESS, PlayerControl.CHANNEL_LIST, PlayerControl.ENGINE,
@@ -496,26 +496,26 @@ internal fun BottomBar(
                         // Aspect/zoom works in every mode now — direct mode resizes the surface view
                         // itself (see MpvVideoSurface), GL mode scales internally.
                         PlayerControl.ASPECT ->
-                            CtrlButton(OwnTVIcon.ASPECT, active = zoomMode != ZoomMode.FIT, label = stringResource(R.string.player_tool_aspect)) { onOpenDialog(HudDialog.ZOOM) }
+                            CtrlButton(DPTVIcon.ASPECT, active = zoomMode != ZoomMode.FIT, label = stringResource(R.string.player_tool_aspect)) { onOpenDialog(HudDialog.ZOOM) }
                         // N11 — only when this stream offers several; tinted while a pick overrides Auto.
                         PlayerControl.QUALITY -> {
                             val qualities by player.videoQualities.collectAsStateWithLifecycle()
                             val pick by player.videoQualityPick.collectAsStateWithLifecycle()
                             if (qualities.isNotEmpty()) {
-                                CtrlButton(OwnTVIcon.VIDEO, active = pick != null, label = stringResource(R.string.player_tool_quality)) { onOpenDialog(HudDialog.QUALITY) }
+                                CtrlButton(DPTVIcon.VIDEO, active = pick != null, label = stringResource(R.string.player_tool_quality)) { onOpenDialog(HudDialog.QUALITY) }
                             }
                         }
                         PlayerControl.MINI_PLAYER -> if (onPip != null) {
-                            CtrlButton(OwnTVIcon.PIP, label = stringResource(R.string.player_tool_mini)) { onPip() }
+                            CtrlButton(DPTVIcon.PIP, label = stringResource(R.string.player_tool_mini)) { onPip() }
                         }
                         PlayerControl.AUDIO_ONLY -> if (onAudioMode != null) {
-                            CtrlButton(OwnTVIcon.HEADPHONES, label = stringResource(R.string.player_tool_audio_only)) { onAudioMode() }
+                            CtrlButton(DPTVIcon.HEADPHONES, label = stringResource(R.string.player_tool_audio_only)) { onAudioMode() }
                         }
                         // Live only, and only once the user has switched Multiview on: four tiles
                         // from the channel already playing. Next to the mini-player button, which is
                         // its nearest relative.
                         PlayerControl.MULTIVIEW -> if (onMultiview != null) {
-                            CtrlButton(OwnTVIcon.LIST_GRID, label = stringResource(R.string.multiview_button)) { onMultiview() }
+                            CtrlButton(DPTVIcon.LIST_GRID, label = stringResource(R.string.multiview_button)) { onMultiview() }
                         }
                         // Record what is already on screen. Present only when the setting is on, so
                         // it never needs to explain itself here — the trade-off was accepted when it
@@ -524,7 +524,7 @@ internal fun BottomBar(
                         // loses an hour of somebody's evening.
                         PlayerControl.RECORD -> if (onRecordThis != null) {
                             CtrlButton(
-                                OwnTVIcon.LIVE_TV,
+                                DPTVIcon.LIVE_TV,
                                 active = recordingThis,
                                 activeTint = androidx.compose.ui.graphics.Color(0xFFEF4444),
                                 label = stringResource(
@@ -534,13 +534,13 @@ internal fun BottomBar(
                         }
                         // N17 — stop after a while; tinted while a countdown is running.
                         PlayerControl.SLEEP_TIMER ->
-                            CtrlButton(OwnTVIcon.BEDTIME, active = sleepRunning, label = stringResource(R.string.player_sleep_timer)) { onOpenDialog(HudDialog.SLEEP_TIMER) }
+                            CtrlButton(DPTVIcon.BEDTIME, active = sleepRunning, label = stringResource(R.string.player_sleep_timer)) { onOpenDialog(HudDialog.SLEEP_TIMER) }
                         // Stream technical info (codec/res/HDR/bitrate/decoder/audio/buffer) —
                         // toggles the overlay. Parked at the far right, where the redundant
                         // exit-fullscreen button used to sit (Back already leaves the player, so
                         // that button never did anything the remote couldn't).
                         PlayerControl.INFO -> if (onInfo != null) {
-                            CtrlButton(OwnTVIcon.INFO, active = infoOn, label = stringResource(R.string.player_tool_info)) { onInfo() }
+                            CtrlButton(DPTVIcon.INFO, active = infoOn, label = stringResource(R.string.player_tool_info)) { onInfo() }
                         }
                         // "Report this stream": copies the readout the user is looking at into the
                         // playback log, so a "this channel judders" complaint carries the
@@ -549,7 +549,7 @@ internal fun BottomBar(
                         // as it was for everyone who never needs this. H1 made that the rule on both
                         // apps.
                         PlayerControl.REPORT -> if (infoOn && onReport != null) {
-                            CtrlButton(OwnTVIcon.SHARE, label = stringResource(R.string.player_tool_report)) { onReport() }
+                            CtrlButton(DPTVIcon.SHARE, label = stringResource(R.string.player_tool_report)) { onReport() }
                         }
                         // Belongs to the media cluster; `clusterFor` never hands them to this loop.
                         PlayerControl.GO_LIVE, PlayerControl.VOLUME, PlayerControl.BRIGHTNESS,
@@ -564,10 +564,10 @@ internal fun BottomBar(
     }
 }
 
-private fun volumeIcon(volume: Int): OwnTVIcon = when {
-    volume == 0 -> OwnTVIcon.VOLUME_MUTE
-    volume < 50 -> OwnTVIcon.VOLUME_LOW
-    else -> OwnTVIcon.VOLUME_HIGH
+private fun volumeIcon(volume: Int): DPTVIcon = when {
+    volume == 0 -> DPTVIcon.VOLUME_MUTE
+    volume < 50 -> DPTVIcon.VOLUME_LOW
+    else -> DPTVIcon.VOLUME_HIGH
 }
 
 /** A film's seek bar and its two time caps — the only part of the dock that needs the position, so the
@@ -600,7 +600,7 @@ internal fun NextEpisodeCard(
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(
         modifier = modifier
             .widthIn(max = 360.dp)
@@ -624,17 +624,17 @@ internal fun NextEpisodeCard(
         )
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OwnTVButton(
+            DPTVButton(
                 stringResource(R.string.player_play_now),
                 onClick = onPlayNow,
-                icon = OwnTVIcon.PLAY,
+                icon = DPTVIcon.PLAY,
                 modifier = Modifier.focusRequester(playFocus),
             )
-            OwnTVButton(
+            DPTVButton(
                 stringResource(R.string.common_cancel),
                 onClick = onCancel,
-                icon = OwnTVIcon.CLOSE,
-                style = tv.own.owntv.ui.components.OwnTVButtonStyle.SECONDARY,
+                icon = DPTVIcon.CLOSE,
+                style = tv.own.owntv.ui.components.DPTVButtonStyle.SECONDARY,
             )
         }
     }

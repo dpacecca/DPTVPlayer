@@ -51,13 +51,13 @@
 - Settings-Cleanup: Film/Serien-Settings entfernt (VOD-Layout, Metadata-Tab,
   Trending-Block, VOD-Engine/Pins/Buffer/Timeouts, Streaming-Sektion, externer Player
   nur Live). Repo-Keys/ViewModels unangetastet (Backup-Kompat).
-- Toter VOD-`when`-Code in `OwnTVShell.kt` bewusst belassen.
+- Toter VOD-`when`-Code in `DPTVShell.kt` bewusst belassen.
 
 ## Bekannte Fallen
 
 - **Player-Dispose:** `SportsScreen` darf beim Fullscreen-Gehen kein `stopPreview()`
   rufen — die Shell disposed die Browse-UI bei `playerMode == FULLSCREEN`
-  (`OwnTVShell.kt`), das killt den gerade gestarteten Sender. Nur bei echtem
+  (`DPTVShell.kt`), das killt den gerade gestarteten Sender. Nur bei echtem
   Spiel-Wechsel stoppen (`LaunchedEffect(selectedFixture?.id)` mit Null-Sentinel).
 - **Guide-Discovery:** EPG-Pfad (B) läuft immer, unabhängig vom Namens-Cap;
   kein Guard, der B bei vollem Namens-Cap überspringt.

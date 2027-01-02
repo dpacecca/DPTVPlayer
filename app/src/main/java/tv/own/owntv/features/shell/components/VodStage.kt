@@ -78,7 +78,7 @@ import tv.own.owntv.features.live.LiveRailItem
 import tv.own.owntv.core.live.ProviderTags
 import tv.own.owntv.features.live.displayLabel
 import tv.own.owntv.ui.components.MenuAction
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.arranged
 import tv.own.owntv.ui.stage.PlaylistMark
 import tv.own.owntv.ui.stage.StageGroupLabel
@@ -162,7 +162,7 @@ internal fun VodHeader(section: String, category: String, count: String, showChe
             horizontalArrangement = Arrangement.spacedBy(12.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (showChevron) OwnTVIcon(OwnTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(20.mpx))
+            if (showChevron) DPTVIcon(DPTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(20.mpx))
             Text(
                 category, style = stageText(20, 700), color = stageAccent.accent,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
@@ -436,7 +436,7 @@ internal fun VodListRow(
     title: String,
     line: AnnotatedString,
     posterUrl: String?,
-    placeholder: OwnTVIcon,
+    placeholder: DPTVIcon,
     progress: Float?,
     mark: PlaylistMark?,
     onClick: () -> Unit,
@@ -448,7 +448,7 @@ internal fun VodListRow(
             if (!posterUrl.isNullOrBlank()) {
                 AsyncImage(model = posterUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             } else {
-                OwnTVIcon(placeholder, StageColors.Dim, Modifier.size(28.mpx))
+                DPTVIcon(placeholder, StageColors.Dim, Modifier.size(28.mpx))
             }
         }
         Column(Modifier.weight(1f)) {
@@ -464,12 +464,12 @@ internal fun VodListRow(
 
 /** Poster art for a grid / row card: the artwork, or the section's glyph on a quiet plate. */
 @Composable
-internal fun VodPosterArt(url: String?, placeholder: OwnTVIcon) {
+internal fun VodPosterArt(url: String?, placeholder: DPTVIcon) {
     Box(Modifier.fillMaxSize().background(StageColors.Ink.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
         if (!url.isNullOrBlank()) {
             AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
-            OwnTVIcon(placeholder, StageColors.Dim, Modifier.size(48.mpx))
+            DPTVIcon(placeholder, StageColors.Dim, Modifier.size(48.mpx))
         }
     }
 }
@@ -494,8 +494,8 @@ internal fun VodSortTool(mode: SortMode, modifier: Modifier = Modifier, onClick:
     // Bold only the order when the language puts it last ("Sort: A–Z"); otherwise the whole phrase.
     val prefix = full.removeSuffix(label).trimEnd().takeIf { full.endsWith(label) && it.isNotBlank() }
     tv.own.owntv.ui.stage.StageTool(
-        text = prefix, icon = OwnTVIcon.SORT, value = if (prefix != null) label else full,
-        trailingIcon = OwnTVIcon.CHEVRON_DOWN, onClick = onClick, modifier = modifier,
+        text = prefix, icon = DPTVIcon.SORT, value = if (prefix != null) label else full,
+        trailingIcon = DPTVIcon.CHEVRON_DOWN, onClick = onClick, modifier = modifier,
     )
 }
 
@@ -512,7 +512,7 @@ internal fun VodSortMenu(series: Boolean, current: SortMode, x: Float, top: Dp, 
         VodSorts.forEach { (mode, label, hint) ->
             val on = mode == current
             StageMenuItem(
-                text = stringResource(label), icon = OwnTVIcon.SORT,
+                text = stringResource(label), icon = DPTVIcon.SORT,
                 value = if (on) null else hint?.let { stringResource(it) }, checked = on,
                 onClick = { onPick(mode); onDismiss() },
                 modifier = if (on) Modifier.focusRequester(focus) else Modifier,
@@ -605,9 +605,9 @@ internal fun vodCategoryEntries(
             label = parsed?.let { ProviderTags.groupLabel(it, headingCountry = null) } ?: label,
             name = parsed,
             icon = when (item.key) {
-                LiveKey.Favorites -> OwnTVIcon.FAVORITE
-                LiveKey.History -> OwnTVIcon.HISTORY
-                LiveKey.All -> if (series) OwnTVIcon.SERIES else OwnTVIcon.MOVIES
+                LiveKey.Favorites -> DPTVIcon.FAVORITE
+                LiveKey.History -> DPTVIcon.HISTORY
+                LiveKey.All -> if (series) DPTVIcon.SERIES else DPTVIcon.MOVIES
                 // (DPTV v2.10.1) An entry that brings its own icon: Discover, Movies by Genre / by Decade.
                 else -> item.icon
             },

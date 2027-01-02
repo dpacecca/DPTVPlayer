@@ -20,7 +20,7 @@ import tv.own.owntv.core.model.SourceType
  * v50: "Clean channel names". Every existing playlist comes through with the option off and no
  * custom words, every channel with no provider name and its hash untouched, so the upgrade changes
  * nothing on screen and the next refresh does not rewrite every row. The full upgrade sweep lives
- * in [OwnTVDatabaseMigrationTest]; this pins the v50 defaults.
+ * in [DPTVDatabaseMigrationTest]; this pins the v50 defaults.
  */
 @RunWith(AndroidJUnit4::class)
 class Migration49To50Test {
@@ -37,7 +37,7 @@ class Migration49To50Test {
         context.deleteDatabase(DB_NAME)
         val db49 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            createSchema(db49, "tv.own.owntv.core.database.OwnTVDatabase/49.json")
+            createSchema(db49, "tv.own.owntv.core.database.DPTVDatabase/49.json")
             db49.execSQL(
                 "INSERT INTO sources (id, name, type, url, syncLive, syncMovies, syncSeries, hlsSupported, " +
                     "preferHls, livePrerollSecs, liveLatencyCustomSecs, maxConnections, maxConnectionsProbedAt, createdAt) " +
@@ -52,8 +52,8 @@ class Migration49To50Test {
             db49.close()
         }
 
-        val db = Room.databaseBuilder(context, OwnTVDatabase::class.java, DB_NAME)
-            .addMigrations(*OwnTVDatabase.ALL_MIGRATIONS)
+        val db = Room.databaseBuilder(context, DPTVDatabase::class.java, DB_NAME)
+            .addMigrations(*DPTVDatabase.ALL_MIGRATIONS)
             .setDriver(BundledSQLiteDriver())
             .allowMainThreadQueries()
             .build()

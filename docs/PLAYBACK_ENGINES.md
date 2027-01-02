@@ -14,7 +14,7 @@ All of this lives in the **core** repo, module `:player-core`
 
 | | **ExoPlayer** (Media3) | **mpv** (libmpv / FFmpeg) |
 |---|---|---|
-| Class | `LivePreviewEngine` | `OwnTVPlayer` |
+| Class | `LivePreviewEngine` | `DPTVPlayer` |
 | Strength | fast start, HLS, **DRM** (Widevine/ClearKey), live closed captions | widest codec/container set, DTS/TrueHD, re-reads HLS playlists for fresh signed tokens, catch-up/timeshift archives |
 | Default for | Live TV (fast start) | compatibility fallback, all archives |
 | CDM | yes | no |
@@ -97,7 +97,7 @@ decoding" verdict (`ArchiveDecodeStore`). Settings → "Forget learned stream fi
 | File | What |
 |---|---|
 | `PlaybackEngine.kt` | The interface both engines implement. |
-| `PlaybackEngines.kt` / `OwnTVPlayer.kt` | mpv engine. |
+| `PlaybackEngines.kt` / `DPTVPlayer.kt` | mpv engine. |
 | `LivePreviewEngine.kt` | ExoPlayer engine (also preview + multiview base); `routeFor`, DRM, reconnects. |
 | `LiveEnginePool.kt` | Multiview tile engine pool + the 720p background cap. |
 | `LiveTuneController.kt` | The single tune orchestrator: `start`, `advance`, `abandon`, `preview`, `playTile`, `toggleEngine`, handover, timeshift. |

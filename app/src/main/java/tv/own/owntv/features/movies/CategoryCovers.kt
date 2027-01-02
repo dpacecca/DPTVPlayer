@@ -24,13 +24,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import tv.own.owntv.core.repository.SmartCategoriesRepository
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.mpxSp
 import tv.own.owntv.ui.theme.stageText
 
 /** (DPTV v2.10.2) A category cover's two gradient colours and its mark. */
-private data class CoverStyle(val top: Color, val bottom: Color, val icon: OwnTVIcon)
+private data class CoverStyle(val top: Color, val bottom: Color, val icon: DPTVIcon)
 
 private fun rgb(hex: Int) = Color(0xFF000000L or hex.toLong())
 
@@ -58,18 +58,18 @@ private val GenreColours: Map<String, Pair<Int, Int>> = mapOf(
 )
 
 private fun styleOf(kind: String, name: String): CoverStyle = when (kind) {
-    "trending" -> CoverStyle(rgb(0xFF6A3D), rgb(0x7A0F45), OwnTVIcon.TREND)
-    "new" -> CoverStyle(rgb(0x3DDC84), rgb(0x0B4A4A), OwnTVIcon.SPARKLE)
+    "trending" -> CoverStyle(rgb(0xFF6A3D), rgb(0x7A0F45), DPTVIcon.TREND)
+    "new" -> CoverStyle(rgb(0x3DDC84), rgb(0x0B4A4A), DPTVIcon.SPARKLE)
     "genre" -> GenreColours[name.lowercase()]
-        ?.let { (a, b) -> CoverStyle(rgb(a), rgb(b), OwnTVIcon.TAGS) }
-        ?: CoverStyle(rgb(0x5B8DEF), rgb(0x16204A), OwnTVIcon.TAGS)
+        ?.let { (a, b) -> CoverStyle(rgb(a), rgb(b), DPTVIcon.TAGS) }
+        ?: CoverStyle(rgb(0x5B8DEF), rgb(0x16204A), DPTVIcon.TAGS)
     "decade" -> {
         // Older decades in warmer, more faded tones; recent ones brighter and cooler.
         val year = name.take(4).toIntOrNull() ?: 2000
         val t = ((year - 1920).coerceIn(0, 100)) / 100f
-        CoverStyle(lerp(rgb(0xC9A36B), rgb(0x4FA3F7), t), lerp(rgb(0x3B2410), rgb(0x0E1E44), t), OwnTVIcon.CALENDAR)
+        CoverStyle(lerp(rgb(0xC9A36B), rgb(0x4FA3F7), t), lerp(rgb(0x3B2410), rgb(0x0E1E44), t), DPTVIcon.CALENDAR)
     }
-    else -> CoverStyle(rgb(0x5B8DEF), rgb(0x16204A), OwnTVIcon.MOVIES)
+    else -> CoverStyle(rgb(0x5B8DEF), rgb(0x16204A), DPTVIcon.MOVIES)
 }
 
 private fun lerp(a: Color, b: Color, t: Float) = Color(
@@ -104,7 +104,7 @@ internal fun BoxScope.CategoryCover(kind: String, name: String, count: Int, post
     }
     // Large background graphic, semi-transparent, behind text.
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        OwnTVIcon(
+        DPTVIcon(
             style.icon, Color.White.copy(alpha = 0.08f),
             Modifier.size(180.mpx),
         )
@@ -131,7 +131,7 @@ internal fun BoxScope.CategoryCover(kind: String, name: String, count: Int, post
             Box(
                 Modifier.size(40.mpx).background(Color.White.copy(alpha = 0.18f), androidx.compose.foundation.shape.CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { OwnTVIcon(style.icon, Color.White, Modifier.size(24.mpx)) }
+            ) { DPTVIcon(style.icon, Color.White, Modifier.size(24.mpx)) }
             Spacer(Modifier.weight(1f))
             Text(
                 name,
@@ -145,7 +145,7 @@ internal fun BoxScope.CategoryCover(kind: String, name: String, count: Int, post
                     count.toString(), style = stageText(16, 700), color = Color.White.copy(alpha = 0.8f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                OwnTVIcon(OwnTVIcon.CHEVRON, Color.White, Modifier.size(22.mpx))
+                DPTVIcon(DPTVIcon.CHEVRON, Color.White, Modifier.size(22.mpx))
             }
         }
     }

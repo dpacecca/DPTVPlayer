@@ -887,7 +887,7 @@ class RecordingEngine(
         const val PROGRESS_INTERVAL_MS = 500L
 
         /** Temp files for a DASH recording's separate tracks, named so a reconnect finds them again. */
-        const val TEMP_PREFIX = "owntv-dash-"
+        const val TEMP_PREFIX = "dptv-dash-"
         const val TEMP_SUFFIX = ".part"
 
         /** What a muxed DASH recording is, as opposed to the `.ts` a live recording normally gets. */

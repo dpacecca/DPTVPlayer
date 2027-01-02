@@ -161,8 +161,8 @@ import tv.own.owntv.ui.components.rememberInAppToast
 import tv.own.owntv.core.model.ContentMenu
 import tv.own.owntv.ui.components.MenuAction
 import tv.own.owntv.features.movies.CategoryCover
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.ProgressRing
 import tv.own.owntv.ui.components.ResumeDialog
 import tv.own.owntv.ui.components.SetTmdbNameDialog
@@ -822,7 +822,7 @@ private fun SeriesGrid(
                             onEditingChange = { searchEditing = it },
                         )
                         VodSortTool(sortMode, Modifier.focusRequester(sortFocus)) { sortOpen = true }
-                        StageTool(text = stringResource(R.string.content_category_browser_title), icon = OwnTVIcon.LIST, onClick = { categoriesOpen = true })
+                        StageTool(text = stringResource(R.string.content_category_browser_title), icon = DPTVIcon.LIST, onClick = { categoriesOpen = true })
                         Spacer(Modifier.weight(1f))
                         StageKeyHints(listOf(playHint, optionsHint, "◀" to stringResource(R.string.content_category_browser_title)))
                     }
@@ -872,7 +872,7 @@ private fun SeriesGrid(
                                                     else -> false
                                                 }
                                             },
-                                    ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                                    ) { VodPosterArt(posterOf(show), DPTVIcon.SERIES) }
                                 }
                             }
                         }
@@ -931,11 +931,11 @@ private fun SeriesGrid(
                         modifier = Modifier.weight(1f).focusRequester(listSearchFocus).then(searchLeft),
                         onEditingChange = { searchEditing = it },
                     )
-                    StageTool(text = null, icon = OwnTVIcon.SORT, value = vodSortLabel(sortMode), trailingIcon = OwnTVIcon.CHEVRON_DOWN, onClick = { sortOpen = true }, modifier = Modifier.focusRequester(sortFocus))
+                    StageTool(text = null, icon = DPTVIcon.SORT, value = vodSortLabel(sortMode), trailingIcon = DPTVIcon.CHEVRON_DOWN, onClick = { sortOpen = true }, modifier = Modifier.focusRequester(sortFocus))
                     StageSegmented(
                         options = listOf(stringResource(R.string.settings_view_grid), stringResource(R.string.settings_view_list)),
                         selected = if (viewMode == SettingsRepository.VodViewMode.LIST) 1 else 0,
-                        icons = listOf(OwnTVIcon.GRID, OwnTVIcon.LIST),
+                        icons = listOf(DPTVIcon.GRID, DPTVIcon.LIST),
                         onSelect = { i -> if ((i == 1) != (viewMode == SettingsRepository.VodViewMode.LIST)) vm.toggleViewMode() },
                     )
                 }
@@ -966,7 +966,7 @@ private fun SeriesGrid(
                                     title = show.name,
                                     line = vodLine(show.year, show.rating, null),
                                     posterUrl = posterOf(show),
-                                    placeholder = OwnTVIcon.SERIES,
+                                    placeholder = DPTVIcon.SERIES,
                                     progress = seriesProgress[show.id],
                                     mark = playlistMarks[show.sourceId],
                                     onClick = { onOpenAt(index); vm.openSeries(show) },
@@ -1031,7 +1031,7 @@ private fun SeriesGrid(
                                         .onPreviewKeyEvent { e ->
                                             if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { openMenu(show, index); true } else false
                                         },
-                                ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                                ) { VodPosterArt(posterOf(show), DPTVIcon.SERIES) }
                             }
                         }
                     }
@@ -1096,24 +1096,24 @@ private fun SeriesGrid(
         val inHistory by androidx.compose.runtime.produceState(selectedKey == LiveKey.History, s.id) { value = vm.isInHistory(s) }
         val canMove = selectedKey is LiveKey.Folder || selectedKey is LiveKey.Custom || selectedKey == LiveKey.Favorites
         val actions = buildList {
-            add(MenuAction("play_trailer", stringResource(R.string.content_play_trailer), OwnTVIcon.PLAY_CIRCLE, group = VodGroupWatch) {
+            add(MenuAction("play_trailer", stringResource(R.string.content_play_trailer), DPTVIcon.PLAY_CIRCLE, group = VodGroupWatch) {
                 trailerKey?.let { contextSeries = null; trailerTitle = s.name; trailerVideoKey = it }
             })
-            add(MenuAction("favourite", stringResource(if (favoriteIds.contains(s.id)) R.string.content_remove_favourite else R.string.content_add_favourite), OwnTVIcon.FAVORITE, group = VodGroupLibrary) {
+            add(MenuAction("favourite", stringResource(if (favoriteIds.contains(s.id)) R.string.content_remove_favourite else R.string.content_add_favourite), DPTVIcon.FAVORITE, group = VodGroupLibrary) {
                 vm.toggleFavorite(s); contextSeries = null
             })
-            add(MenuAction("download", stringResource(R.string.content_download_all_episodes), OwnTVIcon.DOWNLOADS, group = VodGroupLibrary) {
+            add(MenuAction("download", stringResource(R.string.content_download_all_episodes), DPTVIcon.DOWNLOADS, group = VodGroupLibrary) {
                 vm.downloadSeries(s); contextSeries = null
             })
-            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = VodGroupLibrary) {
+            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), DPTVIcon.HISTORY, group = VodGroupLibrary) {
                 vm.removeFromHistory(s.id); contextSeries = null
             })
             if (canMove) {
-                add(MenuAction("move", stringResource(R.string.content_move), OwnTVIcon.MOVE, group = VodGroupOrganise) {
+                add(MenuAction("move", stringResource(R.string.content_move), DPTVIcon.MOVE, group = VodGroupOrganise) {
                     contextSeries = null; vm.enterMoveMode(s, selectedKey)
                 })
                 // "Move to category…" (issue #87): send this series into a user's combined category.
-                add(MenuAction("move_to_category", stringResource(R.string.content_move_to_category), OwnTVIcon.FOLDER, group = VodGroupOrganise) {
+                add(MenuAction("move_to_category", stringResource(R.string.content_move_to_category), DPTVIcon.FOLDER, group = VodGroupOrganise) {
                     moveOriginKey = when (val k = selectedKey) {
                         is LiveKey.Folder -> vm.folderKey(k.id)
                         is LiveKey.Custom -> k.id
@@ -1125,18 +1125,18 @@ private fun SeriesGrid(
                     contextSeries = null
                 })
             }
-            add(MenuAction("hide", stringResource(R.string.common_hide), OwnTVIcon.EYE_OFF, group = VodGroupOrganise) { vm.hideSeries(s); contextSeries = null })
-            add(MenuAction("tmdb_details", stringResource(R.string.content_series_details), OwnTVIcon.INFO, group = VodGroupDetails) {
+            add(MenuAction("hide", stringResource(R.string.common_hide), DPTVIcon.EYE_OFF, group = VodGroupOrganise) { vm.hideSeries(s); contextSeries = null })
+            add(MenuAction("tmdb_details", stringResource(R.string.content_series_details), DPTVIcon.INFO, group = VodGroupDetails) {
                 if (cacheForS != null) { contextSeries = null; detailsSeries = s }
             })
             // Update details (§11.2 U5a) and Set TMDB name (U5b): only while enrichment is on.
             if (metadataMode.enrich) {
-                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), OwnTVIcon.REFRESH, group = VodGroupDetails) {
+                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), DPTVIcon.REFRESH, group = VodGroupDetails) {
                     contextSeries = null
                     toast.show(refetchingTmdbMessage)
                     vm.refetchSeriesMeta(s)
                 })
-                add(MenuAction("set_tmdb_name", stringResource(R.string.content_set_tmdb_name), OwnTVIcon.PENCIL, group = VodGroupDetails) {
+                add(MenuAction("set_tmdb_name", stringResource(R.string.content_set_tmdb_name), DPTVIcon.PENCIL, group = VodGroupDetails) {
                     contextSeries = null; setTmdbNameSeries = s
                 })
             }
@@ -1607,7 +1607,7 @@ private fun EpisodeView(
             horizontalArrangement = Arrangement.spacedBy(12.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(OwnTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(21.mpx))
+            DPTVIcon(DPTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(21.mpx))
             Text(
                 stringResource(R.string.common_nav_series) + if (categoryName != null) " ·" else "",
                 style = stageText(21, 500), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -1660,24 +1660,24 @@ private fun EpisodeView(
                         text = stringResource(if (targetProgress != null) R.string.content_resume_episode else R.string.content_play_episode, code),
                         trailing = secondsLeft(target)?.let { "· " + stringResource(R.string.home_time_left, vodRuntime(it)) },
                         onClick = { startEpisode(target) },
-                        icon = OwnTVIcon.PLAY, iconFilled = true, tinted = true, height = 60.mpx, textSize = 20,
+                        icon = DPTVIcon.PLAY, iconFilled = true, tinted = true, height = 60.mpx, textSize = 20,
                     )
                 }
                 val favourite = favoriteIds.contains(series.id)
                 StageButton(
                     text = stringResource(if (favourite) R.string.content_favorited else R.string.content_favorite),
                     onClick = { vm.toggleFavorite(series) },
-                    icon = OwnTVIcon.FAVORITE, iconFilled = favourite, height = 60.mpx, textSize = 20,
+                    icon = DPTVIcon.FAVORITE, iconFilled = favourite, height = 60.mpx, textSize = 20,
                 )
                 if (visibleEpisodes.isNotEmpty() || seasonEpisodes.isNotEmpty()) {
                     StageButton(
                         text = stringResource(R.string.content_download_season),
                         onClick = { vm.downloadSeason(series, activeSeason) },
-                        icon = OwnTVIcon.DOWNLOADS, height = 60.mpx, textSize = 20,
+                        icon = DPTVIcon.DOWNLOADS, height = 60.mpx, textSize = 20,
                     )
                 }
                 StageButton(
-                    text = null, onClick = { seriesMenuOpen = true }, icon = OwnTVIcon.MORE, round = true,
+                    text = null, onClick = { seriesMenuOpen = true }, icon = DPTVIcon.MORE, round = true,
                     height = 60.mpx, textSize = 20, modifier = Modifier.focusRequester(moreFocus),
                 )
             }
@@ -1713,15 +1713,15 @@ private fun EpisodeView(
                 StageSegmented(
                     options = listOf(stringResource(R.string.settings_view_grid), stringResource(R.string.settings_view_list)),
                     selected = if (isEpisodeGrid) 0 else 1,
-                    icons = listOf(OwnTVIcon.GRID, OwnTVIcon.LIST),
+                    icons = listOf(DPTVIcon.GRID, DPTVIcon.LIST),
                     onSelect = { i ->
                         vm.setEpisodeViewMode(if (i == 0) SettingsRepository.VodViewMode.GRID else SettingsRepository.VodViewMode.LIST)
                     },
                 )
                 StageTool(
-                    text = null, icon = OwnTVIcon.SORT,
+                    text = null, icon = DPTVIcon.SORT,
                     value = stringResource(if (seriesOrder.episodesDescending) R.string.content_newest_first else R.string.content_oldest_first),
-                    trailingIcon = OwnTVIcon.CHEVRON_DOWN, onClick = { showSorting = true },
+                    trailingIcon = DPTVIcon.CHEVRON_DOWN, onClick = { showSorting = true },
                     modifier = Modifier.focusRequester(sortFocus),
                 )
             }
@@ -1767,7 +1767,7 @@ private fun EpisodeView(
             )
         val openMenu: (EpisodeEntity) -> Unit = { ep -> contextEpisode = ep; contextEpisodeId = ep.id }
         when {
-            loading && episodes.isEmpty() -> Box(epArea, contentAlignment = Alignment.Center) { OwnTVSpinner(sizeDp = 48) }
+            loading && episodes.isEmpty() -> Box(epArea, contentAlignment = Alignment.Center) { DPTVSpinner(sizeDp = 48) }
             episodes.isEmpty() -> Box(epArea, contentAlignment = Alignment.Center) {
                 val failure = episodesFailure
                 Text(
@@ -1892,33 +1892,33 @@ private fun EpisodeView(
         val cacheForEp = selectedEpisodeMeta?.takeIf { it.episodeId == ep.id }?.cache
         val watched = ep.id in completedIds
         val actions = buildList {
-            add(MenuAction("play_start", stringResource(R.string.content_play_from_start), OwnTVIcon.PLAY, group = VodGroupWatch) {
+            add(MenuAction("play_start", stringResource(R.string.content_play_from_start), DPTVIcon.PLAY, group = VodGroupWatch) {
                 contextEpisode = null; vm.playEpisode(ep, 0); goFullscreen()
             })
-            add(MenuAction("play_external", stringResource(R.string.content_play_external_short), OwnTVIcon.EXTERNAL, group = VodGroupWatch) {
+            add(MenuAction("play_external", stringResource(R.string.content_play_external_short), DPTVIcon.EXTERNAL, group = VodGroupWatch) {
                 contextEpisode = null; vm.playEpisodeExternal(ep)
             })
-            add(MenuAction("download", stringResource(R.string.content_download), OwnTVIcon.DOWNLOADS, group = VodGroupLibrary) {
+            add(MenuAction("download", stringResource(R.string.content_download), DPTVIcon.DOWNLOADS, group = VodGroupLibrary) {
                 contextEpisode = null
                 if (downloads[ep.id] != null) toast.show(alreadyDownloadedMessage) else vm.downloadEpisode(ep)
             })
             // Manual override of the ≥95% auto-detected watched state.
-            add(MenuAction("mark_watched", stringResource(if (watched) R.string.content_mark_unwatched else R.string.content_mark_watched), OwnTVIcon.CHECK, group = VodGroupLibrary) {
+            add(MenuAction("mark_watched", stringResource(if (watched) R.string.content_mark_unwatched else R.string.content_mark_watched), DPTVIcon.CHECK, group = VodGroupLibrary) {
                 contextEpisode = null
                 if (watched) vm.markEpisodeUnwatched(ep) else vm.markEpisodeWatched(ep)
             })
-            add(MenuAction("tmdb_details", stringResource(R.string.content_episode_details), OwnTVIcon.INFO, group = VodGroupDetails) {
+            add(MenuAction("tmdb_details", stringResource(R.string.content_episode_details), DPTVIcon.INFO, group = VodGroupDetails) {
                 if (metadataMode.enrich && cacheForEp != null) { contextEpisode = null; detailsEpisode = ep }
             })
             // Update details (§11.2 U5a) clears this episode's cache AND its show's match, then re-searches.
             if (metadataMode.enrich) {
-                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), OwnTVIcon.REFRESH, group = VodGroupDetails) {
+                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), DPTVIcon.REFRESH, group = VodGroupDetails) {
                     contextEpisode = null
                     toast.show(refetchingTmdbMessage)
                     vm.refetchEpisodeMeta(series, ep)
                 })
             }
-            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), OwnTVIcon.SUBTITLE, group = VodGroupDetails) {
+            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), DPTVIcon.SUBTITLE, group = VodGroupDetails) {
                 if (contextEpisodeSubs.isNotEmpty()) showEpisodeDeleteSubs = true
             })
         }
@@ -1957,7 +1957,7 @@ private fun EpisodeView(
             StageMenuChoice(choices, if (seriesOrder.episodesDescending) 1 else 0, { vm.setSeriesOrder(seriesOrder.seasonsDescending, it == 1) }, focusRequester = focus)
             StageGroupLabel(stringResource(R.string.content_menu_group_show).uppercase(locale))
             StageMenuItem(
-                text = stringResource(R.string.content_hide_watched_episodes), icon = OwnTVIcon.EYE_OFF,
+                text = stringResource(R.string.content_hide_watched_episodes), icon = DPTVIcon.EYE_OFF,
                 value = stringResource(if (hideWatched) R.string.common_on else R.string.common_off),
                 onClick = { vm.setHideWatched(!hideWatched) },
             )
@@ -1971,26 +1971,26 @@ private fun EpisodeView(
         val close: () -> Unit = { seriesMenuOpen = false }
         val openWindow: () -> Unit = { seriesMenuOpen = false }
         val actions = buildList {
-            add(MenuAction("play_trailer", stringResource(R.string.content_play_trailer), OwnTVIcon.PLAY_CIRCLE, group = VodGroupWatch) {
+            add(MenuAction("play_trailer", stringResource(R.string.content_play_trailer), DPTVIcon.PLAY_CIRCLE, group = VodGroupWatch) {
                 trailerKey?.let { openWindow(); trailerVideoKey = it }
             })
-            add(MenuAction("favourite", stringResource(if (favoriteIds.contains(series.id)) R.string.content_remove_favourite else R.string.content_add_favourite), OwnTVIcon.FAVORITE, group = VodGroupLibrary) {
+            add(MenuAction("favourite", stringResource(if (favoriteIds.contains(series.id)) R.string.content_remove_favourite else R.string.content_add_favourite), DPTVIcon.FAVORITE, group = VodGroupLibrary) {
                 vm.toggleFavorite(series); close()
             })
-            add(MenuAction("download", stringResource(R.string.content_download_all_episodes), OwnTVIcon.DOWNLOADS, group = VodGroupLibrary) {
+            add(MenuAction("download", stringResource(R.string.content_download_all_episodes), DPTVIcon.DOWNLOADS, group = VodGroupLibrary) {
                 vm.downloadSeries(series); close()
             })
-            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = VodGroupLibrary) {
+            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), DPTVIcon.HISTORY, group = VodGroupLibrary) {
                 vm.removeFromHistory(series.id); close()
             })
-            add(MenuAction("tmdb_details", stringResource(R.string.content_series_details), OwnTVIcon.INFO, group = VodGroupDetails) {
+            add(MenuAction("tmdb_details", stringResource(R.string.content_series_details), DPTVIcon.INFO, group = VodGroupDetails) {
                 if (seriesMeta != null) { openWindow(); showSeriesDetails = true }
             })
             if (metadataMode.enrich) {
-                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), OwnTVIcon.REFRESH, group = VodGroupDetails) {
+                add(MenuAction("refetch_tmdb", stringResource(R.string.content_refetch_tmdb), DPTVIcon.REFRESH, group = VodGroupDetails) {
                     close(); toast.show(refetchingTmdbMessage); vm.refetchSeriesMeta(series)
                 })
-                add(MenuAction("set_tmdb_name", stringResource(R.string.content_set_tmdb_name), OwnTVIcon.PENCIL, group = VodGroupDetails) {
+                add(MenuAction("set_tmdb_name", stringResource(R.string.content_set_tmdb_name), DPTVIcon.PENCIL, group = VodGroupDetails) {
                     openWindow(); setTmdbName = true
                 })
             }
@@ -2162,7 +2162,7 @@ private fun EpisodeStill(url: String?, filter: androidx.compose.ui.graphics.Colo
         if (!url.isNullOrBlank()) {
             AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, colorFilter = filter, modifier = Modifier.fillMaxSize())
         } else {
-            OwnTVIcon(OwnTVIcon.SERIES, StageColors.Dim, Modifier.size(40.mpx))
+            DPTVIcon(DPTVIcon.SERIES, StageColors.Dim, Modifier.size(40.mpx))
         }
     }
 }
@@ -2224,7 +2224,7 @@ private fun SeriesPicksPane(
                             // ◀ from the first column opens the categories.
                             e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft && index % columns.coerceAtLeast(1) == 0 && run { onLeftEdge(); true }
                         },
-                ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                ) { VodPosterArt(posterOf(show), DPTVIcon.SERIES) }
             }
         }
     }
@@ -2313,7 +2313,7 @@ private fun SeriesRowsPane(
                                     onClick = { onOpen(show) },
                                     modifier = Modifier
                                         .onFocusChanged { if (it.isFocused) onFocus(show) },
-                                ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                                ) { VodPosterArt(posterOf(show), DPTVIcon.SERIES) }
                             }
                             item(key = "more") {
                                 StagePoster(
@@ -2323,7 +2323,7 @@ private fun SeriesRowsPane(
                                 ) {
                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Text, Modifier.size(44.mpx))
+                                            DPTVIcon(DPTVIcon.CHEVRON, StageColors.Text, Modifier.size(44.mpx))
                                             Spacer(Modifier.height(10.mpx))
                                             Text(row.shows.size.toString(), style = stageText(20, 700), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         }

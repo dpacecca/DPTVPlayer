@@ -13,7 +13,7 @@ import androidx.lifecycle.ViewModel
  * "The profile gate: configuration-only retention, never saveable"):
  *
  * The authenticated profile id must survive an Activity recreation caused by a *configuration* change
- * (font scale, dark mode, a script-family language switch — all of which OwnTV now triggers far more
+ * (font scale, dark mode, a script-family language switch — all of which DPTVPlayer now triggers far more
  * often than before i18n), so the user is not dumped back at the PIN gate mid-session. But it must
  * **not** survive system-initiated process death: `rememberSaveable` persists through
  * `onSaveInstanceState`, which is restored after a background kill, and a restored authentication id

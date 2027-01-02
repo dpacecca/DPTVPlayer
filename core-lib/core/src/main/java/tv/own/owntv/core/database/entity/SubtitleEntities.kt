@@ -49,7 +49,7 @@ data class SubtitleCacheEntity(
     val hearingImpaired: Boolean = false,
     /** File name of the stored subtitle (for the "English — Local file / movie.en.srt" label). */
     val fileName: String,
-    /** Absolute path of the managed copy in OwnTV's subtitle cache dir. */
+    /** Absolute path of the managed copy in DPTVPlayer's subtitle cache dir. */
     val cachedPath: String,
     val lastUsedAt: Long,
 )
@@ -87,7 +87,7 @@ data class SubtitleSelectionEntity(
  */
 /**
  * Links a cached subtitle to the movie/episode it was downloaded for (subtitle plan §11), added in
- * DB v16. This is what lets OwnTV re-list a title's downloaded subtitles on replay and drive the
+ * DB v16. This is what lets DPTVPlayer re-list a title's downloaded subtitles on replay and drive the
  * "Delete subtitles" surfaces (per-item long-press and the Movies/Series delete screen). Many rows
  * per content are allowed (English + Bengali for the same movie); deleting the cached file cascades
  * the link away.

@@ -82,8 +82,8 @@ import tv.own.owntv.core.live.ProviderTags
 import tv.own.owntv.features.live.centreScrollSpec
 import tv.own.owntv.features.live.liveCategoryEntries
 import tv.own.owntv.features.live.liveEpgShiftLabel
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.shownColor
 import tv.own.owntv.ui.stage.StageSearchField
@@ -135,7 +135,7 @@ private const val GAP_STEP_MS = 30L * 60 * 1000
  *  through [tv.own.owntv.features.live.centreScrollSpec] (v2.6.0). */
 private val GuideScrollIntSpec = androidx.compose.animation.core.tween<Int>(180, easing = androidx.compose.animation.core.FastOutSlowInEasing)
 
-/** (OwnTV #266) The cursor a row that is not focused gets, so a cursor move does not recompose it. */
+/** (DPTVPlayer #266) The cursor a row that is not focused gets, so a cursor move does not recompose it. */
 internal const val NO_CURSOR = -1L
 
 /** The guide starts on the half hour (v2.1.8). */
@@ -181,13 +181,13 @@ private fun cursorStep(progs: List<EpgProgrammeEntity>, cursor: Long, dir: Int, 
     return target.coerceIn(windowStart, windowEnd - 1)
 }
 
-/** What OK on a programme does (v2.6.0, OwnTV v5.2.1 #300): see [guideOkAction]. */
+/** What OK on a programme does (v2.6.0, DPTVPlayer v5.2.1 #300): see [guideOkAction]. */
 internal enum class GuideOk { DETAILS, CATCHUP, PREVIEW, WATCH }
 
 /**
- * OK in the guide (v2.6.0, after OwnTV v5.2.1 #300): moving through the guide never tunes the preview. On
+ * OK in the guide (v2.6.0, after DPTVPlayer v5.2.1 #300): moving through the guide never tunes the preview. On
  * what is on now, OK brings the channel into the preview and OK again on the channel already there watches
- * it full screen (straight to full screen with the preview off). As OwnTV (owner's choice), OK on any
+ * it full screen (straight to full screen with the preview off). As DPTVPlayer (owner's choice), OK on any
  * programme of a channel not in the preview brings it into the preview first; once it is there, a programme
  * still to come opens its details (remind, record) and one that has been on plays from the archive when it
  * can, else its details. A row with no programme counts as now.
@@ -200,7 +200,7 @@ internal fun guideOkAction(
     previewOn: Boolean,
     inPreview: Boolean,
 ): GuideOk = when {
-    // OwnTV's rule (owner, v2.6.0): a channel not in the preview comes into it first, whatever the programme.
+    // DPTVPlayer's rule (owner, v2.6.0): a channel not in the preview comes into it first, whatever the programme.
     previewOn && !inPreview -> GuideOk.PREVIEW
     startMs != null && startMs > now -> GuideOk.DETAILS
     stopMs != null && stopMs <= now -> if (canCatchup) GuideOk.CATCHUP else GuideOk.DETAILS
@@ -311,7 +311,7 @@ fun EpgScreen(
     LaunchedEffect(Unit) { vm.load() } // reload from DB each time the guide is opened
 
     // The video plays the channel the user picked with OK — moving through the grid, or browsing the
-    // categories (v2.6.0), never retunes it ([guideOkAction], OwnTV v5.2.1 #300).
+    // categories (v2.6.0), never retunes it ([guideOkAction], DPTVPlayer v5.2.1 #300).
     val effectivePreview = previewEnabled && livePreviewSetting && guidePreview
     // Switching the Guide's own preview off stops what is already playing, not only the next channel.
     LaunchedEffect(guidePreview) { if (!guidePreview && previewEnabled) liveVm.stopPreview() }
@@ -334,7 +334,7 @@ fun EpgScreen(
     // What the ruler and the rows draw: the scroll position eased into place (v2.1.8), so a move along the
     // timeline slides rather than jumps. Positions are worked out on [scrollPx], the target.
     val shownScrollPx by androidx.compose.animation.core.animateIntAsState(scrollPx, GuideScrollIntSpec)
-    // (OwnTV #266) The rows and the ruler get a reader and use it while drawing: an eased scroll then moves
+    // (DPTVPlayer #266) The rows and the ruler get a reader and use it while drawing: an eased scroll then moves
     // the timeline frame by frame without recomposing a single row.
     val readShownScrollPx: () -> Int = remember { { shownScrollPx } }
     fun pxAt(t: Long): Float = (t - state.windowStart) / 60_000f * ppm
@@ -1006,18 +1006,18 @@ fun EpgScreen(
                         )
                     } else {
                         StageTool(
-                            text = stringResource(R.string.content_epg_search_hint), icon = OwnTVIcon.SEARCH, boxed = true,
+                            text = stringResource(R.string.content_epg_search_hint), icon = DPTVIcon.SEARCH, boxed = true,
                             onClick = { searchOpen = true }, modifier = Modifier.weight(1f).focusRequester(searchTool),
                         )
                         StageTool(
-                            text = null, icon = OwnTVIcon.SORT,
+                            text = null, icon = DPTVIcon.SORT,
                             onClick = { returnTo = { runCatching { orderTool.requestFocus() } }; orderOpen = true },
                             modifier = Modifier.focusRequester(orderTool),
                         )
                         if (matching) {
-                            Box(Modifier.padding(horizontal = 12.mpx)) { OwnTVSpinner(sizeDp = 18) }
+                            Box(Modifier.padding(horizontal = 12.mpx)) { DPTVSpinner(sizeDp = 18) }
                         } else {
-                            StageTool(text = null, icon = OwnTVIcon.SPARKLE, onClick = vm::autoMatchEpg)
+                            StageTool(text = null, icon = DPTVIcon.SPARKLE, onClick = vm::autoMatchEpg)
                         }
                     }
                 }
@@ -1057,7 +1057,7 @@ fun EpgScreen(
             // The grid.
             Box(Modifier.fillMaxWidth().weight(1f).padding(top = 6.mpx)) {
                 when {
-                    state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { OwnTVSpinner(sizeDp = 44) }
+                    state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { DPTVSpinner(sizeDp = 44) }
                     // No EPG feed added yet → a guide it can't fill. Point the user to EPG Sources.
                     !state.hasEpgSources && state.channels.isEmpty() -> GuideEmpty(
                         title = stringResource(R.string.content_epg_empty),
@@ -1101,7 +1101,7 @@ fun EpgScreen(
                                         scrollPx = readShownScrollPx,
                                         focusRequester = rowFocus(index),
                                         selectedRow = gridHasFocus && index == focusedRow,
-                                        // (OwnTV #266) Only the focused row follows the cursor; the rest keep
+                                        // (DPTVPlayer #266) Only the focused row follows the cursor; the rest keep
                                         // one value, so moving along the timeline recomposes just that row.
                                         cursorTime = if (index == focusedRow) cursorTime else NO_CURSOR,
                                         recordingStarts = recordingsByChannel[channel.id].orEmpty(),
@@ -1585,7 +1585,7 @@ private fun GuideEmpty(title: String, body: String? = null, action: String? = nu
             }
             if (action != null) {
                 Spacer(Modifier.height(24.mpx))
-                StageButton(action, onClick = onAction, icon = OwnTVIcon.ADD, height = 56.mpx, textSize = 19)
+                StageButton(action, onClick = onAction, icon = DPTVIcon.ADD, height = 56.mpx, textSize = 19)
             }
         }
     }

@@ -32,7 +32,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageSurface
 import tv.own.owntv.ui.stage.drawBoxShadow
 import tv.own.owntv.ui.stage.drawInnerRing
@@ -42,7 +42,7 @@ import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.stageText
 
 /*
- * The Sport section's shared parts (v2.6.0), ported from OwnTV's Sports Hub (SportsParts, SportsTable)
+ * The Sport section's shared parts (v2.6.0), ported from DPTVPlayer's Sports Hub (SportsParts, SportsTable)
  * onto DPTV's own models: crest, LIVE mark, chip, the table, labels and day words.
  */
 
@@ -94,7 +94,7 @@ internal fun SportsChip(
     text: String,
     on: Boolean,
     modifier: Modifier = Modifier,
-    icon: OwnTVIcon? = null,
+    icon: DPTVIcon? = null,
     dim: Boolean = false,
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
@@ -124,7 +124,7 @@ internal fun SportsChip(
             horizontalArrangement = Arrangement.spacedBy(10.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (icon != null) OwnTVIcon(icon, color, Modifier.size(20.mpx))
+            if (icon != null) DPTVIcon(icon, color, Modifier.size(20.mpx))
             if (text.isNotEmpty()) Text(text, style = stageText(19.5f, 600), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -154,7 +154,7 @@ internal val SportGroup.labelRes: Int
 @ReadOnlyComposable
 internal fun sportLabel(group: SportGroup): String = stringResource(group.labelRes)
 
-/** The chip emoji per sport (OwnTV's). */
+/** The chip emoji per sport (DPTVPlayer's). */
 internal fun sportEmoji(group: SportGroup): String = when (group) {
     SportGroup.SOCCER -> "⚽"
     SportGroup.BASKETBALL -> "🏀"

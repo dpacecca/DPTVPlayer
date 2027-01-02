@@ -55,7 +55,7 @@ import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.repository.SmartCategoriesRepository
 import tv.own.owntv.features.shell.components.VodPosterArt
 import tv.own.owntv.features.shell.components.vodRating
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StagePoster
 import tv.own.owntv.ui.stage.StageSegmented
 import tv.own.owntv.ui.theme.StageColors
@@ -174,7 +174,7 @@ internal fun MovieCarousels(
                                 ) {
                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Text, Modifier.size(44.mpx))
+                                            DPTVIcon(DPTVIcon.CHEVRON, StageColors.Text, Modifier.size(44.mpx))
                                             Spacer(Modifier.height(10.mpx))
                                             Text(
                                                 category.films.size.toString(), style = stageText(20, 700), color = StageColors.Muted,
@@ -369,5 +369,5 @@ private fun MovieTile(
             .onPreviewKeyEvent { e ->
                 e.type == KeyEventType.KeyDown && e.key == Key.Menu && run { actions.onMenu(movie); true }
             },
-    ) { VodPosterArt(actions.posterOf(movie), OwnTVIcon.MOVIES) }
+    ) { VodPosterArt(actions.posterOf(movie), DPTVIcon.MOVIES) }
 }

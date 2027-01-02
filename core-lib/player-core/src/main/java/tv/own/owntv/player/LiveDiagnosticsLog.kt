@@ -13,14 +13,14 @@ import tv.own.owntv.core.player.PlayerBudget
 
 /**
  * Bounded ring buffer + rolling file for Live TV (ExoPlayer) playback diagnostics. A hang can happen at any
- * time, and this device's vendor PQ/AI logging floods logcat fast enough that OwnTV's own lines don't survive
+ * time, and this device's vendor PQ/AI logging floods logcat fast enough that DPTVPlayer's own lines don't survive
  * to a bugreport — so this keeps its own bounded record independent of Logcat.
  *
  * Enabled by default in debug builds, disabled by default in release. Callers must redact URLs/credentials
  * before passing text in — this class does not inspect or strip anything itself.
  */
 object LiveDiagnosticsLog {
-    const val TAG = "OwnTV-LivePreviewEngine"
+    const val TAG = "DPTV-LivePreviewEngine"
 
     @Volatile var enabled: Boolean = CoreBuildInfo.debug || CoreBuildInfo.diagnosticBuild
 
@@ -45,7 +45,7 @@ object LiveDiagnosticsLog {
     private val timeFmt = DateTimeFormatter.ofPattern("MM-dd HH:mm:ss.SSS", Locale.US)
     // File I/O used to run on whichever thread logged the line — often the main thread. One thread, so
     // lines still land in the order they were logged.
-    private val writer = Executors.newSingleThreadScheduledExecutor { Thread(it, "owntv-diag-log").apply { isDaemon = true } }
+    private val writer = Executors.newSingleThreadScheduledExecutor { Thread(it, "dptv-diag-log").apply { isDaemon = true } }
     @Volatile private var logFile: File? = null
 
     // Writer thread only. Opening, sizing and closing the file for every line cost a stat, an open and a

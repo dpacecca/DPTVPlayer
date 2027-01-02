@@ -52,7 +52,7 @@ class ShellViewModel(
 ) : ViewModel() {
 
     companion object {
-        private const val TAG = "OwnTVHome"
+        private const val TAG = "DPTVHome"
     }
 
     /** Which player presentation is on screen, and which section armed it. Held here rather than in

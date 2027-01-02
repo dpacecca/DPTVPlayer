@@ -45,6 +45,24 @@ class OpenSubtitlesAuthStore(context: Context) {
 
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+    init {
+        runCatching { moveToCurrentKey() }
+            .onFailure { Log.w(TAG, "could not move sessions to the new key: ${it.javaClass.simpleName}") }
+    }
+
+    /** Sessions sealed under the old key name are sealed again; a key cannot be renamed. */
+    private fun moveToCurrentKey() {
+        val ks = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
+        val old = ks.getKey(LEGACY_KEY_ALIAS, null) as? SecretKey ?: return
+        prefs.edit(commit = true) {
+            prefs.all.forEach { (name, value) ->
+                if (value !is String || runCatching { decrypt(value) }.isSuccess) return@forEach
+                runCatching { decrypt(value, old) }.onSuccess { putString(name, encrypt(it)) }
+            }
+        }
+        ks.deleteEntry(LEGACY_KEY_ALIAS)
+    }
+
     /** The stored session for [profileId], or null if signed out / unreadable (then it's erased). */
     fun load(profileId: Long): Session? {
         val sealed = prefs.getString(key(profileId), null) ?: return null
@@ -136,13 +154,13 @@ class OpenSubtitlesAuthStore(context: Context) {
         return "$iv:$body"
     }
 
-    private fun decrypt(sealed: String): String {
+    private fun decrypt(sealed: String, key: SecretKey = secretKey()): String {
         val sep = sealed.indexOf(':')
         require(sep > 0) { "malformed sealed blob" }
         val iv = Base64.decode(sealed.substring(0, sep), Base64.NO_WRAP)
         val ct = Base64.decode(sealed.substring(sep + 1), Base64.NO_WRAP)
         val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, secretKey(), GCMParameterSpec(GCM_TAG_BITS, iv))
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv))
         return String(cipher.doFinal(ct), Charsets.UTF_8)
     }
 
@@ -150,7 +168,8 @@ class OpenSubtitlesAuthStore(context: Context) {
         private const val TAG = "OpenSubtitles"
         private const val PREFS_NAME = "opensub_auth"
         private const val ANDROID_KEYSTORE = "AndroidKeyStore"
-        private const val KEY_ALIAS = "owntv_opensub_auth"
+        private const val KEY_ALIAS = "dptv_opensub_auth"
+        private const val LEGACY_KEY_ALIAS = "owntv_opensub_auth"
         private const val TRANSFORMATION = "AES/GCM/NoPadding"
         private const val GCM_TAG_BITS = 128
     }

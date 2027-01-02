@@ -38,7 +38,7 @@ import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
 import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.StageColors
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.displayLabel
 import tv.own.owntv.ui.components.modalScrim
@@ -135,10 +135,10 @@ internal fun TrackDialog(
         if (onSearchSubtitles != null || onSelectLocalSubtitle != null) {
             item { tv.own.owntv.ui.stage.StagePopupLabel(stringResource(R.string.player_add_subtitles), Modifier.padding(top = 12.mpx)) }
             if (onSearchSubtitles != null) {
-                item { ActionRow(stringResource(R.string.player_search_subtitles), OwnTVIcon.SEARCH, onSearchSubtitles) }
+                item { ActionRow(stringResource(R.string.player_search_subtitles), DPTVIcon.SEARCH, onSearchSubtitles) }
             }
             if (onSelectLocalSubtitle != null) {
-                item { ActionRow(stringResource(R.string.player_select_local_subtitle), OwnTVIcon.FOLDER, onSelectLocalSubtitle) }
+                item { ActionRow(stringResource(R.string.player_select_local_subtitle), DPTVIcon.FOLDER, onSelectLocalSubtitle) }
             }
         }
         // ADJUST (subtitles dialog): timing panel for the active subtitle (plan §8).
@@ -479,6 +479,6 @@ private fun OptionRow(label: String, selected: Boolean, modifier: Modifier = Mod
 
 /** `.opt` that opens something (search, a file, the timing panel): its icon instead of a radio. */
 @Composable
-private fun ActionRow(label: String, icon: OwnTVIcon, onClick: () -> Unit) {
+private fun ActionRow(label: String, icon: DPTVIcon, onClick: () -> Unit) {
     tv.own.owntv.ui.stage.StagePopupOption(title = label, onClick = onClick, leading = { tv.own.owntv.ui.stage.StagePopupIcon(icon) })
 }

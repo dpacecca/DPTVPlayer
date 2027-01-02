@@ -3,7 +3,7 @@ package tv.own.owntv.player
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Classification credits for the cleanup `END_FILE` events that OwnTV's *own* `loadfile`/`stop`
+ * Classification credits for the cleanup `END_FILE` events that DPTVPlayer's *own* `loadfile`/`stop`
  * commands produce. mpv's Kotlin wrapper doesn't expose `mpv_event_end_file.reason`, so the player
  * cannot otherwise tell "the app replaced this file" apart from "the stream died".
  *

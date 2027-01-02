@@ -35,9 +35,9 @@ Site API** — there is no account, no key, no backend of ours.
 | File | What |
 |---|---|
 | `di/AppModule.kt` | `singleOf(::EspnApi)`, `singleOf(::SportsMatcher)`, `singleOf(::SportsPrefs)`, `viewModelOf(::SportsViewModel)`. |
-| `features/shell/OwnTVShell.kt` | Hosts `SportsScreen`; on play it calls `liveVm.ensurePlayingByIdAsync(id, zap)` then `openFullscreen(MainSection.LIVE_TV)`. |
+| `features/shell/DPTVShell.kt` | Hosts `SportsScreen`; on play it calls `liveVm.ensurePlayingByIdAsync(id, zap)` then `openFullscreen(MainSection.LIVE_TV)`. |
 | `res/values*/strings.xml` | The 27 `sport_*` keys (see §9). |
-| `ui/components/OwnTVIcon.kt` + `NavDuotoneIcon.kt` | The `SPORT` trophy icon (exhaustive `when` — add a branch if you add an icon). |
+| `ui/components/DPTVIcon.kt` + `NavDuotoneIcon.kt` | The `SPORT` trophy icon (exhaustive `when` — add a branch if you add an icon). |
 
 ---
 
@@ -194,7 +194,7 @@ counts), `myTeamFixtures` (fixtures whose home/away team is followed, LIVE first
 `toggleLeagueFollowed(id)`, `toggleTeamFollowed(leagueId, abbrev)`, `isTeamFollowed(...)`,
 `playMatch(match, matches, onPlay)`, `entitiesFor(matches)`, `setHubVisible(visible)`.
 
-**Playback hand-off:** the screen calls `onPlayChannel`, wired in `OwnTVShell.kt` to
+**Playback hand-off:** the screen calls `onPlayChannel`, wired in `DPTVShell.kt` to
 `liveVm.ensurePlayingByIdAsync(id, zap)` + `openFullscreen(MainSection.LIVE_TV)`.
 
 ---

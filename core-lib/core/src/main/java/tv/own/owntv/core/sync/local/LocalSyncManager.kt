@@ -66,13 +66,13 @@ sealed interface SyncFailure {
     /** The PIN was wrong, or the pairing was removed on the other device. */
     data object NotAuthorized : SyncFailure
 
-    /** It answered, but what came back was not an OwnTV backup. */
+    /** It answered, but what came back was not an DPTVPlayer backup. */
     data object BadPayload : SyncFailure
     data object Unknown : SyncFailure
 }
 
 /**
- * Local sync: two OwnTV devices on the same Wi-Fi exchanging their data directly, with no account,
+ * Local sync: two DPTVPlayer devices on the same Wi-Fi exchanging their data directly, with no account,
  * no cloud and no server of ours.
  *
  * It is deliberately thin, because nearly all of it already existed. The payload **is** a backup
@@ -123,7 +123,7 @@ class LocalSyncManager(
      * **Assigned only once the container it opens exists**, in [startServing], never when the key is
      * minted. Publishing it up front left a window as long as an export — many seconds on a large
      * library — in which a listener already running from an earlier session answered `/sync/hello`
-     * with the *new* key while `/backup.own` still served the *previous* file. The far side then
+     * with the *new* key while `/backup.dptv` still served the *previous* file. The far side then
      * downloaded a container its key could not open, and the sync died in `previewImport` with
      * nothing on screen but "something went wrong". The key and the file now change together.
      */
@@ -357,7 +357,7 @@ class LocalSyncManager(
             // side needs no new endpoint and an older one simply returns nothing here.
             val password = client.hello(device.address, device.port, device.secret)
                 .getOrNull()?.sessionPassword?.takeIf { it.isNotBlank() }
-            val target = File(cacheDir(), "incoming-${System.currentTimeMillis()}.own")
+            val target = File(cacheDir(), "incoming-${System.currentTimeMillis()}.dptv")
             _progress.value = SyncProgress.Transferring
             client.fetch(device.address, device.port, device.secret, target, autoSync)
                 .mapCatching { file ->

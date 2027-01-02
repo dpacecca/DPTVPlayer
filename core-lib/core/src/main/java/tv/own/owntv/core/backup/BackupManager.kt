@@ -40,7 +40,7 @@ class BackupManager(
     private val epgSources: tv.own.owntv.core.epg.EpgSourceStore,
     private val forceMpvStore: tv.own.owntv.core.player.ForceMpvStore,
     private val vodEngineStore: tv.own.owntv.core.player.VodEngineStore,
-    private val db: tv.own.owntv.core.database.OwnTVDatabase,
+    private val db: tv.own.owntv.core.database.DPTVDatabase,
     private val tmdbOverrides: tv.own.owntv.core.metadata.MetadataOverrideStore,
     private val metadataDao: tv.own.owntv.core.database.dao.MetadataDao,
     private val openSubAuth: tv.own.owntv.core.subtitles.OpenSubtitlesAuthStore,
@@ -78,7 +78,7 @@ class BackupManager(
     }
 
     /**
-     * Writes the chosen [sections] into [folder] as `owntv-backup.own`; returns the file path.
+     * Writes the chosen [sections] into [folder] as [BACKUP_FILENAME]; returns the file path.
      *
      * The output is a [BackupContainer]: the same backup JSON this class has always produced, plus
      * the Glass effect wallpaper's actual bytes when one is set. Exporting bare `.json` is gone (the
@@ -1680,13 +1680,13 @@ class BackupManager(
             raw?.takeIf { it.isNotBlank() }?.let { name -> SourceType.entries.firstOrNull { it.name == name } }
 
         /** What export writes since v4.2 — a [BackupContainer], not a bare JSON file. */
-        const val BACKUP_FILENAME = "owntv-backup.own"
+        const val BACKUP_FILENAME = "dptvplayer-backup.dptv"
 
         /** The pre-4.2 name. Export never produces it any more; restore still accepts such files. */
-        const val LEGACY_BACKUP_FILENAME = "owntv-backup.json"
+        const val LEGACY_BACKUP_FILENAME = "dptvplayer-backup.json"
 
         /** File-picker filter for restore: the new container plus every legacy `.json` in the wild. */
-        val RESTORE_EXTENSIONS = setOf("own", "json")
+        val RESTORE_EXTENSIONS = setOf("dptv", "json")
 
         /**
          * Biggest wallpaper we will carry inside a backup (see `currentWallpaper`). Held below the

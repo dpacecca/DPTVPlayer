@@ -19,12 +19,12 @@ import tv.own.owntv.features.profiles.ProfilesViewModel
 import tv.own.owntv.features.profiles.stopPlaybackForProfileGate
 
 /**
- * Locks a profile with a PIN again when auto start brings OwnTV back (see [AutoStartPolicy.regateOnLaunch]),
+ * Locks a profile with a PIN again when auto start brings DPTVPlayer back (see [AutoStartPolicy.regateOnLaunch]),
  * before `MainActivity.onStart` brings playback back, so nothing of the locked profile plays behind the gate.
  * A cold start needs nothing: no profile is authenticated yet, and the gate opens as it always does.
  *
  * Two signals, because the order of a wake-up is not fixed. The `:autostart` process leaves
- * [AutoStartLaunchMark] when it opens OwnTV. But many televisions bring the app that was on screen back
+ * [AutoStartLaunchMark] when it opens DPTVPlayer. But many televisions bring the app that was on screen back
  * by themselves as they wake, before that launch arrives — the activity has then already started and the
  * mark comes too late — and the screen-on broadcast can arrive after that start too. So, while auto start
  * on wake-up is on, an activity that stopped because the screen went off counts as woken when it starts

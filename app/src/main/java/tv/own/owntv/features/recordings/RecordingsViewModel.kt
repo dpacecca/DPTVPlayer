@@ -28,7 +28,7 @@ import tv.own.owntv.player.SkipPrompt
 import tv.own.owntv.player.skipAt
 import tv.own.owntv.core.recording.SeriesRecording
 import tv.own.owntv.core.settings.SettingsRepository
-import tv.own.owntv.player.OwnTVPlayer
+import tv.own.owntv.player.DPTVPlayer
 
 /**
  * What has been recorded, what is being recorded, and what never was.
@@ -42,7 +42,7 @@ import tv.own.owntv.player.OwnTVPlayer
 class RecordingsViewModel(
     private val settings: SettingsRepository,
     private val recordings: RecordingManager,
-    val player: OwnTVPlayer,
+    val player: DPTVPlayer,
     private val externalPlayerLauncher: ExternalPlayerLauncher,
     context: android.content.Context,
     private val sportsPrefs: tv.own.owntv.features.sport.SportsPrefs,

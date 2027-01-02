@@ -23,7 +23,7 @@ import tv.own.owntv.ui.stage.StageTool
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.focus.focusProperties
 import tv.own.owntv.ui.components.rememberDialogFocusRestore
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 
 /**
  * Settings → OpenSubtitles account → Delete subtitles (subtitle plan §11). A Movies/Series toggle at
@@ -81,7 +81,7 @@ fun DeleteSubtitlesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 StageTool(
                     stringResource(R.string.settings_delete_all),
                     onClick = { dialogFocus.value = deleteAllFocus; showDeleteAll = true },
-                    icon = OwnTVIcon.TRASH, boxed = true, danger = true,
+                    icon = DPTVIcon.TRASH, boxed = true, danger = true,
                     modifier = Modifier.focusRequester(deleteAllFocus),
                 )
             }
@@ -105,9 +105,9 @@ fun DeleteSubtitlesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         items.forEach { item ->
             val title = item.displayTitle()
             val rowFocus = remember { FocusRequester() }
-            val delete = StageAction(OwnTVIcon.TRASH, stringResource(R.string.common_delete), { confirmDelete = item }, danger = true)
+            val delete = StageAction(DPTVIcon.TRASH, stringResource(R.string.common_delete), { confirmDelete = item }, danger = true)
             StageSettingRow(
-                icon = OwnTVIcon.SUBTITLE,
+                icon = DPTVIcon.SUBTITLE,
                 title = title,
                 desc = listOfNotNull(item.languageName ?: item.language, item.releaseName).joinToString(separator),
                 value = null,

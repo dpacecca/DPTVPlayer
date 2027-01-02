@@ -24,7 +24,7 @@ import tv.own.owntv.core.epg.GuideCandidates
 @RunWith(AndroidJUnit4::class)
 class GuideCandidateDaoTest {
 
-    private lateinit var db: OwnTVDatabase
+    private lateinit var db: DPTVDatabase
     private lateinit var candidates: GuideCandidates
 
     @Before

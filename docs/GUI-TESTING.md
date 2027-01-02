@@ -4,7 +4,7 @@
 
 ## What it is
 
-`app/src/gui/java/tv/own/owntv/gui/` boots the real `OwnTVApp` and `MainActivity` under Robolectric
+`app/src/gui/java/tv/own/owntv/gui/` boots the real `DPTVApp` and `MainActivity` under Robolectric
 (real Koin, Room, sync code and Compose UI) on a 1920x1080 TV screen. A profile, the playlist and the
 guide are imported by the app's own code from a server on loopback. No emulator or device is needed.
 

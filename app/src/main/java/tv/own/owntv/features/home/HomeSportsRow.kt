@@ -46,7 +46,7 @@ import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.stageText
 
 /**
- * Home's Sports row (v5.2 port of OwnTV's "Sports row on Home with a LIVE mark"): live games and
+ * Home's Sports row (v5.2 port of DPTVPlayer's "Sports row on Home with a LIVE mark"): live games and
  * games kicking off within three hours from the user's leagues, teams and athletes
  * ([SportsViewModel.homeRow]), each card with the guide's red LIVE tag while it is live. OK opens the
  * Sport section on that game. Draws nothing when there is nothing to show — the shell only asks for

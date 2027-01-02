@@ -205,7 +205,7 @@
     <string name="companion_saved_image_link">മറ്റൊരു ചിത്രം അയയ്ക്കുക</string>
     <string name="companion_backup_page_title">DPTVPlayer — ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
     <string name="companion_backup_heading">ഒരു ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
-    <string name="companion_backup_description">ഒരു DPTVPlayer ബാക്കപ്പ് ഫയൽ (.own, അല്ലെങ്കിൽ പഴയ .json) തിരഞ്ഞെടുത്ത് അയയ്ക്കുക അമർത്തുക. അത് ടിവിയിലേക്ക് കൈമാറും — റിമോട്ട് കൺട്രോൾ എടുത്ത് അവിടെ എന്തെല്ലാം പുനഃസ്ഥാപിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="companion_backup_description">ഒരു DPTVPlayer ബാക്കപ്പ് ഫയൽ (.dptv, അല്ലെങ്കിൽ പഴയ .json) തിരഞ്ഞെടുത്ത് അയയ്ക്കുക അമർത്തുക. അത് ടിവിയിലേക്ക് കൈമാറും — റിമോട്ട് കൺട്രോൾ എടുത്ത് അവിടെ എന്തെല്ലാം പുനഃസ്ഥാപിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക.</string>
     <string name="companion_backup_file">ബാക്കപ്പ് ഫയൽ</string>
     <string name="companion_choose_backup">ആദ്യം ഒരു ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക.</string>
     <string name="companion_playlist_file">അല്ലെങ്കിൽ ഒരു പ്ലേലിസ്റ്റ് ഫയൽ അപ്‌ലോഡ് ചെയ്യുക</string>
@@ -222,7 +222,7 @@
     <string name="companion_image_too_large">ആ ചിത്രം വളരെ വലുതാണ് (പരമാവധി 25 MB).</string>
     <string name="companion_download_page_title">DPTVPlayer — ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="companion_download_heading">നിങ്ങളുടെ ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്യുക</string>
-    <string name="companion_download_description">നിങ്ങളുടെ ടിവി ഒരു DPTVPlayer ബാക്കപ്പ് ഫയൽ തയ്യാറാക്കിയിട്ടുണ്ട്. അത് ഈ ഉപകരണത്തിൽ സംരക്ഷിക്കാൻ ബട്ടൺ അമർത്തുക (owntv-ബാക്കപ്പ്.own). അത് സുരക്ഷിതമായ ഒരിടത്ത് സൂക്ഷിക്കുക — പിന്നീട് അതിൽ നിന്ന് പുനഃസ്ഥാപിക്കാം.</string>
+    <string name="companion_download_description">നിങ്ങളുടെ ടിവി ഒരു DPTVPlayer ബാക്കപ്പ് ഫയൽ തയ്യാറാക്കിയിട്ടുണ്ട്. അത് ഈ ഉപകരണത്തിൽ സംരക്ഷിക്കാൻ ബട്ടൺ അമർത്തുക (owntv-ബാക്കപ്പ്.dptv). അത് സുരക്ഷിതമായ ഒരിടത്ത് സൂക്ഷിക്കുക — പിന്നീട് അതിൽ നിന്ന് പുനഃസ്ഥാപിക്കാം.</string>
     <string name="companion_download_backup">ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="companion_error_bad_request">അസാധുവായ അഭ്യർത്ഥന</string>
     <string name="companion_error_body_too_large">അഭ്യർത്ഥനയുടെ ഉള്ളടക്കം വളരെ വലുതാണ്.</string>

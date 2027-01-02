@@ -39,7 +39,7 @@ import tv.own.owntv.core.weather.WeatherInfo
 import androidx.compose.runtime.staticCompositionLocalOf
 import tv.own.owntv.ui.theme.parseAccentHex
 import tv.own.owntv.ui.theme.stageAccent
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StagePill
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.LocalStagePalette
@@ -49,7 +49,7 @@ import tv.own.owntv.ui.theme.stageText
 import java.util.Date
 
 /** The Continue pill's content: the icon, the small action label ("Resume") and the title. */
-data class ContinuePill(val icon: OwnTVIcon, val iconFilled: Boolean, val action: String, val title: String, val onClick: () -> Unit)
+data class ContinuePill(val icon: DPTVIcon, val iconFilled: Boolean, val action: String, val title: String, val onClick: () -> Unit)
 
 /**
  * The top-right cluster that replaces the six top-bar pills on every screen (P1): the Continue pill —

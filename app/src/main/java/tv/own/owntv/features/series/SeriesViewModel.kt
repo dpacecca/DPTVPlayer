@@ -80,9 +80,9 @@ import tv.own.owntv.features.live.LiveRailItem
 import tv.own.owntv.core.repository.activeProfileSources
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.player.MediaMeta
-import tv.own.owntv.player.OwnTVPlayer
+import tv.own.owntv.player.DPTVPlayer
 import tv.own.owntv.player.PlaylistItem
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.core.live.LiveKey
 import tv.own.owntv.core.live.parseLiveKey
 import tv.own.owntv.core.live.serialize
@@ -108,7 +108,7 @@ class SeriesViewModel(
     private val seriesRepository: SeriesRepository,
     private val settings: SettingsRepository,
     private val customize: CustomizationStore,
-    private val player: OwnTVPlayer,
+    private val player: DPTVPlayer,
     private val downloadManager: DownloadManager,
     private val launcherIntegrationRepository: LauncherIntegrationRepository,
     private val contentOrderDao: ContentOrderDao,
@@ -1177,7 +1177,7 @@ class SeriesViewModel(
             if (pid != null && !tv.own.owntv.core.content.AdultCategoryClassifier.allows(pid, show.categoryId, profileDao, categoryDao)) return@launch
             // External player (global toggle): launch only the selected episode (external players are
             // single-item — no prev/next queue). History is still recorded; resume position and the
-            // in-app HUD/progress tick are not, since OwnTV can't observe the external app.
+            // in-app HUD/progress tick are not, since DPTVPlayer can't observe the external app.
             // #115 — a protected item cannot go to an external player: no standard intent extra
             // carries a licence URL, so the other app would open it and fail on the first segment.
             // Play it here instead, where the licence request can actually be made.
@@ -1566,7 +1566,7 @@ class SeriesViewModel(
     }
 
     private companion object {
-        const val TAG = "OwnTVHome"
+        const val TAG = "DPTVHome"
 
         /**
          * How long the user must stay on a season before the grid fetches its stills. Longer than the
@@ -1577,8 +1577,8 @@ class SeriesViewModel(
          */
         const val GRID_DWELL_MS = 1_000L
         val defaultRail = listOf(
-            LiveRailItem(LiveKey.Favorites, icon = OwnTVIcon.FAVORITE),
-            LiveRailItem(LiveKey.History, icon = OwnTVIcon.HISTORY),
+            LiveRailItem(LiveKey.Favorites, icon = DPTVIcon.FAVORITE),
+            LiveRailItem(LiveKey.History, icon = DPTVIcon.HISTORY),
             LiveRailItem(LiveKey.All),
         )
     }

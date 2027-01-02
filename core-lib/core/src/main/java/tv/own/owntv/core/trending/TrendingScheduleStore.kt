@@ -14,7 +14,7 @@ import tv.own.owntv.core.metadata.MetadataType
 import tv.own.owntv.core.metadata.TrendingCandidate
 
 private val Context.trendingScheduleStore: DataStore<Preferences> by
-    preferencesDataStore(name = "owntv_trending_schedule")
+    preferencesDataStore(name = "dptv_trending_schedule")
 
 /**
  * When each playlist is next allowed to *fetch* Trending candidates, plus the shared candidate list

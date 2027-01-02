@@ -29,7 +29,7 @@ class BackupContainerTest {
     private val json = """{"version":14,"profiles":[]}"""
     private val wallpaper = BackupContainer.Asset("background_1.jpg", byteArrayOf(1, 2, 3, 0, -7, 42))
 
-    private fun write(bytes: ByteArray, name: String = "backup.own"): File =
+    private fun write(bytes: ByteArray, name: String = "backup.dptv"): File =
         File(folder.root, name).apply { writeBytes(bytes) }
 
     @Test
@@ -132,7 +132,7 @@ class BackupContainerTest {
         assertEquals(BackupContainer.Kind.CONTAINER, BackupContainer.probe(container))
         assertEquals(json, BackupContainer.open(container).json)
 
-        val legacy = write(json.toByteArray(), name = "backup.own")
+        val legacy = write(json.toByteArray(), name = "backup.dptv")
         assertEquals(BackupContainer.Kind.LEGACY_JSON, BackupContainer.probe(legacy))
         assertEquals(json, BackupContainer.open(legacy).json)
     }

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Android 12+: the launch screen shows the DPTVPlayer mark and the wordmark at the bottom. -->
-    <style name="Theme.OwnTV.Starting">
-        <item name="windowSplashScreenBackground">@color/owntv_window_bg</item>
+    <style name="Theme.DPTV.Starting">
+        <item name="windowSplashScreenBackground">@color/dptv_window_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/dptv_mark</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
         <item name="android:windowSplashScreenBrandingImage">@drawable/dptv_wordmark_dark</item>
-        <item name="postSplashScreenTheme">@style/Theme.OwnTV</item>
+        <item name="postSplashScreenTheme">@style/Theme.DPTV</item>
     </style>
     <!-- Animations Off: the same launch screen with the still mark. MainActivity hands one of these to
          SplashScreen.setSplashScreenTheme (Android 13+), which applies from the next launch on. -->
-    <style name="Theme.OwnTV.Starting.Still">
+    <style name="Theme.DPTV.Starting.Still">
         <item name="windowSplashScreenAnimatedIcon">@drawable/dptv_mark</item>
     </style>
 </resources>

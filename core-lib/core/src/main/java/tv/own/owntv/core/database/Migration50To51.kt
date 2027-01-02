@@ -10,20 +10,20 @@ import androidx.sqlite.execSQL
  * (the user's own words to remove) — plus `channels.providerName`, the provider's name kept beside
  * a cleaned one for guide matching. Additive only: every existing row reads as "not cleaned".
  *
- * Lives outside [OwnTVDatabase] because that file is over its size budget; it is wired into
- * [OwnTVDatabase.ALL_MIGRATIONS] like every other step.
+ * Lives outside [DPTVDatabase] because that file is over its size budget; it is wired into
+ * [DPTVDatabase.ALL_MIGRATIONS] like every other step.
  */
 val MIGRATION_50_51 = object : Migration(50, 51) {
     override fun migrate(connection: SQLiteConnection) {
-        if (!OwnTVDatabase.hasColumn(connection, "sources", "cleanChannelNames")) {
+        if (!DPTVDatabase.hasColumn(connection, "sources", "cleanChannelNames")) {
             connection.execSQL("ALTER TABLE `sources` ADD COLUMN `cleanChannelNames` INTEGER NOT NULL DEFAULT 0")
         }
-        if (!OwnTVDatabase.hasColumn(connection, "sources", "channelNameStrip")) {
+        if (!DPTVDatabase.hasColumn(connection, "sources", "channelNameStrip")) {
             connection.execSQL("ALTER TABLE `sources` ADD COLUMN `channelNameStrip` TEXT")
         }
-        if (!OwnTVDatabase.hasColumn(connection, "channels", "providerName")) {
+        if (!DPTVDatabase.hasColumn(connection, "channels", "providerName")) {
             connection.execSQL("ALTER TABLE `channels` ADD COLUMN `providerName` TEXT")
         }
-        OwnTVDatabase.healSchema(connection)
+        DPTVDatabase.healSchema(connection)
     }
 }

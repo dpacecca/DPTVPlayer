@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-private val Context.audioOnlyStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_audio_only")
+private val Context.audioOnlyStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_audio_only")
 
 /**
  * Channels the user last watched with the picture switched off, so a radio station opens without a

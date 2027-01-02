@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * "Audio only" plate, drawn over the (black) video surface while the playing item carries no video track
@@ -41,7 +41,7 @@ import tv.own.owntv.ui.theme.OwnTVTheme
  */
 @Composable
 fun AudioOnlyBadge(modifier: Modifier = Modifier, compact: Boolean = false) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -51,8 +51,8 @@ fun AudioOnlyBadge(modifier: Modifier = Modifier, compact: Boolean = false) {
                 .background(Color.White.copy(alpha = 0.06f))
                 .padding(horizontal = if (compact) 14.dp else 36.dp, vertical = if (compact) 14.dp else 28.dp),
         ) {
-            OwnTVIcon(
-                icon = OwnTVIcon.AUDIO,
+            DPTVIcon(
+                icon = DPTVIcon.AUDIO,
                 tint = colors.accent,
                 modifier = Modifier.size(if (compact) 30.dp else 52.dp),
             )

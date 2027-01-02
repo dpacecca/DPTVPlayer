@@ -48,8 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.ui.components.FocusableSurface
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * The docked mini-player (dock-to-corner model). The mpv surface is rendered behind this by the shell;
@@ -146,7 +146,7 @@ fun MiniPlayer(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             MiniBtn(
-                if (isPlaying) OwnTVIcon.PAUSE else OwnTVIcon.PLAY,
+                if (isPlaying) DPTVIcon.PAUSE else DPTVIcon.PLAY,
                 lead = true,
                 modifier = entryFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier,
             ) { player.togglePlayPause() }
@@ -154,34 +154,34 @@ fun MiniPlayer(
             // Volume is a plain mute toggle here on purpose — the three-step ladder belongs to the
             // full player, where there is room to show what step you are on.
             val volumeTile = @Composable {
-                MiniBtn(if (volume <= 0) OwnTVIcon.VOLUME_MUTE else OwnTVIcon.VOLUME_HIGH) { player.toggleMute() }
+                MiniBtn(if (volume <= 0) DPTVIcon.VOLUME_MUTE else DPTVIcon.VOLUME_HIGH) { player.toggleMute() }
             }
             when {
                 !compact -> {
                     PillSeparator()
                     volumeTile()
-                    MiniBtn(OwnTVIcon.HEADPHONES, onClick = onAudioMode)
+                    MiniBtn(DPTVIcon.HEADPHONES, onClick = onAudioMode)
                     PillSeparator()
-                    MiniBtn(OwnTVIcon.ZOOM, onClick = onCycleSize)
-                    MiniBtn(OwnTVIcon.PIP, onClick = onCyclePosition)
+                    MiniBtn(DPTVIcon.ZOOM, onClick = onCycleSize)
+                    MiniBtn(DPTVIcon.PIP, onClick = onCyclePosition)
                     PillSeparator()
-                    MiniBtn(OwnTVIcon.EXPAND, onClick = onExpand)
-                    MiniBtn(OwnTVIcon.CLOSE, onClick = onClose)
+                    MiniBtn(DPTVIcon.EXPAND, onClick = onExpand)
+                    MiniBtn(DPTVIcon.CLOSE, onClick = onClose)
                 }
                 windowCluster -> {
                     PillSeparator()
-                    MiniBtn(OwnTVIcon.HEADPHONES, onClick = onAudioMode)
-                    MiniBtn(OwnTVIcon.ZOOM, onClick = onCycleSize)
-                    MiniBtn(OwnTVIcon.PIP, onClick = onCyclePosition)
-                    MiniBtn(OwnTVIcon.MORE, active = true) { windowCluster = false }
+                    MiniBtn(DPTVIcon.HEADPHONES, onClick = onAudioMode)
+                    MiniBtn(DPTVIcon.ZOOM, onClick = onCycleSize)
+                    MiniBtn(DPTVIcon.PIP, onClick = onCyclePosition)
+                    MiniBtn(DPTVIcon.MORE, active = true) { windowCluster = false }
                 }
                 else -> {
                     PillSeparator()
                     volumeTile()
                     PillSeparator()
-                    MiniBtn(OwnTVIcon.EXPAND, onClick = onExpand)
-                    MiniBtn(OwnTVIcon.CLOSE, onClick = onClose)
-                    MiniBtn(OwnTVIcon.MORE) { windowCluster = true }
+                    MiniBtn(DPTVIcon.EXPAND, onClick = onExpand)
+                    MiniBtn(DPTVIcon.CLOSE, onClick = onClose)
+                    MiniBtn(DPTVIcon.MORE) { windowCluster = true }
                 }
             }
         }
@@ -196,7 +196,7 @@ private fun PillSeparator() {
 
 @Composable
 private fun MiniBtn(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     lead: Boolean = false,
     active: Boolean = false,
     modifier: Modifier = Modifier,
@@ -221,7 +221,7 @@ private fun MiniBtn(
         if (lead && focusedTile) {
             Box(Modifier.matchParentSize().border(1.5.dp, hudInk.copy(alpha = 0.9f), CircleShape))
         }
-        OwnTVIcon(
+        DPTVIcon(
             icon,
             tint = when {
                 lead -> hudOnAccent

@@ -12,7 +12,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 private val Context.metadataBudgetStore: DataStore<Preferences> by
-    preferencesDataStore(name = "owntv_metadata_budget")
+    preferencesDataStore(name = "dptv_metadata_budget")
 
 /**
  * A snapshot of the current install's metadata allowance, for the Settings status row.

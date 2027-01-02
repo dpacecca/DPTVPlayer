@@ -32,7 +32,7 @@ import kotlinx.coroutines.delay
 import tv.own.owntv.R
 import tv.own.owntv.ui.format.rememberBestDateFormatter
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * The player's clock, centred at the top of the HUD.
@@ -51,7 +51,7 @@ import tv.own.owntv.ui.theme.OwnTVTheme
  */
 @Composable
 internal fun PlayerClock(watchingMs: Long?, modifier: Modifier = Modifier) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val formatTime = rememberSystemTimeFormatter()
     val formatDate = rememberBestDateFormatter("EEEdMMM")
     // Minute precision is all that is displayed, so a 10 s tick keeps it honest without waking the

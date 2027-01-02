@@ -20,7 +20,7 @@ import tv.own.owntv.core.database.entity.ProfileEntity
  */
 @RunWith(AndroidJUnit4::class)
 class RoomTransactionTest {
-    private lateinit var db: OwnTVDatabase
+    private lateinit var db: DPTVDatabase
 
     @Before
     fun setUp() {

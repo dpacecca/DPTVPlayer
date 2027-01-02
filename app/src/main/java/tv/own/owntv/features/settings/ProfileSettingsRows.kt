@@ -22,7 +22,7 @@ import tv.own.owntv.core.database.entity.ProfileEntity
 import tv.own.owntv.features.profiles.ProfileEditorDialog
 import tv.own.owntv.features.profiles.ProfileGateSessionViewModel
 import tv.own.owntv.features.profiles.ProfilesViewModel
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageTag
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
@@ -88,7 +88,7 @@ internal fun ProfileSettingsRows() {
         val pinTag = stringResource(R.string.profiles_pin).uppercase()
         val accent = stageAccent.accent
         StageSettingRow(
-            icon = OwnTVIcon.PERSON,
+            icon = DPTVIcon.PERSON,
             title = p.name,
             desc = line,
             value = SettingValue.Custom {
@@ -96,7 +96,7 @@ internal fun ProfileSettingsRows() {
                     if (inUse) StageTag(inUseTag, tint = accent)
                     if (p.isKids) StageTag(kidsTag)
                     if (p.pinHash != null) StageTag(pinTag)
-                    if (!inUse) OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
+                    if (!inUse) DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
                 }
             },
             onClick = { returnTo = p.id; editing = p },
@@ -106,7 +106,7 @@ internal fun ProfileSettingsRows() {
         )
     }
     StageSettingRow(
-        icon = OwnTVIcon.SPARKLE,
+        icon = DPTVIcon.SPARKLE,
         title = stringResource(R.string.settings_profile_add),
         desc = stringResource(R.string.settings_profile_add_line),
         value = null,

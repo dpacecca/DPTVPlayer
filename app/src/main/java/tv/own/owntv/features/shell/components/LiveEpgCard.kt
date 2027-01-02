@@ -34,7 +34,7 @@ import kotlinx.coroutines.delay
 import tv.own.owntv.R
 import tv.own.owntv.core.parser.XtEpgEntry
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.core.live.EpgNowNext
 
 /** Which pair of slots a [LiveEpgCard] is describing: what is on air now, or what was on air
@@ -60,7 +60,7 @@ fun LiveEpgCard(
 ) {
     if (epg == null || (epg.now == null && epg.next == null)) return
     val archive = variant == EpgCardVariant.ARCHIVE
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val formatTime = rememberSystemTimeFormatter()
     // Drives the "x min left" text and the progress bar; a slow tick is plenty for minute precision.
     var wallNow by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -178,7 +178,7 @@ fun LiveEpgCard(
 @Composable
 fun ZapGuideLines(epg: EpgNowNext?, modifier: Modifier = Modifier) {
     if (epg == null || (epg.now == null && epg.next == null)) return
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val formatTime = rememberSystemTimeFormatter()
     // The banner is up for a few seconds, so the moment it opened is precise enough.
     val nowMs = remember(epg) { System.currentTimeMillis() }

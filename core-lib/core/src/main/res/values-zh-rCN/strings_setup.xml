@@ -202,7 +202,7 @@
     <string name="companion_saved_image_link">发送其他图片</string>
     <string name="companion_backup_page_title">DPTVPlayer — 恢复备份</string>
     <string name="companion_backup_heading">恢复备份</string>
-    <string name="companion_backup_description">选择 DPTVPlayer 备份文件（.own 或较旧的 .json 文件），然后按下“发送”。文件将传输到电视——拿起遥控器并在电视上选择要恢复的内容。</string>
+    <string name="companion_backup_description">选择 DPTVPlayer 备份文件（.dptv 或较旧的 .json 文件），然后按下“发送”。文件将传输到电视——拿起遥控器并在电视上选择要恢复的内容。</string>
     <string name="companion_backup_file">备份文件</string>
     <string name="companion_choose_backup">请先选择备份文件。</string>
     <string name="companion_playlist_file">或上传播放列表文件</string>
@@ -219,7 +219,7 @@
     <string name="companion_image_too_large">该图片过大（最大 25 MB）。</string>
     <string name="companion_download_page_title">DPTVPlayer — 下载备份</string>
     <string name="companion_download_heading">下载你的备份</string>
-    <string name="companion_download_description">您的电视已准备好 DPTVPlayer 备份文件。点击按钮将其保存到此设备（owntv-backup.own）。请将其妥善保存在安全位置——您以后可以用它恢复。</string>
+    <string name="companion_download_description">您的电视已准备好 DPTVPlayer 备份文件。点击按钮将其保存到此设备（dptvplayer-backup.dptv）。请将其妥善保存在安全位置——您以后可以用它恢复。</string>
     <string name="companion_download_backup">下载备份</string>
     <string name="companion_error_bad_request">请求无效</string>
     <string name="companion_error_body_too_large">请求正文过大。</string>

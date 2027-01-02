@@ -36,7 +36,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import tv.own.owntv.R
 import tv.own.owntv.core.parser.XtEpgEntry
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
 import tv.own.owntv.ui.theme.hudAccent
 import tv.own.owntv.ui.theme.hudInk
@@ -99,7 +99,7 @@ internal fun LiveInfoBanner(
                 if (!logoUrl.isNullOrBlank()) {
                     AsyncImage(model = logoUrl, contentDescription = null, modifier = Modifier.fillMaxSize().padding(8.dp))
                 } else {
-                    OwnTVIcon(OwnTVIcon.LIVE_TV, tint = hudInk.copy(alpha = 0.6f), modifier = Modifier.size(logoSize / 2))
+                    DPTVIcon(DPTVIcon.LIVE_TV, tint = hudInk.copy(alpha = 0.6f), modifier = Modifier.size(logoSize / 2))
                 }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp)) {
@@ -119,7 +119,7 @@ internal fun LiveInfoBanner(
                         )
                     }
                     if (catchup) {
-                        OwnTVIcon(OwnTVIcon.CATCHUP, tint = accent, modifier = Modifier.size(16.dp))
+                        DPTVIcon(DPTVIcon.CATCHUP, tint = accent, modifier = Modifier.size(16.dp))
                         Text(stringResource(R.string.sport_guide_catchup), color = accent, fontSize = if (compact) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }

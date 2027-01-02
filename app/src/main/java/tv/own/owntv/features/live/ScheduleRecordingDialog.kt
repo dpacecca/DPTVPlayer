@@ -23,7 +23,7 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.database.entity.RecordingEntity
 import tv.own.owntv.core.recording.RecordingSchedule
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.TimeWheel
 import tv.own.owntv.ui.components.twoDigits
 import tv.own.owntv.ui.format.rememberBestDateFormatter
@@ -87,7 +87,7 @@ internal fun ScheduleRecordingDialog(
             StageButton(
                 stringResource(R.string.recording_record),
                 onClick = { if (window != null) onSchedule(startMs, stopMs) },
-                icon = OwnTVIcon.REC, height = 56.mpx, textSize = 19, tinted = true,
+                icon = DPTVIcon.REC, height = 56.mpx, textSize = 19, tinted = true,
             )
         },
     ) {

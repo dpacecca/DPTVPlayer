@@ -60,7 +60,7 @@ import tv.own.owntv.core.database.entity.RecordingEntity
 import tv.own.owntv.core.model.RecordingStatus
 import tv.own.owntv.core.recording.RemoteRecordings
 import kotlinx.coroutines.launch
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.format.rememberBestDateFormatter
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
 import tv.own.owntv.ui.stage.StageFocus
@@ -205,7 +205,7 @@ fun DvrScreen(
                 modifier = Modifier.weight(1f, fill = false),
             )
             StageTool(
-                text = stringResource(R.string.sport_dvr_show), icon = OwnTVIcon.LIST,
+                text = stringResource(R.string.sport_dvr_show), icon = DPTVIcon.LIST,
                 value = stringResource(if (view == DvrView.RECORDED) R.string.sport_dvr_view_recorded else R.string.sport_dvr_view_scheduled),
                 valueAccent = true,
                 onClick = { viewName = (if (view == DvrView.RECORDED) DvrView.SCHEDULED else DvrView.RECORDED).name; selectedKey = null },
@@ -213,7 +213,7 @@ fun DvrScreen(
             )
             if (view == DvrView.RECORDED) {
                 StageTool(
-                    text = stringResource(R.string.sport_dvr_sort), icon = OwnTVIcon.SORT,
+                    text = stringResource(R.string.sport_dvr_sort), icon = DPTVIcon.SORT,
                     value = stringResource(if (sort == DvrSort.DATE) R.string.sport_dvr_sort_date else R.string.sport_dvr_sort_az),
                     valueAccent = true,
                     onClick = { sortName = (if (sort == DvrSort.DATE) DvrSort.TITLE else DvrSort.DATE).name },
@@ -464,27 +464,27 @@ private fun DvrActions(
     onCancel: (RecordingEntity) -> Unit,
     onCancelGame: (tv.own.owntv.features.sport.RecordPlan) -> Unit,
 ) {
-    val actions = ArrayList<Triple<String, OwnTVIcon, () -> Unit>>()
+    val actions = ArrayList<Triple<String, DPTVIcon, () -> Unit>>()
     when (item) {
-        is DvrPlanned.Game -> actions += Triple(stringResource(R.string.sport_dvr_cancel_recording), OwnTVIcon.CLOSE) { onCancelGame(item.plan) }
+        is DvrPlanned.Game -> actions += Triple(stringResource(R.string.sport_dvr_cancel_recording), DPTVIcon.CLOSE) { onCancelGame(item.plan) }
         is DvrPlanned.Recording -> {
             val r = item.recording
             val playable = r.status == RecordingStatus.COMPLETED || (r.status == RecordingStatus.RECORDING && r.filePath != null)
             if (playable) {
                 if (resumeAt != null) {
-                    actions += Triple(stringResource(R.string.sport_dvr_resume, dvrClock(resumeAt)), OwnTVIcon.PLAY) { onPlay(r, true) }
-                    actions += Triple(stringResource(R.string.sport_dvr_start_over), OwnTVIcon.REWIND) { onPlay(r, false) }
+                    actions += Triple(stringResource(R.string.sport_dvr_resume, dvrClock(resumeAt)), DPTVIcon.PLAY) { onPlay(r, true) }
+                    actions += Triple(stringResource(R.string.sport_dvr_start_over), DPTVIcon.REWIND) { onPlay(r, false) }
                 } else {
-                    actions += Triple(stringResource(R.string.content_action_play), OwnTVIcon.PLAY) { onPlay(r, false) }
+                    actions += Triple(stringResource(R.string.content_action_play), DPTVIcon.PLAY) { onPlay(r, false) }
                 }
             }
             when (r.status) {
-                RecordingStatus.SCHEDULED -> actions += Triple(stringResource(R.string.sport_dvr_cancel_recording), OwnTVIcon.CLOSE) { onCancel(r) }
-                RecordingStatus.RECORDING -> actions += Triple(stringResource(R.string.sport_dvr_stop_recording), OwnTVIcon.CLOSE) { onCancel(r) }
+                RecordingStatus.SCHEDULED -> actions += Triple(stringResource(R.string.sport_dvr_cancel_recording), DPTVIcon.CLOSE) { onCancel(r) }
+                RecordingStatus.RECORDING -> actions += Triple(stringResource(R.string.sport_dvr_stop_recording), DPTVIcon.CLOSE) { onCancel(r) }
                 else -> Unit
             }
             if (r.status == RecordingStatus.COMPLETED || r.status == RecordingStatus.RECORDING) {
-                actions += Triple(stringResource(R.string.common_delete), OwnTVIcon.TRASH) { onDelete(r) }
+                actions += Triple(stringResource(R.string.common_delete), DPTVIcon.TRASH) { onDelete(r) }
             }
         }
     }
@@ -531,7 +531,7 @@ private fun androidx.compose.foundation.layout.BoxScope.DvrPicture(item: DvrPlan
     when (item) {
         is DvrPlanned.Recording -> DvrStill(item.recording)
         is DvrPlanned.Game -> Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
-            tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.SPORT, StageColors.Muted, Modifier.size(markSize))
+            tv.own.owntv.ui.components.DPTVIcon(DPTVIcon.SPORT, StageColors.Muted, Modifier.size(markSize))
         }
     }
 }

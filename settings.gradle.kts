@@ -33,7 +33,7 @@ dependencyResolutionManagement {
         // tv.own.owntv:libmpv, the mpv engine (https://github.com/ahXN00/OwnTV_libmpv),
         // which this fork does not rebuild.
         maven {
-            name = "OwnTVUpstream"
+            name = "DPTVUpstream"
             url = uri("https://ahxn00.github.io/OwnTV_Core/maven")
             content { includeGroup("tv.own.owntv") }
         }

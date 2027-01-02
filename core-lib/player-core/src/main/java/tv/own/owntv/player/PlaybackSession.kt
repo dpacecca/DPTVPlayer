@@ -26,13 +26,13 @@ import kotlinx.coroutines.launch
 
 /**
  * The app's single point of contact with the rest of the system's audio: **audio focus** and a
- * **MediaSession** (F27). Before this, OwnTV neither requested focus nor published a session, so two
+ * **MediaSession** (F27). Before this, DPTVPlayer neither requested focus nor published a session, so two
  * apps could play over each other and the TV's transport keys / Assistant "pause" never reached the
  * player.
  *
- * It is engine-agnostic on purpose. OwnTV plays through mpv *and* two ExoPlayer engines, and which one
+ * It is engine-agnostic on purpose. DPTVPlayer plays through mpv *and* two ExoPlayer engines, and which one
  * owns the speaker changes with the content; all three already implement [PlaybackEngine], so this class
- * only ever talks to that interface. `OwnTVShell` is the one place that knows which engine is live, so it
+ * only ever talks to that interface. `DPTVShell` is the one place that knows which engine is live, so it
  * [attach]es it and passes `null` when the player closes.
  *
  * ### Focus policy: duck, don't pause
@@ -481,7 +481,7 @@ class PlaybackSession(
     }
 
     private companion object {
-        const val SESSION_TAG = "OwnTV"
+        const val SESSION_TAG = "DPTVPlayer"
         val TRANSPORT_KEYS = setOf(
             KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
         )

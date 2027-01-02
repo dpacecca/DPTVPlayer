@@ -64,6 +64,12 @@
 <!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
      upstream history, not DPTVPlayer releases. -->
 
+## v2.17.1
+
+- Backups and the playback report are named after DPTVPlayer. Backups made with an earlier version can no longer be restored.
+- Your playlists, favourites and settings move to the new names on first start.
+- Update every TV before using device sync again.
+
 ## v2.16.2
 
 ### ✨ New features

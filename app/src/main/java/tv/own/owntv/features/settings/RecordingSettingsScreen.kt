@@ -25,7 +25,7 @@ import tv.own.owntv.features.recordings.RecordingsViewModel
 import tv.own.owntv.core.recording.RemoteRecorderException
 import tv.own.owntv.ui.components.NumberInputDialog
 import tv.own.owntv.ui.components.TextInputDialog
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.restoreAfterDialogClose
 import tv.own.owntv.ui.components.roundedPanel
 import tv.own.owntv.ui.theme.mpx
@@ -93,7 +93,7 @@ internal fun RecordingSettingsRows(
         )
     }
     Row2(
-        icon = OwnTVIcon.LIVE_TV,
+        icon = DPTVIcon.LIVE_TV,
         title = stringResource(R.string.settings_recording_reserve),
         desc = stringResource(R.string.settings_recording_reserve_description),
         chip = stringResource(if (reserve) R.string.common_on else R.string.common_off),
@@ -105,7 +105,7 @@ internal fun RecordingSettingsRows(
     // where the one-connection trade-off is explained and accepted. Turning it OFF needs no
     // dialog: nothing is being traded away.
     Row2(
-        icon = OwnTVIcon.PLAY,
+        icon = DPTVIcon.PLAY,
         title = stringResource(R.string.settings_record_watching),
         desc = stringResource(R.string.settings_record_watching_description),
         chip = stringResource(if (recordWatching) R.string.common_on else R.string.common_off),
@@ -116,7 +116,7 @@ internal fun RecordingSettingsRows(
         },
     )
     Row2(
-        icon = OwnTVIcon.HISTORY,
+        icon = DPTVIcon.HISTORY,
         title = stringResource(R.string.settings_recording_pre_roll),
         desc = stringResource(R.string.settings_recording_pre_roll_description),
         chip = pluralStringResource(R.plurals.recording_minutes, preRoll, preRoll),
@@ -126,7 +126,7 @@ internal fun RecordingSettingsRows(
         modifier = Modifier.focusRequester(preRollFocus),
     )
     Row2(
-        icon = OwnTVIcon.HISTORY,
+        icon = DPTVIcon.HISTORY,
         title = stringResource(R.string.settings_recording_post_roll),
         desc = stringResource(R.string.settings_recording_post_roll_description),
         chip = pluralStringResource(R.plurals.recording_minutes, postRoll, postRoll),
@@ -138,7 +138,7 @@ internal fun RecordingSettingsRows(
 
     // A DPTVRecorder server records instead of this device, so a recording happens with the TV off.
     Row2(
-        icon = OwnTVIcon.NETWORK,
+        icon = DPTVIcon.NETWORK,
         title = stringResource(R.string.settings_recorder_server),
         desc = stringResource(R.string.settings_recorder_server_description),
         chip = serverUrl.ifBlank { stringResource(R.string.common_off) },
@@ -148,7 +148,7 @@ internal fun RecordingSettingsRows(
         modifier = Modifier.focusRequester(serverUrlFocus),
     )
     Row2(
-        icon = OwnTVIcon.NETWORK,
+        icon = DPTVIcon.NETWORK,
         title = stringResource(R.string.settings_recorder_api_key),
         desc = stringResource(R.string.settings_recorder_api_key_description),
         chip = stringResource(
@@ -165,7 +165,7 @@ internal fun RecordingSettingsRows(
     )
     if (serverUrl.isNotBlank() && apiKey.isNotBlank()) {
         Row2(
-            icon = OwnTVIcon.CHECK,
+            icon = DPTVIcon.CHECK,
             title = stringResource(R.string.settings_recorder_test),
             desc = stringResource(R.string.settings_recorder_test_description),
             chip = serverTestText(serverTest),

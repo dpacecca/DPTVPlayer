@@ -15,7 +15,7 @@ import tv.own.owntv.core.player.PlayerBudget
  * past the device's film ceiling ([PlayerBudget.filmCeilingBytes]). The setting still reads "up to":
  * a very high-bitrate film on a small TV reaches that ceiling before the seconds run out.
  *
- * The low-memory trim ([OwnTVPlayer.onTrimMemory]) still wins over all of this until the next load.
+ * The low-memory trim ([DPTVPlayer.onTrimMemory]) still wins over all of this until the next load.
  */
 internal object FilmNetwork {
 

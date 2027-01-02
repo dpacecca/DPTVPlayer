@@ -23,7 +23,7 @@ internal class FirstRead(private val name: String, open: Boolean = false) {
     fun await(timeoutMs: Long = TIMEOUT_MS) {
         if (latch.count == 0L) return
         if (!latch.await(timeoutMs, TimeUnit.MILLISECONDS)) {
-            Log.w("OwnTV-Network", "$name setting not read after ${timeoutMs}ms; going on without it")
+            Log.w("DPTV-Network", "$name setting not read after ${timeoutMs}ms; going on without it")
             latch.countDown()
         }
     }

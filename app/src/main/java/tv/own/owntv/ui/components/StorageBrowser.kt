@@ -41,7 +41,7 @@ import tv.own.owntv.R
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.core.storage.StorageAccess
 import tv.own.owntv.core.theme.GlassSurface
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import java.io.File
 
 enum class BrowseMode { FOLDER, FILE }
@@ -93,7 +93,7 @@ private fun StorageBrowserContent(
     onNewFolder: (onCreate: (String) -> Unit) -> Unit,
 ) {
     val context = LocalContext.current
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val roots = remember { StorageAccess.storageRoots(context) }
     var current by remember { mutableStateOf<File?>(null) } // null = the roots list
     var hasAccess by remember { mutableStateOf(StorageAccess.hasStorageAccess(context)) }
@@ -154,7 +154,7 @@ private fun StorageBrowserContent(
             // matter how long the listing is, and the list still opens focused so navigating first
             // costs nothing.
             if (mode == BrowseMode.FOLDER && current != null) {
-                tv.own.owntv.ui.stage.StageButton(stringResource(R.string.setup_use_folder), onClick = { current?.let(onPick) }, icon = OwnTVIcon.CHECK, height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.fillMaxWidth().padding(bottom = 10.mpx))
+                tv.own.owntv.ui.stage.StageButton(stringResource(R.string.setup_use_folder), onClick = { current?.let(onPick) }, icon = DPTVIcon.CHECK, height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.fillMaxWidth().padding(bottom = 10.mpx))
             }
 
             // Cap the list to the screen (minus dialog chrome) so the footer buttons stay reachable.
@@ -162,19 +162,19 @@ private fun StorageBrowserContent(
                 if (dir == null) {
                     if (!hasAccess) {
                         item {
-                            BrowserRow(OwnTVIcon.SETTINGS, stringResource(R.string.setup_grant_storage_access), Modifier.focusRequester(firstFocus)) {
+                            BrowserRow(DPTVIcon.SETTINGS, stringResource(R.string.setup_grant_storage_access), Modifier.focusRequester(firstFocus)) {
                                 StorageAccess.openStoragePermissionSettings(context)
                             }
                         }
                     }
                     itemsIndexed(roots) { i, root ->
                         val m = if (i == 0 && hasAccess) Modifier.focusRequester(firstFocus) else Modifier
-                        BrowserRow(OwnTVIcon.DOWNLOADS, root.displayLabel(), m) { current = root.file }
+                        BrowserRow(DPTVIcon.DOWNLOADS, root.displayLabel(), m) { current = root.file }
                     }
                 } else {
-                    item { BrowserRow(OwnTVIcon.BACK, stringResource(R.string.setup_from_current_folder), Modifier.focusRequester(firstFocus)) { current = dir.parentFile } }
-                    itemsIndexed(folders) { _, f -> BrowserRow(OwnTVIcon.DOWNLOADS, f.name) { current = f } }
-                    itemsIndexed(files) { _, f -> BrowserRow(OwnTVIcon.PLAYLIST, f.name) { onPick(f) } }
+                    item { BrowserRow(DPTVIcon.BACK, stringResource(R.string.setup_from_current_folder), Modifier.focusRequester(firstFocus)) { current = dir.parentFile } }
+                    itemsIndexed(folders) { _, f -> BrowserRow(DPTVIcon.DOWNLOADS, f.name) { current = f } }
+                    itemsIndexed(files) { _, f -> BrowserRow(DPTVIcon.PLAYLIST, f.name) { onPick(f) } }
                 }
             }
 
@@ -184,7 +184,7 @@ private fun StorageBrowserContent(
                         current?.let { runCatching { File(it, StorageAccess.sanitize(name)).mkdirs() } }
                         refresh++
                     }
-                }, icon = OwnTVIcon.ADD, height = 56.mpx, textSize = 19)
+                }, icon = DPTVIcon.ADD, height = 56.mpx, textSize = 19)
                 tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_cancel), onClick = onDismiss, height = 56.mpx, textSize = 19)
             }
         }
@@ -192,7 +192,7 @@ private fun StorageBrowserContent(
 
 @Composable
 private fun NewFolderDialog(onCreate: (String) -> Unit, onDismiss: () -> Unit) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     var name by remember { mutableStateOf("") }
     val focus = remember { FocusRequester() }
     // A popup window of its own: drawn in the browser's layer, the browser's focus trap kept the cursor
@@ -203,7 +203,7 @@ private fun NewFolderDialog(onCreate: (String) -> Unit, onDismiss: () -> Unit) {
     }
     tv.own.owntv.ui.stage.StagePopup(onDismiss = onDismiss, title = null, eyebrow = null, width = 756.mpx) {
         Text(stringResource(R.string.setup_new_folder), style = tv.own.owntv.ui.theme.stageText(38, 800), color = tv.own.owntv.ui.theme.StageColors.Text, modifier = Modifier.padding(bottom = 22.mpx))
-        OwnTVTextField(name, { name = it }, label = stringResource(R.string.setup_folder_name), placeholder = stringResource(R.string.setup_folder_example), modifier = Modifier.fillMaxWidth().focusRequester(focus), surface = GlassSurface.DIALOGS)
+        DPTVTextField(name, { name = it }, label = stringResource(R.string.setup_folder_name), placeholder = stringResource(R.string.setup_folder_example), modifier = Modifier.fillMaxWidth().focusRequester(focus), surface = GlassSurface.DIALOGS)
         Row(Modifier.fillMaxWidth().padding(top = 24.mpx), horizontalArrangement = Arrangement.spacedBy(14.mpx, Alignment.End)) {
             tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_cancel), onClick = onDismiss, height = 56.mpx, textSize = 19)
             tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_create), onClick = { if (name.isNotBlank()) onCreate(name) }, height = 56.mpx, textSize = 19, tinted = true)
@@ -219,7 +219,7 @@ private fun StorageAccess.StorageRoot.displayLabel(): String = when (kind) {
 }
 
 @Composable
-private fun BrowserRow(icon: OwnTVIcon, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun BrowserRow(icon: DPTVIcon, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     tv.own.owntv.ui.stage.StagePopupOption(
         title = label, onClick = onClick, modifier = modifier,
         leading = { tv.own.owntv.ui.stage.StagePopupIcon(icon) },

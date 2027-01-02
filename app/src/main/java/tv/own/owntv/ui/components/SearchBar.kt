@@ -51,7 +51,7 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.theme.GlassSurface
 import tv.own.owntv.ui.theme.LocalGlass
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.glass
 
 /**
@@ -74,7 +74,7 @@ fun SearchBar(
     placeholder: String? = null,
     surface: GlassSurface? = GlassSurface.CARDS,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val resolvedPlaceholder = placeholder ?: stringResource(R.string.common_search_hint)
     val interaction = remember { MutableInteractionSource() }
     val pillFocused by interaction.collectIsFocusedAsState()
@@ -143,8 +143,8 @@ fun SearchBar(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(
-                icon = OwnTVIcon.SEARCH,
+            DPTVIcon(
+                icon = DPTVIcon.SEARCH,
                 tint = if (focused) colors.primary else colors.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
             )

@@ -58,8 +58,8 @@ import tv.own.owntv.player.ExoPreviewSurface
 import tv.own.owntv.player.PlaybackFailure
 import tv.own.owntv.player.describe
 import tv.own.owntv.player.LivePreviewEngine
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * The Multiview grid: up to four live channels at once, grown from the one already playing.
@@ -153,7 +153,7 @@ private fun Tile(
     onMenu: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val tile = state.tiles[index]
     val focused = state.focused == index
     // Long OK is a key-down held past the system's long-press threshold; Compose reports the repeat
@@ -294,8 +294,8 @@ private fun Tile(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    OwnTVIcon(
-                        OwnTVIcon.ADD,
+                    DPTVIcon(
+                        DPTVIcon.ADD,
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(28.dp),
                     )
@@ -333,7 +333,7 @@ private fun tileFailureText(failure: PlaybackFailure?): String = when {
 /** The channel's name, and the speaker badge on whichever tile the sound is coming from. */
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.TileCaption(name: String, audible: Boolean) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val audioTileLabel = stringResource(R.string.multiview_audio_tile)
     Row(
         Modifier
@@ -346,8 +346,8 @@ private fun androidx.compose.foundation.layout.BoxScope.TileCaption(name: String
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (audible) {
-            OwnTVIcon(
-                OwnTVIcon.VOLUME_HIGH,
+            DPTVIcon(
+                DPTVIcon.VOLUME_HIGH,
                 tint = colors.primary,
                 modifier = Modifier
                     .size(14.dp)

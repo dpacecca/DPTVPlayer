@@ -60,7 +60,7 @@ fun SetTmdbNameDialog(
     onClear: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         var title by remember { mutableStateOf(initialTitle) }
         var year by remember { mutableStateOf(initialYear?.toString() ?: "") }
         val titleFocus = remember { FocusRequester() }
@@ -97,14 +97,14 @@ fun SetTmdbNameDialog(
                     color = StageColors.Muted, modifier = Modifier.padding(top = 10.mpx, bottom = 24.mpx),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(16.mpx)) {
-                    OwnTVTextField(
+                    DPTVTextField(
                         value = title,
                         onValueChange = { title = it },
                         label = stringResource(R.string.common_title),
                         modifier = Modifier.weight(1f),
                         focusRequester = titleFocus,
                     )
-                    OwnTVTextField(
+                    DPTVTextField(
                         value = year,
                         onValueChange = { s -> year = s.filter { it.isDigit() }.take(4) },
                         label = stringResource(R.string.setup_year_optional),

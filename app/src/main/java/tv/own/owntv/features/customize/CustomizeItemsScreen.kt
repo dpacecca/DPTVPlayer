@@ -43,7 +43,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.features.settings.StageFullPage
 import tv.own.owntv.features.settings.StageSettingRow
@@ -57,8 +57,8 @@ import tv.own.owntv.features.settings.PickerDialog
 import tv.own.owntv.features.settings.SettingsViewModel
 import tv.own.owntv.ui.components.chNavPaging
 import tv.own.owntv.ui.components.jumpLazyListTo
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
 import tv.own.owntv.ui.components.TextInputDialog
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.modalScrim
@@ -66,7 +66,7 @@ import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.components.trapVerticalFocusExit
 import tv.own.owntv.core.theme.GlassSurface
 import tv.own.owntv.ui.theme.LocalActionSurface
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.core.customize.MoveKind
 import tv.own.owntv.core.customize.SpanSelector
 
@@ -114,7 +114,7 @@ fun CustomizeItemsScreen(
     if (selectedCategory == null) return
 
     val items = vm.items.collectAsLazyPagingItems()
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val settingsVm: SettingsViewModel = koinViewModel()
     val chNavEnabled by settingsVm.chNavEnabled.collectAsStateWithLifecycle()
     val chNavUpSkip by settingsVm.chNavUpSkip.collectAsStateWithLifecycle()
@@ -192,12 +192,12 @@ fun CustomizeItemsScreen(
                 tv.own.owntv.ui.stage.StageTool(
                     stringResource(R.string.settings_customize_rename_items),
                     onClick = { dialogReturn = renameItemsFocus; vm.bulkRenameAll(autocleanup = false) },
-                    icon = OwnTVIcon.PENCIL, boxed = true, modifier = Modifier.focusRequester(renameItemsFocus),
+                    icon = DPTVIcon.PENCIL, boxed = true, modifier = Modifier.focusRequester(renameItemsFocus),
                 )
                 tv.own.owntv.ui.stage.StageTool(
                     stringResource(R.string.settings_bulk_rename_auto_cleanup),
                     onClick = { dialogReturn = autoCleanupFocus; vm.bulkRenameAll(autocleanup = true) },
-                    icon = OwnTVIcon.SPARKLE, boxed = true, modifier = Modifier.focusRequester(autoCleanupFocus),
+                    icon = DPTVIcon.SPARKLE, boxed = true, modifier = Modifier.focusRequester(autoCleanupFocus),
                 )
             }
             Spacer(Modifier.weight(1f))
@@ -213,7 +213,7 @@ fun CustomizeItemsScreen(
                     ),
                 ),
                 onClick = { dialogReturn = filterFocus; showFilterPicker = true },
-                icon = OwnTVIcon.EYE_OFF, boxed = true,
+                icon = DPTVIcon.EYE_OFF, boxed = true,
                 modifier = Modifier.focusRequester(filterFocus).focusRequester(backFocus),
             )
         },
@@ -225,7 +225,7 @@ fun CustomizeItemsScreen(
             Column(pos) {
                 if (rangeAnchorKey != null) {
                     StageSettingRow(
-                        icon = OwnTVIcon.LAYERS,
+                        icon = DPTVIcon.LAYERS,
                         title = when {
                             rangeMode == SpanSelector.Mode.HIDE -> stringResource(R.string.settings_customize_range_hide_start)
                             rangeMode == SpanSelector.Mode.RENAME -> stringResource(R.string.settings_customize_range_rename_start)
@@ -392,7 +392,7 @@ fun CustomizeItemsScreen(
 /** Confirms a range select over ITEMS: hide or show every item in the chosen span (or cancel). */
 @Composable
 private fun ItemsRangeHideDialog(count: Int, onHide: () -> Unit, onShow: () -> Unit, onDismiss: () -> Unit) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val hideFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { hideFocus.requestFocus() } }
     BackHandler { onDismiss() }
@@ -402,9 +402,9 @@ private fun ItemsRangeHideDialog(count: Int, onHide: () -> Unit, onShow: () -> U
         body = pluralStringResource(R.plurals.settings_customize_selected_items, count, count),
         width = 864.mpx,
         buttons = {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(stringResource(R.string.common_show), onClick = onShow, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(stringResource(R.string.common_hide), onClick = onHide, modifier = Modifier.focusRequester(hideFocus))
+            DPTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(R.string.common_show), onClick = onShow, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(R.string.common_hide), onClick = onHide, modifier = Modifier.focusRequester(hideFocus))
         },
     )
 }
@@ -445,23 +445,23 @@ private fun ItemRow(
     ).joinToString(stringResource(R.string.settings_customize_metadata_separator))
     // A held OK on a Move, Rename or Hide action anchors a span; a normal press on a second row picks its end.
     val actions = listOfNotNull(
-        StageAction(OwnTVIcon.PAGE_TOWARD_FIRST, stringResource(R.string.settings_customize_move_top), onMoveTop, onMoveLongPress),
-        StageAction(OwnTVIcon.CHEVRON_UP, stringResource(R.string.settings_row_menu_move_up), onMoveUp, onMoveLongPress),
-        StageAction(OwnTVIcon.CHEVRON_DOWN, stringResource(R.string.settings_row_menu_move_down), onMoveDown, onMoveLongPress),
-        StageAction(OwnTVIcon.PAGE_TOWARD_LAST, stringResource(R.string.settings_customize_move_bottom), onMoveBottom, onMoveLongPress),
+        StageAction(DPTVIcon.PAGE_TOWARD_FIRST, stringResource(R.string.settings_customize_move_top), onMoveTop, onMoveLongPress),
+        StageAction(DPTVIcon.CHEVRON_UP, stringResource(R.string.settings_row_menu_move_up), onMoveUp, onMoveLongPress),
+        StageAction(DPTVIcon.CHEVRON_DOWN, stringResource(R.string.settings_row_menu_move_down), onMoveDown, onMoveLongPress),
+        StageAction(DPTVIcon.PAGE_TOWARD_LAST, stringResource(R.string.settings_customize_move_bottom), onMoveBottom, onMoveLongPress),
         // Live TV channels get a per-row Rename; Movies/Series rename the whole category from the tool row.
-        if (isLive) StageAction(OwnTVIcon.PENCIL, stringResource(R.string.settings_customize_rename), { if (inRenameRange) onPickRenameEnd() else onRename() }, onRenameLongPress) else null,
-        StageAction(OwnTVIcon.FOLDER, stringResource(R.string.settings_customize_move_to), onMove),
-        onRemoveFromCategory?.let { StageAction(OwnTVIcon.CLOSE, stringResource(R.string.content_remove_from_category), it) },
+        if (isLive) StageAction(DPTVIcon.PENCIL, stringResource(R.string.settings_customize_rename), { if (inRenameRange) onPickRenameEnd() else onRename() }, onRenameLongPress) else null,
+        StageAction(DPTVIcon.FOLDER, stringResource(R.string.settings_customize_move_to), onMove),
+        onRemoveFromCategory?.let { StageAction(DPTVIcon.CLOSE, stringResource(R.string.content_remove_from_category), it) },
         StageAction(
-            OwnTVIcon.EYE_OFF,
+            DPTVIcon.EYE_OFF,
             stringResource(if (row.hidden) R.string.common_show else R.string.common_hide),
             { if (inRangeMode) onPickRangeEnd() else onToggleHidden() },
             onHideLongPress,
         ),
     )
     StageSettingRow(
-        icon = if (isLive) OwnTVIcon.LIVE_TV else OwnTVIcon.MOVIES,
+        icon = if (isLive) DPTVIcon.LIVE_TV else DPTVIcon.MOVIES,
         title = row.displayName,
         desc = meta.ifBlank { null },
         value = if (row.hidden) SettingValue.Custom {
