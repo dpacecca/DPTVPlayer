@@ -37,11 +37,11 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.backup.BackupManager
 import tv.own.owntv.ui.components.BrowseMode
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
+import tv.own.owntv.ui.components.DPTVTextField
 import tv.own.owntv.ui.components.StorageBrowser
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import java.io.File
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.FlowRow
@@ -72,7 +72,7 @@ fun BackupScreen(
 ) {
     val vm: BackupViewModel = koinViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     // A restore can bring a different icon colour than the launcher shows: offer the restart.
     val restoredIcon by vm.restoredIcon.collectAsStateWithLifecycle()
     val appliedIcon = tv.own.owntv.ui.components.rememberAppliedIcon()
@@ -194,7 +194,7 @@ fun BackupScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (last == null) {
-                OwnTVIcon(OwnTVIcon.WARNING, StageColors.Warn, Modifier.size(40.mpx))
+                DPTVIcon(DPTVIcon.WARNING, StageColors.Warn, Modifier.size(40.mpx))
                 Column {
                     Text(stringResource(R.string.more_backup_never_title), style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
@@ -208,7 +208,7 @@ fun BackupScreen(
                     )
                 }
             } else {
-                OwnTVIcon(OwnTVIcon.CHECK, stageAccent.accent, Modifier.size(40.mpx))
+                DPTVIcon(DPTVIcon.CHECK, stageAccent.accent, Modifier.size(40.mpx))
                 Column {
                     Text(
                         stringResource(R.string.more_pane_last_backup) + sep + android.text.format.DateUtils.getRelativeTimeSpanString(
@@ -240,12 +240,12 @@ fun BackupScreen(
                 modifier = Modifier.weight(1f).fillMaxHeight().onFocusChanged { backupFocused = it.hasFocus }.focusGroup(),
                 focusedLook = backupFocused,
             ) { focused ->
-                OwnTVIcon(OwnTVIcon.DOWNLOADS, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
+                DPTVIcon(DPTVIcon.DOWNLOADS, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
                 Text(stringResource(R.string.more_backup_now), style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 10.mpx))
                 Text(stringResource(R.string.more_backup_now_body), style = stageText(16, 500), color = if (focused) StageColors.Text.copy(alpha = 0.8f) else StageColors.Muted, modifier = Modifier.padding(top = 6.mpx))
                 Row(Modifier.padding(top = 16.mpx), horizontalArrangement = Arrangement.spacedBy(8.mpx)) {
-                    BackupTool(stringResource(R.string.more_backup_file_tv), OwnTVIcon.FOLDER, Modifier.focusRequester(firstFocus)) { startExport(false, firstFocus) }
-                    BackupTool(stringResource(R.string.settings_backup_remote), OwnTVIcon.NETWORK, Modifier.focusRequester(phoneFocus)) { startExport(true, phoneFocus) }
+                    BackupTool(stringResource(R.string.more_backup_file_tv), DPTVIcon.FOLDER, Modifier.focusRequester(firstFocus)) { startExport(false, firstFocus) }
+                    BackupTool(stringResource(R.string.settings_backup_remote), DPTVIcon.NETWORK, Modifier.focusRequester(phoneFocus)) { startExport(true, phoneFocus) }
                 }
             }
             // Restore: the same two ways as Back up now, as buttons on the card (owner, P12) — no chooser popup.
@@ -255,14 +255,14 @@ fun BackupScreen(
                 modifier = Modifier.weight(1f).fillMaxHeight().onFocusChanged { restoreFocused = it.hasFocus }.focusGroup(),
                 focusedLook = restoreFocused,
             ) { focused ->
-                OwnTVIcon(OwnTVIcon.REFRESH, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
+                DPTVIcon(DPTVIcon.REFRESH, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
                 Text(stringResource(R.string.settings_backup_restore_action), style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 10.mpx))
                 Text(stringResource(R.string.more_restore_body), style = stageText(16, 500), color = if (focused) StageColors.Text.copy(alpha = 0.8f) else StageColors.Muted, modifier = Modifier.padding(top = 6.mpx))
                 Row(Modifier.padding(top = 16.mpx), horizontalArrangement = Arrangement.spacedBy(8.mpx)) {
-                    BackupTool(stringResource(R.string.more_backup_file_tv), OwnTVIcon.FOLDER, Modifier.focusRequester(restoreBtnFocus)) {
+                    BackupTool(stringResource(R.string.more_backup_file_tv), DPTVIcon.FOLDER, Modifier.focusRequester(restoreBtnFocus)) {
                         if (!working) { dialogReturn = restoreBtnFocus; browser = BrowseMode.FILE; showBrowser = true }
                     }
-                    BackupTool(stringResource(R.string.settings_backup_remote), OwnTVIcon.NETWORK, Modifier.focusRequester(restoreRemoteFocus)) {
+                    BackupTool(stringResource(R.string.settings_backup_remote), DPTVIcon.NETWORK, Modifier.focusRequester(restoreRemoteFocus)) {
                         if (!working) { dialogReturn = restoreRemoteFocus; showRemoteRestore = true }
                     }
                 }
@@ -281,7 +281,7 @@ fun BackupScreen(
                     horizontalArrangement = Arrangement.spacedBy(9.mpx),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    OwnTVIcon(OwnTVIcon.CHECK, stageAccent.accent, Modifier.size(18.mpx))
+                    DPTVIcon(DPTVIcon.CHECK, stageAccent.accent, Modifier.size(18.mpx))
                     Text(stringResource(sectionLabelRes(section)), style = stageText(16, 700), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -291,7 +291,7 @@ fun BackupScreen(
         val status = @Composable { text: String, color: Color -> Text(text, style = stageText(17, 500), color = color, modifier = Modifier.padding(top = 20.mpx)) }
         when (val s = state) {
             BackupViewModel.State.Working -> Row(Modifier.padding(top = 20.mpx), verticalAlignment = Alignment.CenterVertically) {
-                OwnTVSpinner(sizeDp = 22)
+                DPTVSpinner(sizeDp = 22)
                 Spacer(Modifier.width(12.mpx))
                 Text(stringResource(R.string.settings_backup_working), style = stageText(17, 500), color = StageColors.Muted)
             }
@@ -485,7 +485,7 @@ private fun BackupPasswordDialog(
             tv.own.owntv.ui.stage.StageButton(confirmLabel, onClick = { if (password.isNotBlank()) onConfirm(password) }, height = 56.mpx, textSize = 19, tinted = true)
         },
     ) {
-        OwnTVTextField(
+        DPTVTextField(
             value = password,
             onValueChange = { password = it },
             label = stringResource(R.string.settings_backup_password),
@@ -587,7 +587,7 @@ private fun ProfilePinDialog(
             )
         },
     ) {
-        OwnTVTextField(
+        DPTVTextField(
             value = pin,
             onValueChange = { pin = it; wrong = false },
             label = stringResource(R.string.settings_backup_profile_pin),
@@ -707,14 +707,14 @@ private fun CheckRow(
 
 /** A button inside a More card ("File on this TV"): 42 high, 16/700, white 6%; focused = FILLED. */
 @Composable
-private fun BackupTool(text: String, icon: OwnTVIcon, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun BackupTool(text: String, icon: DPTVIcon, modifier: Modifier = Modifier, onClick: () -> Unit) {
     StageSurface(
         onClick = onClick, radius = 15.mpx, modifier = modifier.height(42.mpx),
         idle = Modifier.background(StageColors.ControlFill, RoundedCornerShape(15.mpx)),
     ) { focused ->
         val c = if (focused) stageAccent.onAccent else StageColors.Text
         Row(Modifier.padding(horizontal = 16.mpx), horizontalArrangement = Arrangement.spacedBy(9.mpx), verticalAlignment = Alignment.CenterVertically) {
-            OwnTVIcon(icon, c, Modifier.size(18.mpx))
+            DPTVIcon(icon, c, Modifier.size(18.mpx))
             Text(text, style = stageText(16, 700), color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

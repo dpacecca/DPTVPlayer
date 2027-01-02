@@ -5,7 +5,7 @@
 ## Screen
 
 - `MainSection.LIVE_TV` zeigt immer `EpgScreen(liveMode = true)`. `MainSection.EPG` hat keinen
-  Rail-Eintrag mehr und leitet auf `LIVE_TV` um (`OwnTVShell.kt`). `LiveScreen` (Listenansicht)
+  Rail-Eintrag mehr und leitet auf `LIVE_TV` um (`DPTVShell.kt`). `LiveScreen` (Listenansicht)
   wird nicht mehr gerendert, der Code bleibt.
 - Oben: Video 528×297 mpx + `GuideInfoBlock` (Titel 2 Zeilen, Zeit + Fortschritt + Restminuten,
   Catch-up, Kanal + Stream-Chips "1080p"/"25 FPS"/"STEREO" aus `previewEngine.streamChips`, nur
@@ -55,7 +55,7 @@ Die Vorschau folgt dem Fokus nicht mehr, nur OK.
 
 ## v2.1.0
 
-- Vollbild <-> Guide: Live TV bleibt unter dem Vollbild-Player komponiert (`OwnTVShell`: Browse-Box mit
+- Vollbild <-> Guide: Live TV bleibt unter dem Vollbild-Player komponiert (`DPTVShell`: Browse-Box mit
   `alpha 0` + `onEnter = cancelFocusChange()` solange FULLSCREEN). Back baut den Guide nicht neu, lädt nicht
   neu, scrollt nicht neu; die gehoistete Surface wechselt nur ihre Größe.
 - Navigation: ◀ auf "jetzt" schiebt die Kategorien links heraus (Guide rückt per `offset` nach rechts,
@@ -86,7 +86,7 @@ Die Vorschau folgt dem Fokus nicht mehr, nur OK.
 - Start: neuer `StartupMode.GUIDE` (Standard; einmalig `startup_guide_defaulted`: Home → Guide) öffnet Live TV
   auf `lastWatchedLiveChannel()` mit laufender Vorschau.
 - Leerlauf: 30 s ohne Taste/Touch im Guide (Vorschau aktiv, kein Dialog-Fenster) → Vollbild auf dem Kanal im
-  Video (`GUIDE_IDLE_FULLSCREEN_MS`, `lastInputAt` in `OwnTVShell`).
+  Video (`GUIDE_IDLE_FULLSCREEN_MS`, `lastInputAt` in `DPTVShell`).
 
 ## v2.1.2
 

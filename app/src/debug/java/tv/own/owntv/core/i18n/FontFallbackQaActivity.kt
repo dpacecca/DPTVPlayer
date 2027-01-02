@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.core.theme.AccentColor
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.PopupFontTheme
 import tv.own.owntv.core.theme.ThemeMode
 
@@ -26,7 +26,7 @@ class FontFallbackQaActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            OwnTVTheme(
+            DPTVTheme(
                 themeMode = ThemeMode.DARK,
                 accent = AccentColor.TEAL,
                 systemInDarkTheme = true,

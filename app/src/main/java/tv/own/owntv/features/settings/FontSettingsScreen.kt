@@ -14,7 +14,7 @@ import tv.own.owntv.core.theme.AppFontFamily
 import tv.own.owntv.core.theme.FontCustomization
 import tv.own.owntv.core.theme.PopupFontScale
 import tv.own.owntv.core.theme.UiFontScale
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -47,7 +47,7 @@ fun FontSettingsScreen(
         val fontTitle = stringResource(R.string.settings_main_interface_font)
         val fontValue = SettingValue.Choice(familyLabel(current.mainFamily))
         StageSettingRow(
-            icon = OwnTVIcon.TEXT_SIZE,
+            icon = DPTVIcon.TEXT_SIZE,
             title = fontTitle,
             desc = stringResource(R.string.settings_font_preview),
             value = fontValue,
@@ -59,7 +59,7 @@ fun FontSettingsScreen(
         val sizeValue = SettingValue.Stepper(percent(current.sizePercent))
         val stepSize = { d: Int -> onSet(current.copy(sizePercent = UiFontScale.clamp(current.sizePercent + d * UiFontScale.STEP))) }
         StageSettingRow(
-            icon = OwnTVIcon.TEXT_SIZE,
+            icon = DPTVIcon.TEXT_SIZE,
             title = sizeTitle,
             desc = stringResource(R.string.settings_font_size_range, UiFontScale.MIN, UiFontScale.MAX),
             value = sizeValue,
@@ -71,7 +71,7 @@ fun FontSettingsScreen(
         val popupValue = SettingValue.Stepper(percent(current.popupFontSizePercent))
         val stepPopup = { d: Int -> onSet(current.copy(popupFontSizePercent = PopupFontScale.clamp(current.popupFontSizePercent + d * PopupFontScale.STEP))) }
         StageSettingRow(
-            icon = OwnTVIcon.TEXT_SIZE,
+            icon = DPTVIcon.TEXT_SIZE,
             title = popupTitle,
             desc = stringResource(R.string.settings_popup_font_size_description),
             value = popupValue,
@@ -81,7 +81,7 @@ fun FontSettingsScreen(
         )
         val reset = stringResource(R.string.common_reset)
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = reset,
             desc = null,
             value = null,

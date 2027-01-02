@@ -1,7 +1,7 @@
 package tv.own.owntv.core.theme
 
 /**
- * Material You-style accent presets. OwnTV can't rely on true wallpaper-based dynamic color (a phone
+ * Material You-style accent presets. DPTVPlayer can't rely on true wallpaper-based dynamic color (a phone
  * feature that isn't dependable on Android TV), so instead the user picks an accent and the M3 color
  * scheme is seeded from it.
  *

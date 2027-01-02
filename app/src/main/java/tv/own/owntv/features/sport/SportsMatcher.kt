@@ -11,7 +11,7 @@ import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 
 /**
  * Resolves an ESPN fixture to channels from the user's own playlists — Lume's EPG-based channel
- * matching (AGPL-3.0, https://github.com/bilipp/Lume), adapted to OwnTV's DAOs.
+ * matching (AGPL-3.0, https://github.com/bilipp/Lume), adapted to DPTVPlayer's DAOs.
  *
  * ## Why this file looks the way it does
  *

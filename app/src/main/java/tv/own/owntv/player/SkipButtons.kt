@@ -9,8 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
 import tv.own.owntv.ui.theme.mpx
 
 /** Skip intro/outro buttons for content with TheIntroDB segment data. */
@@ -30,17 +30,17 @@ internal fun SkipButtons(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (hasIntro) {
-            OwnTVButton(
+            DPTVButton(
                 stringResource(R.string.player_skip_intro),
                 onClick = onSkipIntro,
-                style = OwnTVButtonStyle.SECONDARY,
+                style = DPTVButtonStyle.SECONDARY,
             )
         }
         if (hasOutro) {
-            OwnTVButton(
+            DPTVButton(
                 stringResource(R.string.player_skip_outro),
                 onClick = onSkipOutro,
-                style = OwnTVButtonStyle.SECONDARY,
+                style = DPTVButtonStyle.SECONDARY,
             )
         }
     }

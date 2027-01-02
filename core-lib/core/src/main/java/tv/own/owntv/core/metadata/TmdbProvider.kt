@@ -18,7 +18,7 @@ import java.net.URLEncoder
 class TmdbProvider(
     private val http: HttpClient,
     private val settings: SettingsRepository,
-    private val clientId: OwnTVClientId,
+    private val clientId: DPTVClientId,
     private val budget: MetadataBudget,
 ) : MetadataProvider {
 
@@ -420,8 +420,8 @@ class TmdbProvider(
     companion object {
         private const val TAG = "TmdbProvider"
 
-        /** Own tag so a spend trace can be filtered on its own: `adb logcat -s OwnTVSpend`. */
-        private const val SPEND_TAG = "OwnTVSpend"
+        /** Own tag so a spend trace can be filtered on its own: `adb logcat -s DPTVSpend`. */
+        private const val SPEND_TAG = "DPTVSpend"
         private const val CAST_LIMIT = 15
 
         /**

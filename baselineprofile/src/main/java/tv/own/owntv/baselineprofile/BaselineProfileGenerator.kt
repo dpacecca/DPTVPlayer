@@ -7,10 +7,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Records the OwnTV baseline profile (audit ST1).
+ * Records the DPTVPlayer baseline profile (audit ST1).
  *
  * Everything this journey touches gets AOT-compiled into the shipped APK, so on the low-end ARM
- * boxes OwnTV targets the Compose runtime, Room's query machinery, Koin's graph resolution and the
+ * boxes DPTVPlayer targets the Compose runtime, Room's query machinery, Koin's graph resolution and the
  * shell composition no longer run interpreted while the user waits for the first screen.
  *
  * **Must be recorded on an API 33+ device** — below that the benchmark library refuses to collect

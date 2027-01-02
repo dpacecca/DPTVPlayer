@@ -18,7 +18,7 @@ import tv.own.owntv.core.jellyfin.JellyfinClient
 import tv.own.owntv.core.jellyfin.JellyfinItem
 import tv.own.owntv.core.jellyfin.JellyfinKind
 import tv.own.owntv.core.jellyfin.JellyfinStore
-import tv.own.owntv.player.OwnTVPlayer
+import tv.own.owntv.player.DPTVPlayer
 
 /**
  * The Jellyfin section (DPTV v2.9.0): sign-in, the movie and show shelves, a title's page, and
@@ -27,7 +27,7 @@ import tv.own.owntv.player.OwnTVPlayer
 class JellyfinViewModel(
     private val client: JellyfinClient,
     store: JellyfinStore,
-    private val player: OwnTVPlayer,
+    private val player: DPTVPlayer,
 ) : ViewModel() {
 
     val account: StateFlow<JellyfinAccount?> = store.account.stateIn(viewModelScope, SharingStarted.Eagerly, null)

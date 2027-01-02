@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 
 /**
- * The TV finished starting up, or OwnTV was updated. Runs in the `:autostart` process (see [AutoStart]),
+ * The TV finished starting up, or DPTVPlayer was updated. Runs in the `:autostart` process (see [AutoStart]),
  * so a boot with only the wake option on starts the small listener, not the whole app.
  */
 class AutoStartReceiver : BroadcastReceiver() {

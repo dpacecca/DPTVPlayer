@@ -16,19 +16,18 @@ New knowledge belongs in `docs/`, never in `HANDOFF.md` or in the root.
 
 - What the user sees is **DPTVPlayer**: `applicationId tv.dptv.player`
   (`app/build.gradle.kts`), `app_name`, the `dptv://` scheme, branding.
-- Technically **tv.own.owntv** stays frozen: Kotlin packages,
-  `android.namespace`, core group `tv.own.owntv`, `OwnTVDatabase`,
-  `OwnTV*` classes/files (e.g. `OwnTVApp.kt`, `OwnTVShell.kt`,
-  `OwnTVIcon.kt`), DataStore names and the backup file header.
-- Files the user sees are named after DPTVPlayer: backups
-  (`dptvplayer-backup.dptv`; older `.own` files still restore), the playback
-  report and the app folder `DPTVPlayer`. An install that already has files in
-  the old `OwnTV` folder keeps using it.
-- No renaming of packages, classes, files or the core group without an
-  explicit request from the user. The reasons are in `docs/BRANDING.md`.
-- Do not spread internal `OwnTV` names into new code, but do not rename
-  existing ones. New user-visible text goes in as `sport_*` in
-  `res/values/strings.xml` + `values-de/`.
+- The package **tv.own.owntv** stays frozen: Kotlin packages,
+  `android.namespace`, core group `tv.own.owntv`. Classes, files, stored data
+  and backups use DPTV names.
+- `core/migrate/LegacyNames.kt` moves data stored under the old names. Never
+  remove it, and never rename a stored name without adding it there.
+- Still named OwnTV on purpose: external services (`tmdb.owntv.me`, `x-owntv-*`
+  headers, the OpenSubtitles proxy), the `libmpv` artifact, WorkManager work
+  names, `owntv://` alarm URIs, TV home ids and copyright notices.
+- No renaming of packages or the core group without an explicit request from
+  the user. The reasons are in `docs/BRANDING.md`.
+- New user-visible text goes in as `sport_*` in `res/values/strings.xml` +
+  `values-de/`.
 
 ## 3. Documentation rules
 
@@ -78,3 +77,9 @@ New knowledge belongs in `docs/`, never in `HANDOFF.md` or in the root.
   `release=<choice>` (patch/minor/major). The workflow bumps the newest `vX.Y.Z` tag, builds
   the signed APKs and publishes the GitHub Release (it creates the tag; agents cannot push tags).
 - Agents do not automatically ask for or trigger releases — releases are user-initiated only.
+
+## 8. Follow every merge and build through (user rule, 2027-01-02)
+
+After each merge, and for each build it starts: check every 5 minutes, fix any
+errors and keep retrying until released. Do not stop at the first failure.
+This covers GitHub checks and the Gitea builds on git.pacecca.com.

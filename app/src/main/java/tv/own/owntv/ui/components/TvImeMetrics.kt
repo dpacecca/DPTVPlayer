@@ -34,7 +34,7 @@ internal object TvImeDefaults {
     const val FALLBACK_KEYBOARD_FRACTION = 0.45f
     const val POLL_INTERVAL_MS = 100L
     const val POLL_DURATION_MS = 2_000L
-    const val TAG = "OwnTV-IME"
+    const val TAG = "DPTV-IME"
 }
 
 @Stable
@@ -45,7 +45,7 @@ internal class TvImeWatcher(private val hostView: View) {
         private set
 
     private val prefs = hostView.context.applicationContext.getSharedPreferences(
-        "owntv_ime_calibration",
+        "dptv_ime_calibration",
         Context.MODE_PRIVATE,
     )
     private val rect = Rect()

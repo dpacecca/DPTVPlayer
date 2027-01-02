@@ -142,7 +142,7 @@ class LiveTuneControllerTest {
         runCurrent()
         assertTrue(c.liveOnExo.value)
         engines.exoWatch!!.complete("boom")
-        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        advanceTimeBy(DPTVPlayer.SURFACE_HANDOFF_MS + 1)
         assertFalse(c.liveOnExo.value)
         assertTrue(engines.log.contains("mpv:${channel(3).streamUrl}"))
         engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
@@ -190,7 +190,7 @@ class LiveTuneControllerTest {
         engines.exoWatch!!.complete(null)
         advanceTimeBy(60_000)
         later.complete("played, then stalled for 18s without recovering")
-        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        advanceTimeBy(DPTVPlayer.SURFACE_HANDOFF_MS + 1)
     }
 
     @Test
@@ -250,7 +250,7 @@ class LiveTuneControllerTest {
         c.expectPromotion(channel(10))
         assertFalse(c.liveOnExo.value)
         c.tune(channel(10))
-        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1_000)
+        advanceTimeBy(DPTVPlayer.SURFACE_HANDOFF_MS + 1_000)
         assertTrue(engines.log.any { it.startsWith("mpv:") })
         assertFalse("the failed preview is not promoted", engines.log.contains("exo-unmute"))
     }
@@ -297,7 +297,7 @@ class LiveTuneControllerTest {
         c.tune(channel(9))
         runCurrent()
         c.toggleEngine()
-        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        advanceTimeBy(DPTVPlayer.SURFACE_HANDOFF_MS + 1)
         assertEquals(listOf(true), host.pins)
         assertTrue(engines.log.contains("mpv:${channel(9).streamUrl}"))
         engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))

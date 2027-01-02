@@ -17,7 +17,7 @@ import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
 import tv.own.owntv.core.settings.PlayerHoldOkAction
 import tv.own.owntv.core.settings.PlayerShortOkAction
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.restoreAfterDialogClose
 
 private enum class PlayerButtonsDialog { NONE, HOLD_OK, SHORT_OK }
@@ -72,7 +72,7 @@ internal fun PlayerButtonsSettingsRows(scrollState: ScrollState, vm: PlayerButto
 
     StageSettingsHeading(stringResource(R.string.settings_player_buttons), 4)
     KeyedSettingRow(
-        icon = OwnTVIcon.CH_NAV,
+        icon = DPTVIcon.CH_NAV,
         title = stringResource(R.string.settings_player_hold_ok),
         desc = stringResource(R.string.settings_player_hold_ok_description),
         value = SettingValue.Choice(holdOkLabel(options.holdOk)),
@@ -81,7 +81,7 @@ internal fun PlayerButtonsSettingsRows(scrollState: ScrollState, vm: PlayerButto
         modifier = Modifier.focusRequester(holdFocus),
     )
     KeyedSettingRow(
-        icon = OwnTVIcon.PLAY,
+        icon = DPTVIcon.PLAY,
         title = stringResource(R.string.settings_player_short_ok),
         desc = stringResource(R.string.settings_player_short_ok_description),
         value = SettingValue.Choice(shortOkLabel(options.shortOk)),
@@ -90,7 +90,7 @@ internal fun PlayerButtonsSettingsRows(scrollState: ScrollState, vm: PlayerButto
         modifier = Modifier.focusRequester(shortFocus),
     )
     KeyedSettingRow(
-        icon = OwnTVIcon.SWAP,
+        icon = DPTVIcon.SWAP,
         title = stringResource(R.string.settings_player_swap_channel_keys),
         desc = stringResource(R.string.settings_player_swap_channel_keys_description),
         value = SettingValue.Switch(options.swapChannelKeys),
@@ -98,7 +98,7 @@ internal fun PlayerButtonsSettingsRows(scrollState: ScrollState, vm: PlayerButto
         onClick = { vm.setSwapChannelKeys(!options.swapChannelKeys) },
     )
     KeyedSettingRow(
-        icon = OwnTVIcon.MORE,
+        icon = DPTVIcon.MORE,
         title = stringResource(R.string.settings_player_number_keys_tune),
         desc = stringResource(R.string.settings_player_number_keys_tune_description),
         value = SettingValue.Switch(options.numberKeysTune),

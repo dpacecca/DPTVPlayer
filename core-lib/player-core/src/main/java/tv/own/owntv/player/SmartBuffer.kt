@@ -18,7 +18,7 @@ import tv.own.owntv.core.player.PlayerBudget
  *  - **Live is out of scope**: live has its own latency / pre-buffer settings and its own byte rules
  *    (`LiveBuffer`, `MpvLiveBuffer`), so every live answer here is the tier's, unchanged.
  *  - **The low-memory trim wins**: once the OS has asked for memory back, nothing here raises mpv's cache
- *    again until the next load (the rule [OwnTVPlayer.onTrimMemory] already had).
+ *    again until the next load (the rule [DPTVPlayer.onTrimMemory] already had).
  *
  * Both caps are ceilings, not allocations: the engines only hold what they have downloaded, and stop at
  * whichever of the duration or the byte target comes first, so a low-bitrate film costs no more memory

@@ -33,7 +33,7 @@ import androidx.compose.ui.res.pluralStringResource
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.core.settings.GuideWidthLimits
 import tv.own.owntv.core.settings.GuideWidthShares
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.trapAllFocusExit
 
 /** Layout setting for the Guide's pinned channel column and scrollable programme timeline. */
@@ -62,7 +62,7 @@ fun GuideWidthSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) 
         val title = stringResource(R.string.content_epg_title)
         val value = SettingValue.Opens(stringResource(if (enabled) R.string.settings_live_latency_custom else R.string.settings_subtitle_default))
         StageSettingRow(
-            icon = OwnTVIcon.EPG,
+            icon = DPTVIcon.EPG,
             title = title,
             desc = stringResource(R.string.settings_guide_width_summary, current.channels, current.epg),
             value = value,
@@ -76,7 +76,7 @@ fun GuideWidthSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) 
         )
         val reset = stringResource(R.string.common_reset)
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = reset,
             desc = stringResource(R.string.settings_guide_width_summary, GuideWidthLimits.defaults.channels, GuideWidthLimits.defaults.epg),
             value = null,

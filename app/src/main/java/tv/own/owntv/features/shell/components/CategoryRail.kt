@@ -59,13 +59,13 @@ import androidx.compose.ui.draw.rotate
 import tv.own.owntv.ui.components.longPressMenuGuard
 import tv.own.owntv.ui.components.ChannelGenre
 import tv.own.owntv.ui.components.NavAccentBar
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.ProviderChip
 import tv.own.owntv.ui.components.rememberNavLadderColors
 import tv.own.owntv.ui.components.SearchBar
@@ -78,7 +78,7 @@ import tv.own.owntv.ui.components.roundedPanel
 import tv.own.owntv.ui.theme.Dimens
 import tv.own.owntv.core.theme.GlassSurface
 import tv.own.owntv.ui.theme.LocalGlass
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.glass
 
 /**
@@ -90,7 +90,7 @@ import tv.own.owntv.ui.theme.glass
 data class RailCategory(
     /** Stable provider/category key. Synthetic rows keep their English key here for filtering and state. */
     val fullName: String,
-    val icon: OwnTVIcon? = null,
+    val icon: DPTVIcon? = null,
     @param:androidx.annotation.StringRes val labelRes: Int? = null,
     // Whether to show the genre hint dot. False for synthetic aggregates ("All Channels/Movies/Series")
     // that combine every provider category — those aren't a real provider genre, so no dot.
@@ -143,7 +143,7 @@ fun CategoryRail(
      *  bypassing Compose's 2D spatial search so focus never lands on the search bar or an arbitrary row. */
     onNavigateRight: (() -> Unit)? = null,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     var hasFocus by remember { mutableStateOf(false) }
     // Folder search (for big libraries). Filters the rail by name but keeps each folder's ORIGINAL
     // index, so selection highlighting and onSelect still map correctly. Reset when the rail loses
@@ -416,12 +416,12 @@ private fun RailPill(
                         // the live remote cursor on the content pane.
                         focused -> Modifier.border(
                             tv.own.owntv.ui.theme.LocalFocusBorderWidth.current,
-                            OwnTVTheme.colors.focusBorder,
+                            DPTVTheme.colors.focusBorder,
                             shape,
                         )
                         selected -> Modifier.border(
                             1.dp,
-                            OwnTVTheme.colors.focusBorder.copy(alpha = 0.28f),
+                            DPTVTheme.colors.focusBorder.copy(alpha = 0.28f),
                             shape,
                         )
                         else -> Modifier
@@ -438,7 +438,7 @@ private fun RailPill(
                 // Favorites / History carry an [icon] inline before the name; category folders show the
                 // name alone with no abbreviation badge (#75).
                 if (category.icon != null) {
-                    OwnTVIcon(icon = category.icon, tint = ladder.icon, filled = activeSelected, modifier = Modifier.size(if (expanded) 20.dp else Dimens.RailPillSize / 2))
+                    DPTVIcon(icon = category.icon, tint = ladder.icon, filled = activeSelected, modifier = Modifier.size(if (expanded) 20.dp else Dimens.RailPillSize / 2))
                     if (expanded) Spacer(Modifier.width(8.dp))
                 } else if (expanded && category.showGenreDot) {
                     // Genre hint dot (Sport/News/Movies/Action/…); unknown categories show the grey
@@ -491,7 +491,7 @@ fun CategoryContextMenu(
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     androidx.activity.compose.BackHandler { onDismiss() }
     // The long-press menu look (P4-05), as the channel and settings-row menus draw it.
-    tv.own.owntv.ui.components.OwnTVPopup(onDismissRequest = onDismiss) {
+    tv.own.owntv.ui.components.DPTVPopup(onDismissRequest = onDismiss) {
         androidx.compose.foundation.layout.Box(
             Modifier.fillMaxSize().longPressMenuGuard().modalScrim().trapAllFocusExit().focusGroup(),
             contentAlignment = Alignment.Center,
@@ -501,23 +501,23 @@ fun CategoryContextMenu(
                 if (canMove) {
                     tv.own.owntv.ui.stage.StageMenuItem(
                         stringResource(tv.own.owntv.R.string.content_move), onClick = onMove,
-                        icon = OwnTVIcon.MOVE, modifier = Modifier.focusRequester(focus),
+                        icon = DPTVIcon.MOVE, modifier = Modifier.focusRequester(focus),
                     )
                 }
                 if (canHide) {
                     tv.own.owntv.ui.stage.StageMenuItem(
                         stringResource(tv.own.owntv.R.string.common_hide), onClick = onHide,
-                        icon = OwnTVIcon.EYE_OFF, modifier = if (!canMove) Modifier.focusRequester(focus) else Modifier,
+                        icon = DPTVIcon.EYE_OFF, modifier = if (!canMove) Modifier.focusRequester(focus) else Modifier,
                     )
                 }
                 if (resetLabel != null) {
                     tv.own.owntv.ui.stage.StageMenuItem(
                         resetLabel, onClick = { confirmingReset = true },
-                        icon = OwnTVIcon.REFRESH,
+                        icon = DPTVIcon.REFRESH,
                         modifier = if (!canMove && !canHide) Modifier.focusRequester(focus) else Modifier,
                     )
                 }
-                tv.own.owntv.ui.stage.StageMenuItem(stringResource(tv.own.owntv.R.string.common_cancel), onClick = onDismiss, icon = OwnTVIcon.CLOSE)
+                tv.own.owntv.ui.stage.StageMenuItem(stringResource(tv.own.owntv.R.string.common_cancel), onClick = onDismiss, icon = DPTVIcon.CLOSE)
             }
         }
     }
@@ -558,7 +558,7 @@ private fun RestoreConfirmPopup(
         runCatching { focus.requestFocus() }
     }
     androidx.activity.compose.BackHandler { onDismiss() }
-    tv.own.owntv.ui.components.OwnTVPopup(onDismissRequest = onDismiss) {
+    tv.own.owntv.ui.components.DPTVPopup(onDismissRequest = onDismiss) {
         androidx.compose.foundation.layout.Box(
             Modifier.fillMaxSize().longPressMenuGuard().modalScrim().trapAllFocusExit().focusGroup(),
             contentAlignment = Alignment.Center,
@@ -593,12 +593,12 @@ private fun RestoreConfirmPopup(
                 if (!lines.isNullOrEmpty()) {
                     tv.own.owntv.ui.stage.StageMenuItem(
                         restoreLabel ?: stringResource(tv.own.owntv.R.string.common_reset), onClick = onRestore,
-                        icon = OwnTVIcon.REFRESH, modifier = Modifier.focusRequester(focus),
+                        icon = DPTVIcon.REFRESH, modifier = Modifier.focusRequester(focus),
                     )
                 }
                 tv.own.owntv.ui.stage.StageMenuItem(
                     stringResource(tv.own.owntv.R.string.common_cancel), onClick = onDismiss,
-                    icon = OwnTVIcon.CLOSE,
+                    icon = DPTVIcon.CLOSE,
                     modifier = if (lines.isNullOrEmpty()) Modifier.focusRequester(focus) else Modifier,
                 )
             }

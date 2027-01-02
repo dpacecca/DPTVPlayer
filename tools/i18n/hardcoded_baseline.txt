@@ -84,7 +84,7 @@
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	$trigger visible=${next.visible} source=${next.source} displayH=$displayHeight
-1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	OwnTV-IME
+1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	DPTV-IME
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	attach
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	dismissed
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	hidden
@@ -92,6 +92,5 @@
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	keyboardTop=${next.keyboardTopPx} obscured=${next.obscuredBottomPx}
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	keyboard_height_px
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	layout
-1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	owntv_ime_calibration
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	poll
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	requested

@@ -8,15 +8,15 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /** A circular progress ring (0..1). Used for inline download progress. */
 @Composable
 fun ProgressRing(
     fraction: Float,
     modifier: Modifier = Modifier,
-    color: Color = OwnTVTheme.colors.primary,
-    trackColor: Color = OwnTVTheme.colors.surfaceContainerHighest,
+    color: Color = DPTVTheme.colors.primary,
+    trackColor: Color = DPTVTheme.colors.surfaceContainerHighest,
 ) {
     Canvas(modifier = modifier) {
         val stroke = size.minDimension * 0.13f

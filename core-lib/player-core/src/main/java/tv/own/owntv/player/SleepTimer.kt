@@ -130,7 +130,7 @@ class SleepTimer(
 
     enum class EndKind { FILM, EPISODE }
 
-    /** The player's side of "End of film / episode" — [OwnTVPlayer]. */
+    /** The player's side of "End of film / episode" — [DPTVPlayer]. */
     interface ItemEnd {
         /** While true, the next natural end stops instead of autoplaying, and emits [stoppedAtItemEnd]. */
         var stopAtItemEnd: Boolean

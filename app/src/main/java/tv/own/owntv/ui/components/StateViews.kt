@@ -27,16 +27,16 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import kotlinx.coroutines.delay
 import tv.own.owntv.R
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /** Lightweight indeterminate spinner drawn with Canvas (no Material dependency). */
 @Composable
-fun OwnTVSpinner(
+fun DPTVSpinner(
     modifier: Modifier = Modifier,
     sizeDp: Int = 44,
-    color: Color = OwnTVTheme.colors.accent,
+    color: Color = DPTVTheme.colors.accent,
 ) {
-    // (OwnTV) Turns in [SPINNER_STEPS] steps rather than every frame: on a TV each frame redraws the whole
+    // (DPTVPlayer) Turns in [SPINNER_STEPS] steps rather than every frame: on a TV each frame redraws the whole
     // window, so a per-frame spinner kept the render thread busy for as long as it showed (a quarter of the
     // app's CPU during an import). The step is read only while drawing: one redraw per step, no recomposition.
     val step = remember { mutableIntStateOf(0) }
@@ -78,12 +78,12 @@ fun LoadingState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        OwnTVSpinner()
+        DPTVSpinner()
         Spacer(Modifier.height(16.dp))
         Text(
             text = message,
             style = MaterialTheme.typography.bodyLarge,
-            color = OwnTVTheme.colors.textSecondary,
+            color = DPTVTheme.colors.textSecondary,
             textAlign = TextAlign.Center,
         )
     }
@@ -98,7 +98,7 @@ fun ErrorState(
     retryLabel: String? = null,
     onRetry: (() -> Unit)? = null,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val resolvedTitle = title ?: stringResource(R.string.common_something_went_wrong)
     val resolvedRetryLabel = retryLabel ?: stringResource(R.string.common_retry)
     Column(
@@ -117,7 +117,7 @@ fun ErrorState(
         )
         if (onRetry != null) {
             Spacer(Modifier.height(20.dp))
-            OwnTVButton(label = resolvedRetryLabel, onClick = onRetry, icon = OwnTVIcon.HISTORY)
+            DPTVButton(label = resolvedRetryLabel, onClick = onRetry, icon = DPTVIcon.HISTORY)
         }
     }
 }
@@ -125,20 +125,20 @@ fun ErrorState(
 /** Centered empty state: icon + title + message + optional call-to-action button. */
 @Composable
 fun EmptyState(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     title: String,
     message: String,
     modifier: Modifier = Modifier,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        OwnTVIcon(icon = icon, tint = colors.textSecondary, modifier = Modifier.size(56.dp))
+        DPTVIcon(icon = icon, tint = colors.textSecondary, modifier = Modifier.size(56.dp))
         Spacer(Modifier.height(16.dp))
         Text(
             text = title,
@@ -156,7 +156,7 @@ fun EmptyState(
         )
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(20.dp))
-            OwnTVButton(label = actionLabel, onClick = onAction, icon = OwnTVIcon.MENU)
+            DPTVButton(label = actionLabel, onClick = onAction, icon = DPTVIcon.MENU)
         }
     }
 }

@@ -6,7 +6,7 @@ package tv.own.owntv.core.theme
  * Values are ARGB longs rather than `androidx.compose.ui.graphics.Color` because core carries the
  * Compose *runtime* only — no `compose-ui` — and because the two apps build different colour
  * schemes from them (`androidx.tv.material3` on the TV, `androidx.compose.material3` here). Each
- * app wraps a value once: `Color(OwnTVPalette.DarkBackground)`.
+ * app wraps a value once: `Color(DPTVPalette.DarkBackground)`.
  *
  * Dark uses a near-black pitch green (#060b07) so the panel colours (Phase 6) pop against
  * the deep dark surface while keeping a subtle green undertone. NEUTRAL and the secondary/tertiary roles are
@@ -17,7 +17,7 @@ package tv.own.owntv.core.theme
  * detail pane distinct in both themes instead of collapsing into the greyer generic elevation
  * steps. Both apps draw those same three regions, so they belong here rather than in either one.
  */
-object OwnTVPalette {
+object DPTVPalette {
 
     /** Brand mark colour (the DPTV-Player play logo) — constant, and the fixed signature accent. */
     const val AccentCyan = 0xFF4FEE94L

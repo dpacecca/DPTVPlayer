@@ -170,6 +170,6 @@ class PlaybackVisibilityWatch(context: Context) {
     private fun now() = SystemClock.uptimeMillis()
 
     private companion object {
-        const val TAG = "OwnTV-Visibility"
+        const val TAG = "DPTV-Visibility"
     }
 }

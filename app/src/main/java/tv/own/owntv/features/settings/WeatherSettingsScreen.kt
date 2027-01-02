@@ -33,7 +33,7 @@ import tv.own.owntv.core.theme.AccentColor
 import tv.own.owntv.features.shell.components.LocalClockWeather
 import tv.own.owntv.features.shell.components.StageClock
 import tv.own.owntv.features.shell.components.clockColor
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.TextInputDialog
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.labelRes
@@ -82,7 +82,7 @@ fun WeatherSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val showTitle = stringResource(R.string.settings_show_weather)
         val showValue = SettingValue.Switch(enabled)
         StageSettingRow(
-            icon = OwnTVIcon.SUN,
+            icon = DPTVIcon.SUN,
             title = showTitle,
             desc = stringResource(R.string.settings_line_show_weather),
             value = showValue,
@@ -92,7 +92,7 @@ fun WeatherSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val locationTitle = stringResource(R.string.settings_custom_location)
         val locationValue = SettingValue.Opens(location.ifBlank { stringResource(R.string.settings_auto) })
         StageSettingRow(
-            icon = OwnTVIcon.LANGUAGE,
+            icon = DPTVIcon.LANGUAGE,
             title = locationTitle,
             desc = stringResource(R.string.settings_line_custom_location),
             value = locationValue,
@@ -106,7 +106,7 @@ fun WeatherSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             if (fahrenheit) 1 else 0,
         )
         StageSettingRow(
-            icon = OwnTVIcon.SUN,
+            icon = DPTVIcon.SUN,
             title = unitTitle,
             desc = stringResource(R.string.settings_line_temperature_unit),
             value = unitValue,
@@ -136,7 +136,7 @@ fun WeatherSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(30.mpx).background(swatch, RoundedCornerShape(9.mpx)))
                         Text(label, style = stageText(18, 700), color = stageAccent.accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
+                        DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
                     }
                 },
                 onClick = { returnTo = colorFocus.getValue(part); picking = part },
@@ -212,10 +212,10 @@ private val ClockPart.lineRes: Int get() = when (this) {
     ClockPart.WEATHER -> R.string.settings_line_clock_weather
 }
 
-private val ClockPart.icon: OwnTVIcon get() = when (this) {
-    ClockPart.TIME -> OwnTVIcon.CLOCK
-    ClockPart.DATE -> OwnTVIcon.CALENDAR
-    ClockPart.WEATHER -> OwnTVIcon.SUN
+private val ClockPart.icon: DPTVIcon get() = when (this) {
+    ClockPart.TIME -> DPTVIcon.CLOCK
+    ClockPart.DATE -> DPTVIcon.CALENDAR
+    ClockPart.WEATHER -> DPTVIcon.SUN
 }
 
 /** The shipped colour of each part: white time, grey date and weather. */

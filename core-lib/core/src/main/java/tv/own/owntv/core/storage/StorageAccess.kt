@@ -35,7 +35,7 @@ object StorageAccess {
             PackageManager.PERMISSION_GRANTED
 
     /**
-     * One uniform grant route on every device: OwnTV's own App-info settings screen, where the
+     * One uniform grant route on every device: DPTVPlayer's own App-info settings screen, where the
      * user picks storage access themselves (Permissions → Files and media / Storage →
      * "Allow management of all files"). Deliberately NOT the All-files intent — OEM builds hijack
      * it (TCL Android 12 routes it to "Permission Shield", which has no storage entry) — and NOT
@@ -175,7 +175,7 @@ object StorageAccess {
     }
 
     /**
-     * The chosen folder as something to show a person: `Films/OwnTV` rather than
+     * The chosen folder as something to show a person: `Films/DPTVPlayer` rather than
      * `content://com.android.externalstorage.documents/tree/primary%3AFilms%2FOwnTV`.
      *
      * A path is returned unchanged, because a path already reads as one.

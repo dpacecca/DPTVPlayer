@@ -61,17 +61,17 @@ import tv.own.owntv.core.companion.CompanionServerState
 import tv.own.owntv.core.sync.local.SyncDirection
 import tv.own.owntv.core.sync.local.SyncFailure
 import tv.own.owntv.core.sync.local.shortCodes
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
+import tv.own.owntv.ui.components.DPTVTextField
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.rememberDialogFocusRestore
 import tv.own.owntv.ui.components.restoreAfterDialogClose
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.components.trapVerticalFocusExit
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.animationsOn
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -140,19 +140,19 @@ fun LocalSyncScreen(
             horizontalArrangement = Arrangement.spacedBy(20.mpx),
         ) {
             SyncTile(
-                icon = OwnTVIcon.PHONE,
+                icon = DPTVIcon.PHONE,
                 title = stringResource(R.string.local_sync_mode),
                 body = stringResource(R.string.more_sync_mode_description),
                 onClick = { if (listening != null) vm.stopHosting() else vm.startHosting() },
                 modifier = Modifier.weight(1f).fillMaxHeight().focusRequester(firstFocus),
             ) { StageSwitch(on = listening != null) }
             SyncTile(
-                icon = OwnTVIcon.SEARCH,
+                icon = DPTVIcon.SEARCH,
                 title = stringResource(R.string.local_sync_connect),
                 body = stringResource(R.string.local_sync_connect_description),
                 onClick = { stepFocus.value = connectFocus; vm.beginPairing() },
                 modifier = Modifier.weight(1f).fillMaxHeight().focusRequester(connectFocus),
-            ) { OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx)) }
+            ) { DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx)) }
         }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.mpx)) {
@@ -174,14 +174,14 @@ fun LocalSyncScreen(
                             onClick = { stepFocus.value = rowFocus; vm.chooseDevice(device) },
                             leading = { focused ->
                                 Box(Modifier.width(60.mpx), contentAlignment = Alignment.Center) {
-                                    OwnTVIcon(OwnTVIcon.PHONE, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(34.mpx))
+                                    DPTVIcon(DPTVIcon.PHONE, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(34.mpx))
                                 }
                             },
                             title = codes[device.id]?.let { stringResource(R.string.local_sync_device_with_code, device.name, it) } ?: device.name,
                             line = listOfNotNull(device.address.takeIf { it.isNotBlank() }, lastSyncedText(device.lastSyncAt)).joinToString(sep),
                             actions = listOf(
-                                tv.own.owntv.features.more.RowAction(stringResource(R.string.settings_sync_now), OwnTVIcon.REFRESH) { stepFocus.value = rowFocus; vm.chooseDevice(device) },
-                                tv.own.owntv.features.more.RowAction(stringResource(R.string.more_sync_unpair), OwnTVIcon.CLOSE) { vm.unpair(device) },
+                                tv.own.owntv.features.more.RowAction(stringResource(R.string.settings_sync_now), DPTVIcon.REFRESH) { stepFocus.value = rowFocus; vm.chooseDevice(device) },
+                                tv.own.owntv.features.more.RowAction(stringResource(R.string.more_sync_unpair), DPTVIcon.CLOSE) { vm.unpair(device) },
                             ),
                         )
                     }
@@ -189,7 +189,7 @@ fun LocalSyncScreen(
                 if (vm.busy) BusyRow()
                 vm.error?.let { failure ->
                     Text(stringResource(failure.messageRes()), style = stageText(17, 500), color = StageColors.Danger, modifier = Modifier.padding(top = 16.mpx))
-                    OwnTVButton(stringResource(R.string.settings_close), onClick = vm::dismissError, style = OwnTVButtonStyle.SECONDARY, modifier = Modifier.padding(top = 8.mpx))
+                    DPTVButton(stringResource(R.string.settings_close), onClick = vm::dismissError, style = DPTVButtonStyle.SECONDARY, modifier = Modifier.padding(top = 8.mpx))
                 }
             }
             listening?.let { Box(Modifier.padding(top = 30.mpx)) { HostingCard(it, vm.deviceName) } }
@@ -212,7 +212,7 @@ fun LocalSyncScreen(
 /** A focusable `.tile2` with an icon, a 21/800 title, a 16 muted line and a control on the right (switch, ›). */
 @Composable
 private fun SyncTile(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     title: String,
     body: String,
     onClick: () -> Unit,
@@ -221,7 +221,7 @@ private fun SyncTile(
 ) {
     StageTile(modifier = modifier, onClick = onClick) { focused ->
         Row(horizontalArrangement = Arrangement.spacedBy(18.mpx), verticalAlignment = Alignment.CenterVertically) {
-            OwnTVIcon(icon, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
+            DPTVIcon(icon, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(30.mpx))
             Column(Modifier.weight(1f)) {
                 Text(title, style = stageText(21, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(body, style = stageText(16, 500), color = if (focused) StageColors.Text.copy(alpha = 0.8f) else StageColors.Muted, modifier = Modifier.padding(top = 2.mpx))
@@ -250,7 +250,7 @@ private fun SyncTile(
  */
 @Composable
 fun SetupLocalSyncScreen(onRestored: () -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val vm: LocalSyncViewModel = koinViewModel()
 
     // Straight into discovery: arriving here IS the decision to look for the other device, so a
@@ -299,7 +299,7 @@ fun SetupLocalSyncScreen(onRestored: () -> Unit, onBack: () -> Unit, modifier: M
             is LocalSyncViewModel.Step.FindDevice -> {
                 if (vm.found.isEmpty()) {
                     StageSettingRow(
-                        icon = OwnTVIcon.REFRESH,
+                        icon = DPTVIcon.REFRESH,
                         title = stringResource(R.string.local_sync_searching),
                         desc = stringResource(R.string.setup_device_appear),
                         value = SettingValue.Custom { Text("…", style = tv.own.owntv.ui.theme.stageText(18, 700), color = tv.own.owntv.ui.theme.StageColors.Dim) },
@@ -312,7 +312,7 @@ fun SetupLocalSyncScreen(onRestored: () -> Unit, onBack: () -> Unit, modifier: M
                         // use for, and opens its actions rather than asking for a PIN it does not need.
                         val known = vm.pairedMatch(device)
                         StageSettingRow(
-                            icon = OwnTVIcon.PHONE,
+                            icon = DPTVIcon.PHONE,
                             title = device.name,
                             desc = if (known != null) stringResource(R.string.local_sync_already_paired) else device.address,
                             value = SettingValue.Opens(null),
@@ -323,7 +323,7 @@ fun SetupLocalSyncScreen(onRestored: () -> Unit, onBack: () -> Unit, modifier: M
                 }
                 val addressLabel = stringResource(R.string.local_sync_manual_address_label)
                 StageFieldRow(
-                    OwnTVIcon.PENCIL, addressLabel, manual, { manual = it },
+                    DPTVIcon.PENCIL, addressLabel, manual, { manual = it },
                     SettingHelp(addressLabel, stringResource(R.string.settings_form_field_help)),
                     placeholder = stringResource(R.string.setup_device_address_hint),
                 )
@@ -345,7 +345,7 @@ fun SetupLocalSyncScreen(onRestored: () -> Unit, onBack: () -> Unit, modifier: M
                 color = DestructiveRed,
                 modifier = Modifier.padding(top = 12.dp),
             )
-            OwnTVButton(stringResource(R.string.settings_close), onClick = vm::dismissError, style = OwnTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(R.string.settings_close), onClick = vm::dismissError, style = DPTVButtonStyle.SECONDARY)
         }
         if (vm.busy) {
             Text(stringResource(R.string.local_sync_working), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
@@ -356,14 +356,14 @@ fun SetupLocalSyncScreen(onRestored: () -> Unit, onBack: () -> Unit, modifier: M
 /** [ResultBlock] with the one difference setup needs: Done leaves the wizard instead of the step. */
 @Composable
 private fun SetupResultBlock(step: LocalSyncViewModel.Step.Result, onDone: () -> Unit) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(stringResource(R.string.local_sync_done), style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
         step.received?.let {
             Text(stringResource(R.string.local_sync_received_items, it.items), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
         Spacer(Modifier.height(10.dp))
-        OwnTVButton(stringResource(R.string.common_done), onClick = onDone)
+        DPTVButton(stringResource(R.string.common_done), onClick = onDone)
     }
 }
 
@@ -375,7 +375,7 @@ private fun SetupResultBlock(step: LocalSyncViewModel.Step.Result, onDone: () ->
  */
 @Composable
 private fun SyncModePill(on: Boolean) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Text(
         // Off says only "Off": the alternative is a second "Sync mode …" string, and this slot
         // already reads "Off" in the More screen's preview pane for this very feature.
@@ -393,12 +393,12 @@ private fun SyncModePill(on: Boolean) {
 /**
  * The one panel every Local sync step is drawn in.
  *
- * Built from the shared popup method rather than a hand-rolled overlay: [OwnTVPopup] owns the
+ * Built from the shared popup method rather than a hand-rolled overlay: [DPTVPopup] owns the
  * focus-isolated window and the TV-keyboard geometry (two of these steps have a text field in them),
  * [dialogPanel] brings the Glass-aware fill and its own scroll, and [trapAllFocusExit] keeps the
  * D-pad from wandering back onto the list behind.
  *
- * Everything here is the house default on purpose. [OwnTVPopup]'s `fontScale` is deliberately NOT
+ * Everything here is the house default on purpose. [DPTVPopup]'s `fontScale` is deliberately NOT
  * passed: 65 of the app's 72 popups leave it alone, and the seven that lower it are dense forms of
  * text fields. These steps are menus, so a lowered scale just made them look unlike every other
  * popup in the app. Width and padding likewise use a combination the app already uses elsewhere.
@@ -418,7 +418,7 @@ private fun StepPopup(onDismiss: () -> Unit, content: @Composable ColumnScope.()
 /** "Working…", with a spinner, in the shape of a row — not a bare grey line under the list. */
 @Composable
 private fun BusyRow() {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -495,7 +495,7 @@ private fun lastSyncedText(at: Long): String = if (at <= 0) {
  */
 @Composable
 private fun HostingCard(state: CompanionServerState.Listening, deviceName: String) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(
         modifier = Modifier
             .width(HOSTING_CARD_WIDTH)
@@ -556,7 +556,7 @@ private fun FindDeviceBlock(vm: LocalSyncViewModel) {
                 // for, and opens its actions rather than asking for a PIN it does not need.
                 val known = vm.pairedMatch(device)
                 Row2(
-                    icon = OwnTVIcon.PHONE,
+                    icon = DPTVIcon.PHONE,
                     title = device.name,
                     desc = if (known != null) stringResource(R.string.local_sync_already_paired) else device.address,
                     onClick = { vm.choose(device) },
@@ -564,14 +564,14 @@ private fun FindDeviceBlock(vm: LocalSyncViewModel) {
             }
         }
         Spacer(Modifier.height(14.mpx))
-        OwnTVTextField(
+        DPTVTextField(
             value = manual,
             onValueChange = { manual = it },
             label = stringResource(R.string.local_sync_manual_address_label),
         )
         Row(Modifier.fillMaxWidth().padding(top = 22.mpx), horizontalArrangement = Arrangement.spacedBy(14.mpx, Alignment.End)) {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(
+            DPTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(
                 stringResource(R.string.settings_backup_continue),
                 onClick = { if (manual.isNotBlank()) vm.chooseAddress(manual.trim(), portOf(manual)) },
             )
@@ -585,15 +585,15 @@ private fun PinBlock(vm: LocalSyncViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(4.mpx)) {
         Text(stringResource(R.string.local_sync_enter_pin_description), style = stageText(18, 400), color = StageColors.Muted)
         Spacer(Modifier.height(14.mpx))
-        OwnTVTextField(
+        DPTVTextField(
             value = pin,
             onValueChange = { pin = it.filter(Char::isDigit).take(PIN_LENGTH) },
             label = stringResource(R.string.local_sync_pin_label),
             keyboardType = KeyboardType.NumberPassword,
         )
         Row(Modifier.fillMaxWidth().padding(top = 22.mpx), horizontalArrangement = Arrangement.spacedBy(14.mpx, Alignment.End)) {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(
+            DPTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(
                 stringResource(R.string.local_sync_pair),
                 onClick = { if (pin.length == PIN_LENGTH) vm.submitPin(pin) },
             )
@@ -615,13 +615,13 @@ private fun DirectionBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step
         )
         Spacer(Modifier.height(14.mpx))
         Row2(
-            icon = OwnTVIcon.SEND,
+            icon = DPTVIcon.SEND,
             title = stringResource(R.string.local_sync_send_to, name),
             desc = stringResource(R.string.local_sync_send_description),
             onClick = { vm.chooseDirection(SyncDirection.SEND) },
         )
         Row2(
-            icon = OwnTVIcon.DOWNLOADS,
+            icon = DPTVIcon.DOWNLOADS,
             title = stringResource(R.string.local_sync_receive_from, name),
             desc = stringResource(R.string.local_sync_receive_description),
             onClick = { vm.chooseDirection(SyncDirection.RECEIVE) },
@@ -629,7 +629,7 @@ private fun DirectionBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step
         Row2(
             // Two arrows say "both ways" at a glance, and it stops REFRESH meaning both
             // "find a device" and "two-way sync" on the same screen.
-            icon = OwnTVIcon.SWAP,
+            icon = DPTVIcon.SWAP,
             title = stringResource(R.string.local_sync_merge_with, name),
             desc = stringResource(R.string.local_sync_merge_description),
             onClick = { vm.chooseDirection(SyncDirection.MERGE) },
@@ -638,7 +638,7 @@ private fun DirectionBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step
         // not a fourth way of syncing, sitting one arrow-press under "Merge".
         Divider()
         Row2(
-            icon = OwnTVIcon.CLOSE,
+            icon = DPTVIcon.CLOSE,
             title = stringResource(R.string.local_sync_unpair),
             desc = stringResource(R.string.local_sync_unpair_description),
             iconTint = DestructiveRed,
@@ -647,7 +647,7 @@ private fun DirectionBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step
             onClick = { vm.unpair(step.device); vm.cancel() },
         )
         Row(Modifier.fillMaxWidth().padding(top = 22.mpx), horizontalArrangement = Arrangement.End) {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = OwnTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = DPTVButtonStyle.SECONDARY)
         }
     }
 }
@@ -672,7 +672,7 @@ private fun SectionsBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step.
         Spacer(Modifier.height(14.mpx))
         BackupManager.Section.entries.forEach { section ->
             Row2(
-                icon = OwnTVIcon.BACKUP,
+                icon = DPTVIcon.BACKUP,
                 title = stringResource(section.labelRes()),
                 chip = stringResource(if (section in sections) R.string.common_on else R.string.common_off),
                 primaryChip = section in sections,
@@ -680,8 +680,8 @@ private fun SectionsBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step.
             )
         }
         Row(Modifier.fillMaxWidth().padding(top = 22.mpx), horizontalArrangement = Arrangement.spacedBy(14.mpx, Alignment.End)) {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(
+            DPTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(
                 stringResource(R.string.settings_backup_continue),
                 onClick = { if (sections.isNotEmpty()) vm.start(sections) },
             )
@@ -717,7 +717,7 @@ private fun ConfirmBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step.C
         if (preview.hasDeviceSettings) {
             Spacer(Modifier.height(10.mpx))
             Row2(
-                icon = OwnTVIcon.BACKUP,
+                icon = DPTVIcon.BACKUP,
                 title = stringResource(R.string.settings_backup_device_settings),
                 desc = stringResource(R.string.settings_backup_device_settings_desc),
                 chip = stringResource(if (deviceSettings) R.string.common_on else R.string.common_off),
@@ -729,8 +729,8 @@ private fun ConfirmBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step.C
             Text(stringResource(R.string.local_sync_merge_note), style = stageText(18, 400), color = StageColors.Muted)
         }
         Row(Modifier.fillMaxWidth().padding(top = 22.mpx), horizontalArrangement = Arrangement.spacedBy(14.mpx, Alignment.End)) {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(
+            DPTVButton(stringResource(R.string.common_cancel), onClick = vm::cancel, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(
                 stringResource(R.string.local_sync_apply),
                 onClick = { if (!preview.isEmpty) vm.confirm(deviceSettings) },
             )
@@ -749,7 +749,7 @@ private fun ResultBlock(vm: LocalSyncViewModel, step: LocalSyncViewModel.Step.Re
             Text(stringResource(R.string.local_sync_sent), style = stageText(18, 400), color = StageColors.Muted)
         }
         Row(Modifier.fillMaxWidth().padding(top = 22.mpx), horizontalArrangement = Arrangement.End) {
-            OwnTVButton(stringResource(R.string.common_done), onClick = vm::cancel, style = OwnTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(R.string.common_done), onClick = vm::cancel, style = DPTVButtonStyle.SECONDARY)
         }
     }
 }

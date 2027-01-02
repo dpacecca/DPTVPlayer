@@ -39,7 +39,7 @@ fun Modifier.trapVerticalFocusExit(): Modifier = focusProperties {
  * leaving the group).
  */
 fun Modifier.trapAllFocusExit(): Modifier =
-    // No imePadding here: OwnTVPopup already lays a popup out in the room above the keyboard, and
+    // No imePadding here: DPTVPopup already lays a popup out in the room above the keyboard, and
     // padding by the keyboard again left a 74 px strip — only the popup's heading — on the TCL.
     focusProperties { onExit = { cancelFocusChange() } }
 

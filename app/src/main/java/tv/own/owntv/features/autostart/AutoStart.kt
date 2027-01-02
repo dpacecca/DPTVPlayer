@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 
 /**
- * The Android side of auto start: opening OwnTV, running the wake listener, asking for the permission.
+ * The Android side of auto start: opening DPTVPlayer, running the wake listener, asking for the permission.
  * Every call fails silently: a TV that refuses any of this simply does not auto start.
  */
 internal object AutoStart {
@@ -39,7 +39,7 @@ internal object AutoStart {
     fun isTelevision(context: Context): Boolean =
         context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
 
-    /** A boot or an update: open OwnTV if that option is on, and start or stop the wake listener. */
+    /** A boot or an update: open DPTVPlayer if that option is on, and start or stop the wake listener. */
     fun onBroadcast(context: Context, trigger: AutoStartTrigger) {
         val options = AutoStartStore(context).read()
         val canStart = canStartFromBackground(context)
@@ -80,8 +80,8 @@ internal object AutoStart {
     }
 
     /**
-     * Opens OwnTV the way the launcher does, so the existing App startup choice (Home, last channel, a
-     * specific channel) decides what shows on a cold start, and a running OwnTV comes back where it was,
+     * Opens DPTVPlayer the way the launcher does, so the existing App startup choice (Home, last channel, a
+     * specific channel) decides what shows on a cold start, and a running DPTVPlayer comes back where it was,
      * behind the profile PIN again ([AutoStartLaunchMark]). Through the launcher activity that is enabled
      * now: with another icon colour chosen, `MainActivity` itself is disabled and opens nothing.
      */
@@ -95,8 +95,8 @@ internal object AutoStart {
     }
 
     /**
-     * The "Display over other apps" screen for OwnTV. Some TV builds have no such screen, or only the
-     * list without the per-app entry, so this falls back to the list and then to OwnTV's App info.
+     * The "Display over other apps" screen for DPTVPlayer. Some TV builds have no such screen, or only the
+     * list without the per-app entry, so this falls back to the list and then to DPTVPlayer's App info.
      */
     private fun openOverlayPermissionSettings(context: Context) {
         val pkg = "package:${context.packageName}".toUri()

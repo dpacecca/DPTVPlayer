@@ -49,7 +49,7 @@ enum class LocalAutoSyncOutcome {
      */
     CONSENT_REVOKED,
 
-    /** It answered with something that was not an OwnTV backup. */
+    /** It answered with something that was not an DPTVPlayer backup. */
     BAD_PAYLOAD,
 
     /** Anything else. */

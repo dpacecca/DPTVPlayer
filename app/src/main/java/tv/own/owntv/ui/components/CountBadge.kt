@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import java.text.NumberFormat
 
 /**
@@ -26,7 +26,7 @@ fun CountBadge(
     modifier: Modifier = Modifier,
     accent: Boolean = true,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val bg = if (accent) colors.accent.copy(alpha = 0.16f) else colors.card
     val fg = if (accent) colors.accent else colors.textSecondary
     Text(

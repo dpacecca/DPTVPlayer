@@ -38,7 +38,7 @@ class PlayerDiagnostics {
                 attempt = if (SystemClock.elapsedRealtime() - ranAt >= STABLE_RUN_MS) 1 else attempt + 1
                 SystemClock.sleep(TAIL_RESTART_DELAY_MS)
             }
-        }, "owntv-logcat").apply { isDaemon = true; start() }
+        }, "dptv-logcat").apply { isDaemon = true; start() }
     }
 
     /** Mark the start of a new stream load, so [recentError] only reports failures from the CURRENT item. */
@@ -102,7 +102,7 @@ data class MediaSpec(
     val decoder: DecoderSpec?,
 )
 
-/** Typed playback failures. Fixed OwnTV wording is resolved by the Compose HUD; raw provider/engine text stays raw. */
+/** Typed playback failures. Fixed DPTVPlayer wording is resolved by the Compose HUD; raw provider/engine text stays raw. */
 sealed interface PlaybackFailure {
     data object Channel : PlaybackFailure
     data object LostConnection : PlaybackFailure
@@ -139,7 +139,7 @@ sealed interface PlaybackFailure {
      * insists on its own request headers simply cannot be cast, and nothing on this side changes it.
      */
     data object CastUnsupported : PlaybackFailure
-    /** Fixed mpv diagnostics produced by OwnTV, not provider text; resolve at the UI boundary. */
+    /** Fixed mpv diagnostics produced by DPTVPlayer, not provider text; resolve at the UI boundary. */
     data object MpvOpenDecode : PlaybackFailure
     /** HTTP 458: the account is already streaming elsewhere — said plainly, so nobody blames the stream. */
     data object AccountInUse : PlaybackFailure
@@ -303,7 +303,7 @@ object PlayerErrors {
      * The provider's own short refusal text, when one was captured for this status and panel.
      *
      * A panel that answers "Channel limit has been reached. Stop one of your active streams before
-     * opening a new channel." has already said the useful thing. Fixed OwnTV wording stays semantic
+     * opening a new channel." has already said the useful thing. Fixed DPTVPlayer wording stays semantic
      * and localized; only genuine provider-authored text is returned raw.
      */
     fun providerMessageFor(raw: String, url: String?): String? {

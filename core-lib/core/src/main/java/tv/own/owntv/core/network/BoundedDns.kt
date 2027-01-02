@@ -41,7 +41,7 @@ class BoundedDns(
     private val lastGood = ConcurrentHashMap<String, List<InetAddress>>()
     private val inFlight = ConcurrentHashMap<String, Future<List<InetAddress>>>()
     private val executor = Executors.newCachedThreadPool { r ->
-        Thread(r, "owntv-dns").apply { isDaemon = true }
+        Thread(r, "dptv-dns").apply { isDaemon = true }
     }
 
     override fun lookup(hostname: String): List<InetAddress> {

@@ -33,7 +33,7 @@ private const val SETTLE_MS = 8_000L
  * On mpv's direct `vo=mediacodec_embed` path the app does not control scan-out timing — frames go to the
  * decoder's surface and the display presents them on its own cadence. 25 fps on a fixed 60 Hz output
  * therefore becomes an uneven 2:3 pulldown (visible judder) while 50 fps maps cleanly. That is a known
- * limitation of the direct path, not something OwnTV can smooth over, and **Auto frame rate is the only
+ * limitation of the direct path, not something DPTVPlayer can smooth over, and **Auto frame rate is the only
  * cure** — which ships off by default, so the affected user has no way to know it exists.
  *
  * Deliberately conservative, because an unsolicited dialog over a playing video is intrusive:

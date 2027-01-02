@@ -57,11 +57,11 @@ import tv.own.owntv.features.settings.data.BrowseContainerPadding
 import tv.own.owntv.features.settings.data.defaultPanelShares
 import tv.own.owntv.ui.components.ContentPanelFill
 import tv.own.owntv.ui.components.FocusableSurface
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.PreviewPanelFill
 import tv.own.owntv.ui.components.restoreAfterDialogClose
 import tv.own.owntv.core.theme.GlassSurface
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * Panel Width Adjustment — lets the user re-balance the three browse panels (category rail · item
@@ -134,9 +134,9 @@ fun PanelWidthSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) 
                 val value = SettingValue.Opens(stringResource(if (enabled) R.string.settings_live_latency_custom else R.string.settings_subtitle_default))
                 StageSettingRow(
                     icon = when (section) {
-                        PanelSection.LIVE -> OwnTVIcon.LIVE_TV
-                        PanelSection.MOVIES -> OwnTVIcon.MOVIES
-                        PanelSection.SERIES -> OwnTVIcon.SERIES
+                        PanelSection.LIVE -> DPTVIcon.LIVE_TV
+                        PanelSection.MOVIES -> DPTVIcon.MOVIES
+                        PanelSection.SERIES -> DPTVIcon.SERIES
                     },
                     title = title,
                     desc = if (stageWidths != null) {
@@ -391,7 +391,7 @@ private fun PanelWidthDialog(
 /** Live TV, Stage layout: the list and the preview across the row, the categories sheet drawn over its left edge. */
 @Composable
 private fun StageWidthDiagram(w: tv.own.owntv.core.settings.LiveStageWidths) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Box(
         Modifier
             .fillMaxWidth()
@@ -419,7 +419,7 @@ private fun StageWidthDiagram(w: tv.own.owntv.core.settings.LiveStageWidths) {
 /** The browse layout users are sizing: one container, two plain columns, and a raised preview. */
 @Composable
 private fun PanelWidthDiagram(shares: PanelShares, cinematic: Boolean = false, detailsHeight: Int = 0) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     if (cinematic) {
         // The titles across the whole row with the details band on top, and the categories sheet
         // drawn over its left edge — the Stage Cinematic layout, as Live TV's Stage diagram.
@@ -512,12 +512,12 @@ internal fun StepRow(
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 22.mpx), verticalAlignment = Alignment.CenterVertically) {
             Text(label, style = tv.own.owntv.ui.theme.stageText(19, 600), color = tv.own.owntv.ui.theme.StageColors.Text, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-            OwnTVIcon(OwnTVIcon.CHEVRON, if (value > minimum) tv.own.owntv.ui.theme.StageColors.Muted else tv.own.owntv.ui.theme.StageColors.Dim, Modifier.size(20.mpx).graphicsLayer { rotationZ = 180f })
+            DPTVIcon(DPTVIcon.CHEVRON, if (value > minimum) tv.own.owntv.ui.theme.StageColors.Muted else tv.own.owntv.ui.theme.StageColors.Dim, Modifier.size(20.mpx).graphicsLayer { rotationZ = 180f })
             Text(
                 stringResource(R.string.common_percent, value), style = tv.own.owntv.ui.theme.stageText(20, 800),
                 color = tv.own.owntv.ui.theme.stageAccent.accent, textAlign = TextAlign.Center, modifier = Modifier.width(84.mpx),
             )
-            OwnTVIcon(OwnTVIcon.CHEVRON, if (value < maximum) tv.own.owntv.ui.theme.StageColors.Muted else tv.own.owntv.ui.theme.StageColors.Dim, Modifier.size(20.mpx))
+            DPTVIcon(DPTVIcon.CHEVRON, if (value < maximum) tv.own.owntv.ui.theme.StageColors.Muted else tv.own.owntv.ui.theme.StageColors.Dim, Modifier.size(20.mpx))
         }
     }
 }

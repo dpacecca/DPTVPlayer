@@ -79,7 +79,7 @@ interface LiveEngines {
     /**
      * Wait up to [timeoutMs] for mpv to open or fail; null when it did neither.
      *
-     * **"Opened" is playback moving — [OwnTVPlayer.playbackStarted], never `isPlaying` or the spinner.**
+     * **"Opened" is playback moving — [DPTVPlayer.playbackStarted], never `isPlaying` or the spinner.**
      * mpv seeds `isPlaying` true at load time and never raises the spinner on a normal load, so neither
      * says anything about whether the stream ever arrived.
      */
@@ -107,7 +107,7 @@ internal fun LivePreviewEngine.play(url: String, muted: Boolean, request: LiveRe
 )
 
 /** The real engines: the live ExoPlayer engine and the process-wide mpv player. */
-class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlayer) : LiveEngines {
+class EnginePair(private val exo: LivePreviewEngine, private val mpv: DPTVPlayer) : LiveEngines {
     override val exoUrl: String? get() = exo.currentUrl
     override val exoIsHls: Boolean get() = exo.isHlsStream
     override val exoFailed: Boolean get() = exo.state.value == LivePreviewEngine.State.ERROR

@@ -6,7 +6,7 @@ import tv.own.owntv.core.settings.LiveBuffer
 /**
  * The mpv options one load sets before its `loadfile`, worked out without touching mpv: the live/VOD
  * probe profile, the stream's reconnect options, the network and cache sizes, the pre-roll gate, timing
- * and frame dropping, and the archive decode option. [OwnTVPlayer] writes [Result.options] in order.
+ * and frame dropping, and the archive decode option. [DPTVPlayer] writes [Result.options] in order.
  */
 internal object MpvLoadOptions {
 
@@ -39,7 +39,7 @@ internal object MpvLoadOptions {
         /** Property name to value, in the order they are set. */
         val options: List<Pair<String, String>>,
         val effectiveHls: Boolean,
-        /** The demuxer probe was trimmed for a fast zap — see [OwnTVPlayer]'s full-probe retry. */
+        /** The demuxer probe was trimmed for a fast zap — see [DPTVPlayer]'s full-probe retry. */
         val trimmed: Boolean,
         /** The buffer line for Logcat (film or live), null when no budget is known yet. */
         val bufferLog: String?,
@@ -62,15 +62,15 @@ internal object MpvLoadOptions {
         // mpv's HLS open (see below), so the learned quirk has to disqualify it here too. Scoped to live —
         // the redirect is a live-endpoint behaviour, and a catch-up `.ts` from the same host is still raw.
         val effectiveHls = lower.substringBefore('?').endsWith(".m3u8") || (i.live && i.knownHlsHost)
-        val rawTs = (OwnTVPlayer.hasTsPath(i.url) || lower.contains("/timeshift/")) && !effectiveHls
+        val rawTs = (DPTVPlayer.hasTsPath(i.url) || lower.contains("/timeshift/")) && !effectiveHls
         // Make FFmpeg RECONNECT when a live server closes the HTTP connection (some drop the socket every
         // few seconds; without this mpv hits EOF → the app reconnects → a black/decoder-churn loop). NOT for
         // VOD/catch-up (live=false) — those have a real end and must be allowed to finish.
         // `reconnect_at_eof` keeps a CONTINUOUS stream going across mid-stream EOFs — but it also reconnects
         // on the EOF that ends a *finite* HTTP response (an HLS .m3u8 playlist, a redirect, …), looping
-        // forever during OPEN so the stream never starts. [OwnTVPlayer.streamLavfOptionsFor] owns that
+        // forever during OPEN so the stream never starts. [DPTVPlayer.streamLavfOptionsFor] owns that
         // distinction and is the single place stream-lavf-o is decided, for this path and the loadfile path alike.
-        val streamLavfO = OwnTVPlayer.streamLavfOptionsFor(i.url, i.live, effectiveHls)
+        val streamLavfO = DPTVPlayer.streamLavfOptionsFor(i.url, i.live, effectiveHls)
         set("stream-lavf-o", streamLavfO)
         // A film's own buffer and network timeout (Settings; 0 = Auto = the values used before).
         // Set on every load, live included, so a channel after a film gets the device's values back.
@@ -79,7 +79,7 @@ internal object MpvLoadOptions {
         // after a film never inherits the film's bigger cache. A low-memory trim since this load began
         // still wins — the trim is cleared only by the next load's restore.
         val filmBuffer = if (i.live) 0 else i.filmBufferSecs
-        val networkTimeout = if (i.live) OwnTVPlayer.LIVE_NETWORK_TIMEOUT_SECS else FilmNetwork.mpvTimeoutSecs(i.filmNetworkTimeoutSecs)
+        val networkTimeout = if (i.live) DPTVPlayer.LIVE_NETWORK_TIMEOUT_SECS else FilmNetwork.mpvTimeoutSecs(i.filmNetworkTimeoutSecs)
         set("network-timeout", networkTimeout.toString())
         var bufferLog: String? = null
         i.budget?.let { budget ->
@@ -147,7 +147,7 @@ internal object MpvLoadOptions {
         // every catch-up on that panel ran in software. The full probe reads
         // on to the first keyframe; an archive is not zapped, so the extra second is not paid per press.
         val trim = rawTs && !i.forceFullProbe && !i.archive
-        val demuxerOptions = OwnTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = trim, tolerant = i.tolerant)
+        val demuxerOptions = DPTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = trim, tolerant = i.tolerant)
         if (!trim) {
             // Full probe — needed for HDR, complete track lists, and to open HLS/other live cleanly. Capping
             // the analyze time (even to 2.5 s) wedges mpv's HLS open on this hardware — it never reaches the

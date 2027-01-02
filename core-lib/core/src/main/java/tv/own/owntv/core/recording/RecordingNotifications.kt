@@ -22,7 +22,8 @@ import tv.own.owntv.core.i18n.LocaleStore
  */
 internal object RecordingNotifications {
 
-    private const val CHANNEL_ID = "owntv_recordings"
+    private const val CHANNEL_ID = "dptv_recordings"
+    private const val OLD_CHANNEL_ID = "owntv_recordings"
     private const val NOTIFICATION_ID = 4202
 
     @Volatile
@@ -59,7 +60,9 @@ internal object RecordingNotifications {
         if (key == lastChannelLocaleKey) return
         synchronized(channelLock) {
             if (key == lastChannelLocaleKey) return
-            manager.createNotificationChannel(
+            tv.own.owntv.core.migrate.LegacyNames.replaceChannel(
+                manager,
+                OLD_CHANNEL_ID,
                 NotificationChannel(CHANNEL_ID, name, NotificationManager.IMPORTANCE_LOW).apply {
                     setShowBadge(false)
                 },

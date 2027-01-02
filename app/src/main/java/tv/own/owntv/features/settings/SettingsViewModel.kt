@@ -92,7 +92,7 @@ class SettingsViewModel(
     private val connectionLimits: tv.own.owntv.core.live.ConnectionLimits,
     // The measurement opens streams, so whatever is playing has to stop first — on a
     // single-connection account the measurement IS the thing that cuts the picture off.
-    private val player: tv.own.owntv.player.OwnTVPlayer,
+    private val player: tv.own.owntv.player.DPTVPlayer,
     private val livePreview: tv.own.owntv.player.LivePreviewEngine,
     private val enginePool: tv.own.owntv.player.LiveEnginePool,
     // Adding a playlist is core's sequence, not a copy of it — see [importState].
@@ -103,11 +103,11 @@ class SettingsViewModel(
     private val syncScheduler: tv.own.owntv.core.sync.schedule.SyncScheduler,
     private val syncStateStore: tv.own.owntv.core.sync.schedule.SyncStateStore,
     private val changeChecker: tv.own.owntv.core.sync.schedule.ChangeChecker,
-    // (OwnTV) Playlist edits go through core: a changed login re-syncs on save.
+    // (DPTVPlayer) Playlist edits go through core: a changed login re-syncs on save.
     private val sourceEditor: SourceEditor,
 ) : ViewModel() {
     companion object {
-        private const val TAG = "OwnTVHome"
+        private const val TAG = "DPTVHome"
     }
 
     // ---- Remote (companion) add-source: a LAN web form fills the Add Source screen from another device. ----

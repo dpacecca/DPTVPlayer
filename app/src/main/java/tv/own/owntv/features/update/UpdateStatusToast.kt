@@ -30,8 +30,8 @@ import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.stageText
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.core.update.UpdateManager
-import tv.own.owntv.ui.components.OwnTVSpinner
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVSpinner
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * Small semi-transparent status card (top-right corner) for the automatic startup update check. It
@@ -42,7 +42,7 @@ import tv.own.owntv.ui.theme.OwnTVTheme
 fun UpdateStatusToast(onDone: () -> Unit, onViewChangelog: () -> Unit, modifier: Modifier = Modifier) {
     val manager: UpdateManager = koinInject()
     val state by manager.state.collectAsStateWithLifecycle()
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val focus = remember { FocusRequester() }
 
     // Transient outcomes hide themselves; an available update keeps the card up.
@@ -86,7 +86,7 @@ fun UpdateStatusToast(onDone: () -> Unit, onViewChangelog: () -> Unit, modifier:
                 }
             }
             is UpdateManager.State.Downloading -> Row(verticalAlignment = Alignment.CenterVertically) {
-                OwnTVSpinner(sizeDp = 18)
+                DPTVSpinner(sizeDp = 18)
                 Spacer(Modifier.width(14.mpx))
                 Text(stringResource(R.string.update_downloading, s.percent), style = stageText(17, 500), color = StageColors.Muted)
             }

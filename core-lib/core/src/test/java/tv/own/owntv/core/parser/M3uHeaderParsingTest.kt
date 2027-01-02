@@ -7,7 +7,7 @@ import org.junit.Test
 import tv.own.owntv.core.network.StreamHeaders
 
 /**
- * F16 — per-channel HTTP options. Playlists that need a UA/Referer per entry returned 403 in OwnTV
+ * F16 — per-channel HTTP options. Playlists that need a UA/Referer per entry returned 403 in DPTVPlayer
  * and played fine in VLC/TiviMate, because every `#EXTVLCOPT`/`#EXTHTTP`/`#KODIPROP` line and the
  * `url|Key=Value` suffix were dropped on the floor.
  */

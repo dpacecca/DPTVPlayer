@@ -42,7 +42,7 @@ import tv.own.owntv.core.model.MediaType
  * without a way to clear it, one test's unresolved records healed against the next test's fresh
  * database and every assertion about "how many favorites are there" was counting someone else's.
  */
-internal val Context.pendingStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_pending_userdata")
+internal val Context.pendingStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_pending_userdata")
 internal val PENDING_KEY = stringPreferencesKey("entries")
 
 /**
@@ -66,7 +66,7 @@ class UserDataResolver(
     private val customCategoryDao: CustomCategoryDao,
     private val seriesSortOrderDao: SeriesSortOrderDao,
     private val tombstoneDao: TombstoneDao,
-    private val db: tv.own.owntv.core.database.OwnTVDatabase,
+    private val db: tv.own.owntv.core.database.DPTVDatabase,
 ) {
 
     // --- deletions (v36) -------------------------------------------------------------------------

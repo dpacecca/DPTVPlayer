@@ -18,7 +18,7 @@ data class ProfileEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val avatarColor: Int,
-    /** Index into the shell's `OwnTVAvatars` cartoon set. */
+    /** Index into the shell's `DPTVAvatars` cartoon set. */
     val avatarId: Int = 0,
     /**
      * A picture of the user's own, as an absolute path in app-private storage, or null for the drawn
@@ -164,7 +164,7 @@ data class SourceEntity(
     val serverTimeZone: String? = null,
     /** "Clean channel names" (v50): tidy this playlist's channel names at sync, see
      *  [tv.own.owntv.core.customize.ChannelNameCleanup]. The user's choice, so it is backed up.
-     *  On for a new playlist; playlists from before it had a switch were turned on once (see OwnTVApp). The
+     *  On for a new playlist; playlists from before it had a switch were turned on once (see DPTVApp). The
      *  column default stays 0 so the schema is unchanged. */
     @ColumnInfo(defaultValue = "0") val cleanChannelNames: Boolean = true,
     /** The user's own words [cleanChannelNames] also removes, `;`-separated (v50). Null = none. */

@@ -15,7 +15,7 @@
  */
 /*
  * OwnTV: copied from androidx/media tag 1.11.1, libraries/decoder_ffmpeg (not on Maven). Changes:
- * package renamed so no other library can collide on it, and FfmpegLibrary loads OwnTV's
+ * package renamed so no other library can collide on it, and FfmpegLibrary loads DPTVPlayer's
  * libowntvffmpeg.so (OwnTV_libmpv, built on the engine's own FFmpeg) instead of ffmpegJNI, without
  * the unused setLibraries(). The native side binds to these class names (ffmpeg_jni.cc in
  * OwnTV_libmpv). On a Media3 bump, compare with that tag's copies.

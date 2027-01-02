@@ -29,7 +29,7 @@ import tv.own.owntv.core.model.HomeRow
 import tv.own.owntv.features.home.displayLabel
 import tv.own.owntv.features.home.displayTitle
 import tv.own.owntv.features.home.settingsDescription
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.stageAccent
 import tv.own.owntv.ui.theme.stageText
@@ -71,7 +71,7 @@ fun HomeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         // (v2.6.0) The featured titles: the hero at the top of Home, above the rows.
         StageSettingsHeading(stringResource(R.string.sport_home_featured), 1, first = true)
-        HomeSwitchRow(OwnTVIcon.STAR, R.string.sport_home_featured_show, R.string.sport_home_featured_description, config.featuredHero) {
+        HomeSwitchRow(DPTVIcon.STAR, R.string.sport_home_featured_show, R.string.sport_home_featured_description, config.featuredHero) {
             vm.setFeaturedHero(!config.featuredHero)
         }
 
@@ -91,12 +91,12 @@ fun HomeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 val startMove: () -> Unit = { moving = row; acting = null; runCatching { focus.requestFocus() } }
                 val actions = listOfNotNull(
                     StageAction(
-                        if (hidden) OwnTVIcon.PLAY_CIRCLE else OwnTVIcon.EYE_OFF,
+                        if (hidden) DPTVIcon.PLAY_CIRCLE else DPTVIcon.EYE_OFF,
                         stringResource(if (hidden) R.string.settings_home_show_row else R.string.settings_home_hide_row),
                         { vm.setRowHidden(row, !hidden) },
                     ),
-                    StageAction(OwnTVIcon.MOVE, stringResource(R.string.settings_home_move_row), startMove),
-                    liveMode?.let { mode -> StageAction(OwnTVIcon.GRID, mode.displayLabel(), { vm.setLiveRowMode(row, mode.toggled()) }) },
+                    StageAction(DPTVIcon.MOVE, stringResource(R.string.settings_home_move_row), startMove),
+                    liveMode?.let { mode -> StageAction(DPTVIcon.GRID, mode.displayLabel(), { vm.setLiveRowMode(row, mode.toggled()) }) },
                 )
                 val isMoving = moving == row
                 val title = row.displayTitle()
@@ -151,7 +151,7 @@ fun HomeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
 
         StageSettingsHeading(stringResource(R.string.settings_android_tv_home), if (androidTvHomeEnabled) 2 else 1)
-        HomeSwitchRow(OwnTVIcon.HISTORY, R.string.settings_android_tv_home, R.string.settings_android_tv_home_description, androidTvHomeEnabled) {
+        HomeSwitchRow(DPTVIcon.HISTORY, R.string.settings_android_tv_home, R.string.settings_android_tv_home_description, androidTvHomeEnabled) {
             settingsVm.setAndroidTvHomeEnabled(!androidTvHomeEnabled)
         }
         if (androidTvHomeEnabled) {
@@ -163,7 +163,7 @@ fun HomeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
             val refreshDesc = stringResource(R.string.settings_refresh_description)
             StageSettingRow(
-                icon = OwnTVIcon.REFRESH,
+                icon = DPTVIcon.REFRESH,
                 title = refreshTitle,
                 desc = refreshDesc,
                 value = refreshValue,
@@ -176,7 +176,7 @@ fun HomeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun HomeSwitchRow(icon: OwnTVIcon, titleRes: Int, descRes: Int, on: Boolean, onClick: () -> Unit) {
+private fun HomeSwitchRow(icon: DPTVIcon, titleRes: Int, descRes: Int, on: Boolean, onClick: () -> Unit) {
     val title = stringResource(titleRes)
     val desc = stringResource(descRes)
     val value = SettingValue.Switch(on)
@@ -190,20 +190,20 @@ private fun HomeSwitchRow(icon: OwnTVIcon, titleRes: Int, descRes: Int, on: Bool
     )
 }
 
-private val HomeRow.icon: OwnTVIcon get() = when (this) {
-    HomeRow.TRENDING -> OwnTVIcon.STAR
-    HomeRow.HERO -> OwnTVIcon.PLAY_CIRCLE
-    HomeRow.RECENT_CHANNELS -> OwnTVIcon.LIVE_TV
-    HomeRow.FAVORITE_CHANNELS -> OwnTVIcon.FAVORITE
-    HomeRow.FAVORITE_MOVIES -> OwnTVIcon.MOVIES
-    HomeRow.FAVORITE_SERIES -> OwnTVIcon.SERIES
-    HomeRow.CONTINUE_MOVIES -> OwnTVIcon.MOVIES
-    HomeRow.CONTINUE_SERIES -> OwnTVIcon.SERIES
-    HomeRow.TRENDING_MOVIES -> OwnTVIcon.MOVIES
-    HomeRow.TRENDING_SHOWS -> OwnTVIcon.SERIES
-    HomeRow.RECOMMENDED_MOVIES -> OwnTVIcon.STAR
-    HomeRow.RECOMMENDED_SHOWS -> OwnTVIcon.STAR
-    HomeRow.JELLYFIN_MOVIES -> OwnTVIcon.LAYERS
-    HomeRow.JELLYFIN_SHOWS -> OwnTVIcon.LAYERS
-    HomeRow.TRAKT_WATCHLIST -> OwnTVIcon.LIST
+private val HomeRow.icon: DPTVIcon get() = when (this) {
+    HomeRow.TRENDING -> DPTVIcon.STAR
+    HomeRow.HERO -> DPTVIcon.PLAY_CIRCLE
+    HomeRow.RECENT_CHANNELS -> DPTVIcon.LIVE_TV
+    HomeRow.FAVORITE_CHANNELS -> DPTVIcon.FAVORITE
+    HomeRow.FAVORITE_MOVIES -> DPTVIcon.MOVIES
+    HomeRow.FAVORITE_SERIES -> DPTVIcon.SERIES
+    HomeRow.CONTINUE_MOVIES -> DPTVIcon.MOVIES
+    HomeRow.CONTINUE_SERIES -> DPTVIcon.SERIES
+    HomeRow.TRENDING_MOVIES -> DPTVIcon.MOVIES
+    HomeRow.TRENDING_SHOWS -> DPTVIcon.SERIES
+    HomeRow.RECOMMENDED_MOVIES -> DPTVIcon.STAR
+    HomeRow.RECOMMENDED_SHOWS -> DPTVIcon.STAR
+    HomeRow.JELLYFIN_MOVIES -> DPTVIcon.LAYERS
+    HomeRow.JELLYFIN_SHOWS -> DPTVIcon.LAYERS
+    HomeRow.TRAKT_WATCHLIST -> DPTVIcon.LIST
 }

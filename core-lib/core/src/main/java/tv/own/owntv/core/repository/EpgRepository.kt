@@ -51,7 +51,7 @@ class EpgRepository(
     private val customize: CustomizationStore,
     private val settings: SettingsRepository,
     private val context: android.content.Context,
-    private val db: tv.own.owntv.core.database.OwnTVDatabase,
+    private val db: tv.own.owntv.core.database.DPTVDatabase,
     private val bulkInsertHelper: BulkInsertHelper,
     private val sourceDao: tv.own.owntv.core.database.dao.SourceDao,
     private val stalkerEpg: tv.own.owntv.core.stalker.StalkerEpgLoader,
@@ -96,7 +96,7 @@ class EpgRepository(
         try {
             val startedAt = SystemClock.elapsedRealtime()
             db.useWriterConnection { connection ->
-                tv.own.owntv.core.database.OwnTVDatabase.EXPECTED_NON_UNIQUE_INDEXES
+                tv.own.owntv.core.database.DPTVDatabase.EXPECTED_NON_UNIQUE_INDEXES
                     .getValue("epg_programmes")
                     .forEach { connection.execSQL(it) }
             }
@@ -1055,7 +1055,7 @@ private class ProgrammeHashTracker(
      * ten seconds of a re-sync. Stops before [maxEntries]; a channel it did not reach is still loaded
      * on its own by [observe].
      */
-    suspend fun preload(db: tv.own.owntv.core.database.OwnTVDatabase) {
+    suspend fun preload(db: tv.own.owntv.core.database.DPTVDatabase) {
         if (freshSource) return
         db.useReaderConnection { connection ->
             connection.usePrepared(

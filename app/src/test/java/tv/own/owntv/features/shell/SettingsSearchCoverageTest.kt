@@ -79,7 +79,7 @@ class SettingsSearchCoverageTest {
 
         val screen = File("src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt").readText()
         val titleOf = excluded.associateWith { key ->
-            Regex("""VideoQuickRef\("$key",\s*[A-Z_]+,\s*OwnTVIcon\.[A-Z_]+,\s*(R\.string\.[a-z_0-9]+)""")
+            Regex("""VideoQuickRef\("$key",\s*[A-Z_]+,\s*DPTVIcon\.[A-Z_]+,\s*(R\.string\.[a-z_0-9]+)""")
                 .find(screen)?.groupValues?.get(1)
         }
         assertEquals(

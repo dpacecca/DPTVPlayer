@@ -27,7 +27,7 @@ import tv.own.owntv.features.downloads.StageReady
 import tv.own.owntv.features.downloads.StatusLine
 import tv.own.owntv.features.downloads.fileSize
 import tv.own.owntv.features.downloads.recordingWhen
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageAccent
 
@@ -86,7 +86,7 @@ internal fun LazyListScope.recordingItems(
                 path = null,
                 onFocused = { onFocused(id) },
                 focus = focusOf(id),
-                actions = listOf(StageAction(stringResource(R.string.recording_stop_series), OwnTVIcon.CLOSE) { onStopSeries(s.rule) }),
+                actions = listOf(StageAction(stringResource(R.string.recording_stop_series), DPTVIcon.CLOSE) { onStopSeries(s.rule) }),
                 onClick = null,
                 art = {
                     Box(Modifier.fillMaxSize().background(tv.own.owntv.ui.stage.stageStillBack).padding(14.mpx), contentAlignment = Alignment.Center) {
@@ -101,7 +101,7 @@ internal fun LazyListScope.recordingItems(
     recordingGroups(recordings).forEachIndexed { g, (labelRes, rows) ->
         item(key = "rhdr_$labelRes") { StageListLabel(stringResource(labelRes), first = g == 0 && seriesRules.isEmpty()) }
         items(rows, key = { "r_${it.id}" }) { r ->
-            val delete = StageAction(stringResource(R.string.common_delete), OwnTVIcon.TRASH) { onDelete(r) }
+            val delete = StageAction(stringResource(R.string.common_delete), DPTVIcon.TRASH) { onDelete(r) }
             StageDownloadRow(
                 title = r.title,
                 line = recordingLine(r),
@@ -114,11 +114,11 @@ internal fun LazyListScope.recordingItems(
                 onFocused = { onFocused(r.id) },
                 focus = focusOf(r.id),
                 actions = when (r.status) {
-                    RecordingStatus.RECORDING -> listOf(StageAction(stringResource(R.string.recording_stop), OwnTVIcon.CLOSE) { onStop(r) }, delete)
+                    RecordingStatus.RECORDING -> listOf(StageAction(stringResource(R.string.recording_stop), DPTVIcon.CLOSE) { onStop(r) }, delete)
                     // Nothing to delete while it is only scheduled: there is no file yet, and Cancel means "do not do this".
-                    RecordingStatus.SCHEDULED -> listOf(StageAction(stringResource(R.string.common_cancel), OwnTVIcon.CLOSE) { onCancel(r) })
+                    RecordingStatus.SCHEDULED -> listOf(StageAction(stringResource(R.string.common_cancel), DPTVIcon.CLOSE) { onCancel(r) })
                     RecordingStatus.COMPLETED -> listOf(delete)
-                    RecordingStatus.FAILED, RecordingStatus.MISSED -> listOf(StageAction(stringResource(R.string.common_retry), OwnTVIcon.REFRESH) { onRetry(r) }, delete)
+                    RecordingStatus.FAILED, RecordingStatus.MISSED -> listOf(StageAction(stringResource(R.string.common_retry), DPTVIcon.REFRESH) { onRetry(r) }, delete)
                     RecordingStatus.CANCELLED -> emptyList()
                 },
                 // A recording still being written is not playable here: two readers on one growing file.

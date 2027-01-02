@@ -37,7 +37,7 @@ import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
 import tv.own.owntv.core.home.TrendingHomeItem
 import tv.own.owntv.features.home.HomeViewModel
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageProgress
 import tv.own.owntv.ui.stage.drawInnerRing
 import tv.own.owntv.ui.stage.drawOuterRing
@@ -98,8 +98,8 @@ internal fun SettingsLivePreview() {
                 verticalArrangement = Arrangement.spacedBy(22.mpx),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                listOf(OwnTVIcon.SEARCH, OwnTVIcon.HOME, OwnTVIcon.LIVE_TV, OwnTVIcon.EPG, OwnTVIcon.MOVIES, OwnTVIcon.SERIES, OwnTVIcon.DOWNLOADS).forEachIndexed { i, icon ->
-                    OwnTVIcon(icon, if (i == 1) a.accent else StageColors.Muted, Modifier.size(26.mpx))
+                listOf(DPTVIcon.SEARCH, DPTVIcon.HOME, DPTVIcon.LIVE_TV, DPTVIcon.EPG, DPTVIcon.MOVIES, DPTVIcon.SERIES, DPTVIcon.DOWNLOADS).forEachIndexed { i, icon ->
+                    DPTVIcon(icon, if (i == 1) a.accent else StageColors.Muted, Modifier.size(26.mpx))
                 }
             }
             Column(Modifier.padding(start = 150.mpx, top = 300.mpx).width(820.mpx)) {
@@ -120,7 +120,7 @@ internal fun SettingsLivePreview() {
                         horizontalArrangement = Arrangement.spacedBy(12.mpx),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        OwnTVIcon(OwnTVIcon.PLAY, a.onAccent, Modifier.size(22.mpx), filled = true)
+                        DPTVIcon(DPTVIcon.PLAY, a.onAccent, Modifier.size(22.mpx), filled = true)
                         Text(stringResource(R.string.home_trending_play), style = stageText(22, 700), color = a.onAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     Row(

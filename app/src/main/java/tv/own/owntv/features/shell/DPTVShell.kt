@@ -81,7 +81,7 @@ import tv.own.owntv.core.settings.RemoteShortcutAction
 import tv.own.owntv.core.settings.RemoteShortcutBindings
 import tv.own.owntv.player.MiniPlayer
 import tv.own.owntv.player.MpvVideoSurface
-import tv.own.owntv.player.OwnTVPlayer
+import tv.own.owntv.player.DPTVPlayer
 import tv.own.owntv.player.PlayerHud
 import tv.own.owntv.features.shell.components.AvatarPickerDialog
 import tv.own.owntv.features.shell.components.CategoryRail
@@ -98,14 +98,14 @@ import androidx.compose.ui.res.stringResource
 import tv.own.owntv.player.alignment
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.stage.stageBackground
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.LocalRemoteShortcuts
 import tv.own.owntv.ui.components.RemoteShortcutEnvironment
 import tv.own.owntv.ui.theme.Dimens
 import tv.own.owntv.core.theme.GlassSurface
 import tv.own.owntv.ui.theme.LocalContentScrolled
 import tv.own.owntv.ui.theme.LocalGlass
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.core.theme.ThemeMode
 import tv.own.owntv.core.live.LiveKey
 import androidx.compose.foundation.border
@@ -124,7 +124,7 @@ internal enum class PlayerMode { NONE, FULLSCREEN, MINI, AUDIO }
  * single-pane sectioned screen; browse sections keep the Folder Rail → Content → Preview layout.
  */
 @Composable
-fun OwnTVShell(
+fun DPTVShell(
     selectedSection: MainSection,
     visibleSections: Set<MainSection>,
     onSelectSection: (MainSection) -> Unit,
@@ -154,7 +154,7 @@ fun OwnTVShell(
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val noSourceLabel = stringResource(R.string.shell_no_source)
     val subtitleLoadFailed = stringResource(R.string.content_subtitle_load_failed)
     val railSelection = remember { mutableStateMapOf<MainSection, Int>() }
@@ -242,7 +242,7 @@ fun OwnTVShell(
     var restoreHomeCard by remember { mutableStateOf(false) }
     var restoreTrendingSearchFocus by remember { mutableStateOf(false) }
     var trendingSearchActive by remember { mutableStateOf(false) }
-    val player = koinInject<OwnTVPlayer>()
+    val player = koinInject<DPTVPlayer>()
     val channelVersions = koinInject<tv.own.owntv.core.live.ChannelVersions>()
     val serverVersions = koinInject<tv.own.owntv.core.live.ServerChannelVersions>()
     // (DPTV v2.9.18) Versions already tried for the channel being watched, so a stalled one is not picked again.
@@ -1666,7 +1666,7 @@ fun OwnTVShell(
                 continuePill = continueTarget?.takeIf { it.action != tv.own.owntv.features.home.ContinueAction.LAST_CHANNEL }?.let { target ->
                     val live = target.kind == tv.own.owntv.features.home.ContinueKind.LIVE
                     tv.own.owntv.features.shell.components.ContinuePill(
-                        icon = if (live) OwnTVIcon.LIVE_TV else OwnTVIcon.PLAY,
+                        icon = if (live) DPTVIcon.LIVE_TV else DPTVIcon.PLAY,
                         iconFilled = !live,
                         action = stringResource(
                             when (target.action) {
@@ -2081,7 +2081,7 @@ fun OwnTVShell(
                             )
                         }
                     } else null,
-                    // (OwnTV) The channel a CH+/CH− step moved to, so the zap banner names it at once.
+                    // (DPTVPlayer) The channel a CH+/CH− step moved to, so the zap banner names it at once.
                     zapChannel = if (isLiveChannel) {
                         previewChannel?.let { tv.own.owntv.player.DirectTuneChannelInfo(it.number, it.name, it.logoUrl) }
                     } else null,
@@ -2299,7 +2299,7 @@ fun OwnTVShell(
             )
     }
     if (showPlaylistPicker) {
-        tv.own.owntv.ui.components.OwnTVPopup(onDismissRequest = { showPlaylistPicker = false }, stageLayout = true) {
+        tv.own.owntv.ui.components.DPTVPopup(onDismissRequest = { showPlaylistPicker = false }, stageLayout = true) {
             tv.own.owntv.features.shell.components.StagePlaylistMenu(
                 playlists = playlists,
                 activeId = activePlaylistId,
@@ -2395,20 +2395,20 @@ private const val EPG_MATCH_TOAST_MS = 6_000L
 /** Sections already redrawn for Stage: they own the whole canvas and paint the Stage page. */
 private val StageSections = setOf(MainSection.SEARCH, MainSection.HOME, MainSection.LIVE_TV, MainSection.DVR, MainSection.EPG, MainSection.SPORT, MainSection.MOVIES, MainSection.SERIES, MainSection.JELLYFIN, MainSection.DOWNLOADS, MainSection.MORE, MainSection.SETTINGS)
 
-private val MainSection.emptyIcon: OwnTVIcon
+private val MainSection.emptyIcon: DPTVIcon
     get() = when (this) {
-        MainSection.SEARCH -> OwnTVIcon.SEARCH
-        MainSection.HOME -> OwnTVIcon.HOME
-        MainSection.LIVE_TV -> OwnTVIcon.LIVE_TV
-        MainSection.MOVIES -> OwnTVIcon.MOVIES
-        MainSection.SERIES -> OwnTVIcon.SERIES
-        MainSection.JELLYFIN -> OwnTVIcon.LAYERS
-        MainSection.DOWNLOADS -> OwnTVIcon.DOWNLOADS
-        MainSection.EPG -> OwnTVIcon.EPG
-        MainSection.DVR -> OwnTVIcon.REC
-        MainSection.SPORT -> OwnTVIcon.SPORT
-        MainSection.SETTINGS -> OwnTVIcon.SETTINGS
-        MainSection.MORE -> OwnTVIcon.MORE
+        MainSection.SEARCH -> DPTVIcon.SEARCH
+        MainSection.HOME -> DPTVIcon.HOME
+        MainSection.LIVE_TV -> DPTVIcon.LIVE_TV
+        MainSection.MOVIES -> DPTVIcon.MOVIES
+        MainSection.SERIES -> DPTVIcon.SERIES
+        MainSection.JELLYFIN -> DPTVIcon.LAYERS
+        MainSection.DOWNLOADS -> DPTVIcon.DOWNLOADS
+        MainSection.EPG -> DPTVIcon.EPG
+        MainSection.DVR -> DPTVIcon.REC
+        MainSection.SPORT -> DPTVIcon.SPORT
+        MainSection.SETTINGS -> DPTVIcon.SETTINGS
+        MainSection.MORE -> DPTVIcon.MORE
     }
 
 private fun railCategoriesFor(section: MainSection): List<RailCategory> = when (section) {
@@ -2416,8 +2416,8 @@ private fun railCategoriesFor(section: MainSection): List<RailCategory> = when (
     MainSection.HOME -> emptyList()
     MainSection.EPG -> emptyList()
     MainSection.LIVE_TV -> listOf(
-        RailCategory("Favorites", OwnTVIcon.FAVORITE, tv.own.owntv.R.string.content_category_favorites),
-        RailCategory("History", OwnTVIcon.HISTORY, tv.own.owntv.R.string.content_category_history),
+        RailCategory("Favorites", DPTVIcon.FAVORITE, tv.own.owntv.R.string.content_category_favorites),
+        RailCategory("History", DPTVIcon.HISTORY, tv.own.owntv.R.string.content_category_history),
         RailCategory("All Channels", labelRes = tv.own.owntv.R.string.content_category_all_channels, showGenreDot = false),
         RailCategory("United Kingdom", labelRes = tv.own.owntv.R.string.content_category_united_kingdom),
         RailCategory("United States", labelRes = tv.own.owntv.R.string.content_category_united_states),
@@ -2425,8 +2425,8 @@ private fun railCategoriesFor(section: MainSection): List<RailCategory> = when (
         RailCategory("Sports", labelRes = tv.own.owntv.R.string.content_category_sports),
     )
     MainSection.MOVIES -> listOf(
-        RailCategory("Favorites", OwnTVIcon.FAVORITE, tv.own.owntv.R.string.content_category_favorites),
-        RailCategory("History", OwnTVIcon.HISTORY, tv.own.owntv.R.string.content_category_history),
+        RailCategory("Favorites", DPTVIcon.FAVORITE, tv.own.owntv.R.string.content_category_favorites),
+        RailCategory("History", DPTVIcon.HISTORY, tv.own.owntv.R.string.content_category_history),
         RailCategory("All Movies", labelRes = tv.own.owntv.R.string.content_category_all_movies, showGenreDot = false),
         RailCategory("Action", labelRes = tv.own.owntv.R.string.content_category_action),
         RailCategory("Drama", labelRes = tv.own.owntv.R.string.content_category_drama),
@@ -2434,8 +2434,8 @@ private fun railCategoriesFor(section: MainSection): List<RailCategory> = when (
         RailCategory("Horror", labelRes = tv.own.owntv.R.string.content_category_horror),
     )
     MainSection.SERIES -> listOf(
-        RailCategory("Favorites", OwnTVIcon.FAVORITE, tv.own.owntv.R.string.content_category_favorites),
-        RailCategory("History", OwnTVIcon.HISTORY, tv.own.owntv.R.string.content_category_history),
+        RailCategory("Favorites", DPTVIcon.FAVORITE, tv.own.owntv.R.string.content_category_favorites),
+        RailCategory("History", DPTVIcon.HISTORY, tv.own.owntv.R.string.content_category_history),
         RailCategory("All Series", labelRes = tv.own.owntv.R.string.content_category_all_series, showGenreDot = false),
         RailCategory("Drama", labelRes = tv.own.owntv.R.string.content_category_drama),
         RailCategory("Action", labelRes = tv.own.owntv.R.string.content_category_action),

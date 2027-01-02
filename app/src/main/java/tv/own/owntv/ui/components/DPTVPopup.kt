@@ -25,10 +25,10 @@ import androidx.compose.ui.window.DialogWindowProvider
 import tv.own.owntv.ui.theme.PopupFontTheme
 
 /**
- * The single host for OwnTV modal popups.
+ * The single host for DPTVPlayer modal popups.
  *
  * MainActivity deliberately keeps Android TV's broadly-compatible `adjustPan`. Each modal owns a
- * focus-isolated platform window configured as `adjustNothing`; OwnTV measures the unobstructed
+ * focus-isolated platform window configured as `adjustNothing`; DPTVPlayer measures the unobstructed
  * display band and lays the popup out inside it. This also works with TV keyboards which publish no
  * useful IME inset and ignore `adjustResize`.
  *
@@ -39,7 +39,7 @@ import tv.own.owntv.ui.theme.PopupFontTheme
  * scale times the user's Popup size, and placed by their caller: no 0.70 host scale, no centring.
  */
 @Composable
-fun OwnTVPopup(
+fun DPTVPopup(
     onDismissRequest: () -> Unit,
     dismissOnBackPress: Boolean = true,
     dismissOnClickOutside: Boolean = true,

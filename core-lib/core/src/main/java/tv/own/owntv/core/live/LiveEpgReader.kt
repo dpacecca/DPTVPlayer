@@ -37,7 +37,7 @@ private const val CATCHUP_LOOKBACK_CAP_MS = 7L * 24 * 60 * 60 * 1000
 // gap rather than a next programme, and auto-play stops instead of leaping hours ahead.
 private const val NEXT_PROGRAMME_GAP_CAP_MS = 3L * 60 * 60 * 1000
 
-private const val LOG_TAG = "OwnTVHome"
+private const val LOG_TAG = "DPTVHome"
 
 /**
  * How long a resolved now/next stays usable. Long enough that scrolling back to a channel costs
@@ -142,7 +142,7 @@ class LiveEpgReader(
     /**
      * The channel's guide as the **provider** reports it right now, on the user's clock.
      *
-     * This is the second of the two guides OwnTV reads, and the reason the preview pane could show a
+     * This is the second of the two guides DPTVPlayer reads, and the reason the preview pane could show a
      * programme while the grid and the channel row beside it stayed blank: these entries are fetched
      * live and are never written to `epg_programmes`, so anything reading only the table sees nothing.
      * Pulled out of [nowNext] so the guide grid and the channel rows can read exactly the same answer.

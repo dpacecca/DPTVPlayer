@@ -7,20 +7,20 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
-import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.DPTVDatabase
 
 /**
  * Provides the Room database (WAL journal mode for fast concurrent reads during large imports) and
  * each DAO. Foreign-key enforcement is on by default in Room.
  *
- * There is deliberately NO destructive-migration fallback: [OwnTVDatabase.ALL_MIGRATIONS] covers every
+ * There is deliberately NO destructive-migration fallback: [DPTVDatabase.ALL_MIGRATIONS] covers every
  * shipped version, and a wipe-on-mismatch "safety net" would silently delete a user's profiles,
  * sources, favorites, history and resume positions on the first schema surprise. A missing or
  * failing migration must surface as an error we can fix, not as an empty app.
  */
 val databaseModule = module {
     single {
-        Room.databaseBuilder(androidContext(), OwnTVDatabase::class.java, OwnTVDatabase.NAME)
+        Room.databaseBuilder(androidContext(), DPTVDatabase::class.java, DPTVDatabase.NAME)
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
             // Plan Phase C. Phase B moved to the driver API on the platform engine so that any
             // breakage there could only be the rewrite's fault; this is the engine swap itself, and
@@ -34,7 +34,7 @@ val databaseModule = module {
             // Revert path, if 3.x ever misbehaves on a specific device: change this to
             // AndroidSQLiteDriver(). Nothing else in the codebase knows the difference.
             .setDriver(BundledSQLiteDriver())
-            .addMigrations(*OwnTVDatabase.ALL_MIGRATIONS)
+            .addMigrations(*DPTVDatabase.ALL_MIGRATIONS)
             .addCallback(object : RoomDatabase.Callback() {
                 // Self-heal index/FTS drift on every open (no-op when healthy): an interrupted bulk
                 // import can leave BulkInsertHelper's dropped indexes missing, which is invisible
@@ -44,7 +44,7 @@ val databaseModule = module {
                 // ST4: gated behind a single sqlite_master count so a healthy open pays one index
                 // lookup instead of ~30 DDL statements on the thread issuing the first query. The
                 // heal itself stays in onOpen — moving it off would let a query beat it to a missing
-                // index. The OwnTVPerf timeline reports both the cost and whether it healed.
+                // index. The DPTVPerf timeline reports both the cost and whether it healed.
                 override fun onOpen(connection: SQLiteConnection) {
                     // Connection tuning, applied before anything queries. Both settings are per-open,
                     // so they belong here rather than in a migration.
@@ -84,7 +84,7 @@ val databaseModule = module {
                     val engineVersion = runCatching {
                         connection.prepare("SELECT sqlite_version()").use { if (it.step()) it.getText(0) else "?" }
                     }.getOrDefault("?")
-                    val healed = runCatching { OwnTVDatabase.healSchemaIfDrifted(connection) }.getOrDefault(false)
+                    val healed = runCatching { DPTVDatabase.healSchemaIfDrifted(connection) }.getOrDefault(false)
                     // The stamp is not optional. Under a driver, a Callback.onOpen written against
                     // the old Support type is silently skipped — no exception, nothing in CI, and
                     // the PRAGMAs and the schema self-heal simply stop running. This line is the
@@ -99,28 +99,28 @@ val databaseModule = module {
             .build()
     }
 
-    single { get<OwnTVDatabase>().profileDao() }
-    single { get<OwnTVDatabase>().sourceDao() }
-    single { get<OwnTVDatabase>().categoryDao() }
-    single { get<OwnTVDatabase>().channelDao() }
-    single { get<OwnTVDatabase>().movieDao() }
-    single { get<OwnTVDatabase>().seriesDao() }
-    single { get<OwnTVDatabase>().favoriteDao() }
-    single { get<OwnTVDatabase>().historyDao() }
-    single { get<OwnTVDatabase>().progressDao() }
-    single { get<OwnTVDatabase>().contentOrderDao() }
-    single { get<OwnTVDatabase>().playbackPrefsDao() }
-    single { get<OwnTVDatabase>().playbackQuirkDao() }
-    single { get<OwnTVDatabase>().customCategoryDao() }
-    single { get<OwnTVDatabase>().seriesSortOrderDao() }
-    single { get<OwnTVDatabase>().tombstoneDao() }
-    single { get<OwnTVDatabase>().tvProviderProgramDao() }
-    single { get<OwnTVDatabase>().downloadDao() }
-    single { get<OwnTVDatabase>().recordingDao() }
-    single { get<OwnTVDatabase>().reminderDao() }
-    single { get<OwnTVDatabase>().catalogBackfillDao() }
-    single { get<OwnTVDatabase>().epgDao() }
-    single { get<OwnTVDatabase>().metadataDao() }
-    single { get<OwnTVDatabase>().trendingDao() }
-    single { get<OwnTVDatabase>().subtitleDao() }
+    single { get<DPTVDatabase>().profileDao() }
+    single { get<DPTVDatabase>().sourceDao() }
+    single { get<DPTVDatabase>().categoryDao() }
+    single { get<DPTVDatabase>().channelDao() }
+    single { get<DPTVDatabase>().movieDao() }
+    single { get<DPTVDatabase>().seriesDao() }
+    single { get<DPTVDatabase>().favoriteDao() }
+    single { get<DPTVDatabase>().historyDao() }
+    single { get<DPTVDatabase>().progressDao() }
+    single { get<DPTVDatabase>().contentOrderDao() }
+    single { get<DPTVDatabase>().playbackPrefsDao() }
+    single { get<DPTVDatabase>().playbackQuirkDao() }
+    single { get<DPTVDatabase>().customCategoryDao() }
+    single { get<DPTVDatabase>().seriesSortOrderDao() }
+    single { get<DPTVDatabase>().tombstoneDao() }
+    single { get<DPTVDatabase>().tvProviderProgramDao() }
+    single { get<DPTVDatabase>().downloadDao() }
+    single { get<DPTVDatabase>().recordingDao() }
+    single { get<DPTVDatabase>().reminderDao() }
+    single { get<DPTVDatabase>().catalogBackfillDao() }
+    single { get<DPTVDatabase>().epgDao() }
+    single { get<DPTVDatabase>().metadataDao() }
+    single { get<DPTVDatabase>().trendingDao() }
+    single { get<DPTVDatabase>().subtitleDao() }
 }

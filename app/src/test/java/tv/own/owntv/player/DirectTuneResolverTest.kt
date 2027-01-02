@@ -110,7 +110,7 @@ class DirectTuneResolverTest {
 
     // --- wrappedZapIndex ---
     // The wraparound behaviour that lets CH+/- never dead-end (last → first, first → last) and
-    // handles both the OwnTV convention (CH+ = -1, CH- = +1) and any other delta. Used by both
+    // handles both the DPTVPlayer convention (CH+ = -1, CH- = +1) and any other delta. Used by both
     // the live-list path and the saved-anchor fallback path in LiveViewModel.zap().
 
     @Test

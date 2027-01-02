@@ -362,7 +362,7 @@ jobs:
 
       # This repository is private, and GitHub answers its release API and APK downloads with 404 to
       # an app with no login, so the in-app updater reads a public repository that holds nothing but the
-      # releases (CoreBuildInfo.releaseRepo in OwnTVApp.kt). RELEASES_REPO_TOKEN: a fine-grained token
+      # releases (CoreBuildInfo.releaseRepo in DPTVApp.kt). RELEASES_REPO_TOKEN: a fine-grained token
       # with Contents read and write on dpacecca/DPTVPlayer-releases only. Without it the copy is
       # skipped with a warning; the release above still stands.
       - name: Check the releases-repository token

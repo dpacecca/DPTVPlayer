@@ -26,7 +26,7 @@ import tv.own.owntv.core.companion.CompanionServerState
 
 /**
  * Sports hub state: ESPN boards per league (cached 15 minutes), the active-league set, follow sets,
- * the open match and league pages (v2.6.0, OwnTV's Sports Hub), channel matches and standings.
+ * the open match and league pages (v2.6.0, DPTVPlayer's Sports Hub), channel matches and standings.
  *
  * Only **active** leagues (the user's selection, default = [DefaultActiveLeagueIds]) are loaded, so
  * the full [SportsLeagues] catalogue can be large without costing a request per league. Playback

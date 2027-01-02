@@ -248,7 +248,7 @@ class DnsConfigHolder(
 
         /** Runs the AAAA half of each lookup beside the A half. Daemon threads, created on demand. */
         private val lookupPool = java.util.concurrent.Executors.newCachedThreadPool { r ->
-            Thread(r, "owntv-dns").apply { isDaemon = true }
+            Thread(r, "dptv-dns").apply { isDaemon = true }
         }
 
         /** RFC 8484 GET: the query with ID 0, as the RFC asks, in base64url without padding. */

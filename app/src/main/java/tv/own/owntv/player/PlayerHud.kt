@@ -65,10 +65,10 @@ import tv.own.owntv.core.settings.PlayerRemoteOptions
 import tv.own.owntv.core.settings.RemoteShortcutAction
 import tv.own.owntv.core.settings.RemoteShortcutPress
 import tv.own.owntv.ui.components.LocalRemoteShortcuts
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.displayText // PlayerFailureReason.displayText, for the error overlay
 import tv.own.owntv.ui.theme.LocalActionSurface
 import tv.own.owntv.ui.theme.gradientWash
@@ -589,7 +589,7 @@ fun PlayerHud(
             // Number keys are consumed globally here, HUD visible or not: on a TV remote a digit press
             // during live playback can only mean "tune to this channel", and swallowing both KeyDown and
             // KeyUp keeps a half-typed number from leaking into whatever else is focused underneath.
-            // onTuneToNumber is null outside fullscreen live (see OwnTVShell), so nothing else is affected.
+            // onTuneToNumber is null outside fullscreen live (see DPTVShell), so nothing else is affected.
             if (onTuneToNumber != null && !inert && dialog == HudDialog.NONE) {
                 val digit = keyToDigit(e.key)
                 if (digit != null) {
@@ -711,7 +711,7 @@ fun PlayerHud(
                 }
                 return@onPreviewKeyEvent true
             }
-            // Player buttons (OwnTV #287): OK with the controls hidden. No plan (the default) leaves OK to the code below.
+            // Player buttons (DPTVPlayer #287): OK with the controls hidden. No plan (the default) leaves OK to the code below.
             if (isPlayerOkKey(e.key) && e.type != KeyEventType.Unknown) {
                 val okPlan = if (controlsVisible || showSkip || showNextCard || inert || dialog != HudDialog.NONE || digitsActive) null
                     else playerOkPlan(remoteOptions, PlayerOkTargets(channelList = onOpenChannelList != null, guide = isLive, programmeInfo = isLive))
@@ -1037,27 +1037,27 @@ fun PlayerHud(
                     )
                     Spacer(Modifier.height(14.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        OwnTVButton(
+                        DPTVButton(
                             stringResource(R.string.player_keep_watching_stop_recording),
                             onClick = { recordingConflict.stopAndRetry() },
-                            icon = OwnTVIcon.PLAY,
+                            icon = DPTVIcon.PLAY,
                             modifier = Modifier.focusRequester(retryFocus),
                         )
-                        OwnTVButton(
+                        DPTVButton(
                             stringResource(R.string.settings_close),
                             onClick = onBack,
-                            style = OwnTVButtonStyle.SECONDARY,
+                            style = DPTVButtonStyle.SECONDARY,
                         )
                     }
                 } else {
-                    OwnTVButton(stringResource(R.string.common_retry), onClick = { player.retry() }, icon = OwnTVIcon.PLAY, modifier = Modifier.focusRequester(retryFocus))
+                    DPTVButton(stringResource(R.string.common_retry), onClick = { player.retry() }, icon = DPTVIcon.PLAY, modifier = Modifier.focusRequester(retryFocus))
                 }
             }
             // A provider wait looks like loading, because that is what it is: the channel is queued behind
             // the panel's own countdown and the engine re-asks by itself. The line under the spinner says
             // why nothing is happening yet, so nobody reaches for Retry (or thinks the channel is dead).
             buffering -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                OwnTVSpinner(sizeDp = 56)
+                DPTVSpinner(sizeDp = 56)
                 val stalledSince = stalledSinceMs
                 // (DPTV v2.9.18) Still stalled after the reconnect tries: another version of the channel.
                 val onStalled = sources?.onStalled

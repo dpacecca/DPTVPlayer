@@ -11,7 +11,7 @@ import org.json.JSONObject
 import java.io.IOException
 
 /**
- * OpenSubtitles REST client (subtitle plan Part B Phase 1). All calls go through the OwnTV
+ * OpenSubtitles REST client (subtitle plan Part B Phase 1). All calls go through the DPTVPlayer
  * OpenSubtitles Worker (worker/opensub/), which injects the application consumer key — the app
  * never holds an Api-Key. The Worker forwards to api.opensubtitles.com or
  * vip-api.opensubtitles.com per request via the X-OS-Host header, so the login-returned
@@ -21,7 +21,7 @@ import java.io.IOException
  */
 class OpenSubtitlesClient(
     private val okHttpClient: OkHttpClient,
-    private val clientId: tv.own.owntv.core.metadata.OwnTVClientId,
+    private val clientId: tv.own.owntv.core.metadata.DPTVClientId,
     private val settings: tv.own.owntv.core.settings.SettingsRepository,
 ) {
 

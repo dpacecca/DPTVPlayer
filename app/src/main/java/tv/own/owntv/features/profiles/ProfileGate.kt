@@ -40,9 +40,9 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.database.entity.ProfileEntity
 import tv.own.owntv.ui.components.FocusableSurface
-import tv.own.owntv.ui.components.OwnTVAvatar
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVAvatar
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * Phase 6.5 — the "Who's watching?" launch gate. Shown when more than one profile exists. Picking a
@@ -53,7 +53,7 @@ import tv.own.owntv.ui.theme.OwnTVTheme
 fun ProfileGate(onEnter: (Long) -> Unit, onAddProfile: () -> Unit, modifier: Modifier = Modifier) {
     val vm: ProfilesViewModel = koinViewModel()
     val profiles by vm.profiles.collectAsStateWithLifecycle()
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
 
     var pinFor by remember { mutableStateOf<ProfileEntity?>(null) }
     var pinError by remember { mutableStateOf(false) }
@@ -128,7 +128,7 @@ private const val GATE_FOCUS_FRAMES = 30
 
 @Composable
 private fun ProfileTile(profile: ProfileEntity, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         FocusableSurface(
             onClick = onClick,
@@ -137,10 +137,10 @@ private fun ProfileTile(profile: ProfileEntity, modifier: Modifier = Modifier, o
             contentAlignment = Alignment.Center,
         ) { _ ->
             Box(contentAlignment = Alignment.TopEnd) {
-                OwnTVAvatar(avatarId = profile.avatarId, imagePath = profile.avatarPath.orEmpty(), modifier = Modifier.size(104.dp))
+                DPTVAvatar(avatarId = profile.avatarId, imagePath = profile.avatarPath.orEmpty(), modifier = Modifier.size(104.dp))
                 if (profile.pinHash != null) {
                     Box(Modifier.size(26.dp).clip(CircleShape).background(colors.surfaceContainerHighest), contentAlignment = Alignment.Center) {
-                        OwnTVIcon(OwnTVIcon.SETTINGS, tint = colors.onSurface, modifier = Modifier.size(14.dp))
+                        DPTVIcon(DPTVIcon.SETTINGS, tint = colors.onSurface, modifier = Modifier.size(14.dp))
                     }
                 }
             }
@@ -155,7 +155,7 @@ private fun ProfileTile(profile: ProfileEntity, modifier: Modifier = Modifier, o
 
 @Composable
 private fun AddTile(onClick: () -> Unit) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         FocusableSurface(
             onClick = onClick,
@@ -167,7 +167,7 @@ private fun AddTile(onClick: () -> Unit) {
                 modifier = Modifier.size(104.dp).clip(CircleShape).background(colors.surfaceContainerHigh),
                 contentAlignment = Alignment.Center,
             ) {
-                OwnTVIcon(OwnTVIcon.ADD, tint = colors.onSurfaceVariant, modifier = Modifier.size(40.dp))
+                DPTVIcon(DPTVIcon.ADD, tint = colors.onSurfaceVariant, modifier = Modifier.size(40.dp))
             }
         }
         Spacer(Modifier.height(10.dp))

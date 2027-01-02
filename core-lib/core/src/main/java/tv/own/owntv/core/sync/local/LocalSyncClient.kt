@@ -28,7 +28,7 @@ data class RemoteDevice(
  *
  * It speaks the endpoints [tv.own.owntv.core.companion.CompanionHttpServer] already serves, with no
  * second protocol: `/sync/hello` to identify, `/sync/pair` to exchange a PIN for a lasting secret,
- * `GET /backup.own` to fetch the other device's export and `POST /backup` to hand over this one's.
+ * `GET /backup.dptv` to fetch the other device's export and `POST /backup` to hand over this one's.
  * Both apps use it, so the phone can drive the television and the television the phone.
  *
  * Deliberately `HttpURLConnection` rather than the app's OkHttp: this talks to a plain-HTTP address
@@ -111,7 +111,7 @@ class LocalSyncClient {
     ): Result<File> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val bytes = get(url(address, port, "/backup.own"), credential, autoSync)
+                val bytes = get(url(address, port, "/backup.dptv"), credential, autoSync)
                 if (bytes.isEmpty()) error("Empty payload")
                 into.writeBytes(bytes)
                 into

@@ -1,12 +1,12 @@
 package tv.own.owntv.core.theme
 
 /**
- * DPTV-Player's green brand palette — a drop-in companion to [OwnTVPalette].
+ * DPTV-Player's green brand palette — a drop-in companion to [DPTVPalette].
  *
  * DPTV-Player is the TV + Sports fork of OwnTV, so it keeps OwnTV's whole token *structure*
  * (M3 roles, the surface-container ladder, the three panel identities) and only replaces the
  * colour values with a green-seeded set. That way every Stage component that reads
- * `OwnTVPalette` / `OwnTVColors` renders in DPTV-Player green with no component changes.
+ * `DPTVPalette` / `DPTVColors` renders in DPTV-Player green with no component changes.
  *
  * **Why green.** The Sport Hub is the product's differentiator: scores, standings, live badges.
  * Green is the pitch under floodlights — it reads as "the app is about the sport" at a glance and

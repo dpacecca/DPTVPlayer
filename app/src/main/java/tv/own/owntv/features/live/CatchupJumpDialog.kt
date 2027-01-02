@@ -19,7 +19,7 @@ import tv.own.owntv.core.live.CatchupJumps
 import tv.own.owntv.R
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.format.rememberBestDateFormatter
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * "Go back to…" — pick a point in a live channel's catch-up archive and start there.
@@ -54,13 +54,13 @@ internal fun CatchupJumpRows(
                 title = if (CatchupJumps.crossesDay(offset, nowMs, zone)) withDay(at) else timeOnly(at),
                 onClick = { onPick(offset) },
                 modifier = if (offset == offsetsSec.first()) Modifier.focusRequester(firstFocus) else Modifier,
-                leading = { tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.OwnTVIcon.CATCHUP) },
+                leading = { tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.DPTVIcon.CATCHUP) },
             )
         }
         if (onChooseExact != null) item(key = "exact") {
             tv.own.owntv.ui.stage.StagePopupOption(
                 title = stringResource(R.string.content_catchup_jump_exact), onClick = onChooseExact, chosen = true,
-                leading = { tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.OwnTVIcon.CLOCK) },
+                leading = { tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.DPTVIcon.CLOCK) },
             )
         }
     }
@@ -75,7 +75,7 @@ internal fun CatchupJumpDialog(
     onPick: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val firstFocus = remember { FocusRequester() }
     var manual by remember { mutableStateOf(false) }
     if (manual) {

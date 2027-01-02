@@ -117,7 +117,7 @@ val dataModule = module {
     // TMDB metadata enrichment (plan §4): one provider, three tiers resolved from SettingsRepository.
     // Opaque per-install id sent to the default Worker only, so one abusive install can be capped
     // without blocking the IP address a whole household/carrier NAT shares.
-    single { tv.own.owntv.core.metadata.OwnTVClientId(androidContext()) }
+    single { tv.own.owntv.core.metadata.DPTVClientId(androidContext()) }
     // Per-install allowance for the shared default Worker (40/min, 150/hr, 400/day). Own key and
     // self-hosted server are never metered.
     single { tv.own.owntv.core.metadata.MetadataBudget(androidContext()) }
@@ -155,7 +155,7 @@ val dataModule = module {
     single { tv.own.owntv.core.player.VodEngineStore(androidContext(), get()) }
     // Remote (companion) add-source LAN server — one shared instance for Setup + Settings.
     single { tv.own.owntv.core.companion.CompanionController(androidContext(), get()) }
-    // Local sync between two OwnTV devices on the same Wi-Fi (Plan 4 Phase 12). The payload is a
+    // Local sync between two DPTVPlayer devices on the same Wi-Fi (Plan 4 Phase 12). The payload is a
     // backup container, the listener is the companion server, and the merge is the restore path —
     // what is new here is the client, the pairing and the discovery.
     single { tv.own.owntv.core.sync.local.PairedDeviceStore(androidContext()) }

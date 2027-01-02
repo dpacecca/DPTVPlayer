@@ -111,7 +111,7 @@ core/src/main/java/tv/own/owntv/core/
 └── …
 
 player-core/src/main/java/tv/own/owntv/player/
-└── ★ PlaybackEngine, OwnTVPlayer (mpv), LivePreviewEngine (ExoPlayer),
+└── ★ PlaybackEngine, DPTVPlayer (mpv), LivePreviewEngine (ExoPlayer),
       LiveTuneController, LiveLadder, LiveRouting, watchdogs, timeshift glue
 ```
 

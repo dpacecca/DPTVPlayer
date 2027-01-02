@@ -70,7 +70,7 @@ schema file and a migration.
   profiles, downloads, metadata, trending, sync state, tombstones and more.
 - **FTS4** backs search.
 - **Paging** with a bounded page size keeps memory flat across ~50k-channel catalogues.
-- Migrations are explicit; `OwnTVDatabaseMigrationTest` exercises them.
+- Migrations are explicit; `DPTVDatabaseMigrationTest` exercises them.
 
 ---
 
@@ -137,7 +137,7 @@ the map.
 ## 8. Playback (`:player-core`)
 
 Two engines behind one `PlaybackEngine` interface: **`LivePreviewEngine`** (ExoPlayer/Media3 — fast
-HLS, DRM) and **`OwnTVPlayer`** (libmpv — widest codecs, archives). `LiveTuneController` is the single
+HLS, DRM) and **`DPTVPlayer`** (libmpv — widest codecs, archives). `LiveTuneController` is the single
 tune orchestrator shared by the TV and phone apps; `LiveLadder` walks the fallback rungs; watchdogs
 recover a hostile stream.
 

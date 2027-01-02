@@ -171,7 +171,7 @@ class AudioDynamics(private val sampleRate: Int, private val channels: Int) {
 }
 
 /** [AudioDynamics] as a Media3 processor. Active on 16-bit PCM only (what the sink converts to); an
- *  encoded (passthrough) stream never reaches a processor, which is why [OwnTVRenderersFactory] stops
+ *  encoded (passthrough) stream never reaches a processor, which is why [DPTVRenderersFactory] stops
  *  passthrough while either switch is on. */
 @UnstableApi
 class AudioDynamicsProcessor : BaseAudioProcessor() {

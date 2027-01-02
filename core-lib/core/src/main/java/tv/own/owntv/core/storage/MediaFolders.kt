@@ -4,7 +4,7 @@ import tv.own.owntv.core.model.MediaType
 import java.io.File
 
 /**
- * The three folders OwnTV keeps inside the storage root the user chose (D1).
+ * The three folders DPTVPlayer keeps inside the storage root the user chose (D1).
  *
  * They existed before this class did — as the string `"Movies"` at two call sites in the television
  * and two more in the phone, and as `"Series/<show>/Season N"` built by hand in both. That is exactly
@@ -80,7 +80,7 @@ object MediaFolders {
      * `Movies › Interstellar`, or `Series › Game of Thrones › Season 6`.
      *
      * Anchored on one of the three folders named above, so the trail starts where the user's library
-     * starts. Everything over that anchor is `Android/data/tv.own.owntv/files/OwnTV` or whichever
+     * starts. Everything over that anchor is `Android/data/tv.own.owntv/files/DPTVPlayer` or whichever
      * volume they chose, which tells them nothing about where to look. A file that is under none of
      * the three — restored by hand, or written before these names existed — falls back to its last
      * three segments, which is still more use than the whole path.

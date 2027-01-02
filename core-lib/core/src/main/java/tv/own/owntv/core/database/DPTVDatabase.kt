@@ -126,7 +126,7 @@ import tv.own.owntv.core.database.dao.SubtitleDao
 )
 @TypeConverters(Converters::class)
 /** Room entry point; its generated `_Impl` is loaded by name and retained by release keep rules. */
-abstract class OwnTVDatabase : RoomDatabase() {
+abstract class DPTVDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
     abstract fun sourceDao(): SourceDao
     abstract fun categoryDao(): CategoryDao
@@ -153,7 +153,7 @@ abstract class OwnTVDatabase : RoomDatabase() {
     abstract fun subtitleDao(): SubtitleDao
 
     companion object {
-        const val NAME = "owntv.db"
+        const val NAME = tv.own.owntv.core.migrate.LegacyNames.DATABASE
 
         /**
          * v1 → v2: drop the foreign key on the EPG tables (standalone EPG sources use ids that
@@ -1436,7 +1436,7 @@ abstract class OwnTVDatabase : RoomDatabase() {
 
         /**
          * Every migration, in one place, because there are two callers and they must never disagree:
-         * `databaseModule` (the real database) and `OwnTVDatabaseMigrationTest` (the upgrade-path
+         * `databaseModule` (the real database) and `DPTVDatabaseMigrationTest` (the upgrade-path
          * proof). The test kept its own copy of this list and it silently fell three versions behind,
          * which left every migration test unable to even open the database — the one check that
          * guards against wiping a user's profiles and history was red and nobody could see it.
@@ -1553,7 +1553,7 @@ abstract class OwnTVDatabase : RoomDatabase() {
         /**
          * Room's exact generated DDL for the external-content FTS tables. Only `createAllTables`
          * (fresh install) ever creates them — no migration does — so keep the strings verbatim from
-         * the generated OwnTVDatabase_Impl or validation will reject the healed table.
+         * the generated DPTVDatabase_Impl or validation will reject the healed table.
          */
         // internal, not private: the migration test asserts healSchema restores every entry.
         internal val EXPECTED_FTS_TABLES: Map<String, String> = mapOf(

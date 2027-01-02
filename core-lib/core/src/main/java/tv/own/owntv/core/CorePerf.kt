@@ -22,8 +22,8 @@ import android.util.Log
  */
 object CorePerf {
 
-    /** `adb logcat -s OwnTVPerf` gets the whole trace and nothing else. */
-    const val TAG = "OwnTVPerf"
+    /** `adb logcat -s DPTVPerf` gets the whole trace and nothing else. */
+    const val TAG = "DPTVPerf"
 
     /** Emits [message] under [TAG], but only in a maintainer build. */
     inline fun log(message: () -> String) {

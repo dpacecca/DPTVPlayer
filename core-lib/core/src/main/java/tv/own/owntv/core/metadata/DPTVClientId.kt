@@ -12,7 +12,7 @@ import kotlinx.coroutines.sync.withLock
 import java.security.SecureRandom
 
 private val Context.ownTvClientIdStore: DataStore<Preferences> by
-    preferencesDataStore(name = "owntv_client_id")
+    preferencesDataStore(name = "dptv_client_id")
 
 /**
  * An opaque, random per-install id sent to the default metadata Worker as `x-owntv-client`.
@@ -27,7 +27,7 @@ private val Context.ownTvClientIdStore: DataStore<Preferences> by
  * device or a person, and clearing the app's data (or reinstalling) simply produces a new one. Sent
  * only on the default-Worker tier — a user's own TMDB key or a self-hosted Worker never sees it.
  */
-class OwnTVClientId(private val context: Context) {
+class DPTVClientId(private val context: Context) {
 
     private val key = stringPreferencesKey("client_id")
 

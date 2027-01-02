@@ -132,7 +132,7 @@ fun MoveOrderOverlay(
                     onClick = { picked = if (carried) null else idx },
                     modifier = (if (idx == focusPos) Modifier.focusRequester(rowFocus) else Modifier)
                         .onFocusChanged { if (it.isFocused && opened) focusPos = idx },
-                    leading = { _ -> StagePopupIcon(OwnTVIcon.MOVE, if (carried) accent else StageColors.Dim) },
+                    leading = { _ -> StagePopupIcon(DPTVIcon.MOVE, if (carried) accent else StageColors.Dim) },
                 )
             }
         }

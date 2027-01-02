@@ -10,8 +10,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import tv.own.owntv.R
 import tv.own.owntv.core.recording.SkipSegment
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
 
 /** An offer to skip the part of a recording that is playing. */
 data class SkipPrompt(val kind: SkipSegment.Kind, val onSkip: () -> Unit, val onDismiss: () -> Unit)
@@ -25,7 +25,7 @@ private const val MIN_SKIP_MS = 5_000L
 @Composable
 internal fun SkipPromptCard(prompt: SkipPrompt, focus: FocusRequester, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OwnTVButton(
+        DPTVButton(
             stringResource(
                 when (prompt.kind) {
                     SkipSegment.Kind.AD -> R.string.sport_skip_ads
@@ -35,12 +35,12 @@ internal fun SkipPromptCard(prompt: SkipPrompt, focus: FocusRequester, modifier:
             ),
             onClick = prompt.onSkip,
             modifier = Modifier.focusRequester(focus),
-            style = OwnTVButtonStyle.PRIMARY,
+            style = DPTVButtonStyle.PRIMARY,
         )
-        OwnTVButton(
+        DPTVButton(
             stringResource(R.string.sport_skip_keep_watching),
             onClick = prompt.onDismiss,
-            style = OwnTVButtonStyle.SECONDARY,
+            style = DPTVButtonStyle.SECONDARY,
         )
     }
 }

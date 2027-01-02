@@ -123,7 +123,7 @@ in Kapitel 3 wurden am 2026-10-12 gegen die ESPN-API verifiziert (Methode in
 | `.../sport/SportsPrefs.kt` | DataStore `sports`: `followed_leagues`, `followed_teams`, `hub_visible` |
 | `.../sport/SportsViewModel.kt` | Boards-Cache, Auswahl, Standings, `playMatch` |
 | `.../sport/SportsScreen.kt` | Stage-UI: Ligen-Rail, Fixtures, Detail-Pane |
-| `.../shell/OwnTVShell.kt` | SPORT-Branch (Z. ~1318), `onPlayChannel`, StageSections |
+| `.../shell/DPTVShell.kt` | SPORT-Branch (Z. ~1318), `onPlayChannel`, StageSections |
 | `app/src/main/res/values/strings.xml` + `values-de` | `sport_*`-Strings |
 | `app/src/main/res/values/donottranslate.xml` | nur Branding; hier ggf. fixe Strings |
 | **Core** `OwnTV_Core-main/core/src/main/java/tv/own/owntv/core/companion/CompanionMode.kt` | Modus-Enum der Companion-Seiten |
@@ -153,7 +153,7 @@ in Kapitel 3 wurden am 2026-10-12 gegen die ESPN-API verifiziert (Methode in
 ### 1.3 Bereits behoben (Fix 2026-10-12)
 
 `SportsScreen` hatte `DisposableEffect`-Stops (`liveVm.stopPreview()`), die beim
-Fullscreen-Gehen (Shell blendet Browse-UI aus, `OwnTVShell.kt:1025`) den gerade
+Fullscreen-Gehen (Shell blendet Browse-UI aus, `DPTVShell.kt:1025`) den gerade
 gestarteten Sender killten. Ersetzt durch `LaunchedEffect(selectedFixture?.id)`
 mit Null-Sentinel. Siehe `HANDOFF.md` → „Fixes 12.10.". **Beim Umbau beachten:
 keine `stopPreview()`-Aufrufe in Disposal-Handlern von Screens, die fullscreen
@@ -448,10 +448,10 @@ Layout bleibt 3-spaltig (Rail · Fixtures · Detail).
 ### 7.1 Spalte 1 (Rail)
 Reihenfolge:
 1. `Sport`-Titel, Label „Ligen".
-2. **Favourites**-Eintrag (Star-Icon `OwnTVIcon.STAR`), Sentinel-Auswahl.
+2. **Favourites**-Eintrag (Star-Icon `DPTVIcon.STAR`), Sentinel-Auswahl.
 3. Header „Ligen".
 4. Aktive Ligen (`LazyColumn`).
-5. **„Add leagues"**-Zeile ganz unten (Icon `OwnTVIcon.ADD`) → öffnet Picker (§7.2).
+5. **„Add leagues"**-Zeile ganz unten (Icon `DPTVIcon.ADD`) → öffnet Picker (§7.2).
    ✅ umgesetzt (Phase 2); Favourites-Eintrag ✅ (Phase 4).
 
 - D-Pad: Favourites/Ligen/„Add leagues" in einer Focus-Gruppe; Long-Press auf
@@ -775,7 +775,7 @@ Neue `sport_*`-Keys (in `values` **und** `values-de`):
 ### Phase 2 – Picker + „Add leagues"  ✅ erledigt (2026-10-12)
 - [x] `SportPickerDialog`: Region-Gruppen (Germany/Europe/International/Americas/Other),
       Haken, Titel „Leagues" + Untertitel; ersetzt den alten Settings-Dialog.
-- [x] Rail-Zeile „Add leagues" (`OwnTVIcon.ADD`) am Ende der Liga-Liste, mit Fokus.
+- [x] Rail-Zeile „Add leagues" (`DPTVIcon.ADD`) am Ende der Liga-Liste, mit Fokus.
 - [x] Toggle aktiviert/deaktiviert; Cache-Purge + Rail-Update live.
 - [x] Region-Strings `sport_region_*`, `sport_add_leagues`, `sport_picker_title/-subtitle`
       (strings + values-de).

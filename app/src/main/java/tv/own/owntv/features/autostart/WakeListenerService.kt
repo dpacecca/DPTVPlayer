@@ -80,7 +80,10 @@ class WakeListenerService : Service() {
         val title = localized.getString(R.string.auto_start_notification_channel)
         // A refused channel must not keep the service from going foreground; the channel's defaults apply.
         runCatching {
-            getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+            val manager = getSystemService(NotificationManager::class.java) ?: return@runCatching
+            tv.own.owntv.core.migrate.LegacyNames.replaceChannel(
+                manager,
+                OLD_CHANNEL_ID,
                 NotificationChannel(CHANNEL_ID, title, NotificationManager.IMPORTANCE_MIN).apply { setShowBadge(false) },
             )
         }
@@ -95,7 +98,8 @@ class WakeListenerService : Service() {
     }
 
     private companion object {
-        const val CHANNEL_ID = "owntv_auto_start"
+        const val CHANNEL_ID = "dptv_auto_start"
+        const val OLD_CHANNEL_ID = "owntv_auto_start"
         const val NOTIFICATION_ID = 4210
     }
 }

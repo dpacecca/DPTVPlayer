@@ -20,8 +20,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVTextField
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.StagePopup
 import tv.own.owntv.ui.stage.StagePopupOption
@@ -83,22 +83,22 @@ fun JellyfinSignInDialog(onClose: () -> Unit) {
         buttons = {
             StageButton(
                 text = stringResource(if (working) R.string.sport_jf_signing_in else R.string.sport_jf_sign_in),
-                icon = OwnTVIcon.CHECK, tinted = true,
+                icon = DPTVIcon.CHECK, tinted = true,
                 onClick = { if (canSend) vm.signIn(server, user, password) },
             )
             StageButton(text = stringResource(R.string.common_cancel), onClick = onClose)
         },
     ) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.mpx)) {
-            OwnTVTextField(
+            DPTVTextField(
                 value = server, onValueChange = { server = it },
                 label = stringResource(R.string.sport_jf_server),
                 placeholder = stringResource(R.string.sport_jf_server_example),
                 keyboardType = KeyboardType.Uri,
                 focusRequester = first,
             )
-            OwnTVTextField(value = user, onValueChange = { user = it }, label = stringResource(R.string.sport_jf_user))
-            OwnTVTextField(
+            DPTVTextField(value = user, onValueChange = { user = it }, label = stringResource(R.string.sport_jf_user))
+            DPTVTextField(
                 value = password, onValueChange = { password = it },
                 label = stringResource(R.string.sport_jf_password), isPassword = true,
                 keyboardType = KeyboardType.Password,

@@ -30,10 +30,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import androidx.tv.material3.Text
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
-import tv.own.owntv.ui.components.OwnTVSpinner
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
+import tv.own.owntv.ui.components.DPTVSpinner
+import tv.own.owntv.ui.components.DPTVTextField
 
 /**
  * OpenSubtitles search overlay, opened from the player HUD's ADD SUBTITLES entry (subtitle plan §6).
@@ -90,7 +90,7 @@ fun SubtitleSearchScreen(
                             primary = stringResource(tv.own.owntv.R.string.settings_close), onPrimary = onDismiss,
                         )
                         SubtitleSearchViewModel.UiState.Loading ->
-                            Centered { OwnTVSpinner(); Spacer(Modifier.height(12.mpx)); Text(stringResource(tv.own.owntv.R.string.player_subtitles_working), style = stageText(18, 400), color = StageColors.Muted) }
+                            Centered { DPTVSpinner(); Spacer(Modifier.height(12.mpx)); Text(stringResource(tv.own.owntv.R.string.player_subtitles_working), style = stageText(18, 400), color = StageColors.Muted) }
                         is SubtitleSearchViewModel.UiState.Empty -> Message(
                             if (s.showingAllLanguages) {
                                 stringResource(tv.own.owntv.R.string.player_subtitles_no_matches_all_languages)
@@ -176,15 +176,15 @@ private fun ResultsList(
                         if (tags.isNotEmpty()) {
                             Text(tags.joinToString(separator), style = stageText(15, 700), color = if (focused) StageColors.Text else stageAccent.accent, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         }
-                        if (applyingFileId == r.fileId) OwnTVSpinner()
+                        if (applyingFileId == r.fileId) DPTVSpinner()
                     },
                 )
             }
         }
         ButtonRow {
-            OwnTVButton(stringResource(tv.own.owntv.R.string.player_subtitles_edit_search), onClick = onEdit, style = OwnTVButtonStyle.SECONDARY)
-            onShowAll?.let { OwnTVButton(stringResource(tv.own.owntv.R.string.player_subtitles_all_languages), onClick = it, style = OwnTVButtonStyle.SECONDARY) }
-            OwnTVButton(stringResource(tv.own.owntv.R.string.settings_close), onClick = onClose, style = OwnTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(tv.own.owntv.R.string.player_subtitles_edit_search), onClick = onEdit, style = DPTVButtonStyle.SECONDARY)
+            onShowAll?.let { DPTVButton(stringResource(tv.own.owntv.R.string.player_subtitles_all_languages), onClick = it, style = DPTVButtonStyle.SECONDARY) }
+            DPTVButton(stringResource(tv.own.owntv.R.string.settings_close), onClick = onClose, style = DPTVButtonStyle.SECONDARY)
         }
     }
 }
@@ -202,10 +202,10 @@ private fun EditSearchField(initial: String, onSubmit: (String) -> Unit, onCance
     LaunchedEffect(Unit) { runCatching { fieldFocus.requestFocus() } }
     Column {
         tv.own.owntv.ui.stage.StagePopupLabel(stringResource(tv.own.owntv.R.string.player_subtitles_edit_search).uppercase())
-        OwnTVTextField(value = value, onValueChange = { value = it }, label = stringResource(tv.own.owntv.R.string.player_subtitles_title_label), modifier = Modifier.fillMaxWidth(), focusRequester = fieldFocus)
+        DPTVTextField(value = value, onValueChange = { value = it }, label = stringResource(tv.own.owntv.R.string.player_subtitles_title_label), modifier = Modifier.fillMaxWidth(), focusRequester = fieldFocus)
         ButtonRow {
-            OwnTVButton(stringResource(tv.own.owntv.R.string.common_cancel), onClick = onCancel, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(stringResource(tv.own.owntv.R.string.player_subtitles_search), onClick = { onSubmit(value.trim()) })
+            DPTVButton(stringResource(tv.own.owntv.R.string.common_cancel), onClick = onCancel, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(stringResource(tv.own.owntv.R.string.player_subtitles_search), onClick = { onSubmit(value.trim()) })
         }
     }
 }
@@ -225,9 +225,9 @@ private fun Message(
     Column {
         Text(text, style = stageText(18, 400), color = StageColors.Muted)
         ButtonRow {
-            secondary?.let { OwnTVButton(it, onClick = { onSecondary?.invoke() }, style = OwnTVButtonStyle.SECONDARY) }
-            tertiary?.let { OwnTVButton(it, onClick = { onTertiary?.invoke() }, style = OwnTVButtonStyle.SECONDARY) }
-            OwnTVButton(primary, onClick = onPrimary, modifier = Modifier.focusRequester(focus))
+            secondary?.let { DPTVButton(it, onClick = { onSecondary?.invoke() }, style = DPTVButtonStyle.SECONDARY) }
+            tertiary?.let { DPTVButton(it, onClick = { onTertiary?.invoke() }, style = DPTVButtonStyle.SECONDARY) }
+            DPTVButton(primary, onClick = onPrimary, modifier = Modifier.focusRequester(focus))
         }
     }
 }

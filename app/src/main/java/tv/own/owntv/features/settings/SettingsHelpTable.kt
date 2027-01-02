@@ -4,7 +4,7 @@ import tv.own.owntv.R
 
 /*
  * The words of each Settings row on a Stage page (P10), by row key: root rows by their own key
- * ("theme", "tab_SOURCES"), Video player rows by their Quick key ("vp_hw"), Recording rows by "rec_*", Player buttons rows by "pb_*" (OwnTV #287).
+ * ("theme", "tab_SOURCES"), Video player rows by their Quick key ("vp_hw"), Recording rows by "rec_*", Player buttons rows by "pb_*" (DPTVPlayer #287).
  * A row's own title and description are used wherever a key is missing here; a long description
  * the row used to carry becomes its panel text when [SETTING_HELP] has nothing better.
  */

@@ -22,7 +22,7 @@ import tv.own.owntv.core.settings.SettingsRepository.NavLength
 import tv.own.owntv.core.settings.SettingsRepository.NavMenuMode
 import tv.own.owntv.core.settings.SettingsRepository.NavSize
 import tv.own.owntv.core.settings.SettingsRepository.NavStyle
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StagePopup
 import tv.own.owntv.ui.stage.StagePopupDivider
 import tv.own.owntv.ui.stage.StagePopupOption
@@ -85,14 +85,14 @@ fun NavigationSettingsPopup(
             subtitle = stringResource(R.string.settings_nav_size_desc),
             value = stringResource(size.labelRes),
             onClick = { onSize(NavSize.entries[(size.ordinal + 1) % NavSize.entries.size]) },
-            leading = { OwnTVIcon(OwnTVIcon.EXPAND, StageColors.Text, Modifier.size(21.mpx)) },
+            leading = { DPTVIcon(DPTVIcon.EXPAND, StageColors.Text, Modifier.size(21.mpx)) },
         )
         StagePopupOption(
             title = stringResource(R.string.settings_nav_length),
             subtitle = stringResource(R.string.settings_nav_length_desc),
             value = stringResource(if (length == NavLength.FIT) R.string.settings_nav_length_fit else R.string.settings_nav_length_full),
             onClick = { onLength(if (length == NavLength.FIT) NavLength.FULL else NavLength.FIT) },
-            leading = { OwnTVIcon(OwnTVIcon.SORT, StageColors.Text, Modifier.size(21.mpx)) },
+            leading = { DPTVIcon(DPTVIcon.SORT, StageColors.Text, Modifier.size(21.mpx)) },
         )
         // Docked + Compact: the size the rail opens to, over the content, while it has focus.
         if (style == NavStyle.DOCKED && size == NavSize.COMPACT) {
@@ -102,7 +102,7 @@ fun NavigationSettingsPopup(
                 subtitle = stringResource(R.string.settings_nav_widen_desc),
                 value = widen?.let { stringResource(it.labelRes) } ?: stringResource(R.string.common_off),
                 onClick = { onWiden(widths[(widths.indexOf(widen) + 1) % widths.size]) },
-                leading = { OwnTVIcon(OwnTVIcon.EXPAND, StageColors.Text, Modifier.size(21.mpx)) },
+                leading = { DPTVIcon(DPTVIcon.EXPAND, StageColors.Text, Modifier.size(21.mpx)) },
             )
         }
         val static = menuMode == NavMenuMode.STATIC
@@ -111,7 +111,7 @@ fun NavigationSettingsPopup(
             subtitle = stringResource(R.string.settings_nav_menu_items_desc),
             value = stringResource(if (static) R.string.settings_static else R.string.settings_dynamic),
             onClick = { onMenuMode(if (static) NavMenuMode.DYNAMIC else NavMenuMode.STATIC) },
-            leading = { OwnTVIcon(OwnTVIcon.GRID, StageColors.Text, Modifier.size(21.mpx)) },
+            leading = { DPTVIcon(DPTVIcon.GRID, StageColors.Text, Modifier.size(21.mpx)) },
         )
         // Static: the browse sections as toggles, in rail order; Search and More can never be hidden.
         if (static) {
@@ -126,7 +126,7 @@ fun NavigationSettingsPopup(
                         text = stringResource(section.labelRes),
                         onClick = { onSectionHidden(section, shown) },
                         icon = icon,
-                        trailingIcon = if (shown) OwnTVIcon.CHECK else OwnTVIcon.EYE_OFF,
+                        trailingIcon = if (shown) DPTVIcon.CHECK else DPTVIcon.EYE_OFF,
                         dimmed = !shown,
                     )
                 }
@@ -145,22 +145,22 @@ fun NavigationSettingsPopup(
                     val choices = NavHideAfter.CHOICES_MS
                     onHideAfterMs(choices[(choices.indexOf(hideAfterMs) + 1) % choices.size])
                 },
-                leading = { OwnTVIcon(OwnTVIcon.CLOCK, StageColors.Text, Modifier.size(21.mpx)) },
+                leading = { DPTVIcon(DPTVIcon.CLOCK, StageColors.Text, Modifier.size(21.mpx)) },
             )
         }
     }
 }
 
 private val MenuSections = listOf(
-    MainSection.HOME to OwnTVIcon.HOME,
-    MainSection.LIVE_TV to OwnTVIcon.LIVE_TV,
-    MainSection.MOVIES to OwnTVIcon.MOVIES,
-    MainSection.SERIES to OwnTVIcon.SERIES,
-    MainSection.JELLYFIN to OwnTVIcon.LAYERS,
-    MainSection.DVR to OwnTVIcon.REC,
-    MainSection.EPG to OwnTVIcon.EPG,
-    MainSection.SPORT to OwnTVIcon.SPORT,
-    MainSection.DOWNLOADS to OwnTVIcon.DOWNLOADS,
+    MainSection.HOME to DPTVIcon.HOME,
+    MainSection.LIVE_TV to DPTVIcon.LIVE_TV,
+    MainSection.MOVIES to DPTVIcon.MOVIES,
+    MainSection.SERIES to DPTVIcon.SERIES,
+    MainSection.JELLYFIN to DPTVIcon.LAYERS,
+    MainSection.DVR to DPTVIcon.REC,
+    MainSection.EPG to DPTVIcon.EPG,
+    MainSection.SPORT to DPTVIcon.SPORT,
+    MainSection.DOWNLOADS to DPTVIcon.DOWNLOADS,
 )
 
 internal val NavSize.labelRes: Int

@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import tv.own.owntv.R
 import tv.own.owntv.core.brand.AppIcon
 import tv.own.owntv.core.brand.AppIconSwitcher
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * The icon colour the launcher shows right now. DPTVPlayer ships a single mark, so this always
@@ -57,7 +57,7 @@ fun BrandMark(icon: AppIcon, size: Dp, modifier: Modifier = Modifier, followAcce
  */
 @Composable
 fun Wordmark(width: Dp, modifier: Modifier = Modifier, tv: Color = Color.Unspecified, own: Color = Color.Unspecified) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val painter = painterResource(if (colors.isDark) R.drawable.dptv_wordmark_dark else R.drawable.dptv_wordmark)
     val ratio = painter.intrinsicSize.let { if (it.width > 0f) it.height / it.width else 160f / 681f }
     Box(modifier.width(width).height(width * ratio)) {

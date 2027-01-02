@@ -5,8 +5,8 @@ package tv.own.owntv.core.ui.stage
  * Rects and circles are written out as paths; nothing is redrawn by hand. FORWARD, CHEVRON and
  * CHEVRON_UP are the mirror images of the mockup's rewind, chev-l and chev-d, so each pair still matches.
  *
- * Shared by both apps: the TV's `OwnTVIcon` and the phone's `MobileIcons` draw from it. Each name is
- * the TV's `OwnTVIcon` entry it replaces; PLUS and MOON have none (the TV keeps its own Add and Bedtime).
+ * Shared by both apps: the TV's `DPTVIcon` and the phone's `MobileIcons` draw from it. Each name is
+ * the TV's `DPTVIcon` entry it replaces; PLUS and MOON have none (the TV keeps its own Add and Bedtime).
  */
 enum class StageGlyph(val path: String) {
     SEARCH("M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM20.5 20.5l-4.2-4.2"), // search

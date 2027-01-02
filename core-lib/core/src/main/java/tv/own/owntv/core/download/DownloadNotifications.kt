@@ -14,7 +14,8 @@ import tv.own.owntv.core.i18n.LocaleStore
 /** The ongoing notification that keeps [DownloadWorker] alive as a foreground service. */
 internal object DownloadNotifications {
 
-    private const val CHANNEL_ID = "owntv_downloads"
+    private const val CHANNEL_ID = "dptv_downloads"
+    private const val OLD_CHANNEL_ID = "owntv_downloads"
     private const val NOTIFICATION_ID = 4201
 
     @Volatile
@@ -53,7 +54,9 @@ internal object DownloadNotifications {
         if (key == lastChannelLocaleKey) return
         synchronized(channelLock) {
             if (key == lastChannelLocaleKey) return
-            manager.createNotificationChannel(
+            tv.own.owntv.core.migrate.LegacyNames.replaceChannel(
+                manager,
+                OLD_CHANNEL_ID,
                 NotificationChannel(
                     CHANNEL_ID,
                     localized.getString(R.string.common_nav_downloads),

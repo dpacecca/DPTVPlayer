@@ -52,7 +52,7 @@ import tv.own.owntv.core.timeshift.TimeshiftServer
  * playlist) or the fallback ladder puts the channel on mpv — then going fullscreen [stop]s this engine
  * and hands the channel to mpv. Preview and fullscreen use separate SurfaceViews on
  * separate screens, so the two decoders never share a surface. Historically one long-lived
- * instance, like [OwnTVPlayer]; it's [stop]ped (not released) whenever the preview isn't on screen.
+ * instance, like [DPTVPlayer]; it's [stop]ped (not released) whenever the preview isn't on screen.
  *
  * **Multiview needs several at once, and several is safe.** Every field of this class is
  * per-instance — the 25 `@Volatile`s included, which are marked for cross-thread visibility and not
@@ -137,7 +137,7 @@ class LivePreviewEngine(
 
     private var player: ExoPlayer? = null
     /** Media3 independently sends Surface.setFrameRate hints unless explicitly disabled. Keep that path
-     *  tied to OwnTV's AFR toggle too; the default preview/in-pane state must never switch the display. */
+     *  tied to DPTVPlayer's AFR toggle too; the default preview/in-pane state must never switch the display. */
     @Volatile private var autoFrameRateEnabled = false
     /** Per-tile video ceiling; null = no cap, which is every case but Multiview. See [setMaxVideoHeight]. */
     @Volatile private var maxVideoHeight: Int? = null
@@ -191,7 +191,7 @@ class LivePreviewEngine(
     private val _videoHeight = MutableStateFlow<Int?>(null)
     val videoHeight: StateFlow<Int?> = _videoHeight.asStateFlow()
     // PAR-corrected display aspect (w/h) + native pixel (w, h), used by ExoPreviewSurface's zoom/letterbox
-    // sizing (see Modifier.videoZoom). Mirrors OwnTVPlayer._videoAspect/_videoSize so live-on-ExoPlayer
+    // sizing (see Modifier.videoZoom). Mirrors DPTVPlayer._videoAspect/_videoSize so live-on-ExoPlayer
     // zooms identically to live-on-mpv / VOD.
     private val _videoAspect = MutableStateFlow<Float?>(null)
     val videoAspect: StateFlow<Float?> = _videoAspect.asStateFlow()
@@ -300,7 +300,7 @@ class LivePreviewEngine(
         // Keep the escape-hatch flag current; turning it off stops any in-flight measuring immediately.
         playbackSettings.field { it.measuredStreamStats }.onEach { measuredStatsEnabled = it; if (!it) throughputTracker.setEnabled(false) }
             .launchIn(settingsScope)
-        // Detailed playback logging (F18) is observed for the whole process in OwnTVApp — this engine is
+        // Detailed playback logging (F18) is observed for the whole process in DPTVApp — this engine is
         // a lazy singleton, so an observer here only started once the user opened Live TV.
         // Live latency no longer only sets a LiveConfiguration offset (which Media3 honours for HLS/DASH
         // and ignores for the raw MPEG-TS most Xtream live URLs are) — it now drives the LoadControl,
@@ -376,7 +376,7 @@ class LivePreviewEngine(
         playbackSettings.field { it.preferredSubLang }.onEach { lang ->
             if (prefSubLang != lang) { prefSubLang = lang; applyLanguagePrefs() }
         }.launchIn(settingsScope)
-        // "Default zoom" was applied by mpv/VOD only (OwnTVPlayer), so a live channel promoted to
+        // "Default zoom" was applied by mpv/VOD only (DPTVPlayer), so a live channel promoted to
         // fullscreen always started at FIT however the user had set it. Applied per tune, same as there.
         playbackSettings.field { it.defaultZoom }.onEach { name ->
             defaultZoom = runCatching { ZoomMode.valueOf(name) }.getOrDefault(ZoomMode.FIT)
@@ -674,7 +674,7 @@ class LivePreviewEngine(
         }
         // Which side of the HDMI cable is decoding, and whether the safety net has already fired. This is
         // the only way to verify a surround setup without a receiver that shows its own input format:
-        // "passthrough" means the TV/receiver is decoding, "decoded" means OwnTV is and the sink gets PCM.
+        // "passthrough" means the TV/receiver is decoding, "decoded" means DPTVPlayer is and the sink gets PCM.
         out += StreamInfoRow(
             StreamInfoLabel.AUDIO_OUTPUT,
             StreamInfoValue.AudioOutput(
@@ -720,7 +720,7 @@ class LivePreviewEngine(
             (when (f.channelCount) { 1 -> "MONO"; 2 -> "STEREO"; 6 -> "5.1"; 8 -> "7.1"; else -> null })?.let { chips += it }
         }
         _streamChips.value = chips
-        // Publish the frame rate for the auto-frame-rate switcher too (mpv's OwnTVPlayer has its own
+        // Publish the frame rate for the auto-frame-rate switcher too (mpv's DPTVPlayer has its own
         // videoFps flow; this is the ExoPlayer live equivalent). Declared Format.frameRate when the
         // stream carries one, otherwise the measured sample.
         _videoFps.value = p.videoFormat?.let { displayFps(it) }?.takeIf { it > 0f }
@@ -2050,7 +2050,7 @@ class LivePreviewEngine(
         Thread({
             runCatching { streamingHttp.evictAll() }
                 .onFailure { LiveDiagnosticsLog.event("connection pool evict failed: ${it.javaClass.simpleName}") }
-        }, "owntv-http-evict").start()
+        }, "dptv-http-evict").start()
     }
 
     fun release() {
@@ -2935,7 +2935,7 @@ class LivePreviewEngine(
         }
     }
     // --- Remembered audio / subtitle language (playback_prefs, v44, owner decision 11). Same rules as
-    // OwnTVPlayer: each half applied once per tune, when the database answer and that track list are
+    // DPTVPlayer: each half applied once per tune, when the database answer and that track list are
     // both in; a pick by the user closes that half and is remembered by its language.
 
     private class TrackRecall(val key: String) {
@@ -3852,7 +3852,7 @@ class LivePreviewEngine(
 
         /** Grace for the old MediaCodec to tear down before its replacement is built (see [rebuildDecoderAndRetry]).
          *
-         *  ESTIMATED, and deliberately the same beat as `OwnTVPlayer.SURFACE_HANDOFF_MS` — it is the
+         *  ESTIMATED, and deliberately the same beat as `DPTVPlayer.SURFACE_HANDOFF_MS` — it is the
          *  same physical event (one decoder releasing before another claims it), just within a single
          *  engine rather than across two. If the measured value there ever moves, this should follow. */
         private const val DECODER_REBUILD_DELAY_MS = 500L

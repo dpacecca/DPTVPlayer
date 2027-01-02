@@ -13,7 +13,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import tv.own.owntv.core.backup.BackupManager
 
-private val Context.localAutoSyncStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_local_auto_sync")
+private val Context.localAutoSyncStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_local_auto_sync")
 
 /** One key per paired device, holding that device's whole answer. */
 private const val DEVICE_PREFIX = "device:"

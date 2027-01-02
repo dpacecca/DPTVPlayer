@@ -75,7 +75,7 @@ android {
     }
 }
 
-// OwnTVDatabaseMigrationTest opens each shipped schema from assets to replay every migration, so
+// DPTVDatabaseMigrationTest opens each shipped schema from assets to replay every migration, so
 // `core/schemas/` has to be packaged with the instrumentation APK. Attached through the Variant API
 // rather than `sourceSets["androidTest"]`, which throws a ClassCastException in an AGP 9 library.
 androidComponents {

@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * Generic focusable content card (poster, channel tile, etc.) built on [FocusableSurface].
@@ -15,7 +15,7 @@ import tv.own.owntv.ui.theme.OwnTVTheme
  * 7–9 wrap this and add their own inner layout.
  */
 @Composable
-fun OwnTVCard(
+fun DPTVCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     selected: Boolean = false,
@@ -28,9 +28,9 @@ fun OwnTVCard(
         shape = RoundedCornerShape(14.dp),
         focusedScale = 1.03f,
         glowElevation = 8,
-        focusedContainerColor = OwnTVTheme.colors.card,
-        unfocusedContainerColor = OwnTVTheme.colors.card,
-        selectedContainerColor = OwnTVTheme.colors.card,
+        focusedContainerColor = DPTVTheme.colors.card,
+        unfocusedContainerColor = DPTVTheme.colors.card,
+        selectedContainerColor = DPTVTheme.colors.card,
         contentAlignment = Alignment.Center,
     ) { focused ->
         Box(modifier = Modifier) {

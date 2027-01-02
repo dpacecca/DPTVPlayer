@@ -41,7 +41,7 @@ import tv.own.owntv.core.menu.MenuLayout
 import tv.own.owntv.core.menu.applyMenuOrder
 import tv.own.owntv.core.menu.catalogue
 import tv.own.owntv.core.model.ContentMenu
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.trapAllFocusExit
 
 @Composable
@@ -55,10 +55,10 @@ private fun menuTitle(menu: ContentMenu) = stringResource(
 )
 
 private fun menuIcon(menu: ContentMenu) = when (menu) {
-    ContentMenu.LIVE -> OwnTVIcon.LIVE_TV
-    ContentMenu.MOVIE -> OwnTVIcon.MOVIES
-    ContentMenu.SERIES -> OwnTVIcon.SERIES
-    ContentMenu.EPISODE -> OwnTVIcon.LIST_GRID
+    ContentMenu.LIVE -> DPTVIcon.LIVE_TV
+    ContentMenu.MOVIE -> DPTVIcon.MOVIES
+    ContentMenu.SERIES -> DPTVIcon.SERIES
+    ContentMenu.EPISODE -> DPTVIcon.LIST_GRID
 }
 
 /**
@@ -124,7 +124,7 @@ fun ContentMenuSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier)
         }
         val reset = stringResource(R.string.common_reset)
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = reset,
             desc = null,
             value = null,

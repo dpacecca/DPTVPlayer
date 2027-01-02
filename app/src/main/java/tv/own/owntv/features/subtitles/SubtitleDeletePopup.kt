@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import tv.own.owntv.R
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.core.database.dao.LinkedSubtitle
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.modalScrim
 import tv.own.owntv.ui.components.trapAllFocusExit
@@ -63,7 +63,7 @@ fun SubtitleDeletePopup(
                     subtitle = item.releaseName,
                     onClick = { onDelete(item) },
                     modifier = if (item == items.first()) Modifier.focusRequester(firstFocus) else Modifier,
-                    leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
+                    leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
                 )
             }
         }

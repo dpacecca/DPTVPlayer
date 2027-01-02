@@ -11,14 +11,14 @@ import tv.own.owntv.player.ffmpeg.FfmpegLibrary
 /**
  * ExoPlayer's FFmpeg audio decoder ([tv.own.owntv.player.ffmpeg]), running on the FFmpeg the mpv engine
  * already ships (`libowntvffmpeg.so` in OwnTV_libmpv). It sits **behind** the device's MediaCodec
- * decoders in [OwnTVRenderersFactory], so the TV's chip and passthrough always win; FFmpeg only decodes
+ * decoders in [DPTVRenderersFactory], so the TV's chip and passthrough always win; FFmpeg only decodes
  * what the chip cannot (DTS, TrueHD, MP2 on many boxes). Used only while the user's "FFmpeg audio
  * decoder" setting is on ([FfmpegAudioSetting], off by default); off, or on an engine without the
  * library, it reports unavailable and ExoPlayer has only the device's decoders.
  */
 @UnstableApi
 object FfmpegAudio {
-    const val TAG = "OwnTV-FfmpegAudio"
+    const val TAG = "DPTV-FfmpegAudio"
 
     /**
      * The setting this process started with. Off is ExoPlayer's audio path from before FFmpeg audio, in

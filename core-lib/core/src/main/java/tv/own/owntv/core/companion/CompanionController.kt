@@ -330,8 +330,8 @@ class CompanionController(context: Context, localeStore: LocaleStore) {
                 .takeIf { text.startsWith("data:") && it.isNotBlank() }
             val bytes = base64?.let { android.util.Base64.decode(it, android.util.Base64.DEFAULT) }
             val file = File.createTempFile(
-                "owntv-remote-restore",
-                if (bytes != null) ".own" else ".json",
+                "dptv-remote-restore",
+                if (bytes != null) ".dptv" else ".json",
                 appContext.cacheDir,
             )
             if (bytes != null) file.writeBytes(bytes) else file.writeText(text)
@@ -386,7 +386,7 @@ class CompanionController(context: Context, localeStore: LocaleStore) {
     /** Persists an uploaded background image to a cache file and emits it for the settings UI to ingest. */
     private fun onImageUploaded(bytes: ByteArray, extension: String) {
         runCatching {
-            val file = File.createTempFile("owntv-remote-bg", ".$extension", appContext.cacheDir)
+            val file = File.createTempFile("dptv-remote-bg", ".$extension", appContext.cacheDir)
             file.writeBytes(bytes)
             Log.d(TAG, "Received remote background image (${bytes.size} bytes) → ${file.name}")
             file

@@ -79,7 +79,7 @@ import tv.own.owntv.features.recordings.RecordingsViewModel
 import tv.own.owntv.features.recordings.recordingItems
 import tv.own.owntv.features.shell.components.vodRuntime
 import tv.own.owntv.ui.components.BrowseMode
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.StorageBrowser
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.StageFocus
@@ -289,12 +289,12 @@ fun DownloadsScreen(
             StageTool(
                 text = stringResource(R.string.content_download_watch_setting) + stringResource(R.string.content_epg_bits_separator) +
                     stringResource(watchChoiceLabel(watchChoice)),
-                icon = OwnTVIcon.PLAY,
+                icon = DPTVIcon.PLAY,
                 onClick = { vm.setDownloadWatchChoice(nextWatchChoice(watchChoice)) },
                 modifier = Modifier.padding(bottom = 4.mpx),
             )
             StageTool(
-                text = stringResource(R.string.settings_download_folder), icon = OwnTVIcon.FOLDER,
+                text = stringResource(R.string.settings_download_folder), icon = DPTVIcon.FOLDER,
                 onClick = { showFolderPicker = true },
                 modifier = Modifier.padding(bottom = 4.mpx).focusRequester(folderFocus),
             )
@@ -452,12 +452,12 @@ private fun DownloadItem(
     onFocused: (Long) -> Unit,
     wentExternal: () -> Unit,
 ) {
-    val delete = StageAction(stringResource(R.string.common_delete), OwnTVIcon.TRASH) { onDelete(d) }
+    val delete = StageAction(stringResource(R.string.common_delete), DPTVIcon.TRASH) { onDelete(d) }
     val actions = when (d.status) {
-        DownloadStatus.COMPLETED -> listOf(StageAction(stringResource(R.string.content_downloads_external), OwnTVIcon.EXTERNAL) { wentExternal(); vm.playExternal(d) }, delete)
-        DownloadStatus.FAILED -> listOf(StageAction(stringResource(R.string.common_retry), OwnTVIcon.REFRESH) { vm.retry(d) }, delete)
-        DownloadStatus.PAUSED -> listOf(StageAction(stringResource(R.string.common_resume), OwnTVIcon.PLAY) { vm.resume(d) }, delete)
-        DownloadStatus.RUNNING, DownloadStatus.QUEUED -> listOf(StageAction(stringResource(R.string.content_downloads_pause), OwnTVIcon.PAUSE) { vm.pause(d) }, delete)
+        DownloadStatus.COMPLETED -> listOf(StageAction(stringResource(R.string.content_downloads_external), DPTVIcon.EXTERNAL) { wentExternal(); vm.playExternal(d) }, delete)
+        DownloadStatus.FAILED -> listOf(StageAction(stringResource(R.string.common_retry), DPTVIcon.REFRESH) { vm.retry(d) }, delete)
+        DownloadStatus.PAUSED -> listOf(StageAction(stringResource(R.string.common_resume), DPTVIcon.PLAY) { vm.resume(d) }, delete)
+        DownloadStatus.RUNNING, DownloadStatus.QUEUED -> listOf(StageAction(stringResource(R.string.content_downloads_pause), DPTVIcon.PAUSE) { vm.pause(d) }, delete)
     }
     StageDownloadRow(
         title = info?.title ?: d.title,
@@ -473,7 +473,7 @@ private fun DownloadItem(
                 AsyncImage(model = info?.artUrl ?: d.posterUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             } else {
                 Box(Modifier.fillMaxSize().background(StageColors.ControlFill), contentAlignment = Alignment.Center) {
-                    tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.MOVIES, StageColors.Dim, Modifier.size(36.mpx))
+                    tv.own.owntv.ui.components.DPTVIcon(DPTVIcon.MOVIES, StageColors.Dim, Modifier.size(36.mpx))
                 }
             }
         },
@@ -539,7 +539,7 @@ internal fun StatusLine(text: String, color: Color = StageColors.Muted) {
 @Composable
 internal fun StageReady() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.mpx), verticalAlignment = Alignment.CenterVertically) {
-        tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.CHECK, StageColors.Ok, Modifier.size(17.mpx))
+        tv.own.owntv.ui.components.DPTVIcon(DPTVIcon.CHECK, StageColors.Ok, Modifier.size(17.mpx))
         Text(stringResource(R.string.content_downloads_ready), style = stageText(17, 700), color = StageColors.Ok, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -548,7 +548,7 @@ internal fun StageReady() {
 private class PendingDelete(val id: Long, val title: String, val recording: Boolean, val delete: () -> Unit)
 
 /** A button on the focused row (`.tool.box`, 40 high, 16 px, full text colour). */
-internal data class StageAction(val text: String, val icon: OwnTVIcon, val onClick: () -> Unit)
+internal data class StageAction(val text: String, val icon: DPTVIcon, val onClick: () -> Unit)
 
 /**
  * A `.dl` row, 1110 × 124 (radius 24, padding 22, gap 24): the 190 × 107 picture, title 24/700 over a
@@ -618,7 +618,7 @@ internal fun StageDownloadRow(
                             ) { focused ->
                                 val c = if (focused) stageAccent.onAccent else StageColors.Text
                                 Row(Modifier.padding(horizontal = 16.mpx), horizontalArrangement = Arrangement.spacedBy(9.mpx), verticalAlignment = Alignment.CenterVertically) {
-                                    tv.own.owntv.ui.components.OwnTVIcon(a.icon, c, Modifier.size(18.mpx))
+                                    tv.own.owntv.ui.components.DPTVIcon(a.icon, c, Modifier.size(18.mpx))
                                     Text(a.text, style = stageText(16, 700), color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
@@ -640,7 +640,7 @@ private fun RecordingsCard(recordings: List<RecordingEntity>, recorded: Int, onO
     val next = remember(recordings) { recordings.filter { it.status == RecordingStatus.SCHEDULED }.minByOrNull { it.programmeStartMs } }
     Column(modifier.stageGlass(30.mpx).padding(30.mpx)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-            tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.REC, accent, Modifier.size(18.mpx), filled = true)
+            tv.own.owntv.ui.components.DPTVIcon(DPTVIcon.REC, accent, Modifier.size(18.mpx), filled = true)
             Text(stringResource(R.string.recording_title), style = stageText(18, 700), color = accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(
@@ -649,13 +649,13 @@ private fun RecordingsCard(recordings: List<RecordingEntity>, recorded: Int, onO
         )
         Text(stringResource(R.string.recording_card_body), style = stageText(18, 500).copy(lineHeight = 27.mpxSp), color = StageColors.Muted)
         StageButton(
-            text = stringResource(R.string.recording_open_guide), onClick = onOpenGuide, icon = OwnTVIcon.EPG,
+            text = stringResource(R.string.recording_open_guide), onClick = onOpenGuide, icon = DPTVIcon.EPG,
             height = 58.mpx, textSize = 20, modifier = Modifier.padding(top = 22.mpx),
         )
         if (next != null) {
             Box(Modifier.padding(top = 28.mpx, bottom = 22.mpx).fillMaxWidth().height(1.mpx).background(StageColors.Ink.copy(alpha = 0.1f)))
             Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-                tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.CLOCK, StageColors.Muted, Modifier.size(18.mpx))
+                tv.own.owntv.ui.components.DPTVIcon(DPTVIcon.CLOCK, StageColors.Muted, Modifier.size(18.mpx))
                 Text(stringResource(R.string.recording_group_scheduled), style = stageText(18, 700), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Row(Modifier.padding(top = 14.mpx), horizontalArrangement = Arrangement.spacedBy(16.mpx), verticalAlignment = Alignment.CenterVertically) {

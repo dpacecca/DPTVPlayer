@@ -55,7 +55,7 @@ import tv.own.owntv.features.settings.StageSettingsHeading
 import tv.own.owntv.features.settings.backdropOf
 import tv.own.owntv.features.settings.dotSeparator
 import tv.own.owntv.ui.components.BackgroundPicture
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.drawInnerRing
 import tv.own.owntv.ui.stage.drawOuterRing
 import tv.own.owntv.ui.stage.stageBackground
@@ -115,7 +115,7 @@ internal fun GlassBackgroundPage(
         val styleIndex = styles.indexOf(background.style)
         val bgTitle = stringResource(R.string.settings_bg_background)
         StageSettingRow(
-            icon = OwnTVIcon.PALETTE,
+            icon = DPTVIcon.PALETTE,
             title = bgTitle,
             desc = stringResource(R.string.settings_line_bg_background),
             value = SettingValue.Segmented(styleLabels, styleIndex),
@@ -127,7 +127,7 @@ internal fun GlassBackgroundPage(
         val picTitle = stringResource(R.string.settings_bg_picture)
         val picLine = if (hasFile) java.io.File(background.imagePath).name else stringResource(R.string.settings_line_bg_picture_none)
         StageSettingRow(
-            icon = OwnTVIcon.FOLDER,
+            icon = DPTVIcon.FOLDER,
             title = picTitle,
             desc = picLine,
             value = if (hasFile) SettingValue.Opens(stringResource(R.string.settings_bg_change)) else dimValue(stringResource(R.string.settings_bg_none)),
@@ -142,7 +142,7 @@ internal fun GlassBackgroundPage(
         val lookTitle = stringResource(R.string.settings_bg_look)
         val pictureOnly = stringResource(R.string.settings_bg_picture_only)
         StageSettingRow(
-            icon = OwnTVIcon.SPARKLE,
+            icon = DPTVIcon.SPARKLE,
             title = lookTitle,
             desc = stringResource(R.string.settings_line_bg_look),
             value = if (pic) SettingValue.Segmented(lookLabels, lookIndex) else dimValue(pictureOnly),
@@ -159,13 +159,13 @@ internal fun GlassBackgroundPage(
                 extra = preview,
             ),
         )
-        PercentRow(OwnTVIcon.LAYERS, R.string.settings_bg_darken, R.string.settings_line_bg_darken, background.dimPct, BackgroundConfig.DIM_MAX, 5, pic, onSetDim, stepHints, preview)
-        PercentRow(OwnTVIcon.LAYERS, R.string.settings_bg_blur, R.string.settings_line_bg_blur, background.blurPct, BackgroundConfig.BLUR_MAX, 10, pic, onSetBlur, stepHints, preview)
+        PercentRow(DPTVIcon.LAYERS, R.string.settings_bg_darken, R.string.settings_line_bg_darken, background.dimPct, BackgroundConfig.DIM_MAX, 5, pic, onSetDim, stepHints, preview)
+        PercentRow(DPTVIcon.LAYERS, R.string.settings_bg_blur, R.string.settings_line_bg_blur, background.blurPct, BackgroundConfig.BLUR_MAX, 10, pic, onSetBlur, stepHints, preview)
 
         val accentTitle = stringResource(R.string.settings_bg_accent_light)
         val accentLine = stringResource(R.string.settings_line_bg_accent_light)
         StageSettingRow(
-            icon = OwnTVIcon.SUN,
+            icon = DPTVIcon.SUN,
             title = accentTitle,
             desc = accentLine,
             value = SettingValue.Switch(background.accentLight),
@@ -177,7 +177,7 @@ internal fun GlassBackgroundPage(
         val glassTitle = stringResource(R.string.settings_glass_section)
         val glassHelp = stringResource(R.string.settings_help_glass_chrome)
         StageSettingRow(
-            icon = OwnTVIcon.LAYERS,
+            icon = DPTVIcon.LAYERS,
             title = glassTitle,
             desc = stringResource(R.string.settings_line_glass_switch),
             value = SettingValue.Switch(glassOn),
@@ -186,7 +186,7 @@ internal fun GlassBackgroundPage(
         )
         val opacityTitle = stringResource(R.string.settings_glass_opacity)
         StageSettingRow(
-            icon = OwnTVIcon.LAYERS,
+            icon = DPTVIcon.LAYERS,
             title = opacityTitle,
             desc = stringResource(R.string.settings_line_glass_opacity),
             value = if (glassOn) SettingValue.Stepper(stringResource(R.string.settings_surface_transparency, alphaPercent)) else dimValue("—"),
@@ -199,7 +199,7 @@ internal fun GlassBackgroundPage(
         val resetTitle = stringResource(tv.own.owntv.R.string.common_reset)
         val resetLine = stringResource(R.string.settings_line_glass_reset, stringResource(R.string.common_percent, tv.own.owntv.core.settings.SettingsRepository.GLASS_ALPHA_DEFAULT_PCT))
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = resetTitle,
             desc = resetLine,
             value = null,
@@ -238,7 +238,7 @@ private fun dimValue(text: String) = SettingValue.Custom {
 /** Darken / Blur: "50%" in a stepper, ◀ ▶ by [step] within 0…[max]; "—" without a picture. */
 @Composable
 private fun PercentRow(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     titleRes: Int,
     lineRes: Int,
     value: Int,
@@ -302,8 +302,8 @@ private fun GlassBackgroundPreview() {
                     verticalArrangement = Arrangement.spacedBy(22.mpx),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    listOf(OwnTVIcon.SEARCH, OwnTVIcon.HOME, OwnTVIcon.LIVE_TV, OwnTVIcon.EPG, OwnTVIcon.MOVIES, OwnTVIcon.SERIES, OwnTVIcon.DOWNLOADS).forEachIndexed { i, icon ->
-                        OwnTVIcon(icon, if (i == 2) a.accent else StageColors.Muted, Modifier.size(26.mpx))
+                    listOf(DPTVIcon.SEARCH, DPTVIcon.HOME, DPTVIcon.LIVE_TV, DPTVIcon.EPG, DPTVIcon.MOVIES, DPTVIcon.SERIES, DPTVIcon.DOWNLOADS).forEachIndexed { i, icon ->
+                        DPTVIcon(icon, if (i == 2) a.accent else StageColors.Muted, Modifier.size(26.mpx))
                     }
                 }
                 Text(stringResource(R.string.common_nav_live_tv), style = stageText(46, 800, (-1f / 46f).em), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 128.mpx, top = 54.mpx))

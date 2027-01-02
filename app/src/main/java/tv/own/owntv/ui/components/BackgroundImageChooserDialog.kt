@@ -57,15 +57,15 @@ fun BackgroundImageChooserDialog(
     ) {
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.setup_from_device), onClick = onPickLocal, modifier = Modifier.focusRequester(first),
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.FOLDER) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.FOLDER) },
         )
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.setup_from_phone), onClick = onPickRemote,
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.PHONE) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.PHONE) },
         )
         if (hasImage) tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.common_clear), onClick = onClear, danger = true,
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
         )
     }
 }

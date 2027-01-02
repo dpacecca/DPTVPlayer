@@ -39,7 +39,7 @@ muss einen Tag pushen. Dauer: Tests ~2 Min, signierter Build ~20 Min.
 
 ## In-App-Updates
 
-- `CoreBuildInfo.releaseRepo = "dpacecca/DPTVPlayer-releases"` (`OwnTVApp.kt`),
+- `CoreBuildInfo.releaseRepo = "dpacecca/DPTVPlayer-releases"` (`DPTVApp.kt`),
   `updateCheckOnStart = true` (Core `SettingsRepository.kt`). Manuell: More → Check for updates.
 - Der Updater fragt die GitHub-API ohne Login. Das Quell-Repo ist **privat** (404 ohne Login),
   daher veröffentlicht CI jedes Release zusätzlich im **öffentlichen** Repo

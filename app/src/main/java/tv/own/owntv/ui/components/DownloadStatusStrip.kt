@@ -25,12 +25,12 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.download.DownloadStripKind
 import tv.own.owntv.core.download.DownloadStripState
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /** A compact, non-focusable status strip: icon + label + a thin progress bar. */
 @Composable
 fun DownloadStatusStrip(state: DownloadStripState, modifier: Modifier = Modifier) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val accent = if (state.isError) Color(0xFFEF4444) else colors.primary
     val label = when (state.kind) {
         DownloadStripKind.DOWNLOADING -> pluralStringResource(R.plurals.content_downloading_items, state.count, state.count)
@@ -47,7 +47,7 @@ fun DownloadStatusStrip(state: DownloadStripState, modifier: Modifier = Modifier
         verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OwnTVIcon(OwnTVIcon.DOWNLOADS, tint = accent, modifier = Modifier.size(16.dp))
+            DPTVIcon(DPTVIcon.DOWNLOADS, tint = accent, modifier = Modifier.size(16.dp))
             Text(label, style = MaterialTheme.typography.labelLarge, color = accent, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
             state.progress?.let {

@@ -7,7 +7,7 @@ import kotlinx.coroutines.withContext
 import tv.own.owntv.core.database.BulkInsertHelper
 import androidx.room.execSQL
 import androidx.room.useWriterConnection
-import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.DPTVDatabase
 import tv.own.owntv.core.database.dao.ChannelDao
 import tv.own.owntv.core.database.dao.MovieDao
 import tv.own.owntv.core.database.dao.SeriesDao
@@ -26,7 +26,7 @@ class ImportFinalizer(
     private val channelDao: ChannelDao,
     private val movieDao: MovieDao,
     private val seriesDao: SeriesDao,
-    private val db: OwnTVDatabase,
+    private val db: DPTVDatabase,
     private val bulkInsertHelper: BulkInsertHelper,
     private val metadataDao: tv.own.owntv.core.database.dao.MetadataDao,
     private val epgSourceStore: tv.own.owntv.core.epg.EpgSourceStore,
@@ -107,7 +107,7 @@ class ImportFinalizer(
             // the rating-sort indexes — drift that crashed the next migration's schema validation).
             db.useWriterConnection { connection ->
                 listOf("channels", "movies", "series").forEach { table ->
-                    OwnTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.getValue(table).forEach { connection.execSQL(it) }
+                    DPTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.getValue(table).forEach { connection.execSQL(it) }
                 }
             }
             Log.d(TAG, "ensureContentIndexes create indexes ms=${SystemClock.elapsedRealtime() - indexesStartedAt}")

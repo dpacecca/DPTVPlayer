@@ -8,7 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
 
-private val Context.portalCeilingStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_portal_ceiling")
+private val Context.portalCeilingStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_portal_ceiling")
 
 /**
  * The parallel-request limit a Stalker portal has refused, per playlist, so the next sync and the

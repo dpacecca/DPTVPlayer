@@ -86,8 +86,8 @@ import tv.own.owntv.core.settings.SourceOverrides
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.player.LiveExoWatchdog
 import tv.own.owntv.player.LiveProgramme
-import tv.own.owntv.player.OwnTVPlayer
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.player.DPTVPlayer
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.core.live.LiveTimeshift
 import tv.own.owntv.core.live.LiveKey
 import tv.own.owntv.features.search.positionOf
@@ -106,7 +106,7 @@ import tv.own.owntv.core.live.CatchupContinue
 data class LiveRailItem(
     val key: LiveKey,
     val title: String? = null,
-    val icon: OwnTVIcon? = null,
+    val icon: DPTVIcon? = null,
     val providerName: String? = null,
     /** The playlist a folder belongs to: its mark in the Movies / Series category list. */
     val sourceId: Long? = null,
@@ -128,7 +128,7 @@ class LiveViewModel(
     private val epgDao: tv.own.owntv.core.database.dao.EpgDao,
     /** Shared with the Guide (T18): one now/next cache, so an invalidation reaches both screens. */
     private val epgReader: LiveEpgReader,
-    val player: OwnTVPlayer,
+    val player: DPTVPlayer,
     val previewEngine: tv.own.owntv.player.LivePreviewEngine,
     private val forceMpvStore: tv.own.owntv.core.player.ForceMpvStore,
     private val contentOrderDao: ContentOrderDao,
@@ -1779,7 +1779,7 @@ class LiveViewModel(
      * same switch that carries a series from one episode to the next). Continue down the guide instead
      * of leaving the black screen a finished archive used to leave.
      *
-     * The player raises [OwnTVPlayer.archiveEnded] because it cannot know what "next" is — that lives
+     * The player raises [DPTVPlayer.archiveEnded] because it cannot know what "next" is — that lives
      * in the guide. [CatchupContinue] decides between the next programme, the live stream and stopping;
      * everything here is the lookup.
      *
@@ -1806,7 +1806,7 @@ class LiveViewModel(
     }
 
     /**
-     * The archive on screen stopped arriving ([OwnTVPlayer.archiveStalled]). A replay of a programme
+     * The archive on screen stopped arriving ([DPTVPlayer.archiveStalled]). A replay of a programme
      * still on air, or a rewind close to now, goes live instead of freezing; anything else stays with
      * the player's own recovery. The rule is core's [CatchupContinue.liveAfterStall].
      */
@@ -2163,7 +2163,7 @@ class LiveViewModel(
 
         /** How long a picture size must hold before it is taken as the channel's. */
         const val RESOLUTION_SETTLE_MS = 3_000L
-        const val TAG = "OwnTVHome"
+        const val TAG = "DPTVHome"
         // In-player channel lists: one category is normally far smaller, but cap the uncategorized
         // → All Channels fallback so a huge playlist can't be pulled into memory on every tune.
         const val ZAP_LIST_LIMIT = 2_000
@@ -2171,8 +2171,8 @@ class LiveViewModel(
         // The CH+/- timing constants (ZAP_TUNE_DELAY_MS, ZAP_ISOLATED_PRESS_MS) live in ZapTuneDelay.kt.
         const val HISTORY_LIST_LIMIT = 30
         val defaultRail = listOf(
-            LiveRailItem(LiveKey.Favorites, icon = OwnTVIcon.FAVORITE),
-            LiveRailItem(LiveKey.History, icon = OwnTVIcon.HISTORY),
+            LiveRailItem(LiveKey.Favorites, icon = DPTVIcon.FAVORITE),
+            LiveRailItem(LiveKey.History, icon = DPTVIcon.HISTORY),
             LiveRailItem(LiveKey.All),
         )
 
@@ -2182,7 +2182,7 @@ class LiveViewModel(
             // CATCHUP (a TV with a replay loop), not EPG or a calendar: this rail is the guide-free
             // route, and a calendar next to Favorites/History would read as "schedule" — the one thing
             // it deliberately is not.
-            else defaultRail.dropLast(1) + LiveRailItem(LiveKey.Catchup, icon = OwnTVIcon.CATCHUP) + defaultRail.last()
+            else defaultRail.dropLast(1) + LiveRailItem(LiveKey.Catchup, icon = DPTVIcon.CATCHUP) + defaultRail.last()
         const val ZAP_WINDOW_HALF = 50 // channels loaded on each side of the tuned channel for CH+/-
         /**
          * How long a channel that HAS played may stay stalled before it goes to mpv — see

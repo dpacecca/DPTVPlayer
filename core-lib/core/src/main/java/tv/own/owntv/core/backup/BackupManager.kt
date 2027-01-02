@@ -40,7 +40,7 @@ class BackupManager(
     private val epgSources: tv.own.owntv.core.epg.EpgSourceStore,
     private val forceMpvStore: tv.own.owntv.core.player.ForceMpvStore,
     private val vodEngineStore: tv.own.owntv.core.player.VodEngineStore,
-    private val db: tv.own.owntv.core.database.OwnTVDatabase,
+    private val db: tv.own.owntv.core.database.DPTVDatabase,
     private val tmdbOverrides: tv.own.owntv.core.metadata.MetadataOverrideStore,
     private val metadataDao: tv.own.owntv.core.database.dao.MetadataDao,
     private val openSubAuth: tv.own.owntv.core.subtitles.OpenSubtitlesAuthStore,
@@ -1683,10 +1683,10 @@ class BackupManager(
         const val BACKUP_FILENAME = "dptvplayer-backup.dptv"
 
         /** The pre-4.2 name. Export never produces it any more; restore still accepts such files. */
-        const val LEGACY_BACKUP_FILENAME = "owntv-backup.json"
+        const val LEGACY_BACKUP_FILENAME = "dptvplayer-backup.json"
 
         /** File-picker filter for restore: the new container plus every legacy `.json` in the wild. */
-        val RESTORE_EXTENSIONS = setOf("dptv", "own", "json")   // "own": backups made before the rename
+        val RESTORE_EXTENSIONS = setOf("dptv", "json")
 
         /**
          * Biggest wallpaper we will carry inside a backup (see `currentWallpaper`). Held below the

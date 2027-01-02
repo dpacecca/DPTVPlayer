@@ -14,7 +14,7 @@ import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.database.entity.SeriesEntity
 import tv.own.owntv.core.metadata.TitleNormalizer
 import tv.own.owntv.core.settings.SettingsRepository
-import tv.own.owntv.player.OwnTVPlayer
+import tv.own.owntv.player.DPTVPlayer
 
 /**
  * The bridge between "what movie/episode is playing right now" and the OpenSubtitles feature
@@ -31,7 +31,7 @@ class SubtitleController(
     private val repository: SubtitleRepository,
     private val accounts: OpenSubtitlesAccountManager,
     private val settings: SettingsRepository,
-    private val player: OwnTVPlayer,
+    private val player: DPTVPlayer,
 ) {
     /** Identity of the item currently playing, enough to pre-fill an OpenSubtitles search (§6.2). */
     data class Context(
@@ -44,7 +44,7 @@ class SubtitleController(
         val episode: Int?,
         /** Movie TMDB id, or the series' parent TMDB id for an episode (review R7). Null → query search. */
         val tmdbId: Long?,
-        /** Local media file when playing an OwnTV download (§3.3) — enables the moviehash enhancer. */
+        /** Local media file when playing an DPTVPlayer download (§3.3) — enables the moviehash enhancer. */
         val localFilePath: String? = null,
     ) {
         val mediaType: String get() = if (isEpisode) "SERIES" else "MOVIE"
@@ -345,7 +345,7 @@ class SubtitleController(
             val taken = labelsInUse()
             player.restoreExternalSubtitles(
                 subs.map { s ->
-                    OwnTVPlayer.ExternalSub(
+                    DPTVPlayer.ExternalSub(
                         path = s.path,
                         title = rawTrackLabel(s, taken).also(taken::add),
                         lang = s.language,
@@ -408,9 +408,9 @@ class SubtitleController(
         "episode:${show.sourceId}:${show.remoteId ?: show.name}:S${ep.seasonNumber}E${ep.episodeNumber}"
 
     /**
-     * OwnTV stores ISO-639-2 (e.g. "eng"); OpenSubtitles wants 2-letter codes (e.g. "en").
+     * DPTVPlayer stores ISO-639-2 (e.g. "eng"); OpenSubtitles wants 2-letter codes (e.g. "en").
      *
-     * Covers every language OwnTV itself ships in, so a user whose app is in Czech or Swedish gets the
+     * Covers every language DPTVPlayer itself ships in, so a user whose app is in Czech or Swedish gets the
      * same filtering an English user does. Both the bibliographic and terminological 639-2 forms are
      * accepted where they differ (`ces`/`cze`, `deu`/`ger`, …) because tracks and playlists use either.
      * Norwegian Bokmål maps to "no": that is the code OpenSubtitles carries, not "nb".

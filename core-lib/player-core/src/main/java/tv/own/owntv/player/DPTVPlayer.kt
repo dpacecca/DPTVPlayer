@@ -93,7 +93,7 @@ data class MediaMeta(
      *  decision 11), so every episode starts on the tracks last picked in that show. Null = [contentKey]. */
     val trackKey: String? = null,
     /** The film's or show's title art (TMDB logo), drawn in place of its name; null = the name as text.
-     *  Arrives after the load starts — see [OwnTVPlayer.setTitleLogo]. */
+     *  Arrives after the load starts — see [DPTVPlayer.setTitleLogo]. */
     val titleLogoUrl: String? = null,
 ) {
     /** What title art is keyed on: the show for an episode, so one logo covers the whole queue. */
@@ -158,7 +158,7 @@ enum class ZoomMode(@param:androidx.annotation.StringRes val labelRes: Int) {
  * on one TV model.
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-class OwnTVPlayer(
+class DPTVPlayer(
     private val context: Context,
 
     private val settings: SettingsRepository,
@@ -206,7 +206,7 @@ class OwnTVPlayer(
     }
 
     companion object {
-        const val TAG = "OwnTVPlayer"
+        const val TAG = "DPTVPlayer"
 
         /** mpv's end-of-file reason as a log word; -1 = the library did not say. */
         internal fun endFileReasonName(reason: Int): String = when (reason) {
@@ -2133,7 +2133,7 @@ class OwnTVPlayer(
             mpvAsync {
                 stopWithStopClassification("handoff to exo")
                 setPropertyString("vo", "null")
-                runCatching { this.detachSurface() }; mpvHasSurface = false // mpv's detachSurface (the receiver), not OwnTVPlayer's
+                runCatching { this.detachSurface() }; mpvHasSurface = false // mpv's detachSurface (the receiver), not DPTVPlayer's
                 scope.launch {
                     delay(DECODER_RELEASE_MS) // let mpv's MediaCodec finish releasing before ExoPlayer claims the decoder
                     if (gen != loadGeneration) return@launch // superseded meanwhile
@@ -2811,7 +2811,7 @@ class OwnTVPlayer(
             observeProperty("video-codec", MPVLib.MpvFormat.MPV_FORMAT_STRING) // for the error screen spec line
             // Current subtitle line for the app-drawn overlay (direct mode); fires only on change.
             observeProperty("sub-text", MPVLib.MpvFormat.MPV_FORMAT_STRING)
-            addObserver(this@OwnTVPlayer)
+            addObserver(this@DPTVPlayer)
             addLogObserver(logObserver) // capture mpv's error output for the on-screen "err: …" detail line
         }
         // Everything below is per-player, not per-mpv-core: run it on the first init only, never again
@@ -4154,7 +4154,7 @@ class OwnTVPlayer(
                 }
             }
             android.util.Log.i(TAG, "hardReset: old mpv instance destroyed — core unblocked")
-        }, "owntv-mpv-destroy").start()
+        }, "dptv-mpv-destroy").start()
         // Force the UI to recreate the SurfaceView, so the fresh mpv instance gets a clean decoder binding
         // (the old MediaCodec was left dirty by the abort — a back-to-back 4K load on the same Surface
         // would throw Realtek 0x80001000).
@@ -4296,10 +4296,10 @@ class OwnTVPlayer(
             ?.createWifiLock(
                 if (android.os.Build.VERSION.SDK_INT >= 29) android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY
                 else @Suppress("DEPRECATION") android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF,
-                "OwnTV:mpv",
+                "DPTV:mpv",
             )?.apply { setReferenceCounted(false) }?.also { wifiLock = it }
         val wake = wakeLock ?: (context.getSystemService(Context.POWER_SERVICE) as? android.os.PowerManager)
-            ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "OwnTV:mpv")
+            ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "DPTV:mpv")
             ?.apply { setReferenceCounted(false) }?.also { wakeLock = it }
         runCatching { wifi?.acquire() }
         // Released on pause/stop/error/handover; the timeout is only a backstop against a lost release.
@@ -5692,7 +5692,7 @@ class OwnTVPlayer(
 }
 
 /**
- * The two groups of per-playback state in [OwnTVPlayer], split exactly as the player's own reset was
+ * The two groups of per-playback state in [DPTVPlayer], split exactly as the player's own reset was
  * already split - because that split is load-bearing, not incidental.
  *
  * [LoadState] is cleared on **every** load, including a silent retry or a software-fallback reload of
@@ -5779,7 +5779,7 @@ internal data class ItemState(
      *  catch-up archive the opposite, a panel whose live edge remuxes to HLS while its timeshift server
      *  only ever has `.ts` on disk. */
     @field:Volatile var triedAltFormat: Boolean = false,
-    /** This channel's early EOF has been checked once ([OwnTVPlayer.checkEarlyEof]). One shot, so a
+    /** This channel's early EOF has been checked once ([DPTVPlayer.checkEarlyEof]). One shot, so a
      *  response that keeps ending early falls through to the open timeout instead of reloading forever. */
     @field:Volatile var eofChecked: Boolean = false,
     /** The catch-up `timeshift.php` query form - a SEPARATE alternate from the extension swap, for the
@@ -5813,11 +5813,11 @@ internal data class ItemState(
     /** A text subtitle picked while an Exo handoff is active: applied after mpv reloads (FILE_LOADED). */
     @field:Volatile var pendingSelectSid: Int? = null,
     /** An external subtitle added while an Exo image-sub handoff was active: attached after mpv reloads. */
-    @field:Volatile var pendingExternalAdd: OwnTVPlayer.ExternalSub? = null,
+    @field:Volatile var pendingExternalAdd: DPTVPlayer.ExternalSub? = null,
     /** Embedded sub to re-select after an Exo to mpv toggle reload (0-based ordinal among sub tracks). */
     @field:Volatile var pendingSelectSubOrdinal: Int? = null,
     /** The external sub a deferred Exo start must select (engine toggle with an external sub active). */
-    @field:Volatile var pendingExoExternalSelect: OwnTVPlayer.ExternalSub? = null,
+    @field:Volatile var pendingExoExternalSelect: DPTVPlayer.ExternalSub? = null,
     /** ExoPlayer-preferred mode: the item STARTED on Exo, so an Exo failure falls back to mpv (the
      *  reverse chain); a later terminal mpv failure shows the combined error. */
     @field:Volatile var exoPrimaryThisItem: Boolean = false,

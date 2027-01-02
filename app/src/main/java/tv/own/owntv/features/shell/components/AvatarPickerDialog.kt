@@ -21,9 +21,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Text
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVAvatar
+import tv.own.owntv.ui.components.DPTVAvatar
 import tv.own.owntv.ui.components.ProfileIcon
-import tv.own.owntv.ui.components.OwnTVAvatars
+import tv.own.owntv.ui.components.DPTVAvatars
 import tv.own.owntv.ui.components.longPressMenuGuard
 
 /** Full-screen avatar picker: a grid of the preset cartoon avatars. Picking one applies & closes. */
@@ -61,7 +61,7 @@ fun AvatarPickerDialog(
                 Row(horizontalArrangement = Arrangement.spacedBy(18.mpx), verticalAlignment = Alignment.CenterVertically) {
                     AvatarTile(selected = customPath.isNotBlank(), onClick = onPickCustom) {
                         if (customPath.isNotBlank()) {
-                            OwnTVAvatar(avatarId = selectedId, imagePath = customPath, modifier = Modifier.size(90.mpx))
+                            DPTVAvatar(avatarId = selectedId, imagePath = customPath, modifier = Modifier.size(90.mpx))
                         } else {
                             ProfileIcon(color = StageColors.Muted, modifier = Modifier.size(56.mpx))
                         }
@@ -73,21 +73,21 @@ fun AvatarPickerDialog(
                         modifier = Modifier.weight(1f),
                     )
                     if (customPath.isNotBlank() && onClearCustom != null) {
-                        tv.own.owntv.ui.components.OwnTVButton(
+                        tv.own.owntv.ui.components.DPTVButton(
                             label = stringResource(R.string.common_clear),
                             onClick = onClearCustom,
-                            style = tv.own.owntv.ui.components.OwnTVButtonStyle.SECONDARY,
+                            style = tv.own.owntv.ui.components.DPTVButtonStyle.SECONDARY,
                         )
                     }
                 }
             }
 
-            (0 until OwnTVAvatars.COUNT).toList().chunked(5).forEach { rowIds ->
+            (0 until DPTVAvatars.COUNT).toList().chunked(5).forEach { rowIds ->
                 Row(horizontalArrangement = Arrangement.spacedBy(16.mpx)) {
                     rowIds.forEach { id ->
                         val isSelected = id == selectedId
                         AvatarTile(selected = isSelected, onClick = { onSelect(id); onDismiss() }, focus = selectedFocus.takeIf { isSelected }) {
-                            OwnTVAvatar(avatarId = id, modifier = Modifier.size(90.mpx))
+                            DPTVAvatar(avatarId = id, modifier = Modifier.size(90.mpx))
                         }
                     }
                 }

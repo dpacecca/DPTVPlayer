@@ -68,8 +68,8 @@ import tv.own.owntv.core.parser.EpgDetails
 import tv.own.owntv.core.parser.XtEpgEntry
 import tv.own.owntv.features.home.timeLeftText
 import tv.own.owntv.ui.components.ChannelLogoTile
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.trapVerticalFocusExit
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
 import tv.own.owntv.ui.stage.shownColor
@@ -113,7 +113,7 @@ internal fun LiveHeader(category: String, count: Int, showChevron: Boolean, modi
             horizontalArrangement = Arrangement.spacedBy(12.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (showChevron) OwnTVIcon(OwnTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(20.mpx))
+            if (showChevron) DPTVIcon(DPTVIcon.CHEVRON_LEFT, StageColors.Muted, Modifier.size(20.mpx))
             Text(
                 category, style = stageText(20, 700), color = stageAccent.accent,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
@@ -187,8 +187,8 @@ internal fun LiveStageRow(
         else Row(horizontalArrangement = Arrangement.spacedBy(8.mpx), verticalAlignment = Alignment.CenterVertically) {
             name.tags.forEach { StageTag(it) }
             playedResolutionTag(channel, name.tags)?.let { StageTag(it) }
-            if (channel.catchup) OwnTVIcon(OwnTVIcon.REWIND, StageColors.Dim, Modifier.size(22.mpx))
-            if (isFavorite) OwnTVIcon(OwnTVIcon.FAVORITE, stageAccent.accent, Modifier.size(22.mpx), filled = true)
+            if (channel.catchup) DPTVIcon(DPTVIcon.REWIND, StageColors.Dim, Modifier.size(22.mpx))
+            if (isFavorite) DPTVIcon(DPTVIcon.FAVORITE, stageAccent.accent, Modifier.size(22.mpx), filled = true)
             mark?.let { StagePlaylistMark(it) }
         }
     }
@@ -208,7 +208,7 @@ internal fun LivePlate(
 ) {
     Box(Modifier.size(width, height).clip(RoundedCornerShape(radius))) {
         ChannelLogoTile(logoUrl = logoUrl, modifier = Modifier.fillMaxSize(), fill = StageColors.ControlFill) {
-            OwnTVIcon(OwnTVIcon.LIVE_TV, tint = StageColors.Dim, modifier = Modifier.align(Alignment.Center).size(height * 0.5f))
+            DPTVIcon(DPTVIcon.LIVE_TV, tint = StageColors.Dim, modifier = Modifier.align(Alignment.Center).size(height * 0.5f))
         }
     }
 }
@@ -275,10 +275,10 @@ internal fun LiveStagePane(
                     logoUrl = channel.displayLogoUrl,
                     modifier = Modifier.size(288.mpx),
                     fill = Color.Transparent,
-                ) { OwnTVIcon(OwnTVIcon.LIVE_TV, tint = StageColors.Dim, modifier = Modifier.size(56.mpx)) }
+                ) { DPTVIcon(DPTVIcon.LIVE_TV, tint = StageColors.Dim, modifier = Modifier.size(56.mpx)) }
             }
             if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize())
-            if (loading) OwnTVSpinner(sizeDp = 28)
+            if (loading) DPTVSpinner(sizeDp = 28)
             // `.shade`: black 72% at the bottom, clear by 42% up — a video-sized gradient, one pass.
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.58f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.72f))))
             Box(Modifier.fillMaxSize().drawBehind { drawInnerRing(Color.White.copy(alpha = 0.08f), 1.mpx.toPx(), videoR.toPx()) })
@@ -437,7 +437,7 @@ internal data class LiveCategoryEntry(
     val item: LiveRailItem,
     val label: String,
     val name: ProviderName?,
-    val icon: OwnTVIcon?,
+    val icon: DPTVIcon?,
     val count: Int?,
     val mark: PlaylistMark?,
 )
@@ -458,10 +458,10 @@ internal fun liveCategoryEntries(railItems: List<LiveRailItem>, railCounts: Map<
             label = parsed?.name ?: label,
             name = parsed,
             icon = when (item.key) {
-                tv.own.owntv.core.live.LiveKey.Favorites -> OwnTVIcon.FAVORITE
-                tv.own.owntv.core.live.LiveKey.History -> OwnTVIcon.HISTORY
-                tv.own.owntv.core.live.LiveKey.Catchup -> OwnTVIcon.REWIND
-                tv.own.owntv.core.live.LiveKey.All -> OwnTVIcon.LIVE_TV
+                tv.own.owntv.core.live.LiveKey.Favorites -> DPTVIcon.FAVORITE
+                tv.own.owntv.core.live.LiveKey.History -> DPTVIcon.HISTORY
+                tv.own.owntv.core.live.LiveKey.Catchup -> DPTVIcon.REWIND
+                tv.own.owntv.core.live.LiveKey.All -> DPTVIcon.LIVE_TV
                 else -> null
             },
             count = railCounts[item.key],
@@ -698,7 +698,7 @@ private fun LiveColumnItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val on = if (focused) a.onAccent else null
-            entry.icon?.let { OwnTVIcon(it, on ?: StageColors.Muted, Modifier.size(20.mpx)) }
+            entry.icon?.let { DPTVIcon(it, on ?: StageColors.Muted, Modifier.size(20.mpx)) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.mpx)) {
                 Text(
                     entry.label, style = stageText(18.5f, 600),

@@ -28,7 +28,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.tv.material3.Text
 import tv.own.owntv.core.theme.GlassConfig
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.PlaylistMark
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.StageGroupLabel
@@ -89,26 +89,26 @@ fun StageSpecimenScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
         Caption("P2-01 · Play (primary when focused) · Trailer · All versions · ⓘ · ♥")
         Row(horizontalArrangement = Arrangement.spacedBy(14.mpx), verticalAlignment = Alignment.CenterVertically) {
-            StageButton("Play", {}, Modifier.focusRequester(first), icon = OwnTVIcon.PLAY, iconFilled = true)
-            StageButton("Trailer", {}, icon = OwnTVIcon.PLAY_CIRCLE)
-            StageButton("All versions", {}, icon = OwnTVIcon.LAYERS, trailing = "3")
-            StageButton(null, {}, icon = OwnTVIcon.INFO, round = true)
-            StageButton(null, {}, icon = OwnTVIcon.FAVORITE, round = true)
+            StageButton("Play", {}, Modifier.focusRequester(first), icon = DPTVIcon.PLAY, iconFilled = true)
+            StageButton("Trailer", {}, icon = DPTVIcon.PLAY_CIRCLE)
+            StageButton("All versions", {}, icon = DPTVIcon.LAYERS, trailing = "3")
+            StageButton(null, {}, icon = DPTVIcon.INFO, round = true)
+            StageButton(null, {}, icon = DPTVIcon.FAVORITE, round = true)
         }
 
         Caption("P1-07 · pills")
         Row(horizontalArrangement = Arrangement.spacedBy(12.mpx)) {
-            StagePill("Toy Story 5", {}, icon = OwnTVIcon.PLAY, iconFilled = true, small = "Resume")
-            StagePill("All playlists", {}, icon = OwnTVIcon.LAYERS, trailingIcon = OwnTVIcon.CHEVRON_DOWN)
+            StagePill("Toy Story 5", {}, icon = DPTVIcon.PLAY, iconFilled = true, small = "Resume")
+            StagePill("All playlists", {}, icon = DPTVIcon.LAYERS, trailingIcon = DPTVIcon.CHEVRON_DOWN)
         }
 
         Caption("P3-01 · tool row: Number | A–Z · Guide view · ⋯")
         Row(horizontalArrangement = Arrangement.spacedBy(8.mpx), verticalAlignment = Alignment.CenterVertically) {
-            StageSegmented(listOf("Number", "A–Z"), seg, { seg = it }, icons = listOf(OwnTVIcon.SORT, null))
-            StageTool("Guide view", {}, icon = OwnTVIcon.GRID)
-            StageTool(null, {}, icon = OwnTVIcon.MORE)
-            StageTool("Sort:", {}, icon = OwnTVIcon.SORT, value = "Date added", trailingIcon = OwnTVIcon.CHEVRON_DOWN)
-            StageTool("Categories", {}, icon = OwnTVIcon.LIST, boxed = true)
+            StageSegmented(listOf("Number", "A–Z"), seg, { seg = it }, icons = listOf(DPTVIcon.SORT, null))
+            StageTool("Guide view", {}, icon = DPTVIcon.GRID)
+            StageTool(null, {}, icon = DPTVIcon.MORE)
+            StageTool("Sort:", {}, icon = DPTVIcon.SORT, value = "Date added", trailingIcon = DPTVIcon.CHEVRON_DOWN)
+            StageTool("Categories", {}, icon = DPTVIcon.LIST, boxed = true)
         }
 
         Caption("P3-01 · tags and playlist marks")
@@ -137,19 +137,19 @@ fun StageSpecimenScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 StageMenu(Modifier.width(540.mpx)) {
                     StageMenuHeader("256 · Sky Cinema Premieren", "Sky Cinema · IPTV_GOLD")
                     StageGroupLabel("WATCH")
-                    StageMenuItem("Catch-up", {}, icon = OwnTVIcon.REWIND, value = "7 days")
-                    StageMenuItem("Record", {}, icon = OwnTVIcon.REC, iconFilled = true)
-                    StageMenuItem("Add to Multiview", {}, icon = OwnTVIcon.MULTIVIEW)
+                    StageMenuItem("Catch-up", {}, icon = DPTVIcon.REWIND, value = "7 days")
+                    StageMenuItem("Record", {}, icon = DPTVIcon.REC, iconFilled = true)
+                    StageMenuItem("Add to Multiview", {}, icon = DPTVIcon.MULTIVIEW)
                     StageGroupLabel("CHANNEL")
-                    StageMenuItem("All playlists", {}, icon = OwnTVIcon.LAYERS, checked = true)
-                    StageMenuItem("Record from catch-up", {}, icon = OwnTVIcon.REC, enabled = false)
+                    StageMenuItem("All playlists", {}, icon = DPTVIcon.LAYERS, checked = true)
+                    StageMenuItem("Record from catch-up", {}, icon = DPTVIcon.REC, enabled = false)
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(12.mpx)) {
                 Caption("P3-02 · sheet: selected dot, focused item")
                 StageSheet("Categories", Modifier.width(450.mpx), trailing = "Live TV") {
-                    StageSheetItem("Favourites", {}, icon = OwnTVIcon.FAVORITE, count = "12")
-                    StageSheetItem("All channels", {}, icon = OwnTVIcon.LIVE_TV, count = "2,006")
+                    StageSheetItem("Favourites", {}, icon = DPTVIcon.FAVORITE, count = "12")
+                    StageSheetItem("All channels", {}, icon = DPTVIcon.LIVE_TV, count = "2,006")
                     StageGroupLabel("GROUPS · DE", sheet = true)
                     StageSheetItem("Sky Cinema", {}, count = "9", selected = true) { _ ->
                         StagePlaylistMark(marks[0])
@@ -173,9 +173,9 @@ fun StageSpecimenScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
         Caption("P9-01 · settings rows: stepper, switch · selected bar")
         Column(Modifier.width(1000.mpx), verticalArrangement = Arrangement.spacedBy(8.mpx)) {
-            SettingsRowSample("UI zoom", "Makes everything larger or smaller.", icon = OwnTVIcon.EXPAND) { StageStepper("90%") }
-            SettingsRowSample("Animations", "Sheets and the rail slide in.", icon = OwnTVIcon.MOTION) { StageSwitch(true) }
-            SettingsRowSample("Glass Effect", "Frosted chrome.", icon = OwnTVIcon.GLOW) { StageSwitch(false) }
+            SettingsRowSample("UI zoom", "Makes everything larger or smaller.", icon = DPTVIcon.EXPAND) { StageStepper("90%") }
+            SettingsRowSample("Animations", "Sheets and the rail slide in.", icon = DPTVIcon.MOTION) { StageSwitch(true) }
+            SettingsRowSample("Glass Effect", "Frosted chrome.", icon = DPTVIcon.GLOW) { StageSwitch(false) }
             Box(
                 Modifier
                     .width(350.mpx)
@@ -207,9 +207,9 @@ private fun Caption(text: String) {
 }
 
 @Composable
-private fun SettingsRowSample(title: String, desc: String, icon: OwnTVIcon, control: @Composable () -> Unit) {
+private fun SettingsRowSample(title: String, desc: String, icon: DPTVIcon, control: @Composable () -> Unit) {
     StageRow({}, 84.mpx, Modifier.fillMaxWidth(), horizontalPadding = 22.mpx) { focused ->
-        OwnTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
+        DPTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
         Column(Modifier.weight(1f)) {
             Text(title, style = stageText(21, 700), color = StageColors.Text)
             Text(desc, style = stageText(15.5f, 500), color = if (focused) Color(0xFFD9E6E1) else StageColors.Muted)

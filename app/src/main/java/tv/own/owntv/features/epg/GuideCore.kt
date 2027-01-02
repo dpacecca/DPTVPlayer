@@ -58,17 +58,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.ui.components.FocusableSurface
-import tv.own.owntv.ui.components.OwnTVButton
+import tv.own.owntv.ui.components.DPTVButton
 import tv.own.owntv.ui.components.dialogPanel
 import tv.own.owntv.ui.components.modalScrim
 import tv.own.owntv.ui.components.trapAllFocusExit
-import tv.own.owntv.ui.components.OwnTVButtonStyle
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVButtonStyle
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.longPressMenuGuard
 import tv.own.owntv.ui.format.rememberSystemTimeFormatter
 import tv.own.owntv.ui.theme.Dimens
 import tv.own.owntv.core.theme.GlassSurface
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.PopupFontTheme
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.mpxSp
@@ -104,7 +104,7 @@ internal fun ProgrammeStripCanvas(
     recordingStarts: Set<Long>,
     reminderStarts: Set<Long>,
     /**
-     * How far the timeline is scrolled, shared by every row and the ruler. A reader, not a value (OwnTV
+     * How far the timeline is scrolled, shared by every row and the ruler. A reader, not a value (DPTVPlayer
      * #266): it is read while drawing, so a scroll redraws the strip without recomposing the row.
      */
     scrollPx: () -> Int,
@@ -200,14 +200,14 @@ internal fun ProgrammeStripCanvas(
             if (twoLines) {
                 drawText(title, topLeft = Offset(tx + 14 * px, (h - title.size.height) / 2f))
                 var ix = x + w - 12 * px - icon
-                fun endGlyph(g: OwnTVIcon, c: Color, filled: Boolean = false) {
+                fun endGlyph(g: DPTVIcon, c: Color, filled: Boolean = false) {
                     if (ix < tx + 14 * px + title.size.width) return
                     drawStageGlyph(g, c, Offset(ix, h - icon - 8 * px), icon, filled)
                     ix -= icon + 6 * px
                 }
-                if (p.startMs in recordingStarts) endGlyph(OwnTVIcon.REC, recRed.copy(alpha = fade), filled = true)
-                if (p.startMs in reminderStarts) endGlyph(OwnTVIcon.BELL, iconColor)
-                if (p.id in catchupIds) endGlyph(OwnTVIcon.REWIND, iconColor)
+                if (p.startMs in recordingStarts) endGlyph(DPTVIcon.REC, recRed.copy(alpha = fade), filled = true)
+                if (p.startMs in reminderStarts) endGlyph(DPTVIcon.BELL, iconColor)
+                if (p.id in catchupIds) endGlyph(DPTVIcon.REWIND, iconColor)
                 return@forEachIndexed
             }
             val blockH = title.size.height + 3 * px + 18 * px
@@ -216,14 +216,14 @@ internal fun ProgrammeStripCanvas(
             // The small line: icons first, 8 apart, then the time.
             var cx = tx + 14 * px
             val lineTop = top + title.size.height + 3 * px
-            fun glyph(g: OwnTVIcon, c: Color, filled: Boolean = false) {
+            fun glyph(g: DPTVIcon, c: Color, filled: Boolean = false) {
                 if (cx + icon > x + w - 14 * px) return
                 drawStageGlyph(g, c, Offset(cx, lineTop + 2 * px), icon, filled)
                 cx += icon + 8 * px
             }
-            if (p.startMs in recordingStarts) glyph(OwnTVIcon.REC, recRed.copy(alpha = fade), filled = true)
-            if (p.startMs in reminderStarts) glyph(OwnTVIcon.BELL, iconColor)
-            if (p.id in catchupIds) glyph(OwnTVIcon.REWIND, iconColor)
+            if (p.startMs in recordingStarts) glyph(DPTVIcon.REC, recRed.copy(alpha = fade), filled = true)
+            if (p.startMs in reminderStarts) glyph(DPTVIcon.BELL, iconColor)
+            if (p.id in catchupIds) glyph(DPTVIcon.REWIND, iconColor)
             val timeW = (x + w - 14 * px - cx).toInt()
             if (timeW > 4) {
                 val time = measurer.measure(labels[i], timeStyle.copy(color = smallColor), overflow = TextOverflow.Ellipsis, maxLines = 1, softWrap = false, constraints = Constraints(maxWidth = timeW))
@@ -274,7 +274,7 @@ internal fun ProgrammeDetailDialog(
     onRecordSeries: () -> Unit = {},
     onStopSeries: () -> Unit = {},
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val formatTime = rememberSystemTimeFormatter()
     // The grid load drops `description` to stay under the CursorWindow limit, so fetch it on demand
     // here (fall back to the row's own value when it was loaded by the lazy per-row path).
@@ -334,31 +334,31 @@ internal fun ProgrammeDetailDialog(
                                 SettingsRepository.CatchupPlayer.EXTERNAL -> onPlayCatchupExternal()
                             }
                         }
-                        OwnTVButton(stringResource(R.string.content_epg_watch_start), onClick = startCatchup, icon = OwnTVIcon.PLAY, compact = compact, modifier = Modifier.focusRequester(fr))
-                        OwnTVButton(stringResource(R.string.content_epg_watch_channel), onClick = onWatch, style = OwnTVButtonStyle.SECONDARY, compact = compact)
+                        DPTVButton(stringResource(R.string.content_epg_watch_start), onClick = startCatchup, icon = DPTVIcon.PLAY, compact = compact, modifier = Modifier.focusRequester(fr))
+                        DPTVButton(stringResource(R.string.content_epg_watch_channel), onClick = onWatch, style = DPTVButtonStyle.SECONDARY, compact = compact)
                     } else {
-                        OwnTVButton(stringResource(R.string.content_epg_watch_channel), onClick = onWatch, icon = OwnTVIcon.PLAY, compact = compact, modifier = Modifier.focusRequester(fr))
+                        DPTVButton(stringResource(R.string.content_epg_watch_channel), onClick = onWatch, icon = DPTVIcon.PLAY, compact = compact, modifier = Modifier.focusRequester(fr))
                     }
                     // Record. What it offers depends on what is already true of this programme, so
                     // the button never lies: nothing yet → Record (or "from catch-up" when the
                     // programme has already been on); running → Stop; scheduled → Cancel.
                     if (canRecord) {
                         when (recording?.status) {
-                            RecordingStatus.RECORDING -> OwnTVButton(
+                            RecordingStatus.RECORDING -> DPTVButton(
                                 stringResource(R.string.recording_stop),
                                 onClick = onStopRecording,
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                                 compact = compact,
                             )
-                            RecordingStatus.SCHEDULED -> OwnTVButton(
+                            RecordingStatus.SCHEDULED -> DPTVButton(
                                 stringResource(R.string.common_cancel),
                                 onClick = onCancelRecording,
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                                 compact = compact,
                             )
                             // Already recorded, or failed and worth another go: Record again is the
                             // honest offer, and the Recordings screen is where the result lives.
-                            else -> OwnTVButton(
+                            else -> DPTVButton(
                                 stringResource(
                                     if (programme.stopMs <= System.currentTimeMillis()) {
                                         R.string.recording_from_archive
@@ -367,7 +367,7 @@ internal fun ProgrammeDetailDialog(
                                     },
                                 ),
                                 onClick = onRecord,
-                                style = OwnTVButtonStyle.SECONDARY,
+                                style = DPTVButtonStyle.SECONDARY,
                                 compact = compact,
                             )
                         }
@@ -376,25 +376,25 @@ internal fun ProgrammeDetailDialog(
                     // instruction about the future, and offering it on last night's repeat would
                     // promise something it cannot do.
                     if (canRecord && programme.stopMs > System.currentTimeMillis()) {
-                        OwnTVButton(
+                        DPTVButton(
                             stringResource(
                                 if (seriesRuleActive) R.string.recording_stop_series
                                 else R.string.recording_record_series,
                             ),
                             onClick = if (seriesRuleActive) onStopSeries else onRecordSeries,
-                            style = OwnTVButtonStyle.SECONDARY,
+                            style = DPTVButtonStyle.SECONDARY,
                             compact = compact,
                         )
                     }
                     // Favourite the channel without leaving the guide; the label flips in place.
-                    OwnTVButton(
+                    DPTVButton(
                         stringResource(if (isFavorite) R.string.content_epg_unfavourite else R.string.content_epg_favourite),
                         onClick = onToggleFavorite,
-                        style = OwnTVButtonStyle.SECONDARY,
-                        icon = OwnTVIcon.FAVORITE,
+                        style = DPTVButtonStyle.SECONDARY,
+                        icon = DPTVIcon.FAVORITE,
                         compact = compact,
                     )
-                    OwnTVButton(stringResource(R.string.settings_close), onClick = onDismiss, style = OwnTVButtonStyle.SECONDARY, compact = compact)
+                    DPTVButton(stringResource(R.string.settings_close), onClick = onDismiss, style = DPTVButtonStyle.SECONDARY, compact = compact)
                 }
     }
 }
@@ -407,7 +407,7 @@ internal fun CatchupPlayerChooser(
     onExternal: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val fr = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { fr.requestFocus() } }
     tv.own.owntv.ui.stage.StagePopup(
@@ -415,16 +415,16 @@ internal fun CatchupPlayerChooser(
         title = stringResource(R.string.settings_catchup_player),
         body = stringResource(R.string.content_epg_player_choice_description),
         width = 700.mpx,
-        buttons = { OwnTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = OwnTVButtonStyle.SECONDARY) },
+        buttons = { DPTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = DPTVButtonStyle.SECONDARY) },
     ) {
         BackHandler { onDismiss() }
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.content_epg_own_player), onClick = onInternal,
-            modifier = Modifier.focusRequester(fr), leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.PLAY) },
+            modifier = Modifier.focusRequester(fr), leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.PLAY) },
         )
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.content_epg_external_player), onClick = onExternal,
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.EXTERNAL) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.EXTERNAL) },
         )
     }
 }

@@ -21,7 +21,7 @@ import tv.own.owntv.core.live.CatchupJumps
 import tv.own.owntv.R
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.format.rememberBestDateFormatter
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.components.twoDigits
 
 /**
@@ -46,7 +46,7 @@ internal fun CatchupManualTimeDialog(
     onPick: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     // One "now" for the dialog's lifetime. A ticking clock would shift every wheel under the user's
     // fingers and make the clamp boundaries move while they aim at them.
     val nowMs = remember { System.currentTimeMillis() }
@@ -86,7 +86,7 @@ internal fun CatchupManualTimeDialog(
         width = 760.mpx,
         buttons = {
             tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_cancel), onClick = onDismiss, height = 56.mpx, textSize = 19)
-            tv.own.owntv.ui.stage.StageButton(stringResource(R.string.content_play), onClick = { onPick(CatchupJumps.offsetSecOf(point, nowMs, zone)) }, icon = tv.own.owntv.ui.components.OwnTVIcon.PLAY, height = 56.mpx, textSize = 19, tinted = true)
+            tv.own.owntv.ui.stage.StageButton(stringResource(R.string.content_play), onClick = { onPick(CatchupJumps.offsetSecOf(point, nowMs, zone)) }, icon = tv.own.owntv.ui.components.DPTVIcon.PLAY, height = 56.mpx, textSize = 19, tinted = true)
         },
     ) {
         Row(

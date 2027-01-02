@@ -111,7 +111,7 @@ object PlaybackErrorLog {
 
     private const val TAG = "PlaybackErrorLog"
 
-    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "owntv-errorlog").apply { isDaemon = true } }
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "dptv-errorlog").apply { isDaemon = true } }
 
     private fun file(context: Context) = File(context.filesDir, FILE_NAME)
 
@@ -342,7 +342,7 @@ object PlaybackErrorLog {
     }
 
     /**
-     * Scoped-storage writer. Reuses OwnTV's existing report instead of creating `(1)`, `(2)`, … files.
+     * Scoped-storage writer. Reuses DPTVPlayer's existing report instead of creating `(1)`, `(2)`, … files.
      *
      * `@RequiresApi` states what the single caller above already guarantees with its `SDK_INT >= Q`
      * check. It is documentation that lint can read: AGP 9.4's lint no longer follows that guard

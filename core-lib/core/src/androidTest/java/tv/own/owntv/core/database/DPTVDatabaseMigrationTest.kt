@@ -27,7 +27,7 @@ import tv.own.owntv.core.database.entity.TrendingSnapshotEntity
 import tv.own.owntv.core.database.entity.TrendingSnapshotStatus
 
 @RunWith(AndroidJUnit4::class)
-class OwnTVDatabaseMigrationTest {
+class DPTVDatabaseMigrationTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val testContext = InstrumentationRegistry.getInstrumentation().context
 
@@ -278,7 +278,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db23 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db23, "tv.own.owntv.core.database.OwnTVDatabase/23.json")
+            executeSchemaQueries(db23, "tv.own.owntv.core.database.DPTVDatabase/23.json")
             db23.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             // A manual-order row the user made before the upgrade must survive it.
             db23.execSQL("INSERT INTO content_order (profileId, mediaType, contextKey, itemId, position) VALUES (1, '${MediaType.LIVE.name}', '10:cat-live', 30, 0)")
@@ -313,7 +313,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db31 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db31, "tv.own.owntv.core.database.OwnTVDatabase/31.json")
+            executeSchemaQueries(db31, "tv.own.owntv.core.database.DPTVDatabase/31.json")
             db31.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             db31.execSQL("INSERT INTO content_order (profileId, mediaType, contextKey, itemId, position) VALUES (1, '${MediaType.LIVE.name}', '10:cat-live', 30, 0)")
             db31.version = 31
@@ -348,7 +348,7 @@ class OwnTVDatabaseMigrationTest {
      * BulkInsertHelper's dropped non-unique indexes missing. That drift is invisible while the DB
      * version doesn't change, but the next migration triggers Room's full-schema validation, which
      * used to throw "Migration didn't properly handle" and crash-loop the app at launch. The final
-     * migration now runs OwnTVDatabase.healSchema, so opening a drifted v12 database must succeed
+     * migration now runs DPTVDatabase.healSchema, so opening a drifted v12 database must succeed
      * and end with every expected index back in place.
      */
     @Test
@@ -356,7 +356,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db12 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db12, "tv.own.owntv.core.database.OwnTVDatabase/12.json")
+            executeSchemaQueries(db12, "tv.own.owntv.core.database.DPTVDatabase/12.json")
             db12.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             // Simulate the interrupted-import drift.
             db12.execSQL("DROP INDEX IF EXISTS `index_movies_sourceId_rating_name`")
@@ -404,7 +404,7 @@ class OwnTVDatabaseMigrationTest {
             context.deleteDatabase(DB_NAME)
             val old = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
             try {
-                executeSchemaQueries(old, "tv.own.owntv.core.database.OwnTVDatabase/$version.json")
+                executeSchemaQueries(old, "tv.own.owntv.core.database.DPTVDatabase/$version.json")
                 old.version = version
             } finally {
                 old.close()
@@ -415,7 +415,7 @@ class OwnTVDatabaseMigrationTest {
                 // Room validates the whole schema while opening; a broken hop throws here.
                 val sqlite = openForAssertions(db)
                 assertEquals("v$version did not reach the current version", CURRENT_VERSION, userVersionOf(sqlite))
-                OwnTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.values.flatten().forEach {
+                DPTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.values.flatten().forEach {
                     assertIndexExists(sqlite, indexNameOf(it))
                 }
             } finally {
@@ -433,8 +433,8 @@ class OwnTVDatabaseMigrationTest {
      */
     @Test
     fun migration4to6IsANoOpBecauseVersion5WasNeverPublic() {
-        assertEquals(4, OwnTVDatabase.MIGRATION_4_6.startVersion)
-        assertEquals(6, OwnTVDatabase.MIGRATION_4_6.endVersion)
+        assertEquals(4, DPTVDatabase.MIGRATION_4_6.startVersion)
+        assertEquals(6, DPTVDatabase.MIGRATION_4_6.endVersion)
         assertEquals(
             "4.json and 6.json describe different schemas — MIGRATION_4_6 can no longer be a no-op",
             identityHashOf(4),
@@ -443,7 +443,7 @@ class OwnTVDatabaseMigrationTest {
     }
 
     /**
-     * D2 — [OwnTVDatabase.healSchema] is the last line of defence against the interrupted-import
+     * D2 — [DPTVDatabase.healSchema] is the last line of defence against the interrupted-import
      * drift that crash-looped 4.0.x → 4.1.0. The test above proves it rescues one drifted upgrade;
      * this one proves it is complete: strip *every* object it claims to guarantee (all non-unique
      * indexes on the bulk-synced tables and all four external-content FTS tables) from a current
@@ -453,12 +453,12 @@ class OwnTVDatabaseMigrationTest {
     @Test
     fun healSchemaRestoresEveryGuaranteedIndexAndFtsTable() {
         context.deleteDatabase(DB_NAME)
-        val expectedIndexes = OwnTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.values.flatten().map(::indexNameOf)
-        val expectedFts = OwnTVDatabase.EXPECTED_FTS_TABLES.keys
+        val expectedIndexes = DPTVDatabase.EXPECTED_NON_UNIQUE_INDEXES.values.flatten().map(::indexNameOf)
+        val expectedFts = DPTVDatabase.EXPECTED_FTS_TABLES.keys
 
         val current = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(current, "tv.own.owntv.core.database.OwnTVDatabase/$CURRENT_VERSION.json")
+            executeSchemaQueries(current, "tv.own.owntv.core.database.DPTVDatabase/$CURRENT_VERSION.json")
             current.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             expectedIndexes.forEach { current.execSQL("DROP INDEX IF EXISTS `$it`") }
             expectedFts.forEach { current.execSQL("DROP TABLE IF EXISTS `$it`") }
@@ -474,7 +474,7 @@ class OwnTVDatabaseMigrationTest {
             expectedIndexes.forEach { assertMissing(sqlite, "index", it) }
             expectedFts.forEach { assertMissing(sqlite, "table", it) }
 
-            withConnection(db) { OwnTVDatabase.healSchema(it) }
+            withConnection(db) { DPTVDatabase.healSchema(it) }
 
             expectedIndexes.forEach { assertIndexExists(sqlite, it) }
             expectedFts.forEach { fts ->
@@ -484,7 +484,7 @@ class OwnTVDatabaseMigrationTest {
                 countRows(sqlite, "SELECT COUNT(*) FROM `$fts`")
             }
             // Idempotent: the app runs this on every drifted open.
-            withConnection(db) { OwnTVDatabase.healSchema(it) }
+            withConnection(db) { DPTVDatabase.healSchema(it) }
             expectedIndexes.forEach { assertIndexExists(sqlite, it) }
             assertCount(sqlite, "profiles", 1)
         } finally {
@@ -497,7 +497,7 @@ class OwnTVDatabaseMigrationTest {
         createSql.substringAfter("IF NOT EXISTS `").substringBefore('`')
 
     private fun identityHashOf(version: Int): String {
-        val asset = "tv.own.owntv.core.database.OwnTVDatabase/$version.json"
+        val asset = "tv.own.owntv.core.database.DPTVDatabase/$version.json"
         val json = JSONObject(testContext.assets.open(asset).bufferedReader().use { it.readText() })
         return json.getJSONObject("database").getString("identityHash")
     }
@@ -554,7 +554,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db43 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db43, "tv.own.owntv.core.database.OwnTVDatabase/43.json")
+            executeSchemaQueries(db43, "tv.own.owntv.core.database.DPTVDatabase/43.json")
             db43.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             db43.execSQL(
                 "INSERT INTO playback_prefs (profileId, contentKey, zoomMode, volumeBoost, audioDelayMs, updatedAt) " +
@@ -603,7 +603,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db44 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db44, "tv.own.owntv.core.database.OwnTVDatabase/44.json")
+            executeSchemaQueries(db44, "tv.own.owntv.core.database.DPTVDatabase/44.json")
             db44.execSQL(
                 "INSERT INTO metadata_cache (`key`, tmdbId, imdbId, type, title, year, overview, posterPath, backdropPath, " +
                     "rating, genresJson, castJson, trailerKey, logoPath, updatedAt, airDate) " +
@@ -635,7 +635,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db45 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db45, "tv.own.owntv.core.database.OwnTVDatabase/45.json")
+            executeSchemaQueries(db45, "tv.own.owntv.core.database.DPTVDatabase/45.json")
             db45.execSQL(
                 "INSERT INTO playback_quirks (contentKey, sourceId, mediaType, enginePin, audioOnly, audioDelayMs, softwareDecode, updatedAt) " +
                     "VALUES ('10:LIVE:bbc-one', 10, 'LIVE', 'MPV', 1, 250, NULL, 6)",
@@ -668,7 +668,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db46 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db46, "tv.own.owntv.core.database.OwnTVDatabase/46.json")
+            executeSchemaQueries(db46, "tv.own.owntv.core.database.DPTVDatabase/46.json")
             db46.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             db46.execSQL("INSERT INTO content_order (profileId, mediaType, contextKey, itemId, position) VALUES (1, '${MediaType.LIVE.name}', '10:cat-live', 30, 0)")
             db46.execSQL(
@@ -719,7 +719,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db47 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db47, "tv.own.owntv.core.database.OwnTVDatabase/47.json")
+            executeSchemaQueries(db47, "tv.own.owntv.core.database.DPTVDatabase/47.json")
             db47.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
             db47.execSQL(
                 "INSERT INTO downloads (profileId, mediaType, itemId, title, posterUrl, streamUrl, filePath, status, downloadedBytes, totalBytes, createdAt, updatedAt) " +
@@ -759,7 +759,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db48 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db48, "tv.own.owntv.core.database.OwnTVDatabase/48.json")
+            executeSchemaQueries(db48, "tv.own.owntv.core.database.DPTVDatabase/48.json")
             db48.execSQL(
                 "INSERT INTO sources (id, name, type, url, username, password, syncLive, syncMovies, syncSeries, hlsSupported, " +
                     "preferHls, livePrerollSecs, liveLatencyCustomSecs, maxConnections, maxConnectionsProbedAt, createdAt, catchupTimezone) " +
@@ -813,7 +813,7 @@ class OwnTVDatabaseMigrationTest {
         context.deleteDatabase(DB_NAME)
         val db49 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db49, "tv.own.owntv.core.database.OwnTVDatabase/49.json")
+            executeSchemaQueries(db49, "tv.own.owntv.core.database.DPTVDatabase/49.json")
             db49.execSQL(
                 "INSERT INTO epg_programmes (id, sourceId, epgChannelId, startMs, stopMs, title, description, contentHash) " +
                     "VALUES (10, -1, 'news', 1000, 2000, 'News One', 'A', 77)",
@@ -856,7 +856,7 @@ class OwnTVDatabaseMigrationTest {
     private fun bootstrapVersion40Database() {
         val db = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db, "tv.own.owntv.core.database.OwnTVDatabase/40.json")
+            executeSchemaQueries(db, "tv.own.owntv.core.database.DPTVDatabase/40.json")
             db.execSQL(
                 "INSERT INTO epg_channels (id, sourceId, epgChannelId, displayName, iconUrl) VALUES " +
                     "(1, -3, 'bbc1', 'BBC One HD', NULL), " +
@@ -881,8 +881,8 @@ class OwnTVDatabaseMigrationTest {
         )
     }
 
-    private fun openWithAllMigrations() = Room.databaseBuilder(context, OwnTVDatabase::class.java, DB_NAME)
-        .addMigrations(*OwnTVDatabase.ALL_MIGRATIONS)
+    private fun openWithAllMigrations() = Room.databaseBuilder(context, DPTVDatabase::class.java, DB_NAME)
+        .addMigrations(*DPTVDatabase.ALL_MIGRATIONS)
         // Mirrors databaseModule — and it must be the SAME engine, not merely the driver API.
         // Android's own engine intercepts a bare `BEGIN` / `COMMIT` and maps it onto its
         // transaction API; the bundled one hands it to SQLite, which refuses a transaction inside
@@ -895,7 +895,7 @@ class OwnTVDatabaseMigrationTest {
     private fun bootstrapVersion2Database() {
         val db = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db, "tv.own.owntv.core.database.OwnTVDatabase/2.json")
+            executeSchemaQueries(db, "tv.own.owntv.core.database.DPTVDatabase/2.json")
             seedVersion2Data(db)
             db.version = 2
         } finally {
@@ -906,7 +906,7 @@ class OwnTVDatabaseMigrationTest {
     private fun bootstrapVersion7Database() {
         val db = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db, "tv.own.owntv.core.database.OwnTVDatabase/7.json")
+            executeSchemaQueries(db, "tv.own.owntv.core.database.DPTVDatabase/7.json")
             seedVersion7Data(db)
             db.version = 7
         } finally {
@@ -917,7 +917,7 @@ class OwnTVDatabaseMigrationTest {
     private fun bootstrapVersion29Database() {
         val db = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db, "tv.own.owntv.core.database.OwnTVDatabase/29.json")
+            executeSchemaQueries(db, "tv.own.owntv.core.database.DPTVDatabase/29.json")
             db.execSQL(
                 "INSERT INTO sources (id, name, type, url, username, password, mac, " +
                     "stalkerSerialNumber, stalkerDeviceId, stalkerDeviceId2, stalkerSignature, " +
@@ -982,7 +982,7 @@ class OwnTVDatabaseMigrationTest {
     private fun bootstrapVersion3Database() {
         val db = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
         try {
-            executeSchemaQueries(db, "tv.own.owntv.core.database.OwnTVDatabase/3.json")
+            executeSchemaQueries(db, "tv.own.owntv.core.database.DPTVDatabase/3.json")
             seedVersion3Data(db)
             db.version = 3
         } finally {
@@ -1146,7 +1146,7 @@ class OwnTVDatabaseMigrationTest {
      * without the line below made nine of eleven tests read a pre-migration database and report
      * `v2 did not reach the current version expected:<42> but was:<2>`.
      */
-    private fun openForAssertions(db: OwnTVDatabase): SQLiteConnection {
+    private fun openForAssertions(db: DPTVDatabase): SQLiteConnection {
         runBlocking { db.useWriterConnection { } }
         val connection = BundledSQLiteDriver().open(context.getDatabasePath(DB_NAME).absolutePath)
         // Foreign keys are OFF by default on a bare SQLite connection; Room turns them on for its
@@ -1161,7 +1161,7 @@ class OwnTVDatabaseMigrationTest {
     private fun userVersionOf(db: SQLiteConnection): Int =
         db.prepare("PRAGMA user_version").use { if (it.step()) it.getInt(0) else -1 }
 
-    private fun <R> withConnection(db: OwnTVDatabase, block: (SQLiteConnection) -> R): R =
+    private fun <R> withConnection(db: DPTVDatabase, block: (SQLiteConnection) -> R): R =
         openForAssertions(db).use(block)
 
     companion object {
@@ -1177,7 +1177,7 @@ class OwnTVDatabaseMigrationTest {
          * short of the entity version, [everyExportedSchemaVersionMigratesToCurrent] fails on the
          * version it actually reached instead of silently agreeing with itself.
          */
-        private val CURRENT_VERSION = OwnTVDatabase.ALL_MIGRATIONS.maxOf { it.endVersion }
+        private val CURRENT_VERSION = DPTVDatabase.ALL_MIGRATIONS.maxOf { it.endVersion }
 
         /**
          * Every version with an exported schema that a real database can be sitting at.

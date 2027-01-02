@@ -78,8 +78,8 @@ import tv.own.owntv.ui.components.BrandMark
 import tv.own.owntv.ui.components.MoveOrderOverlay
 import tv.own.owntv.ui.components.Wordmark
 import tv.own.owntv.ui.components.rememberAppliedIcon
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.displayText
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.stage.StageFocus
@@ -123,7 +123,7 @@ internal fun PageLabel(text: String, modifier: Modifier = Modifier) {
 }
 
 /** `.tool.box` on a focused row ("▶ Resume", "✕ Remove"): 44 high, 16/700. */
-data class RowAction(val text: String, val icon: OwnTVIcon, val onClick: () -> Unit)
+data class RowAction(val text: String, val icon: DPTVIcon, val onClick: () -> Unit)
 
 /**
  * A `.dl` row (History, paired devices, the error log): radius 24, padding 22, gap 24. The row itself
@@ -180,7 +180,7 @@ internal fun StageActionRow(
                 ) { focused ->
                     val c = if (focused) stageAccent.onAccent else StageColors.Text
                     Row(Modifier.padding(horizontal = 16.mpx), horizontalArrangement = Arrangement.spacedBy(9.mpx), verticalAlignment = Alignment.CenterVertically) {
-                        OwnTVIcon(a.icon, c, Modifier.size(18.mpx), filled = a.icon == OwnTVIcon.PLAY)
+                        DPTVIcon(a.icon, c, Modifier.size(18.mpx), filled = a.icon == DPTVIcon.PLAY)
                         Text(a.text, style = stageText(16, 700), color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
@@ -209,21 +209,21 @@ private fun counted(nameRes: Int, n: Int) = stringResource(nameRes) + " " + n
 /**
  * The twelve Settings groups (P10), in the order of `SettingsGroup`: a card's index is the group it opens.
  */
-private data class SettingsGroupCard(val icon: OwnTVIcon, val nameRes: Int, val summaryRes: Int, val count: Int?)
+private data class SettingsGroupCard(val icon: DPTVIcon, val nameRes: Int, val summaryRes: Int, val count: Int?)
 
 private val SettingsCards = listOf(
-    SettingsGroupCard(OwnTVIcon.SPARKLE, R.string.settings_group_quick, R.string.settings_group_summary_quick, null),
-    SettingsGroupCard(OwnTVIcon.PERSON, R.string.settings_group_profile, R.string.settings_card_profile, 3),
-    SettingsGroupCard(OwnTVIcon.LIST, R.string.settings_group_sources, R.string.settings_card_sources, 8),
-    SettingsGroupCard(OwnTVIcon.PALETTE, R.string.settings_group_appearance, R.string.settings_card_appearance, 8),
-    SettingsGroupCard(OwnTVIcon.GRID, R.string.settings_group_layout, R.string.settings_card_layout, 10),
-    SettingsGroupCard(OwnTVIcon.MOVIES, R.string.settings_group_content_metadata, R.string.settings_card_content, 3),
-    SettingsGroupCard(OwnTVIcon.PLAY_CIRCLE, R.string.settings_vp_cat_player, R.string.settings_card_player, 10),
-    SettingsGroupCard(OwnTVIcon.EXPAND, R.string.settings_vp_cat_picture, R.string.settings_card_picture, 9),
-    SettingsGroupCard(OwnTVIcon.HEADPHONES, R.string.settings_group_sound_subtitles, R.string.settings_card_sound, 12),
-    SettingsGroupCard(OwnTVIcon.LIVE_TV, R.string.settings_live_tv, R.string.settings_card_live, 12),
-    SettingsGroupCard(OwnTVIcon.REC, R.string.settings_group_watching_recording, R.string.settings_card_watching, 11),
-    SettingsGroupCard(OwnTVIcon.INFO, R.string.settings_group_app, R.string.settings_card_app, 8),
+    SettingsGroupCard(DPTVIcon.SPARKLE, R.string.settings_group_quick, R.string.settings_group_summary_quick, null),
+    SettingsGroupCard(DPTVIcon.PERSON, R.string.settings_group_profile, R.string.settings_card_profile, 3),
+    SettingsGroupCard(DPTVIcon.LIST, R.string.settings_group_sources, R.string.settings_card_sources, 8),
+    SettingsGroupCard(DPTVIcon.PALETTE, R.string.settings_group_appearance, R.string.settings_card_appearance, 8),
+    SettingsGroupCard(DPTVIcon.GRID, R.string.settings_group_layout, R.string.settings_card_layout, 10),
+    SettingsGroupCard(DPTVIcon.MOVIES, R.string.settings_group_content_metadata, R.string.settings_card_content, 3),
+    SettingsGroupCard(DPTVIcon.PLAY_CIRCLE, R.string.settings_vp_cat_player, R.string.settings_card_player, 10),
+    SettingsGroupCard(DPTVIcon.EXPAND, R.string.settings_vp_cat_picture, R.string.settings_card_picture, 9),
+    SettingsGroupCard(DPTVIcon.HEADPHONES, R.string.settings_group_sound_subtitles, R.string.settings_card_sound, 12),
+    SettingsGroupCard(DPTVIcon.LIVE_TV, R.string.settings_live_tv, R.string.settings_card_live, 12),
+    SettingsGroupCard(DPTVIcon.REC, R.string.settings_group_watching_recording, R.string.settings_card_watching, 11),
+    SettingsGroupCard(DPTVIcon.INFO, R.string.settings_group_app, R.string.settings_card_app, 8),
 )
 
 /** The card last opened, so Back from its group lands on it again rather than on the search field. */
@@ -246,7 +246,7 @@ internal fun SettingsPage(entry: FocusRequester, pinned: Int, onOpenGroup: (Int)
             idle = Modifier.background(StageColors.ControlFill, RoundedCornerShape(18.mpx)),
         ) { focused ->
             Row(Modifier.padding(horizontal = 20.mpx), horizontalArrangement = Arrangement.spacedBy(14.mpx), verticalAlignment = Alignment.CenterVertically) {
-                OwnTVIcon(OwnTVIcon.SEARCH, if (focused) StageColors.Text else StageColors.Dim, Modifier.size(19.mpx))
+                DPTVIcon(DPTVIcon.SEARCH, if (focused) StageColors.Text else StageColors.Dim, Modifier.size(19.mpx))
                 Text(stringResource(R.string.more_settings_search), style = stageText(19, 500), color = if (focused) StageColors.Text else StageColors.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -264,7 +264,7 @@ internal fun SettingsPage(entry: FocusRequester, pinned: Int, onOpenGroup: (Int)
                         ) { focused ->
                             Column(Modifier.padding(horizontal = 26.mpx, vertical = 24.mpx)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    OwnTVIcon(card.icon, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(28.mpx))
+                                    DPTVIcon(card.icon, if (focused) StageColors.Text else StageColors.Muted, Modifier.size(28.mpx))
                                     Spacer(Modifier.weight(1f))
                                     Text((if (index == 1) profiles else card.count ?: pinned).toString(), style = stageText(17, 700), color = StageColors.Dim)
                                 }
@@ -379,7 +379,7 @@ internal fun FavouritesPage(
                         val art = movie?.posterUrl ?: series?.posterUrl
                         if (!art.isNullOrBlank()) AsyncImage(model = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                         else Box(Modifier.fillMaxSize().background(StageColors.ControlFill), contentAlignment = Alignment.Center) {
-                            OwnTVIcon(if (movie != null) OwnTVIcon.MOVIES else OwnTVIcon.SERIES, StageColors.Dim, Modifier.size(40.mpx))
+                            DPTVIcon(if (movie != null) DPTVIcon.MOVIES else DPTVIcon.SERIES, StageColors.Dim, Modifier.size(40.mpx))
                         }
                     }
                 }
@@ -389,15 +389,15 @@ internal fun FavouritesPage(
 
     menu?.let { (type, id, name) ->
         val close = { menu = null }
-        OwnTVPopup(onDismissRequest = close, stageLayout = true) {
+        DPTVPopup(onDismissRequest = close, stageLayout = true) {
             val first = remember { FocusRequester() }
             LaunchedEffect(Unit) { withFrameNanos { }; runCatching { first.requestFocus() } }
             BackHandler { close() }
             Box(Modifier.fillMaxSize().background(stageTone(Color.Black.copy(alpha = 0.45f), StageColors.Scrim)).trapAllFocusExit().focusGroup(), contentAlignment = Alignment.Center) {
                 StageMenu(Modifier.width(440.mpx)) {
                     StageMenuHeader(name, null)
-                    StageMenuItem(stringResource(R.string.content_remove_favourite), onClick = { vm.removeFavourite(type, id); returnTo = segFocus; close() }, icon = OwnTVIcon.FAVORITE, modifier = Modifier.focusRequester(first))
-                    StageMenuItem(stringResource(R.string.content_move), onClick = { close(); vm.startMove(type, id) }, icon = OwnTVIcon.MOVE)
+                    StageMenuItem(stringResource(R.string.content_remove_favourite), onClick = { vm.removeFavourite(type, id); returnTo = segFocus; close() }, icon = DPTVIcon.FAVORITE, modifier = Modifier.focusRequester(first))
+                    StageMenuItem(stringResource(R.string.content_move), onClick = { close(); vm.startMove(type, id) }, icon = DPTVIcon.MOVE)
                 }
             }
         }
@@ -475,7 +475,7 @@ internal fun HistoryPage(
                 modifier = Modifier.focusRequester(segFocus),
             )
             Spacer(Modifier.weight(1f))
-            if (counts.total > 0) StageTool(stringResource(R.string.settings_clear_history), onClick = { showClear = true }, icon = OwnTVIcon.TRASH, danger = true, modifier = Modifier.focusRequester(clearFocus))
+            if (counts.total > 0) StageTool(stringResource(R.string.settings_clear_history), onClick = { showClear = true }, icon = DPTVIcon.TRASH, danger = true, modifier = Modifier.focusRequester(clearFocus))
         }
         androidx.compose.runtime.SideEffect { setEntry { runCatching { (rows.firstOrNull()?.let { r -> focusOf(r.id) } ?: segFocus).requestFocus() }.getOrDefault(false) } }
         if (rows.isEmpty()) {
@@ -507,7 +507,7 @@ internal fun HistoryPage(
                             when {
                                 e.channel != null -> ChannelPlate(e.channel, Modifier.size(110.mpx, 70.mpx))
                                 !e.art.isNullOrBlank() -> AsyncImage(model = e.art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                                else -> OwnTVIcon(if (e.type == MediaType.MOVIE) OwnTVIcon.MOVIES else OwnTVIcon.SERIES, StageColors.Dim, Modifier.size(36.mpx))
+                                else -> DPTVIcon(if (e.type == MediaType.MOVIE) DPTVIcon.MOVIES else DPTVIcon.SERIES, StageColors.Dim, Modifier.size(36.mpx))
                             }
                         }
                     },
@@ -519,9 +519,9 @@ internal fun HistoryPage(
                         }
                     },
                     actions = listOf(
-                        if (e.type == MediaType.LIVE) RowAction(stringResource(R.string.content_key_watch), OwnTVIcon.PLAY) { play(e) }
-                        else RowAction(stringResource(R.string.common_resume), OwnTVIcon.PLAY) { play(e) },
-                        RowAction(stringResource(R.string.settings_customize_remove), OwnTVIcon.CLOSE) {
+                        if (e.type == MediaType.LIVE) RowAction(stringResource(R.string.content_key_watch), DPTVIcon.PLAY) { play(e) }
+                        else RowAction(stringResource(R.string.common_resume), DPTVIcon.PLAY) { play(e) },
+                        RowAction(stringResource(R.string.settings_customize_remove), DPTVIcon.CLOSE) {
                             // The removed row takes its focus with it: the next one takes over.
                             val i = rows.indexOf(e)
                             vm.removeHistory(e)
@@ -560,14 +560,14 @@ internal fun ErrorLogPage(setEntry: (() -> Boolean) -> Unit, onCountChanged: () 
             Text((entries?.size ?: 0).toString(), style = stageText(22, 700), color = StageColors.Muted)
             Spacer(Modifier.weight(1f))
             // Export also carries the live diagnostics ring, so it stays even when the list is empty.
-            StageTool(stringResource(R.string.settings_export), boxed = true, icon = OwnTVIcon.DOWNLOADS, modifier = Modifier.focusRequester(exportFocus), onClick = {
+            StageTool(stringResource(R.string.settings_export), boxed = true, icon = DPTVIcon.DOWNLOADS, modifier = Modifier.focusRequester(exportFocus), onClick = {
                 scope.launch {
                     val path = withContext(Dispatchers.IO) { PlaybackErrorLog.export(context) }
                     exportPath = path
                     exportFailed = path == null
                 }
             })
-            if (!entries.isNullOrEmpty()) StageTool(stringResource(R.string.settings_clear_log), icon = OwnTVIcon.TRASH, danger = true, onClick = {
+            if (!entries.isNullOrEmpty()) StageTool(stringResource(R.string.settings_clear_log), icon = DPTVIcon.TRASH, danger = true, onClick = {
                 PlaybackErrorLog.clear(context)
                 exportPath = null
                 exportFailed = false
@@ -650,16 +650,16 @@ internal fun PlaybackLogPage(setEntry: (() -> Boolean) -> Unit, loggingOn: Boole
             Text((lines?.size ?: 0).toString(), style = stageText(22, 700), color = StageColors.Muted)
             Spacer(Modifier.weight(1f))
             StageTool(
-                stringResource(R.string.sport_playback_log_channel_changes), boxed = true, icon = OwnTVIcon.CH_NAV,
+                stringResource(R.string.sport_playback_log_channel_changes), boxed = true, icon = DPTVIcon.CH_NAV,
                 value = stringResource(if (channelChanges) R.string.common_on else R.string.common_off), valueAccent = channelChanges,
                 modifier = Modifier.focusRequester(filterFocus), onClick = { channelChanges = !channelChanges },
             )
             StageTool(
-                stringResource(R.string.sport_playback_log_sync_checks), boxed = true, icon = OwnTVIcon.CLOCK,
+                stringResource(R.string.sport_playback_log_sync_checks), boxed = true, icon = DPTVIcon.CLOCK,
                 value = stringResource(if (syncChecks) R.string.common_on else R.string.common_off), valueAccent = syncChecks,
                 onClick = { syncChecks = !syncChecks },
             )
-            StageTool(stringResource(R.string.settings_clear_log), icon = OwnTVIcon.TRASH, danger = true, onClick = {
+            StageTool(stringResource(R.string.settings_clear_log), icon = DPTVIcon.TRASH, danger = true, onClick = {
                 scope.launch {
                     withContext(Dispatchers.IO) { LiveDiagnosticsLog.clear() }
                     refresh++
@@ -671,7 +671,7 @@ internal fun PlaybackLogPage(setEntry: (() -> Boolean) -> Unit, loggingOn: Boole
         Text(stringResource(R.string.sport_playback_log_description), style = stageText(17, 500), color = StageColors.Muted, modifier = Modifier.padding(top = 10.mpx))
         if (!loggingOn) Row(Modifier.padding(top = 12.mpx), horizontalArrangement = Arrangement.spacedBy(16.mpx), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.sport_playback_log_off), style = stageText(17, 700), color = StageColors.Warn, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-            StageTool(stringResource(R.string.sport_playback_log_turn_on), boxed = true, icon = OwnTVIcon.POWER, onClick = onTurnOn)
+            StageTool(stringResource(R.string.sport_playback_log_turn_on), boxed = true, icon = DPTVIcon.POWER, onClick = onTurnOn)
         }
         val list = lines
         when {
@@ -759,8 +759,8 @@ internal fun AboutPage(vm: MoreCountsViewModel, entry: FocusRequester, onOpenLan
             modifier = Modifier.padding(top = 10.mpx, bottom = 24.mpx).widthIn(max = 860.mpx))
         Row(Modifier.padding(top = 22.mpx), horizontalArrangement = Arrangement.spacedBy(10.mpx)) {
             val languages = SupportedLocales.all.count { it.packaged }
-            StageTool(pluralStringResource(R.plurals.more_about_languages, languages, languages), onClick = onOpenLanguage, icon = OwnTVIcon.LIST, boxed = true, modifier = Modifier.focusRequester(entry))
-            StageTool(stringResource(R.string.settings_check_updates), onClick = { showUpdate = true }, icon = OwnTVIcon.REFRESH, boxed = true, modifier = Modifier.focusRequester(updateFocus))
+            StageTool(pluralStringResource(R.plurals.more_about_languages, languages, languages), onClick = onOpenLanguage, icon = DPTVIcon.LIST, boxed = true, modifier = Modifier.focusRequester(entry))
+            StageTool(stringResource(R.string.settings_check_updates), onClick = { showUpdate = true }, icon = DPTVIcon.REFRESH, boxed = true, modifier = Modifier.focusRequester(updateFocus))
         }
     }
     if (showUpdate) {

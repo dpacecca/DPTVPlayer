@@ -44,7 +44,7 @@ import tv.own.owntv.features.profiles.ProfileGate
 import tv.own.owntv.features.profiles.ProfileGateSessionViewModel
 import tv.own.owntv.features.profiles.ProfilesViewModel
 import tv.own.owntv.features.setup.Onboarding
-import tv.own.owntv.features.shell.OwnTVShell
+import tv.own.owntv.features.shell.DPTVShell
 import tv.own.owntv.features.shell.ShellViewModel
 import tv.own.owntv.ui.theme.BlurredBackdrop
 import tv.own.owntv.ui.theme.BackdropLuminanceMap
@@ -55,7 +55,7 @@ import tv.own.owntv.ui.theme.LocalBlurredBackdrop
 import tv.own.owntv.ui.theme.LocalGlass
 import tv.own.owntv.ui.theme.LocalGlassMotion
 import tv.own.owntv.ui.theme.LocalUiFontScaleFactor
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.core.theme.UiFontScale
 import tv.own.owntv.core.theme.UiZoom
 import tv.own.owntv.ui.theme.stackBlur
@@ -68,7 +68,7 @@ private const val BG_TAG = "BgImage"
 
 open class MainActivity : ComponentActivity() {
     companion object {
-        private const val TAG = "OwnTVHome"
+        private const val TAG = "DPTVHome"
 
         /** Bounded wait for the startup database probe (see [probeDatabase]). */
         private const val DB_PROBE_TIMEOUT_MS = 5_000L
@@ -94,7 +94,7 @@ open class MainActivity : ComponentActivity() {
     @Volatile
     private var contentReady = false
 
-    private val player: tv.own.owntv.player.OwnTVPlayer by inject()
+    private val player: tv.own.owntv.player.DPTVPlayer by inject()
     private val engines: tv.own.owntv.player.PlaybackEngines by inject()
     private val visibility: tv.own.owntv.core.player.PlaybackVisibilityWatch by inject()
     // Activity-scoped: the same instance Compose retrieves via koinViewModel() inside setContent.
@@ -186,7 +186,7 @@ open class MainActivity : ComponentActivity() {
             // forcing Room to run the migration chain now rather than inside the first query.
             runCatching {
                 kotlinx.coroutines.runBlocking {
-                    get<tv.own.owntv.core.database.OwnTVDatabase>().useWriterConnection { }
+                    get<tv.own.owntv.core.database.DPTVDatabase>().useWriterConnection { }
                 }
             }.onFailure { error = it.message ?: it.javaClass.simpleName }
         }
@@ -198,7 +198,7 @@ open class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // ST3 — must be installed BEFORE super.onCreate() per the library's contract. It also applies
-        // postSplashScreenTheme (Theme.OwnTV), so the activity ends up in the same theme as before.
+        // postSplashScreenTheme (Theme.DPTV), so the activity ends up in the same theme as before.
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         visibility.addListener(onVisibility)
@@ -216,7 +216,7 @@ open class MainActivity : ComponentActivity() {
                     onResetData = {
                         // Explicit, twice-confirmed user choice — the only thing that clears a
                         // database SQLite refuses to open. Never automatic (that was D1's bug).
-                        runCatching { deleteDatabase(tv.own.owntv.core.database.OwnTVDatabase.NAME) }
+                        runCatching { deleteDatabase(tv.own.owntv.core.database.DPTVDatabase.NAME) }
                         finishAffinity()
                     },
                 )
@@ -340,7 +340,7 @@ open class MainActivity : ComponentActivity() {
                 if ((activeProfileId ?: -1L) >= 0L) viewModel.checkAutoRefresh(includeStartup = true)
             }
 
-            OwnTVTheme(
+            DPTVTheme(
                 themeMode = themeMode,
                 accent = tv.own.owntv.core.theme.AccentColor.DPTV,
                 systemInDarkTheme = isSystemInDarkTheme(),
@@ -415,7 +415,7 @@ open class MainActivity : ComponentActivity() {
                     Box(
                         modifier = Modifier.fillMaxSize()
                             // Solid base color first (fallback if no image / image fails to load).
-                            .background(OwnTVTheme.colors.background)
+                            .background(DPTVTheme.colors.background)
                             .onGloballyPositioned {
                                 rootSizePx = Size(it.size.width.toFloat(), it.size.height.toFloat())
                                 glassMotion.setRootSize(rootSizePx, base.density * UiZoom.factor(uiZoomPercent))
@@ -444,7 +444,7 @@ open class MainActivity : ComponentActivity() {
                                 modifier = Modifier.fillMaxSize(),
                             )
                             // A loaded list that does not contain the persisted active id is also
-                            // recovery/onboarding, never permission to enter OwnTVShell. This covers
+                            // recovery/onboarding, never permission to enter DPTVShell. This covers
                             // both an empty restore window and a stale id left by an interrupted restore.
                             !activeProfileKnown -> Onboarding(
                                 firstRun = false,
@@ -460,7 +460,7 @@ open class MainActivity : ComponentActivity() {
                                 onAddProfile = { gateSession.startAddingProfile() },
                                 modifier = Modifier.fillMaxSize(),
                             )
-                            shellReady -> OwnTVShell(
+                            shellReady -> DPTVShell(
                                 selectedSection = selectedSection,
                                 visibleSections = visibleSections,
                                 onSelectSection = viewModel::selectSection,

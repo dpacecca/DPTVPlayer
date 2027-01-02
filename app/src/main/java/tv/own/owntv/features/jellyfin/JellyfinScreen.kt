@@ -62,7 +62,7 @@ import tv.own.owntv.core.jellyfin.JellyfinKind
 import tv.own.owntv.features.epg.GuideMenuHost
 import tv.own.owntv.features.recordings.dvrClock
 import tv.own.owntv.features.shell.components.VodPosterArt
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.StageFocus
 import tv.own.owntv.ui.stage.StageMenuHeader
@@ -172,17 +172,17 @@ fun JellyfinScreen(
             Row(Modifier.padding(end = 640.mpx), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.mpx)) {
                 Text(stringResource(R.string.common_nav_jellyfin), style = stageText(46, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 StageTool(
-                    text = stringResource(R.string.sport_jf_movies), icon = OwnTVIcon.MOVIES,
+                    text = stringResource(R.string.sport_jf_movies), icon = DPTVIcon.MOVIES,
                     boxed = tab == JellyfinViewModel.Tab.MOVIES,
                     onClick = { tabName = JellyfinViewModel.Tab.MOVIES.name },
                     modifier = Modifier.focusRequester(tabFocus),
                 )
                 StageTool(
-                    text = stringResource(R.string.sport_jf_shows), icon = OwnTVIcon.SERIES,
+                    text = stringResource(R.string.sport_jf_shows), icon = DPTVIcon.SERIES,
                     boxed = tab == JellyfinViewModel.Tab.SHOWS,
                     onClick = { tabName = JellyfinViewModel.Tab.SHOWS.name },
                 )
-                StageTool(text = null, icon = OwnTVIcon.REFRESH, onClick = { vm.refresh() })
+                StageTool(text = null, icon = DPTVIcon.REFRESH, onClick = { vm.refresh() })
             }
             val rows = shelfRows(tab, shelves)
             when {
@@ -248,12 +248,12 @@ fun JellyfinScreen(
         GuideMenuHost(x = 1150f, top = 120.mpx, width = 560.mpx, onDismiss = { resumeFor = null }) {
             StageMenuHeader(title = titleOf(item), subtitle = item.seriesName)
             StageMenuItem(
-                text = stringResource(R.string.sport_dvr_resume, dvrClock(item.positionMs)), icon = OwnTVIcon.PLAY,
+                text = stringResource(R.string.sport_dvr_resume, dvrClock(item.positionMs)), icon = DPTVIcon.PLAY,
                 onClick = { resumeFor = null; start(item, item.positionMs) },
                 modifier = Modifier.focusRequester(focus),
             )
             StageMenuItem(
-                text = stringResource(R.string.sport_dvr_start_over), icon = OwnTVIcon.REWIND,
+                text = stringResource(R.string.sport_dvr_start_over), icon = DPTVIcon.REWIND,
                 onClick = { resumeFor = null; start(item, 0) },
             )
         }
@@ -265,13 +265,13 @@ fun JellyfinScreen(
         GuideMenuHost(x = 1150f, top = 120.mpx, width = 560.mpx, onDismiss = { menuFor = null }) {
             StageMenuHeader(title = titleOf(item), subtitle = metaLine(item))
             StageMenuItem(
-                text = stringResource(R.string.content_action_play), icon = OwnTVIcon.PLAY,
+                text = stringResource(R.string.content_action_play), icon = DPTVIcon.PLAY,
                 onClick = { menuFor = null; choose(item) },
                 modifier = Modifier.focusRequester(focus),
             )
             StageMenuItem(
                 text = stringResource(if (item.played) R.string.sport_jf_mark_unwatched else R.string.sport_jf_mark_watched),
-                icon = OwnTVIcon.CHECK,
+                icon = DPTVIcon.CHECK,
                 onClick = { menuFor = null; vm.setPlayed(item, !item.played) },
             )
         }
@@ -358,7 +358,7 @@ private fun PosterCard(item: JellyfinItem, url: String?, focus: FocusRequester, 
             Modifier.size(200.mpx, 300.mpx).clip(RoundedCornerShape(14.mpx))
                 .then(if (focused) Modifier.stageFocusLook(StageFocus.FX, 14.mpx) else Modifier),
         ) {
-            VodPosterArt(url, if (item.kind == JellyfinKind.MOVIE) OwnTVIcon.MOVIES else OwnTVIcon.SERIES)
+            VodPosterArt(url, if (item.kind == JellyfinKind.MOVIE) DPTVIcon.MOVIES else DPTVIcon.SERIES)
             Marks(item)
         }
         Text(
@@ -379,7 +379,7 @@ private fun EpisodeCard(item: JellyfinItem, url: String?, focus: FocusRequester,
             Modifier.size(360.mpx, 203.mpx).clip(RoundedCornerShape(14.mpx)).background(stageStillBack)
                 .then(if (focused) Modifier.stageFocusLook(StageFocus.FX, 14.mpx) else Modifier),
         ) {
-            VodPosterArt(url, OwnTVIcon.SERIES)
+            VodPosterArt(url, DPTVIcon.SERIES)
             Marks(item)
         }
         Text(
@@ -411,7 +411,7 @@ private fun BoxScope.Marks(item: JellyfinItem) {
         Box(
             Modifier.align(Alignment.TopEnd).padding(10.mpx).size(34.mpx).clip(RoundedCornerShape(17.mpx)).background(stageAccent.accent),
             contentAlignment = Alignment.Center,
-        ) { tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.CHECK, StageColors.Text, Modifier.size(22.mpx)) }
+        ) { tv.own.owntv.ui.components.DPTVIcon(DPTVIcon.CHECK, StageColors.Text, Modifier.size(22.mpx)) }
     }
 }
 
@@ -445,7 +445,7 @@ private fun JellyfinDetailPage(
         item(key = "head") {
             Row(horizontalArrangement = Arrangement.spacedBy(36.mpx)) {
                 Box(Modifier.size(260.mpx, 390.mpx).clip(RoundedCornerShape(16.mpx))) {
-                    VodPosterArt(client.posterUrl(account, item), if (series) OwnTVIcon.SERIES else OwnTVIcon.MOVIES)
+                    VodPosterArt(client.posterUrl(account, item), if (series) DPTVIcon.SERIES else DPTVIcon.MOVIES)
                 }
                 Column(Modifier.weight(1f).padding(end = 520.mpx), verticalArrangement = Arrangement.spacedBy(10.mpx)) {
                     Text(
@@ -469,13 +469,13 @@ private fun JellyfinDetailPage(
                                     stringResource(R.string.sport_jf_play_episode, stringResource(R.string.content_season_episode, target.seasonNumber!!, target.episodeNumber!!))
                                 else -> stringResource(R.string.content_action_play)
                             },
-                            icon = OwnTVIcon.PLAY, iconFilled = true, tinted = true,
+                            icon = DPTVIcon.PLAY, iconFilled = true, tinted = true,
                             onClick = { target?.let { if (it.positionMs > 0) onResume(it) else onPlay(it) } },
                             modifier = Modifier.focusRequester(playFocus),
                         )
                         StageButton(
                             text = stringResource(if (item.played) R.string.sport_jf_mark_unwatched else R.string.sport_jf_mark_watched),
-                            icon = OwnTVIcon.CHECK,
+                            icon = DPTVIcon.CHECK,
                             onClick = { onSetPlayed(item, !item.played) },
                         )
                         // (v2.9.1) The Trakt watchlist, once signed in to Trakt and Jellyfin knows the title's TMDB id.
@@ -486,7 +486,7 @@ private fun JellyfinDetailPage(
                             val listed = remember(list, item.id) { trakt.onWatchlist(item) }
                             StageButton(
                                 text = stringResource(if (listed) R.string.sport_trakt_watchlist_remove else R.string.sport_trakt_watchlist_add),
-                                icon = OwnTVIcon.LIST,
+                                icon = DPTVIcon.LIST,
                                 onClick = { trakt.toggleWatchlist(item) },
                             )
                         }
@@ -500,7 +500,7 @@ private fun JellyfinDetailPage(
                     items(detail.seasons, key = { it.id }) { s ->
                         StageTool(
                             text = s.name, boxed = s.id == detail.seasonId,
-                            trailingIcon = if (s.played) OwnTVIcon.CHECK else null,
+                            trailingIcon = if (s.played) DPTVIcon.CHECK else null,
                             onClick = { onPickSeason(s.id) },
                         )
                     }
@@ -538,7 +538,7 @@ private fun EpisodeRow(item: JellyfinItem, url: String?, focus: FocusRequester, 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(240.mpx, 135.mpx).clip(RoundedCornerShape(12.mpx)).background(stageStillBack)) {
-            VodPosterArt(url, OwnTVIcon.SERIES)
+            VodPosterArt(url, DPTVIcon.SERIES)
             Marks(item)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.mpx)) {

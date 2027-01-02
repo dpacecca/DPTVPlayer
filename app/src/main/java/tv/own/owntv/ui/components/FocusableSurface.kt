@@ -41,7 +41,7 @@ import tv.own.owntv.core.theme.GlassSurface
 import tv.own.owntv.ui.theme.GlassInteraction
 import tv.own.owntv.ui.theme.LocalGlass
 import tv.own.owntv.ui.theme.LocalGlassMotion
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.animationsOn
 import tv.own.owntv.ui.theme.glass
 
@@ -53,9 +53,9 @@ fun FocusableSurface(
     enabled: Boolean = true,
     onLongClick: (() -> Unit)? = null,
     shape: Shape = RoundedCornerShape(Dimens.CardCorner),
-    focusedContainerColor: Color = OwnTVTheme.colors.card,
+    focusedContainerColor: Color = DPTVTheme.colors.card,
     unfocusedContainerColor: Color = Color.Transparent,
-    selectedContainerColor: Color = OwnTVTheme.colors.card,
+    selectedContainerColor: Color = DPTVTheme.colors.card,
     focusedScale: Float = 1.012f,
     glowElevation: Int = 6,
     // When non-null AND that surface is glassy (glass mode on + surface in scope), the focused/
@@ -85,7 +85,7 @@ fun FocusableSurface(
     contentAlignment: Alignment = Alignment.Center,
     content: @Composable BoxScope.(focused: Boolean) -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val pressed by interaction.collectIsPressedAsState()

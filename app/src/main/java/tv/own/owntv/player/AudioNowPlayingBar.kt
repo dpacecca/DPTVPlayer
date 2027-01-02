@@ -77,8 +77,8 @@ import tv.own.owntv.ui.theme.stageText
 import tv.own.owntv.R
 import tv.own.owntv.core.i18n.HorizontalDirection
 import tv.own.owntv.core.i18n.horizontalDirection
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.animationsOn
 
 /**
@@ -275,24 +275,24 @@ fun AudioNowPlayingBar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.mpx),
                 ) {
-                    AudioBtn(0, if (isLive) OwnTVIcon.SKIP_PREVIOUS else OwnTVIcon.SEEK_BACK, active && enabled[0], enabled[0], requesters, { focusedSlot = it }) {
+                    AudioBtn(0, if (isLive) DPTVIcon.SKIP_PREVIOUS else DPTVIcon.SEEK_BACK, active && enabled[0], enabled[0], requesters, { focusedSlot = it }) {
                         if (isLive) onPrev() else player.seekBy(-seekStep)
                     }
                     // Play/pause leads the row: one step bigger, on its own white-10% disc.
-                    AudioBtn(1, if (isPlaying) OwnTVIcon.PAUSE else OwnTVIcon.PLAY, active, true, requesters, { focusedSlot = it }, big = true) { player.togglePlayPause() }
-                    AudioBtn(2, if (isLive) OwnTVIcon.SKIP_NEXT else OwnTVIcon.SEEK_FORWARD, active && enabled[2], enabled[2], requesters, { focusedSlot = it }) {
+                    AudioBtn(1, if (isPlaying) DPTVIcon.PAUSE else DPTVIcon.PLAY, active, true, requesters, { focusedSlot = it }, big = true) { player.togglePlayPause() }
+                    AudioBtn(2, if (isLive) DPTVIcon.SKIP_NEXT else DPTVIcon.SEEK_FORWARD, active && enabled[2], enabled[2], requesters, { focusedSlot = it }) {
                         if (isLive) onNext() else player.seekBy(seekStep)
                     }
                     // The heart keeps its coral wherever it appears in the app, so one colour still
                     // means "favourite" here as it does on a poster.
-                    AudioBtn(3, OwnTVIcon.FAVORITE, active && enabled[3], enabled[3], requesters, { focusedSlot = it }, favorite = favorite) {
+                    AudioBtn(3, DPTVIcon.FAVORITE, active && enabled[3], enabled[3], requesters, { focusedSlot = it }, favorite = favorite) {
                         onToggleFavorite?.invoke()
                     }
-                    AudioBtn(4, if (volume <= 0) OwnTVIcon.VOLUME_MUTE else OwnTVIcon.VOLUME_HIGH, active, true, requesters, { focusedSlot = it }) { player.toggleMute() }
-                    AudioBtn(5, OwnTVIcon.EXPAND, active, true, requesters, { focusedSlot = it }, onClick = onExpand)
+                    AudioBtn(4, if (volume <= 0) DPTVIcon.VOLUME_MUTE else DPTVIcon.VOLUME_HIGH, active, true, requesters, { focusedSlot = it }) { player.toggleMute() }
+                    AudioBtn(5, DPTVIcon.EXPAND, active, true, requesters, { focusedSlot = it }, onClick = onExpand)
                     // Close stops Audio Mode altogether. Back only leaves the focus trap — the two
                     // used to be the same key, which is why there was no way to end a session here.
-                    AudioBtn(6, OwnTVIcon.CLOSE, active, true, requesters, { focusedSlot = it }, onClick = onClose)
+                    AudioBtn(6, DPTVIcon.CLOSE, active, true, requesters, { focusedSlot = it }, onClick = onClose)
                 }
             }
             // The progress hairline along the card's bottom edge (recordings only), inset 22.
@@ -425,7 +425,7 @@ private fun EqualizerBars(color: Color, modifier: Modifier, heightOf: (Int) -> F
 @Composable
 private fun AudioBtn(
     slot: Int,
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     focusable: Boolean,
     enabled: Boolean,
     requesters: List<FocusRequester>,
@@ -436,7 +436,7 @@ private fun AudioBtn(
     onClick: () -> Unit,
 ) {
     val a = stageAccent
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val d = if (big) 52.mpx else 44.mpx
     StageSurface(
         onClick = { if (enabled) onClick() },
@@ -451,14 +451,14 @@ private fun AudioBtn(
         idle = if (big) Modifier.background(StageColors.Ink.copy(alpha = if (LocalStagePalette.current.isLight) 0.08f else 0.10f), CircleShape) else Modifier,
         contentAlignment = Alignment.Center,
     ) { focused ->
-        OwnTVIcon(
+        DPTVIcon(
             icon,
             tint = when {
                 focused -> a.onAccent
                 favorite -> colors.favorite
                 else -> stageTone(Color(0xFFE6EEEA), StageColors.ItemText)
             },
-            filled = favorite || icon == OwnTVIcon.PLAY,
+            filled = favorite || icon == DPTVIcon.PLAY,
             modifier = Modifier.size(if (big) 24.mpx else 21.mpx),
         )
     }

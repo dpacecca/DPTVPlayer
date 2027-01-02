@@ -11,7 +11,7 @@ import tv.own.owntv.core.theme.roles
  *
  * The tonal values live in core (`AccentColor.roles(isDark)`) so the mobile app seeds its scheme
  * from the same table; only the label — a resource, and therefore per-app — is here. Neutrals
- * (background, surface containers, text, outline) are theme-only and live in [OwnTVColors].
+ * (background, surface containers, text, outline) are theme-only and live in [DPTVColors].
  */
 val AccentColor.labelRes: Int
     @StringRes get() = when (this) {

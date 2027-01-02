@@ -20,22 +20,22 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.ui.theme.LocalActionSurface
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
-/** Visual emphasis for [OwnTVButton]. */
-enum class OwnTVButtonStyle { PRIMARY, SECONDARY }
+/** Visual emphasis for [DPTVButton]. */
+enum class DPTVButtonStyle { PRIMARY, SECONDARY }
 
 /**
  * Remote-friendly TV button built on [FocusableSurface]. PRIMARY fills with the brand accent;
  * SECONDARY is an outline that fills on focus.
  */
 @Composable
-fun OwnTVButton(
+fun DPTVButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    style: OwnTVButtonStyle = OwnTVButtonStyle.PRIMARY,
-    icon: OwnTVIcon? = null,
+    style: DPTVButtonStyle = DPTVButtonStyle.PRIMARY,
+    icon: DPTVIcon? = null,
     enabled: Boolean = true,
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
@@ -46,10 +46,10 @@ fun OwnTVButton(
         StagePopupButton(label, onClick, modifier, style, icon, enabled, selected, onLongClick, compact)
         return
     }
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val shape = RoundedCornerShape(50) // M3 full/pill button
 
-    val primary = style == OwnTVButtonStyle.PRIMARY
+    val primary = style == DPTVButtonStyle.PRIMARY
     // Frost with whatever surface the host renders on (DIALOGS inside a popup, CARDS on a panel),
     // read from LocalActionSurface. Null → flat (e.g. the fullscreen player over opaque video).
     // Pills are small chrome, so use a lighter frost than the big panels (cf. top-bar chips 0.45).
@@ -91,7 +91,7 @@ fun OwnTVButton(
                 Box(Modifier.size(if (compact) 6.dp else 7.dp).background(contentColor, CircleShape))
             }
             if (icon != null) {
-                OwnTVIcon(icon = icon, tint = contentColor, filled = true, modifier = Modifier.size(if (compact) 14.dp else 20.dp))
+                DPTVIcon(icon = icon, tint = contentColor, filled = true, modifier = Modifier.size(if (compact) 14.dp else 20.dp))
             }
             // Long labels (German / Finnish / Russian) must ellipsize, not hard-clip. The previous
             // `softWrap = false` with no `overflow` sliced the text mid-glyph on almost every translated
@@ -110,11 +110,11 @@ fun OwnTVButton(
     }
 }
 
-/** True inside an [OwnTVPopup]: its buttons take the Stage look, so every old popup follows the new design. */
+/** True inside an [DPTVPopup]: its buttons take the Stage look, so every old popup follows the new design. */
 val LocalStagePopup = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /**
- * [OwnTVButton] inside a popup, as the Stage buttons draw it: the main action (PRIMARY, or a selected
+ * [DPTVButton] inside a popup, as the Stage buttons draw it: the main action (PRIMARY, or a selected
  * choice) on accent 20% in accent text, the others on white 8% in text colour, radius 14; focused = the
  * FILLED treatment (accent fill, focus ring, glow). Disabled at 45%. Behaviour is unchanged.
  */
@@ -123,15 +123,15 @@ private fun StagePopupButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier,
-    style: OwnTVButtonStyle,
-    icon: OwnTVIcon?,
+    style: DPTVButtonStyle,
+    icon: DPTVIcon?,
     enabled: Boolean,
     selected: Boolean,
     onLongClick: (() -> Unit)?,
     compact: Boolean,
 ) {
     val a = tv.own.owntv.ui.theme.stageAccent
-    val primary = style == OwnTVButtonStyle.PRIMARY || selected
+    val primary = style == DPTVButtonStyle.PRIMARY || selected
     val shape = RoundedCornerShape(14.dp)
     tv.own.owntv.ui.stage.StageSurface(
         onClick = onClick,
@@ -152,7 +152,7 @@ private fun StagePopupButton(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 10.dp),
         ) {
-            if (icon != null) OwnTVIcon(icon = icon, tint = content, filled = true, modifier = Modifier.size(if (compact) 14.dp else 20.dp))
+            if (icon != null) DPTVIcon(icon = icon, tint = content, filled = true, modifier = Modifier.size(if (compact) 14.dp else 20.dp))
             Text(
                 text = label,
                 style = (if (compact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge)

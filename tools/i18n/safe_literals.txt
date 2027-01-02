@@ -19,8 +19,16 @@
 # category protocol: Stable protocol or comparison identifier.
 # category technical: Reviewed non-user-facing technical literal.
 
+1	compiler	app/src/main/java/tv/own/owntv/DPTVApp.kt	DEPRECATION
+2	preference-key	app/src/main/java/tv/own/owntv/DPTVApp.kt	channel_names_default_on
+1	url	app/src/main/java/tv/own/owntv/DPTVApp.kt	dpacecca/DPTVPlayer-releases
+1	file-path	app/src/main/java/tv/own/owntv/DPTVApp.kt	image_cache
+1	performance	app/src/main/java/tv/own/owntv/DPTVApp.kt	koin-started
+1	technical	app/src/main/java/tv/own/owntv/DPTVApp.kt	library_names
+2	preference-key	app/src/main/java/tv/own/owntv/DPTVApp.kt	library_names_cleaned
+1	preference-key	app/src/main/java/tv/own/owntv/DPTVApp.kt	one_time_upgrades
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	BgImage
-1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	OwnTVHome
+1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	DPTVHome
 1	compiler	app/src/main/java/tv/own/owntv/MainActivity.kt	RememberReturnType
 2	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	background
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	blur: bounds decode failed for $path
@@ -37,14 +45,6 @@
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	profile-id-loaded
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	profiles-loaded
 2	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	start
-1	compiler	app/src/main/java/tv/own/owntv/OwnTVApp.kt	DEPRECATION
-2	preference-key	app/src/main/java/tv/own/owntv/OwnTVApp.kt	channel_names_default_on
-1	url	app/src/main/java/tv/own/owntv/OwnTVApp.kt	dpacecca/DPTVPlayer-releases
-1	file-path	app/src/main/java/tv/own/owntv/OwnTVApp.kt	image_cache
-1	performance	app/src/main/java/tv/own/owntv/OwnTVApp.kt	koin-started
-1	technical	app/src/main/java/tv/own/owntv/OwnTVApp.kt	library_names
-2	preference-key	app/src/main/java/tv/own/owntv/OwnTVApp.kt	library_names_cleaned
-1	preference-key	app/src/main/java/tv/own/owntv/OwnTVApp.kt	one_time_upgrades
 3	empty	app/src/main/java/tv/own/owntv/core/i18n/LocalizedContent.kt	\0
 1	empty	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	\0
 1	file-path	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	/proc/self/cmdline
@@ -52,9 +52,10 @@
 1	uri	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	package:${context.packageName}
 1	empty	app/src/main/java/tv/own/owntv/features/autostart/AutoStartLaunchMark.kt	\0
 1	file-path	app/src/main/java/tv/own/owntv/features/autostart/AutoStartLaunchMark.kt	auto_start_launch
+1	preference-key	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	dptv_auto_start
 1	preference-key	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	on_boot
 1	preference-key	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	on_wake
-1	preference-key	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	owntv_auto_start
+1	technical	app/src/main/java/tv/own/owntv/features/autostart/WakeListenerService.kt	dptv_auto_start
 1	technical	app/src/main/java/tv/own/owntv/features/autostart/WakeListenerService.kt	owntv_auto_start
 1	empty	app/src/main/java/tv/own/owntv/features/customize/CustomizeItemsScreen.kt	\0
 1	assertion	app/src/main/java/tv/own/owntv/features/customize/CustomizeItemsViewModel.kt	EPISODE not applicable
@@ -194,8 +195,8 @@
 1	technical	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	· $left
 6	empty	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	#$it
+1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	DPTVHome
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	LiveEngine
-1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	OwnTVHome
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	catch-up '${ch.name}' prog='${programme.title}' -> ${tv.own.owntv.core.network.HttpClient.redactUrl(url)}
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	catch-up external '${ch.name}' prog='${programme.title}'
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	ensurePlaying history profile=$pid channelId=${channel.id}
@@ -265,8 +266,8 @@
 1	technical	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	· ${category.films.size}
 5	empty	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	${StorageAccess.sanitize(movie.name)}.${movie.containerExt ?: StorageAccess.extOf(movie.streamUrl)}
+1	log	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	DPTVHome
 1	technical	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	MOVIE
-1	log	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	OwnTVHome
 2	log	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	external play history record failed movieId=${movie.id} profile=$pid
 1	log	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	play history record failed movieId=${movie.id} profile=$pid
 1	log	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	play movieId=${movie.id} -> external player
@@ -386,8 +387,8 @@
 1	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	${StorageAccess.sanitize(ep.name.ifBlank { "episode-${ep.episodeNumber}" })}.$ext
 1	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	${StorageAccess.sanitize(episode.name.ifBlank { "episode-${episode.episodeNumber}" })}.$ext
 1	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	${kind.name}:${id ?: 0}
+1	log	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	DPTVHome
 3	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	EPISODE
-1	log	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	OwnTVHome
 1	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	SERIES
 1	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	Series
 1	technical	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	episode-${ep.episodeNumber}
@@ -651,10 +652,10 @@
 2	technical	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	▶
 3	technical	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	◀ ▶
 33	empty	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	\0
+1	log	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	DPTVHome
 1	technical	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	FIT
 1	log	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	Metadata cache wipe after language change failed: ${it.message}
 1	protocol	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	Network is unreachable
-1	log	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	OwnTVHome
 2	technical	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	Proxy-Authorization
 1	log	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	SettingsViewModel
 1	log	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	check now failed id=$id
@@ -814,35 +815,35 @@
 12	empty	app/src/main/java/tv/own/owntv/features/setup/SetupViewModel.kt	\0
 5	empty	app/src/main/java/tv/own/owntv/features/setup/SetupWizard.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/features/setup/SetupWizard.kt	+
-4	technical	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	\0
-2	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Action
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Channels
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Downloads
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Movies
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Series
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Animation
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Comedy
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Documentary
-2	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Drama
-3	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Favorites
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Germany
-3	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	History
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Horror
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Movies
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Series
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Sports
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	United Kingdom
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	United States
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	ass
-1	performance	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	epg-preload
-1	performance	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	shell-composed
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	srt
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	ssa
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	vtt
-1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	webvtt
-1	technical	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	·
+4	technical	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	\0
+2	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Action
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	All Channels
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	All Downloads
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	All Movies
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	All Series
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Animation
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Comedy
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Documentary
+2	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Drama
+3	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Favorites
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Germany
+3	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	History
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Horror
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Movies
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Series
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	Sports
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	United Kingdom
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	United States
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	ass
+1	performance	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	epg-preload
+1	performance	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	shell-composed
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	srt
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	ssa
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	vtt
+1	protocol	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	webvtt
+1	technical	app/src/main/java/tv/own/owntv/features/shell/DPTVShell.kt	·
 8	technical	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	\0
-1	log	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	OwnTVHome
+1	log	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	DPTVHome
 1	log	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	activeProfileChanged profile=$pid androidTvHomeEnabled=${settings.androidTvHomeEnabled.first()}
 1	technical	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	manual_resync
 1	log	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	resync enqueue sourceId=${source.id} from=playlist_menu
@@ -1814,6 +1815,8 @@
 1	file-path	app/src/main/java/tv/own/owntv/ui/components/BackgroundImageChooserDialog.kt	png
 1	log	app/src/main/java/tv/own/owntv/ui/components/BackgroundPicture.kt	BgImage
 1	log	app/src/main/java/tv/own/owntv/ui/components/BackgroundPicture.kt	background image load failed: ${it.result.throwable.message}
+1	technical	app/src/main/java/tv/own/owntv/ui/components/DPTVAvatar.kt	\0
+1	empty	app/src/main/java/tv/own/owntv/ui/components/DPTVTextField.kt	\0
 1	performance	app/src/main/java/tv/own/owntv/ui/components/FocusableSurface.kt	focusContainer
 1	performance	app/src/main/java/tv/own/owntv/ui/components/FocusableSurface.kt	focusScale
 1	protocol	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	+18
@@ -2243,8 +2246,6 @@
 1	performance	app/src/main/java/tv/own/owntv/ui/components/NavLadder.kt	navLadderFg
 1	performance	app/src/main/java/tv/own/owntv/ui/components/NavLadder.kt	navLadderIcon
 1	empty	app/src/main/java/tv/own/owntv/ui/components/NumberInputDialog.kt	\0
-1	technical	app/src/main/java/tv/own/owntv/ui/components/OwnTVAvatar.kt	\0
-1	empty	app/src/main/java/tv/own/owntv/ui/components/OwnTVTextField.kt	\0
 1	empty	app/src/main/java/tv/own/owntv/ui/components/SetTmdbNameDialog.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/ui/components/SetTmdbNameDialog.kt	TMDB
 1	technical	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M11 19 3 12l8-7zM21 19l-8-7 8-7z
@@ -2318,6 +2319,7 @@
 1	log	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	trailerHud
 1	uri	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	vnd.youtube:$videoKey
 1	technical	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	◀ ▶
+1	technical	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	dptv_ime_calibration
 1	log	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	frame=$rect imeBottom=$imeBottom
 1	technical	app/src/main/java/tv/own/owntv/ui/format/TimeFormat.kt	Hm
 1	technical	app/src/main/java/tv/own/owntv/ui/format/TimeFormat.kt	hHkKjJCmsabB
@@ -2331,7 +2333,7 @@
 1	technical	app/src/main/java/tv/own/owntv/ui/stage/StageComponents.kt	stageLift
 1	technical	app/src/main/java/tv/own/owntv/ui/stage/StageComponents.kt	−
 1	technical	app/src/main/java/tv/own/owntv/ui/stage/StagePopup.kt	$value ›
+2	empty	app/src/main/java/tv/own/owntv/ui/theme/DPTVColors.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/ui/theme/Glass.kt	chromeCondense
 1	technical	app/src/main/java/tv/own/owntv/ui/theme/Glass.kt	glassPosition
-2	empty	app/src/main/java/tv/own/owntv/ui/theme/OwnTVColors.kt	\0
 2	empty	app/src/main/java/tv/own/owntv/ui/theme/Theme.kt	\0

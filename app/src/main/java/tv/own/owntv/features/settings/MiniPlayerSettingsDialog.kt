@@ -69,9 +69,9 @@ fun MiniPlayerSettingsDialog(onDismiss: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 22.mpx), verticalAlignment = Alignment.CenterVertically) {
-                    tv.own.owntv.ui.components.OwnTVIcon(tv.own.owntv.ui.components.OwnTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(24.mpx).graphicsLayer { rotationZ = 180f })
+                    tv.own.owntv.ui.components.DPTVIcon(tv.own.owntv.ui.components.DPTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(24.mpx).graphicsLayer { rotationZ = 180f })
                     Text(stringResource(R.string.common_percent, sizePct), style = tv.own.owntv.ui.theme.stageText(30, 800), color = tv.own.owntv.ui.theme.stageAccent.accent, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
-                    tv.own.owntv.ui.components.OwnTVIcon(tv.own.owntv.ui.components.OwnTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(24.mpx))
+                    tv.own.owntv.ui.components.DPTVIcon(tv.own.owntv.ui.components.DPTVIcon.CHEVRON, tv.own.owntv.ui.theme.StageColors.Muted, Modifier.size(24.mpx))
                 }
             }
             // The position laid out as the screen it describes: the focused spot is where the player sits.

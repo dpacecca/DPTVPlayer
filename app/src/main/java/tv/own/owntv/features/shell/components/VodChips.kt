@@ -22,7 +22,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.tv.material3.Text
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageButton
 import tv.own.owntv.ui.stage.StageSurface
 import tv.own.owntv.ui.theme.LocalStagePalette
@@ -105,7 +105,7 @@ internal fun VodChipRow(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    if (chip.dropdown) OwnTVIcon(OwnTVIcon.CHEVRON_DOWN, color, Modifier.size(16.mpx))
+                    if (chip.dropdown) DPTVIcon(DPTVIcon.CHEVRON_DOWN, color, Modifier.size(16.mpx))
                 }
             }
         }
@@ -133,12 +133,12 @@ internal fun VodHeroActions(
 ) {
     Row(modifier.focusGroup(), horizontalArrangement = Arrangement.spacedBy(14.mpx), verticalAlignment = Alignment.CenterVertically) {
         StageButton(
-            text = primary, onClick = onPrimary, icon = OwnTVIcon.PLAY, iconFilled = true,
+            text = primary, onClick = onPrimary, icon = DPTVIcon.PLAY, iconFilled = true,
             trailing = primaryTrailing, height = 56.mpx, textSize = 20, tinted = true,
         )
-        if (fromStart != null) StageButton(text = fromStart, onClick = onFromStart, icon = OwnTVIcon.HISTORY, height = 56.mpx, textSize = 20)
-        StageButton(text = info, onClick = onInfo, icon = OwnTVIcon.INFO, height = 56.mpx, textSize = 20)
-        StageButton(text = list, onClick = onList, icon = if (inList) OwnTVIcon.CHECK else OwnTVIcon.ADD, height = 56.mpx, textSize = 20)
+        if (fromStart != null) StageButton(text = fromStart, onClick = onFromStart, icon = DPTVIcon.HISTORY, height = 56.mpx, textSize = 20)
+        StageButton(text = info, onClick = onInfo, icon = DPTVIcon.INFO, height = 56.mpx, textSize = 20)
+        StageButton(text = list, onClick = onList, icon = if (inList) DPTVIcon.CHECK else DPTVIcon.ADD, height = 56.mpx, textSize = 20)
     }
 }
 

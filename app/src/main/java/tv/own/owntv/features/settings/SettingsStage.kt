@@ -56,7 +56,7 @@ import androidx.compose.ui.unit.em
 import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.features.live.edgeScrollSpec
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageKeyHints
 import tv.own.owntv.ui.stage.StageSearchField
 import tv.own.owntv.ui.stage.StageStepper
@@ -277,7 +277,7 @@ fun StageSettingsPage(
                         // Two steps only (owner): the page it came from, then this one.
                         ((if (settingsRoot) listOf(stringResource(R.string.common_nav_settings)) else emptyList()) + parents).takeLast(1).forEach { p ->
                             Text(p, style = stageText(42, 800, (-1f / 46f).em), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                            OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Dim, Modifier.size(30.mpx))
+                            DPTVIcon(DPTVIcon.CHEVRON, StageColors.Dim, Modifier.size(30.mpx))
                         }
                     }
                     // The path before the title shortens first (it is measured last); the tools and the search never move.
@@ -507,11 +507,11 @@ fun PanelStepper(
             val stepUp = androidx.compose.runtime.rememberUpdatedState { onStep(1) }
             Row(Modifier.fillMaxWidth().padding(horizontal = 22.mpx), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(56.mpx).touchTap(stepDown), contentAlignment = Alignment.Center) {
-                    OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(26.mpx).graphicsLayer { rotationZ = 180f })
+                    DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(26.mpx).graphicsLayer { rotationZ = 180f })
                 }
                 Text(value, style = stageText(36, 800), color = a.accent, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f))
                 Box(Modifier.size(56.mpx).touchTap(stepUp), contentAlignment = Alignment.Center) {
-                    OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(26.mpx))
+                    DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(26.mpx))
                 }
             }
         }
@@ -630,7 +630,7 @@ private val HeadingCount: Color @Composable get() = stageTone(Color(0xFF4D5955),
  */
 @Composable
 fun StageSettingRow(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     title: String,
     desc: String?,
     value: SettingValue?,
@@ -691,7 +691,7 @@ fun StageSettingRow(
             horizontalArrangement = Arrangement.spacedBy(18.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
+            DPTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
             Column(Modifier.weight(1f)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = stageText(21, 700), color = if (enabled) StageColors.Text else StageColors.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
@@ -722,13 +722,13 @@ private fun SettingValueView(value: SettingValue, onStep: ((Int) -> Unit)? = nul
             is SettingValue.Switch -> StageSwitch(value.on)
             is SettingValue.Choice -> {
                 Text(value.text, style = valueStyle, color = a.accent, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                OwnTVIcon(OwnTVIcon.CHEVRON_DOWN, StageColors.Muted, Modifier.size(20.mpx))
+                DPTVIcon(DPTVIcon.CHEVRON_DOWN, StageColors.Muted, Modifier.size(20.mpx))
             }
             is SettingValue.Opens -> {
                 if (!value.text.isNullOrBlank()) {
                     Text(value.text, style = valueStyle, color = a.accent, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 }
-                OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
+                DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
             }
             is SettingValue.Stepper -> StageStepper(value.text, onStep)
             is SettingValue.Segmented -> SegmentedDisplay(value.options, value.selected, onStep)
@@ -813,7 +813,7 @@ fun StageSettingsNote(title: String, body: String?) {
  * Opening it goes to the setting itself.
  */
 @Composable
-fun StageSearchResultRow(icon: OwnTVIcon, path: String, title: String, value: String?, onClick: () -> Unit) {
+fun StageSearchResultRow(icon: DPTVIcon, path: String, title: String, value: String?, onClick: () -> Unit) {
     StageSurface(
         onClick = onClick,
         radius = StageRadii.Row,
@@ -825,14 +825,14 @@ fun StageSearchResultRow(icon: OwnTVIcon, path: String, title: String, value: St
             horizontalArrangement = Arrangement.spacedBy(18.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
+            DPTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
             Column(Modifier.weight(1f)) {
                 Text(path, style = stageText(15.5f, 500), color = StageColors.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(bottom = 3.mpx))
                 Text(title, style = stageText(21, 700), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
                 if (!value.isNullOrBlank()) Text(value, style = stageText(18, 600), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
+                DPTVIcon(DPTVIcon.CHEVRON, StageColors.Muted, Modifier.size(20.mpx))
             }
         }
     }
@@ -914,13 +914,13 @@ fun StageFullPage(
 
 /**
  * `fld` (P10B): a text field as a settings row — the label as the title, the value (or the dim
- * placeholder) as its line, "Edit" on the right while focused. TV behaviour as [OwnTVTextField]: D-pad
+ * placeholder) as its line, "Edit" on the right while focused. TV behaviour as [DPTVTextField]: D-pad
  * focus only highlights the row, OK opens the keyboard, Back or Done ends editing and calls [onDone].
  * A password row shows dots; ▶ shows or hides it.
  */
 @Composable
 fun StageFieldRow(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -995,7 +995,7 @@ fun StageFieldRow(
             horizontalArrangement = Arrangement.spacedBy(18.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OwnTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
+            DPTVIcon(icon, StageColors.Muted, Modifier.size(24.mpx))
             Column(Modifier.weight(1f)) {
                 Text(label, style = stageText(21, 700), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Box(Modifier.padding(top = 3.mpx)) {
@@ -1046,7 +1046,7 @@ fun StageFieldRow(
 
 /** One action of a list page's focused item, drawn in the panel (P10B): Edit, Re-sync, Hide… */
 class StageAction(
-    val icon: OwnTVIcon,
+    val icon: DPTVIcon,
     val label: String,
     val onClick: () -> Unit,
     val onLongClick: (() -> Unit)? = null,
@@ -1090,7 +1090,7 @@ fun StageActionColumn(actions: List<StageAction>, back: FocusRequester?, first: 
                         act.danger -> StageColors.Danger
                         else -> StageColors.Text
                     }
-                    OwnTVIcon(act.icon, if (focused) a.onAccent else if (act.danger) StageColors.Danger else a.accent, Modifier.size(20.mpx))
+                    DPTVIcon(act.icon, if (focused) a.onAccent else if (act.danger) StageColors.Danger else a.accent, Modifier.size(20.mpx))
                     Text(act.label, style = stageText(18, 700), color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }

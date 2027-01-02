@@ -26,7 +26,7 @@ import tv.own.owntv.ui.theme.asAndroidTypeface
 private const val SURFACE_LAYOUT_NUDGES = 30
 private const val SURFACE_LAYOUT_NUDGE_MS = 100L
 
-private class MpvSurfaceView(context: Context, private val player: OwnTVPlayer) :
+private class MpvSurfaceView(context: Context, private val player: DPTVPlayer) :
     SurfaceView(context), SurfaceHolder.Callback {
 
     private var pendingFps = 0f
@@ -61,7 +61,7 @@ private class MpvSurfaceView(context: Context, private val player: OwnTVPlayer) 
 /**
  * Hosts the mpv video output (a [SurfaceView]) in Compose.
  *
- * The decoder always fills the surface edge-to-edge (mpv is told, via [OwnTVPlayer.setZoomMode], to
+ * The decoder always fills the surface edge-to-edge (mpv is told, via [DPTVPlayer.setZoomMode], to
  * never letterbox/crop/override internally), so zoom/aspect is done entirely by **sizing the view
  * itself** — see [Modifier.videoZoom] for the shared sizing math (also used by the ExoPlayer live path,
  * so Live TV and VOD zoom behave identically).
@@ -69,7 +69,7 @@ private class MpvSurfaceView(context: Context, private val player: OwnTVPlayer) 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 fun MpvVideoSurface(
-    player: OwnTVPlayer,
+    player: DPTVPlayer,
     modifier: Modifier = Modifier,
     // Settings › Picture › Frame rate: one switch for films and series, one for Live TV.
     autoFrameRateFilms: Boolean = true,

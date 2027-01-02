@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-private val Context.forceMpvStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_force_mpv")
+private val Context.forceMpvStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_force_mpv")
 
 /**
  * Channels the user has pinned to one engine with the HUD "compatibility mode" toggle, because the other

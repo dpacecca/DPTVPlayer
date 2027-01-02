@@ -37,7 +37,7 @@ import tv.own.owntv.R
 import tv.own.owntv.core.companion.CompanionLink
 import tv.own.owntv.core.i18n.SupportedLocale
 import tv.own.owntv.core.i18n.SupportedLocales
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
@@ -65,7 +65,7 @@ fun FirstRunLanguageSelector(modifier: Modifier = Modifier) {
     }
     val rows = viewModel.pickerRows.size
     StageSettingRow(
-        icon = OwnTVIcon.LANGUAGE,
+        icon = DPTVIcon.LANGUAGE,
         title = stringResource(R.string.settings_language),
         desc = pluralStringResource(R.plurals.more_about_languages, rows, rows),
         value = SettingValue.Choice(selectedLocale?.endonym ?: stringResource(R.string.settings_language_system_default)),
@@ -176,7 +176,7 @@ fun LanguageSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         val systemLabel = stringResource(R.string.settings_language_system_default)
         LanguageStageRow(
-            icon = OwnTVIcon.CHECK,
+            icon = DPTVIcon.CHECK,
             title = systemLabel,
             line = stringResource(R.string.settings_language_system_default_description),
             coverage = null,
@@ -188,7 +188,7 @@ fun LanguageSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         rows.forEach { locale ->
             val selected = locale.languageTag == currentTag
             LanguageStageRow(
-                icon = OwnTVIcon.LANGUAGE,
+                icon = DPTVIcon.LANGUAGE,
                 title = locale.endonym,
                 line = locale.englishName,
                 coverage = coverageBadgePercent(locale),
@@ -207,7 +207,7 @@ internal fun coverageBadgePercent(locale: SupportedLocale): Int? =
 /** A language as a settings row: SansSerif so CJK / Arabic / Hebrew endonyms get the platform fallbacks. */
 @Composable
 private fun LanguageStageRow(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     title: String,
     line: String,
     coverage: Int?,

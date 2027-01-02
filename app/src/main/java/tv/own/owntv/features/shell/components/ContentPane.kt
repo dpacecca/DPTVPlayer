@@ -16,9 +16,9 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.ui.components.EmptyState
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.Dimens
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /**
  * Layer 3 — content list/grid area. Phase 1/2 render the header plus a reusable [EmptyState]; the
@@ -32,12 +32,12 @@ fun ContentPane(
     sectionTitle: String,
     categoryName: String,
     countLabel: String,
-    emptyIcon: OwnTVIcon,
+    emptyIcon: DPTVIcon,
     emptyMessage: String,
     onAddSource: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Column(
         modifier = modifier
             .fillMaxSize()

@@ -52,7 +52,7 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.core.theme.GlassSurface
 import tv.own.owntv.ui.theme.LocalGlass
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.glass
 
 /**
@@ -72,7 +72,7 @@ import tv.own.owntv.ui.theme.glass
  * @param surface glass surface to frost with, or null to stay flat.
  */
 @Composable
-fun OwnTVTextField(
+fun DPTVTextField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
@@ -85,7 +85,7 @@ fun OwnTVTextField(
     /** Corner radius of the field; a pill reads better where the field sits inline in a header. */
     corner: androidx.compose.ui.unit.Dp = 12.dp,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val fieldFocused by interaction.collectIsFocusedAsState()
     var editing by remember { mutableStateOf(false) }

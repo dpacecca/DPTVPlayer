@@ -32,11 +32,11 @@ import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.core.database.entity.ProfileEntity
-import tv.own.owntv.ui.components.OwnTVAvatar
-import tv.own.owntv.ui.components.OwnTVAvatars
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
-import tv.own.owntv.ui.components.OwnTVTextField
+import tv.own.owntv.ui.components.DPTVAvatar
+import tv.own.owntv.ui.components.DPTVAvatars
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
+import tv.own.owntv.ui.components.DPTVTextField
 
 /** The profile dialogs' Stage popup: [title], [content], [buttons] bottom right. It scrolls, so small
  *  screens still reach the lower controls; the popup window keeps D-pad focus inside. */
@@ -71,17 +71,17 @@ private fun PinDialogBody(title: String, onSubmit: (String) -> Unit, onDismiss: 
     ProfileScrim(
         onDismiss, title = title, width = if (compact) 560.mpx else 700.mpx,
         buttons = {
-            OwnTVButton(
-                stringResource(R.string.common_cancel), onClick = onDismiss, style = OwnTVButtonStyle.SECONDARY,
+            DPTVButton(
+                stringResource(R.string.common_cancel), onClick = onDismiss, style = DPTVButtonStyle.SECONDARY,
                 modifier = Modifier.focusRequester(cancelFocus).focusProperties { end = okFocus },
             )
-            OwnTVButton(
+            DPTVButton(
                 stringResource(R.string.common_ok), onClick = { onSubmit(pin) }, enabled = pin.length >= 4,
                 modifier = Modifier.focusRequester(okFocus).focusProperties { start = cancelFocus },
             )
         },
     ) {
-        OwnTVTextField(
+        DPTVTextField(
             value = pin,
             onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) pin = it },
             label = stringResource(R.string.profiles_pin),
@@ -131,15 +131,15 @@ internal fun ProfileEditorDialog(
         onDismiss,
         title = stringResource(if (initial == null) R.string.profiles_new else R.string.profiles_edit),
         buttons = {
-            OwnTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = OwnTVButtonStyle.SECONDARY)
-            OwnTVButton(
+            DPTVButton(stringResource(R.string.common_cancel), onClick = onDismiss, style = DPTVButtonStyle.SECONDARY)
+            DPTVButton(
                 label = stringResource(if (initial == null) R.string.profiles_create else R.string.profiles_save),
                 onClick = { onConfirm(name, avatarId, isKids, if (removePin) "" else pin.takeIf { it.isNotBlank() }, pendingPicture) },
                 enabled = name.isNotBlank() && !nameTaken && (removePin || pin.isEmpty() || pin.length >= 4),
             )
         },
     ) {
-        OwnTVTextField(name, { name = it }, label = stringResource(R.string.profiles_name), placeholder = stringResource(R.string.profiles_name_hint), modifier = Modifier.fillMaxWidth().focusRequester(focus))
+        DPTVTextField(name, { name = it }, label = stringResource(R.string.profiles_name), placeholder = stringResource(R.string.profiles_name_hint), modifier = Modifier.fillMaxWidth().focusRequester(focus))
         if (nameTaken) {
             Text(
                 stringResource(R.string.profiles_name_taken),
@@ -150,7 +150,7 @@ internal fun ProfileEditorDialog(
         tv.own.owntv.ui.stage.StagePopupLabel(stringResource(R.string.profiles_avatar).uppercase(), Modifier.padding(top = 18.mpx))
         val accent = stageAccent.accent
         LazyRow(horizontalArrangement = Arrangement.spacedBy(14.mpx), contentPadding = androidx.compose.foundation.layout.PaddingValues(6.mpx)) {
-            items((-1 until OwnTVAvatars.COUNT).toList()) { id -> // Phase 7 — includes "no avatar" (-1)
+            items((-1 until DPTVAvatars.COUNT).toList()) { id -> // Phase 7 — includes "no avatar" (-1)
                 tv.own.owntv.ui.stage.StageSurface(
                     onClick = { avatarId = id },
                     radius = 44.mpx,
@@ -159,7 +159,7 @@ internal fun ProfileEditorDialog(
                     idle = if (id == avatarId) Modifier.border(3.mpx, accent, CircleShape) else Modifier,
                     contentAlignment = Alignment.Center,
                 ) { _ ->
-                    OwnTVAvatar(avatarId = id, modifier = Modifier.size(70.mpx))
+                    DPTVAvatar(avatarId = id, modifier = Modifier.size(70.mpx))
                 }
             }
         }
@@ -167,8 +167,8 @@ internal fun ProfileEditorDialog(
             title = stringResource(R.string.profiles_avatar_own_picture),
             onClick = { choosingPicture = true },
             leading = {
-                if (picturePath.isNotBlank()) OwnTVAvatar(avatarId = avatarId, imagePath = picturePath, modifier = Modifier.size(44.mpx))
-                else tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.OwnTVIcon.IMAGE)
+                if (picturePath.isNotBlank()) DPTVAvatar(avatarId = avatarId, imagePath = picturePath, modifier = Modifier.size(44.mpx))
+                else tv.own.owntv.ui.stage.StagePopupIcon(tv.own.owntv.ui.components.DPTVIcon.IMAGE)
             },
         )
         tv.own.owntv.ui.stage.StagePopupDivider()
@@ -178,7 +178,7 @@ internal fun ProfileEditorDialog(
         }
         if (!removePin) {
             Spacer(Modifier.height(14.mpx))
-            OwnTVTextField(
+            DPTVTextField(
                 value = pin,
                 onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) pin = it },
                 label = if (initial?.pinHash != null) stringResource(R.string.profiles_change_pin) else stringResource(R.string.profiles_optional_pin),

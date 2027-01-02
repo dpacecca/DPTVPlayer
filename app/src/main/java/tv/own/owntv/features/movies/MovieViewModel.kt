@@ -75,8 +75,8 @@ import tv.own.owntv.core.storage.StorageAccess
 import tv.own.owntv.core.storage.MediaFolders
 import tv.own.owntv.core.repository.activeProfileSources
 import tv.own.owntv.core.settings.SettingsRepository
-import tv.own.owntv.player.OwnTVPlayer
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.player.DPTVPlayer
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.core.live.LiveKey
 import tv.own.owntv.features.search.positionOf
 import tv.own.owntv.core.live.parseLiveKey
@@ -96,7 +96,7 @@ class MovieViewModel(
     private val sourceDao: SourceDao,
     private val settings: SettingsRepository,
     private val customize: CustomizationStore,
-    private val player: OwnTVPlayer,
+    private val player: DPTVPlayer,
     private val downloadManager: DownloadManager,
     private val launcherIntegrationRepository: LauncherIntegrationRepository,
     private val contentOrderDao: ContentOrderDao,
@@ -805,7 +805,7 @@ class MovieViewModel(
             // External player (global toggle): hand the stream URL to an external app and skip the
             // in-app engine entirely. History is still recorded (recently-watched); resume position
             // and the playing-movie HUD/progress tick are intentionally not — the external app owns
-            // playback and OwnTV can't observe it.
+            // playback and DPTVPlayer can't observe it.
             // #115 — a protected item cannot go to an external player: no standard intent extra
             // carries a licence URL, so the other app would open it and fail on the first segment.
             // Play it here instead, where the licence request can actually be made.
@@ -1216,10 +1216,10 @@ class MovieViewModel(
     }
 
     private companion object {
-        const val TAG = "OwnTVHome"
+        const val TAG = "DPTVHome"
         val defaultRail = listOf(
-            LiveRailItem(LiveKey.Favorites, icon = OwnTVIcon.FAVORITE),
-            LiveRailItem(LiveKey.History, icon = OwnTVIcon.HISTORY),
+            LiveRailItem(LiveKey.Favorites, icon = DPTVIcon.FAVORITE),
+            LiveRailItem(LiveKey.History, icon = DPTVIcon.HISTORY),
             LiveRailItem(LiveKey.All),
         )
     }

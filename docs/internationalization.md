@@ -342,7 +342,7 @@ OwnTV-authored launcher prose is presentation text even though the Android TV sy
 
 ### H. Android system UI rendered by OwnTV
 
-`DownloadNotifications`, the existing system-toast sites in `OwnTVPlayer` and `ExternalPlayerLauncher`, and the external-player chooser are final presentation boundaries. Resolve their fixed OwnTV-authored strings at display time through a locale-wrapped context. Preserve their current behavior; do not add Compose event plumbing solely for internationalization. Any unknown external text passed to one of these renderers remains raw.
+`DownloadNotifications`, the existing system-toast sites in `DPTVPlayer` and `ExternalPlayerLauncher`, and the external-player chooser are final presentation boundaries. Resolve their fixed OwnTV-authored strings at display time through a locale-wrapped context. Preserve their current behavior; do not add Compose event plumbing solely for internationalization. Any unknown external text passed to one of these renderers remains raw.
 
 ### The presentation-mapper allowance
 
@@ -583,7 +583,7 @@ Nothing moves to resources yet. This phase makes the runtime, the vocabulary and
 ### 0a. Three real bugs found during the audit (fix first, independently committable)
 
 - `player/SubtitleShift.kt:43` and `:60` ⟨verify⟩ - `"%02d:%02d:%02d%c%03d".format(...)` and `"%d:%02d:%02d.%02d".format(...)` pass no `Locale`, so Kotlin's extension uses `Locale.getDefault()`. Java's `Formatter` localises `%d` digits, so on an Arabic, Persian or Nepali device the shifted SRT/ASS file is **written to disk with Arabic-Indic or Devanagari digits** and becomes unparseable. Fix: `String.format(Locale.ROOT, ...)`. This is a live corruption bug today, not a future one.
-- `ui/components/OwnTVButton.kt:79-84` ⟨verify⟩ - the shared button primitive for the entire app is `maxLines = 1, softWrap = false` with no `overflow`, so long labels are **hard-clipped, not ellipsized**. German, Finnish and Russian will hit this on almost every button. Fix: drop `softWrap = false`, add `overflow = TextOverflow.Ellipsis`, let the `Text` take `Modifier.weight(1f, fill = false)` inside its `Row`.
+- `ui/components/DPTVButton.kt:79-84` ⟨verify⟩ - the shared button primitive for the entire app is `maxLines = 1, softWrap = false` with no `overflow`, so long labels are **hard-clipped, not ellipsized**. German, Finnish and Russian will hit this on almost every button. Fix: drop `softWrap = false`, add `overflow = TextOverflow.Ellipsis`, let the `Text` take `Modifier.weight(1f, fill = false)` inside its `Row`.
 - `MainActivity.kt` previously kept authentication in plain `remember`, so **any** Activity recreation dropped the user back to the profile gate mid-session. This was live for font-scale/dark-mode changes and became more likely once i18n added deliberate recreation. It is now an Activity-scoped, profile-bound ViewModel state as described immediately below.
 
 #### The profile gate: configuration-only retention, profile-bound, never saveable
@@ -747,7 +747,7 @@ This distinction matters after a custom locale has already wrapped the Applicati
 1. Include the UI language in the exported payload, read from `LocaleStore.currentTag`. If the existing `backupStringKeys` whitelist is DataStore-keyed, add the locale as an explicit, separately-serialised field rather than pretending it is a DataStore key.
 2. `importSettings()` validates the optional tag and returns a pending canonical value; `BackupManager` applies it through `LocaleStore.set(tag)` **after every database/DataStore restore operation and restore-marker cleanup** and before reporting import success. This prevents a script-family recreation from interrupting an in-flight restore.
 
-Everything v1 said about the mirror race (`importSettings` bypassing the mirror, the `OwnTVApp.onCreate` repair collector, the force-stop window) is deleted. There is no mirror, so there is no window and no collector. This is the single largest complexity reduction in v2.
+Everything v1 said about the mirror race (`importSettings` bypassing the mirror, the `DPTVApp.onCreate` repair collector, the force-stop window) is deleted. There is no mirror, so there is no window and no collector. This is the single largest complexity reduction in v2.
 
 ### Verified mechanics (checked against compose-ui 1.11.1 bytecode, AGP 9.2.1 jars and android-36.1 platform sources; do not substitute intuition here)
 
@@ -779,9 +779,9 @@ CompositionLocalProvider(
 
 **Both `Application` and `Activity` must wrap.** `Configuration().apply { setLocales(...) }` plus `createConfigurationContext()`; `setLocales` also writes the `SCREENLAYOUT_LAYOUTDIR` bits, so `ldrtl` resolves for free, and `updateFrom` merges locale-only as a delta. Application-only leaves the Activity wrong: `ActivityThread.createBaseContextForActivity` never derives from the Application object.
 
-**Application wrapping is retained deliberately, on a platform ground that survives v2.** v1's stated reason was partly that Koin singletons and Workers resolved strings against the injected Application context (`OwnTVApp.kt:43` passes `androidContext(this@OwnTVApp)`). Under v2 they no longer resolve strings at all, so that reason is gone. The *other* reason is not: `ConfigurationController.handleConfigurationChangedInner` unconditionally calls `updateLocaleListFromAppContext(...)`, which **resets `Locale.getDefault()` to the device locale on every system configuration change** unless the Application context carries your locale. That affects `java.text`, `java.time`, `String.format` and every `Locale.getDefault()` reader in the process, none of which are Compose.
+**Application wrapping is retained deliberately, on a platform ground that survives v2.** v1's stated reason was partly that Koin singletons and Workers resolved strings against the injected Application context (`DPTVApp.kt:43` passes `androidContext(this@DPTVApp)`). Under v2 they no longer resolve strings at all, so that reason is gone. The *other* reason is not: `ConfigurationController.handleConfigurationChangedInner` unconditionally calls `updateLocaleListFromAppContext(...)`, which **resets `Locale.getDefault()` to the device locale on every system configuration change** unless the Application context carries your locale. That affects `java.text`, `java.time`, `String.format` and every `Locale.getDefault()` reader in the process, none of which are Compose.
 
-The Application context carries the **startup** locale and does not mutate after a same-script in-session switch. Therefore wrapping at startup is necessary but not sufficient. `OwnTVApp.onConfigurationChanged(newConfig)` must re-read `LocaleStore.readBlocking()` and call `AppLocale.applyGlobally(tag)` after `super.onConfigurationChanged(newConfig)`. This restores the current selected locale after the framework's process-level reset. When `tag == ""`, `applyGlobally` resolves the new device locale list through the system-locale rule above.
+The Application context carries the **startup** locale and does not mutate after a same-script in-session switch. Therefore wrapping at startup is necessary but not sufficient. `DPTVApp.onConfigurationChanged(newConfig)` must re-read `LocaleStore.readBlocking()` and call `AppLocale.applyGlobally(tag)` after `super.onConfigurationChanged(newConfig)`. This restores the current selected locale after the framework's process-level reset. When `tag == ""`, `applyGlobally` resolves the new device locale list through the system-locale rule above.
 
 Do not remove Application wrapping unless the revised implementation provides an equally verified replacement covering all of:
 
@@ -795,7 +795,7 @@ Call `Locale.setDefault()` **and** `LocaleList.setDefault()` for `java.text` / `
 
 **What `attachBaseContext` wrapping does and does not fix.** It establishes the Application's `Resources` object once, at process start, and `Locale.setDefault()` does not retroactively mutate that object's `Configuration`. General non-presentation code therefore does not resolve strings from the Application. Each approved non-Compose final renderer builds a locale-wrapped context at render or publish time from the current `LocaleStore` value, so it never relies on the startup `Resources` configuration for user-facing text.
 
-Other modified files in 0b: `OwnTVApp.kt`, `MainActivity.kt`, `features/settings/data/SettingsRepository.kt` (locale export/import wiring to `LocaleStore`).
+Other modified files in 0b: `DPTVApp.kt`, `MainActivity.kt`, `features/settings/data/SettingsRepository.kt` (locale export/import wiring to `LocaleStore`).
 
 ### Gradle: locale filters and debug pseudolocales
 
@@ -916,7 +916,7 @@ That rule is deleted along with the provider. It is replaced by a **location** r
 | UI-layer resource mappers | May return `@StringRes` / `@PluralsRes` metadata; must not resolve to `String` |
 | `CompanionHtmlRenderer` / a narrowly scoped companion localiser | Final HTML renderer |
 | `DownloadNotifications` | Final Android notification renderer; resolves the channel and fixed notification text at build time |
-| Existing system-toast and chooser presentation sites in `OwnTVPlayer` / `ExternalPlayerLauncher` | Final Android UI renderers; preserve existing behavior without generic plumbing |
+| Existing system-toast and chooser presentation sites in `DPTVPlayer` / `ExternalPlayerLauncher` | Final Android UI renderers; preserve existing behavior without generic plumbing |
 | Narrow launcher presentation helper used by `TvHomeRepository` / `LauncherRecommendationPlanner` | Final legacy Android TV launcher publisher; resolves only OwnTV-authored prose |
 | Locale bootstrap and runtime code (`core/i18n/`) | Builds the wrapped contexts everything else uses |
 | Tests | Assert on resolved output deliberately |
@@ -1049,7 +1049,7 @@ Contracts to document at both ends: the English needles in `ErrorMessages.kt` ar
 
 ### Batch 3. `features/shell/`
 
-`Sidebar`, `TopBar`, `OwnTVShell`, and `components/SettingsScreen.kt` (1,997 lines, 68 literals, the single largest file), plus `ShellViewModel.MainSection` enum labels. Categories 1 and 3. `MainSection` is a UI-layer enum, so `@StringRes` display metadata on the enum is acceptable here.
+`Sidebar`, `TopBar`, `DPTVShell`, and `components/SettingsScreen.kt` (1,997 lines, 68 literals, the single largest file), plus `ShellViewModel.MainSection` enum labels. Categories 1 and 3. `MainSection` is a UI-layer enum, so `@StringRes` display metadata on the enum is acceptable here.
 
 Include the `SettingsSearchEntry` block (`SettingsScreen.kt:591-647` ⟨verify⟩). Those are positional English literals in a data class, invisible to a pattern-based guard, and they are user-facing search terms: both the display title and the keyword list need resources, and the keyword list needs a translator comment explaining that it is a search keyword bag, not prose.
 
@@ -1073,7 +1073,7 @@ This is where the canonical/display split lands: `ChannelGenre.label` stays the 
 
 ### Batch 7. `player/`
 
-`PlayerHud`, `OwnTVPlayer` (~35 error strings), `ExoSubtitleEngine`, `LivePreviewEngine`, `PlayerDiagnostics`, `AudioNowPlayingBar`, `ZoomMode`, `MiniPlayerPosition`, and `core/player/ExternalPlayerLauncher.kt`. Categories 1, 3 and 8. `ZoomMode` and `MiniPlayerPosition` are UI enums and may carry `@StringRes` directly. Preserve the existing system-toast and chooser behavior; resolve fixed OwnTV messages at display time through the current-locale context. Do not add Compose event plumbing solely for this migration.
+`PlayerHud`, `DPTVPlayer` (~35 error strings), `ExoSubtitleEngine`, `LivePreviewEngine`, `PlayerDiagnostics`, `AudioNowPlayingBar`, `ZoomMode`, `MiniPlayerPosition`, and `core/player/ExternalPlayerLauncher.kt`. Categories 1, 3 and 8. `ZoomMode` and `MiniPlayerPosition` are UI enums and may carry `@StringRes` directly. Preserve the existing system-toast and chooser behavior; resolve fixed OwnTV messages at display time through the current-locale context. Do not add Compose event plumbing solely for this migration.
 
 ### Batch 8. `features/downloads` / `subtitles` / `profiles` / `customize` / `update`
 
@@ -1098,7 +1098,7 @@ The remote-facing web UI (~25 strings). Category 6. Extract to resources and rou
 ### Authoring rules, documented in `docs/i18n.md`
 
 - Always positional (`%1$s`), never bare `%s`. Translators must be able to reorder.
-- **One string per sentence. Never concatenate fragments.** The codebase currently does this in ~10 places (`BackupViewModel.kt:100,125` ⟨verify⟩, `SetupViewModel.kt:379` ⟨verify⟩, `SyncStatus.kt:142-144` ⟨verify⟩, `OwnTVPlayer.kt:2751` ⟨verify⟩) and each becomes a full parameterised sentence. Structured metadata joins (`Title · Year · Rating`) are the documented exception and happen at the presentation boundary only.
+- **One string per sentence. Never concatenate fragments.** The codebase currently does this in ~10 places (`BackupViewModel.kt:100,125` ⟨verify⟩, `SetupViewModel.kt:379` ⟨verify⟩, `SyncStatus.kt:142-144` ⟨verify⟩, `DPTVPlayer.kt:2751` ⟨verify⟩) and each becomes a full parameterised sentence. Structured metadata joins (`Title · Year · Rating`) are the documented exception and happen at the presentation boundary only.
 - **A string used for comparison, parsing or protocol behaviour is a key, not a display label. Never translate it in place.**
 - `<plurals>` for anything counted, never `"s"`-suffix branching (`EpgViewModel.kt:448` ⟨verify⟩, `SyncManager.kt:130` ⟨verify⟩, `DownloadStatusStrip.kt:56` ⟨verify⟩). Verified: Android resolves quantities through bundled ICU (`PluralRules.forLocale`) on API 24+, so full CLDR rules for Arabic's 6 forms, Polish's 4 and Russian's 3 are free, with nothing to hand-implement. Exactly six valid keywords: `zero one two few many other`. **`other` is mandatory in every `<plurals>`** or lookup throws `NotFoundException` at runtime; `validate_strings.py` must enforce it. The plural rule object is derived from *that `Resources` instance's* configuration, which is a second independent reason `LocalResources` must be the wrapped one, or Compose picks quantities using the device locale's rules against your overridden strings.
 - `translatable="false"` for brand and protocol strings.
@@ -1606,7 +1606,7 @@ This proves the flag lives in an Activity-scoped ViewModel without saved-state r
 2. Switch to Deutsch **without restarting**.
 3. Open the companion page from another device.
 4. Confirm the generated HTML is German.
-5. Trigger an existing `OwnTVPlayer` system toast and an `ExternalPlayerLauncher` fallback/chooser; confirm fixed OwnTV text is German.
+5. Trigger an existing `DPTVPlayer` system toast and an `ExternalPlayerLauncher` fallback/chooser; confirm fixed OwnTV text is German.
 6. Start a download; confirm the notification uses German and the existing notification channel's visible name updates when the renderer runs.
 7. Let the normal legacy Android TV launcher publisher run; confirm newly published OwnTV-authored row, description, media type, season and episode prose is German.
 8. Confirm a language change does **not** start a special launcher republish operation; old entries may stay in the previous language until the next normal run.
@@ -1694,7 +1694,7 @@ The arsc is mmap'd so it is not resident, but the native `ResStringPool` still d
 - Backup import writes through the same API as the picker.
 - Reset to system default writes `""` through the same API.
 - Failed `commit()` is surfaced, not swallowed.
-- A same-script custom-locale switch followed by `OwnTVApp.onConfigurationChanged` re-applies the current store value rather than the startup locale.
+- A same-script custom-locale switch followed by `DPTVApp.onConfigurationChanged` re-applies the current store value rather than the startup locale.
 
 ### Profile gate
 
@@ -1777,7 +1777,7 @@ Reconciles the 2026-07-28 review with the 2026-07-29 (v2) architectural decision
 | # | Finding | Resolution (current) | Section |
 |---|---|---|---|
 | 1 | `setApplicationLocales()` contradicts the no-recreation contract | Never call it. **v2 goes further:** read-only reconciliation created stale competing authorities and silently lost the user's in-app choice, so OwnTV does not advertise or support the Android system per-app-language picker at all. Generated locale config and all reconciliation removed. The in-app picker is the sole authority | Arch 2a, 0b, Gradle |
-| 2 | Application-backed resources stay on the startup locale | **v2 supersedes `LocaleContextProvider`.** General non-presentation code does not resolve user-facing resources. Compose uses live wrapped resources. Named final non-Compose renderers create locale-specific contexts at render time. `OwnTVApp.onConfigurationChanged` re-applies the current store value so process defaults cannot revert to the startup locale | Governing architecture, 0b, named renderers |
+| 2 | Application-backed resources stay on the startup locale | **v2 supersedes `LocaleContextProvider`.** General non-presentation code does not resolve user-facing resources. Compose uses live wrapped resources. Named final non-Compose renderers create locale-specific contexts at render time. `DPTVApp.onConfigurationChanged` re-applies the current store value so process defaults cannot revert to the startup locale | Governing architecture, 0b, named renderers |
 | 3 | Phase 0 would advertise ~85 untranslated dependency locales | `localeFilters` ships in Phase 0, fed from `locales.json` `resourceQualifier`, starting at `en` + `en-rGB`. The `generateLocaleConfig` half is dropped with the system picker; the filter is retained for APK size and dependency-locale control | 0b Gradle, 4c |
 | 4 | Error mapper cannot return `@StringRes Int` | **v2 supersedes `UiText`.** Use a semantic classifier returning `FriendlySyncFailure`. Migrate full vertical slices through an additive API or one atomic batch. Raw EPG persistence and friendly EPG rendering ship together, so no phase exposes raw exceptions to users | Errors section, Phase 1 batch 1b |
 | 5 | Hardcoded-string guard misses its own stated scope | Occurrence-aware literal baseline ratchet with explicit classification in `safe_literals.txt`. Duplicate content in one file is counted, and assertion messages require a reviewed `assertion` entry with exact path, text and count rather than blanket exemption. The `getString()` receiver rule is replaced by a location/boundary rule | 0d |
@@ -1877,7 +1877,7 @@ Kept because each is load-bearing, verified, and has no cheaper equivalent:
 
 - Synchronous SharedPreferences bootstrap read in `attachBaseContext`.
 - Application context wrapping (process-level locale resets on configuration change).
-- Reapplying the current `LocaleStore` value from `OwnTVApp.onConfigurationChanged`.
+- Reapplying the current `LocaleStore` value from `DPTVApp.onConfigurationChanged`.
 - Activity context wrapping (`createBaseContextForActivity` does not derive from the Application object).
 - `Locale.setDefault` and `LocaleList.setDefault` for `java.text` / `java.time` / `String.format`.
 - `Resources.getSystem().configuration.locales` as device-locale metadata only when following system.

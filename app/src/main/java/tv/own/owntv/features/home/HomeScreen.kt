@@ -97,7 +97,7 @@ import tv.own.owntv.features.shell.components.MediaDetailsUi
 import tv.own.owntv.player.HeroPreviewEngine
 import tv.own.owntv.ui.components.BrandLockup
 import tv.own.owntv.ui.components.InAppToast
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.TrailerPlayerScreen
 import tv.own.owntv.ui.components.rememberInAppToast
 import tv.own.owntv.ui.stage.StageButton
@@ -106,7 +106,7 @@ import tv.own.owntv.ui.stage.StagePoster
 import tv.own.owntv.ui.stage.StageStill
 import tv.own.owntv.ui.stage.StageSurface
 import tv.own.owntv.ui.stage.StageTag
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.dissolveEdges
 import tv.own.owntv.ui.theme.gradientWash
@@ -210,7 +210,7 @@ fun HomeScreen(
         tv.own.owntv.features.epg.GuideMenuHost(x = 1150f, top = 120.mpx, width = 560.mpx, onDismiss = { continueMenuFor = null }) {
             tv.own.owntv.ui.stage.StageMenuHeader(title = card.title, subtitle = null)
             tv.own.owntv.ui.stage.StageMenuItem(
-                text = stringResource(R.string.sport_home_continue_remove), icon = tv.own.owntv.ui.components.OwnTVIcon.CLOSE,
+                text = stringResource(R.string.sport_home_continue_remove), icon = tv.own.owntv.ui.components.DPTVIcon.CLOSE,
                 onClick = { continueMenuFor = null; extrasVm.removeFromContinue(card) },
                 modifier = Modifier.focusRequester(menuFocus),
             )
@@ -550,7 +550,7 @@ fun HomeScreen(
     // (DPTV v2.9.30) Across a row, the focused card is kept in the middle of the screen, so the row moves
     // under it instead of focus running to the edge and the row then bringing in one card per press.
     // The row cannot scroll past its first or last card, so focus still reaches both ends, each resting
-    // inside the row's own padding (OwnTV #314: never flush to the edge, where the scaled-up card's ring
+    // inside the row's own padding (DPTVPlayer #314: never flush to the edge, where the scaled-up card's ring
     // ran off the screen).
     val rowBringIntoViewSpec = remember {
         object : BringIntoViewSpec {
@@ -563,7 +563,7 @@ fun HomeScreen(
     val rowItem: @Composable (HomeRow) -> Unit = { row ->
         val firstItemFocusRequester = rowFocusRequester(row)
         val rowModifier = if (row == firstRowUnderHero) unfoldOnUp else Modifier
-        // (OwnTV #314) Across a row, keep the focused card inside the row's padding, not flush to its edge.
+        // (DPTVPlayer #314) Across a row, keep the focused card inside the row's padding, not flush to its edge.
         CompositionLocalProvider(LocalBringIntoViewSpec provides rowBringIntoViewSpec) {
             when (row) {
                 // Now trending (retired since v2.4.0): its poster form; the full-bleed hero is the featured titles' now.
@@ -896,7 +896,7 @@ private fun FeaturedVersionsPopup(versions: List<FeaturedVersion>, onPick: (Tren
                     subtitle = listOfNotNull(version.playlist, quality).joinToString(tv.own.owntv.features.settings.dotSeparator()).ifBlank { null },
                     onClick = { onPick(version.item) },
                     leading = {
-                        tv.own.owntv.ui.stage.StagePopupIcon(if (version.item is TrendingHomeItem.Movie) OwnTVIcon.PLAY else OwnTVIcon.SERIES)
+                        tv.own.owntv.ui.stage.StagePopupIcon(if (version.item is TrendingHomeItem.Movie) DPTVIcon.PLAY else DPTVIcon.SERIES)
                     },
                     modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
                 )
@@ -1033,7 +1033,7 @@ private fun CrossfadeBackdrop(url: String?) {
 private fun TrendingEyebrow(item: TrendingHomeItem, withTag: Boolean) {
     val accent = stageAccent.accent
     Row(horizontalArrangement = Arrangement.spacedBy(10.mpx), verticalAlignment = Alignment.CenterVertically) {
-        OwnTVIcon(OwnTVIcon.TREND, tint = accent, modifier = Modifier.size(18.mpx))
+        DPTVIcon(DPTVIcon.TREND, tint = accent, modifier = Modifier.size(18.mpx))
         Text(
             stringResource(
                 R.string.home_trending_rank,
@@ -1222,7 +1222,7 @@ private fun TrendingHero(
                     // Four lines as drawn; a title that needs a second line (112 high) takes three of
                     // them, so the pager still ends above the Keep watching heading.
                     // The title art is 170 high, 58 more than one title line, so it costs two of them.
-                    // (v2.6.0) Three lines at most, as OwnTV's featured titles show it.
+                    // (v2.6.0) Three lines at most, as DPTVPlayer's featured titles show it.
                     maxLines = if (titleLines > 1) 1 else if (showLogo) 2 else 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = 760.mpx),
@@ -1239,7 +1239,7 @@ private fun TrendingHero(
                     StageButton(
                         text = stringResource(if (isMovie) R.string.home_trending_play else R.string.home_trending_open_episodes),
                         onClick = { onActivate(item) },
-                        icon = if (isMovie) OwnTVIcon.PLAY else OwnTVIcon.SERIES,
+                        icon = if (isMovie) DPTVIcon.PLAY else DPTVIcon.SERIES,
                         iconFilled = isMovie,
                         modifier = Modifier.focusRequester(primaryFocusRequester).tracked(primaryFocusRequester, track),
                     )
@@ -1247,7 +1247,7 @@ private fun TrendingHero(
                         StageButton(
                             text = stringResource(R.string.home_trending_trailer),
                             onClick = { onTrailer(item) },
-                            icon = OwnTVIcon.PLAY_CIRCLE,
+                            icon = DPTVIcon.PLAY_CIRCLE,
                             modifier = Modifier.focusRequester(trailerFocusRequester).tracked(trailerFocusRequester, track),
                         )
                     }
@@ -1256,7 +1256,7 @@ private fun TrendingHero(
                         StageButton(
                             text = stringResource(R.string.home_trending_all_versions),
                             onClick = { onAllVersions(item) },
-                            icon = OwnTVIcon.LAYERS,
+                            icon = DPTVIcon.LAYERS,
                             trailing = extras.versions.toString(),
                             modifier = Modifier.focusRequester(versionsFocusRequester).tracked(versionsFocusRequester, track),
                         )
@@ -1265,14 +1265,14 @@ private fun TrendingHero(
                 StageButton(
                     text = null,
                     onClick = { onDetails(item) },
-                    icon = OwnTVIcon.INFO,
+                    icon = DPTVIcon.INFO,
                     round = true,
                     modifier = Modifier.focusRequester(detailsFocusRequester).tracked(detailsFocusRequester, track),
                 )
                 StageButton(
                     text = null,
                     onClick = { onToggleFavourite(item) },
-                    icon = OwnTVIcon.FAVORITE,
+                    icon = DPTVIcon.FAVORITE,
                     iconFilled = favourite,
                     round = true,
                     modifier = Modifier.tracked(track = track),
@@ -1449,7 +1449,7 @@ private fun StillArtwork(still: HomeStill) {
             ) {}
         }
         HomeStill.None -> Box(Modifier.fillMaxSize().background(tv.own.owntv.ui.stage.stageStillBack), contentAlignment = Alignment.Center) {
-            OwnTVIcon(OwnTVIcon.PLAY_CIRCLE, tint = StageColors.Dim, modifier = Modifier.size(40.mpx))
+            DPTVIcon(DPTVIcon.PLAY_CIRCLE, tint = StageColors.Dim, modifier = Modifier.size(40.mpx))
         }
     }
 }
@@ -1714,7 +1714,7 @@ private fun HeroFallbackPane(
     focusRequester: FocusRequester,
     onChildFocused: () -> Unit,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Box(
         modifier = modifier
             .aspectRatio(16f / 9f)
@@ -1752,7 +1752,7 @@ private fun HeroFallbackPane(
 private fun EmptyHomeState(
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Box(
         modifier = modifier
             .focusProperties { canFocus = false }
@@ -1785,7 +1785,7 @@ private fun EmptyHomeState(
 private fun AllRowsHiddenState(
     modifier: Modifier = Modifier,
 ) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     Box(
         modifier = modifier
             .focusProperties { canFocus = false }

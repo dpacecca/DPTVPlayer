@@ -27,7 +27,7 @@ import tv.own.owntv.di.appModule
 import tv.own.owntv.di.playerModule
 import tv.own.owntv.ui.theme.subtitleFontResource
 
-class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Configuration.Provider {
+class DPTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Configuration.Provider {
 
     companion object {
         /** Upper bound for the image disk cache — the value it was fixed at before ST6. */
@@ -59,6 +59,8 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
      * every Locale.getDefault() reader still depend on it.
      */
     override fun attachBaseContext(base: Context) {
+        // First: everything below, in every process, reads stores by their current names.
+        tv.own.owntv.core.migrate.LegacyNames.migrate(base)
         val tag = tv.own.owntv.core.i18n.LocaleStore.from(base).readBlocking()
         tv.own.owntv.core.i18n.AppLocale.applyGlobally(tag)
         super.attachBaseContext(tv.own.owntv.core.i18n.AppLocale.wrap(base, tag))
@@ -76,7 +78,7 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
     }
 
     override fun onCreate() {
-        Perf.begin() // zero-point for the OwnTVPerf startup timeline (adb logcat -s OwnTVPerf)
+        Perf.begin() // zero-point for the DPTVPerf startup timeline (adb logcat -s DPTVPerf)
         super.onCreate()
         // The six icon colours are MainActivity + a suffix (see MainActivityColours.kt); core switches them.
         // Before the early returns: auto start opens the app from its bare process through this name.
@@ -122,7 +124,7 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
         tv.own.owntv.player.SubtitleFontAssets.resourceOf = { it.subtitleFontResource }
         startKoin {
             androidLogger(if (BuildConfig.DEBUG) Level.ERROR else Level.NONE)
-            androidContext(this@OwnTVApp)
+            androidContext(this@DPTVApp)
             modules(coreModule, appModule, databaseModule, dataModule, playerModule)
         }
         Perf.stamp("koin-started")

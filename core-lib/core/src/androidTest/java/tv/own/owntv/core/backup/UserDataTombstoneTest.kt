@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.DPTVDatabase
 import tv.own.owntv.core.database.entity.FavoriteEntity
 import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.database.entity.PlaybackProgressEntity
@@ -38,7 +38,7 @@ import tv.own.owntv.core.model.SourceType
 class UserDataTombstoneTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-    private lateinit var db: OwnTVDatabase
+    private lateinit var db: DPTVDatabase
     private lateinit var resolver: UserDataResolver
     private lateinit var writer: UserDataWriter
 

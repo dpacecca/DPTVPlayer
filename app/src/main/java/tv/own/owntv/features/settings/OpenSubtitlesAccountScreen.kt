@@ -23,9 +23,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVTextField
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVTextField
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
@@ -68,11 +68,11 @@ private fun defaultSearchLang(): String {
 
 /**
  * Settings → Video Player → Subtitles → OpenSubtitles account (subtitle plan §5.2/§5.3).
- * The connection is per OwnTV profile; users sign in with their own free OpenSubtitles account.
+ * The connection is per DPTVPlayer profile; users sign in with their own free OpenSubtitles account.
  */
 @Composable
 fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val vm: OpenSubtitlesViewModel = koinViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
@@ -218,7 +218,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
                 }
                 val signOut = stringResource(R.string.player_subtitles_sign_out)
                 StageSettingRow(
-                    icon = OwnTVIcon.PERSON,
+                    icon = DPTVIcon.PERSON,
                     title = signOut,
                     desc = stringResource(R.string.player_subtitles_connected_user, session.username),
                     value = null,
@@ -233,7 +233,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
                 )
                 val refresh = stringResource(R.string.player_subtitles_refresh)
                 StageSettingRow(
-                    icon = OwnTVIcon.REFRESH,
+                    icon = DPTVIcon.REFRESH,
                     title = refresh,
                     desc = resets,
                     value = null,
@@ -242,7 +242,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
                 )
                 val advTitle = stringResource(R.string.settings_open_subtitles_advanced)
                 StageSettingRow(
-                    icon = OwnTVIcon.GEAR,
+                    icon = DPTVIcon.GEAR,
                     title = advTitle,
                     desc = stringResource(R.string.settings_line_os_advanced),
                     value = SettingValue.Opens(connection),
@@ -256,7 +256,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
                 val signIn = stringResource(R.string.player_subtitles_sign_in)
                 val connect = stringResource(R.string.player_subtitles_connect_description)
                 StageSettingRow(
-                    icon = OwnTVIcon.PERSON,
+                    icon = DPTVIcon.PERSON,
                     title = signIn,
                     desc = stringResource(R.string.settings_signed_out),
                     value = SettingValue.Opens(null),
@@ -271,7 +271,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
         val filterTitle = stringResource(R.string.player_subtitles_filter_title)
         val filterValue = SettingValue.Switch(filterEnabled)
         StageSettingRow(
-            icon = OwnTVIcon.LANGUAGE,
+            icon = DPTVIcon.LANGUAGE,
             title = filterTitle,
             desc = stringResource(R.string.settings_line_os_filter),
             value = filterValue,
@@ -286,7 +286,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
         if (filterEnabled) {
             val langTitle = stringResource(R.string.player_subtitles_search_language)
             StageSettingRow(
-                icon = OwnTVIcon.LANGUAGE,
+                icon = DPTVIcon.LANGUAGE,
                 title = langTitle,
                 desc = stringResource(R.string.settings_line_os_search_language),
                 value = SettingValue.Choice(searchLanguageName),
@@ -299,7 +299,7 @@ fun OpenSubtitlesAccountScreen(onBack: () -> Unit, modifier: Modifier = Modifier
         StageSettingsHeading(stringResource(R.string.content_downloads_group_on_tv), null)
         val deleteTitle = stringResource(R.string.settings_delete_subtitles)
         StageSettingRow(
-            icon = OwnTVIcon.TRASH,
+            icon = DPTVIcon.TRASH,
             title = deleteTitle,
             desc = pluralStringResource(R.plurals.settings_subtitles_downloaded_count, downloaded, downloaded),
             value = SettingValue.Opens(localizedInteger(downloaded, grouping = false)),
@@ -462,14 +462,14 @@ private fun OpenSubtitlesSetupChooser(onRemote: () -> Unit, onLocal: () -> Unit,
         buttons = { tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_cancel), onClick = onDismiss, height = 56.mpx, textSize = 19) },
     ) {
         Row2(
-            icon = OwnTVIcon.SHARE,
+            icon = DPTVIcon.SHARE,
             title = stringResource(R.string.settings_open_subtitles_setup_remote),
             desc = stringResource(R.string.settings_open_subtitles_setup_remote_description),
             modifier = Modifier.focusRequester(firstFocus),
             onClick = onRemote,
         )
         Row2(
-            icon = OwnTVIcon.PERSON,
+            icon = DPTVIcon.PERSON,
             title = stringResource(R.string.settings_open_subtitles_setup_local),
             desc = stringResource(R.string.settings_open_subtitles_setup_local_description),
             onClick = onLocal,
@@ -502,15 +502,15 @@ private fun OpenSubtitlesApiPopup(
         },
     ) {
         Row2(
-            icon = OwnTVIcon.SHARE,
+            icon = DPTVIcon.SHARE,
             title = stringResource(R.string.settings_open_subtitles_setup_remote),
             desc = stringResource(R.string.settings_metadata_key_from_phone_desc),
             modifier = Modifier.focusRequester(firstFocus),
             onClick = onRemote,
         )
         Column(Modifier.padding(top = 10.mpx), verticalArrangement = Arrangement.spacedBy(12.mpx)) {
-            OwnTVTextField(value = key, onValueChange = onKeyChange, label = stringResource(R.string.settings_open_subtitles_api_key), placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth())
-            OwnTVTextField(value = url, onValueChange = onUrlChange, label = stringResource(R.string.settings_worker_server_url), placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth())
+            DPTVTextField(value = key, onValueChange = onKeyChange, label = stringResource(R.string.settings_open_subtitles_api_key), placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth())
+            DPTVTextField(value = url, onValueChange = onUrlChange, label = stringResource(R.string.settings_worker_server_url), placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth())
             Text(stringResource(R.string.settings_open_subtitles_access_priority), style = tv.own.owntv.ui.theme.stageText(15, 500), color = tv.own.owntv.ui.theme.StageColors.Muted)
         }
     }
@@ -553,11 +553,11 @@ private fun OpenSubtitlesSignInDialog(
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.mpx)) {
-            OwnTVTextField(
+            DPTVTextField(
                 value = username, onValueChange = onUsernameChange,
                 label = stringResource(R.string.player_subtitles_username), modifier = Modifier.fillMaxWidth(), focusRequester = fieldFocus,
             )
-            OwnTVTextField(
+            DPTVTextField(
                 value = password, onValueChange = onPasswordChange,
                 label = stringResource(R.string.player_subtitles_password), isPassword = true, modifier = Modifier.fillMaxWidth(),
             )
@@ -573,12 +573,12 @@ private fun OpenSubtitlesSignInDialog(
         tv.own.owntv.ui.stage.StagePopupLabel(stringResource(R.string.settings_open_subtitles_advanced).uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]))
         Text(stringResource(R.string.settings_open_subtitles_advanced_description), style = tv.own.owntv.ui.theme.stageText(15, 500), color = tv.own.owntv.ui.theme.StageColors.Muted, modifier = Modifier.padding(bottom = 12.mpx))
         Column(verticalArrangement = Arrangement.spacedBy(12.mpx)) {
-            OwnTVTextField(
+            DPTVTextField(
                 value = apiKey, onValueChange = onApiKeyChange,
                 label = stringResource(R.string.settings_open_subtitles_api_key),
                 placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth(),
             )
-            OwnTVTextField(
+            DPTVTextField(
                 value = serverUrl, onValueChange = onServerUrlChange,
                 label = stringResource(R.string.settings_worker_server_url),
                 placeholder = stringResource(R.string.settings_metadata_optional), modifier = Modifier.fillMaxWidth(),

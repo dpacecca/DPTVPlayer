@@ -35,7 +35,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.tv.material3.Text
 import tv.own.owntv.R
 import androidx.compose.ui.focus.focusProperties
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.theme.mpx
 import androidx.compose.ui.focus.onFocusChanged
 import tv.own.owntv.core.database.entity.SourceEntity
@@ -61,10 +61,10 @@ import tv.own.owntv.features.setup.playlistAutoRefreshLabel
 import tv.own.owntv.features.setup.AddSourceChooserScreen
 import tv.own.owntv.features.setup.AddSourceScreen
 import tv.own.owntv.features.setup.RemoteSetupScreen
-import tv.own.owntv.ui.components.OwnTVButton
-import tv.own.owntv.ui.components.OwnTVButtonStyle
-import tv.own.owntv.ui.components.OwnTVSpinner
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.components.DPTVButton
+import tv.own.owntv.ui.components.DPTVButtonStyle
+import tv.own.owntv.ui.components.DPTVSpinner
+import tv.own.owntv.ui.theme.DPTVTheme
 
 /** Phase 13 — list / add / re-sync / delete the active profile's IPTV sources. */
 @Composable
@@ -81,7 +81,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val sourceTest by vm.sourceTest.collectAsStateWithLifecycle()
     val deletingIds by vm.deletingSourceIds.collectAsStateWithLifecycle()
     val epgSync by vm.epgSync.collectAsStateWithLifecycle()
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val defaultIptvName = stringResource(R.string.setup_default_iptv)
     val defaultPlaylistName = stringResource(R.string.setup_name_default_playlist)
     val defaultPortalName = stringResource(R.string.setup_default_portal)
@@ -232,7 +232,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
                 SettingsViewModel.ImportState.Running -> CenterStatus {
                     val display = progress?.importProgressDisplay()
-                    OwnTVSpinner(sizeDp = 56)
+                    DPTVSpinner(sizeDp = 56)
                     Spacer(Modifier.height(24.mpx))
                     Text(
                         stringResource(R.string.settings_sources_importing),
@@ -244,7 +244,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     Spacer(Modifier.height(6.mpx))
                     Text(display?.detailText() ?: stringResource(R.string.settings_sources_preparing), style = stageText(18, 400), color = StageColors.Muted)
                     Spacer(Modifier.height(30.mpx))
-                    OwnTVButton(stringResource(R.string.common_cancel), onClick = { showAdd = false; vm.cancelImport() }, style = OwnTVButtonStyle.SECONDARY)
+                    DPTVButton(stringResource(R.string.common_cancel), onClick = { showAdd = false; vm.cancelImport() }, style = DPTVButtonStyle.SECONDARY)
                 }
                 is SettingsViewModel.ImportState.Success -> {
                     // Semi-auto EPG: ask → sync (with a live count, like the import) → done, before returning.
@@ -264,7 +264,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                                 Text(remainder, style = stageText(18, 400), color = StageColors.Muted)
                             }
                             Spacer(Modifier.height(30.mpx))
-                            OwnTVButton(stringResource(R.string.common_done), onClick = { showAdd = false; vm.resetImport() })
+                            DPTVButton(stringResource(R.string.common_done), onClick = { showAdd = false; vm.resetImport() })
                         }
                     } else {
                         LaunchedEffect(Unit) { showAdd = false; vm.resetImport() }
@@ -276,8 +276,8 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     Text(s.failure.displayText(), style = stageText(18, 400), color = StageColors.Muted)
                     Spacer(Modifier.height(30.mpx))
                     Row(horizontalArrangement = Arrangement.spacedBy(14.mpx)) {
-                        OwnTVButton(stringResource(R.string.common_back), onClick = { showAdd = false; vm.resetImport() }, style = OwnTVButtonStyle.SECONDARY)
-                        OwnTVButton(stringResource(R.string.settings_sources_try_again), onClick = { vm.resetImport() }, modifier = Modifier.focusRequester(errorFocus))
+                        DPTVButton(stringResource(R.string.common_back), onClick = { showAdd = false; vm.resetImport() }, style = DPTVButtonStyle.SECONDARY)
+                        DPTVButton(stringResource(R.string.settings_sources_try_again), onClick = { vm.resetImport() }, modifier = Modifier.focusRequester(errorFocus))
                     }
                 }
             }
@@ -293,7 +293,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 toolbar = {
                     tv.own.owntv.ui.stage.StageTool(
                         stringResource(R.string.settings_sources_add), onClick = { showAdd = true },
-                        icon = tv.own.owntv.ui.components.OwnTVIcon.ADD, boxed = true,
+                        icon = tv.own.owntv.ui.components.DPTVIcon.ADD, boxed = true,
                         modifier = Modifier.focusRequester(addFocus),
                     )
                 },
@@ -440,22 +440,22 @@ private fun SourceRow(
     }
     val back = rowFocus ?: remember { FocusRequester() }
     val actions = if (isDeleting) emptyList() else listOf(
-        StageAction(OwnTVIcon.PENCIL, stringResource(R.string.settings_sources_edit), onEdit),
+        StageAction(DPTVIcon.PENCIL, stringResource(R.string.settings_sources_edit), onEdit),
         // "Info", not "Test": the expensive measurement lives behind Re-test inside the popup.
-        StageAction(OwnTVIcon.INFO, stringResource(R.string.settings_sources_info), onTest),
-        StageAction(OwnTVIcon.TAGS, stringResource(R.string.settings_sources_clean_names), onNames),
+        StageAction(DPTVIcon.INFO, stringResource(R.string.settings_sources_info), onTest),
+        StageAction(DPTVIcon.TAGS, stringResource(R.string.settings_sources_clean_names), onNames),
         StageAction(
-            OwnTVIcon.REFRESH,
+            DPTVIcon.REFRESH,
             stringResource(if (syncState.isActive) R.string.settings_sources_cancel else R.string.settings_sources_resync),
             if (syncState.isActive) onCancelSync else onResync,
         ),
-        StageAction(OwnTVIcon.TRASH, stringResource(R.string.settings_sources_delete), onDelete, danger = true),
+        StageAction(DPTVIcon.TRASH, stringResource(R.string.settings_sources_delete), onDelete, danger = true),
     ).let { list ->
         if (onCheckNow == null || list.isEmpty()) list
-        else list.take(3) + StageAction(OwnTVIcon.CLOCK, stringResource(R.string.sport_check_now), onCheckNow) + list.drop(3)
+        else list.take(3) + StageAction(DPTVIcon.CLOCK, stringResource(R.string.sport_check_now), onCheckNow) + list.drop(3)
     }
     StageSettingRow(
-        icon = OwnTVIcon.PLAYLIST,
+        icon = DPTVIcon.PLAYLIST,
         title = source.name,
         desc = line.ifBlank { typeName },
         value = status?.let { SettingValue.Action(it) },
@@ -593,11 +593,11 @@ private fun ResyncChoiceDialog(
     ) {
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.settings_sources_resync_now_full), onClick = onNormal, modifier = Modifier.focusRequester(focus),
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.REFRESH) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.REFRESH) },
         )
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.settings_sources_resync_remove_full), onClick = onClean, danger = true,
-            leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
+            leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.TRASH, tv.own.owntv.ui.theme.StageColors.Danger) },
         )
     }
 }
@@ -639,7 +639,7 @@ private fun ChannelNamesDialog(source: SourceEntity, samples: List<String>, onSa
             modifier = Modifier.focusRequester(focus),
             trailing = { focused -> tv.own.owntv.ui.stage.StagePopupCheck(enabled, focused) },
         )
-        tv.own.owntv.ui.components.OwnTVTextField(
+        tv.own.owntv.ui.components.DPTVTextField(
             value = words, onValueChange = { words = it },
             label = stringResource(R.string.settings_sources_clean_names_custom),
             placeholder = stringResource(R.string.settings_sources_clean_names_custom_hint),
@@ -728,13 +728,13 @@ internal fun SourceTestDialog(
         val line = tv.own.owntv.ui.theme.stageText(18, 500)
         when (state) {
             is SourceTestUi.Running -> Row(verticalAlignment = Alignment.CenterVertically) {
-                OwnTVSpinner(sizeDp = 22)
+                DPTVSpinner(sizeDp = 22)
                 Spacer(Modifier.width(16.mpx))
                 Text(stringResource(R.string.setup_testing), style = line, color = tv.own.owntv.ui.theme.StageColors.Muted)
             }
             // Slow by nature, so it says which stream it is on rather than looking like a hang.
             is SourceTestUi.Measuring -> Row(verticalAlignment = Alignment.CenterVertically) {
-                OwnTVSpinner(sizeDp = 22)
+                DPTVSpinner(sizeDp = 22)
                 Spacer(Modifier.width(16.mpx))
                 Text(stringResource(R.string.settings_sources_probe_running, state.progress.stream, state.progress.maxStreams), style = line, color = tv.own.owntv.ui.theme.StageColors.Muted)
             }

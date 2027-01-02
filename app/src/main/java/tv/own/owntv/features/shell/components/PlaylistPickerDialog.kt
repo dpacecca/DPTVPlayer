@@ -59,8 +59,8 @@ fun StagePlaylistMenu(
             with(density) {
                 tv.own.owntv.ui.stage.StagePill(
                     text = pillLabel,
-                    icon = tv.own.owntv.ui.components.OwnTVIcon.LAYERS,
-                    trailingIcon = tv.own.owntv.ui.components.OwnTVIcon.CHEVRON_DOWN,
+                    icon = tv.own.owntv.ui.components.DPTVIcon.LAYERS,
+                    trailingIcon = tv.own.owntv.ui.components.DPTVIcon.CHEVRON_DOWN,
                     onClick = {},
                     enabled = false,
                     highlighted = true,
@@ -87,7 +87,7 @@ fun StagePlaylistMenu(
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
                 tv.own.owntv.ui.stage.StageMenuItem(
                     text = stringResource(R.string.content_all_playlists),
-                    icon = tv.own.owntv.ui.components.OwnTVIcon.LAYERS,
+                    icon = tv.own.owntv.ui.components.DPTVIcon.LAYERS,
                     checked = activeId <= 0,
                     onClick = { onSelect(-1L); onDismiss() },
                     modifier = if (activeId <= 0) Modifier.focusRequester(selectedFocus) else Modifier,
@@ -106,7 +106,7 @@ fun StagePlaylistMenu(
             }
             tv.own.owntv.ui.stage.StageMenuItem(
                 text = stringResource(R.string.settings_sources_resync_now_full),
-                icon = tv.own.owntv.ui.components.OwnTVIcon.REFRESH,
+                icon = tv.own.owntv.ui.components.DPTVIcon.REFRESH,
                 value = playlists.firstOrNull { it.id == activeId }?.name ?: stringResource(R.string.content_all_playlists),
                 onClick = { onResync(); onDismiss() },
             )

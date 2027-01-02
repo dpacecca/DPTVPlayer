@@ -31,7 +31,7 @@ import tv.own.owntv.core.settings.RemoteShortcutBinding
 import tv.own.owntv.core.settings.RemoteShortcutBindings
 import tv.own.owntv.core.settings.RemoteShortcutPress
 import tv.own.owntv.ui.components.NumberInputDialog
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.components.restoreAfterDialogClose
 import tv.own.owntv.ui.format.localizedInteger
 import tv.own.owntv.ui.theme.StageColors
@@ -86,7 +86,7 @@ fun ChNavSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val onValue = SettingValue.Switch(enabled)
         val howItWorks = stringResource(R.string.settings_remote_shortcuts_help)
         StageSettingRow(
-            icon = OwnTVIcon.CH_NAV,
+            icon = DPTVIcon.CH_NAV,
             title = onTitle,
             desc = stringResource(R.string.settings_line_remote_shortcuts_on),
             value = onValue,
@@ -127,7 +127,7 @@ fun ChNavSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val addTitle = stringResource(R.string.settings_remote_shortcuts_add)
         val addDesc = stringResource(R.string.settings_remote_shortcuts_add_description)
         StageSettingRow(
-            icon = OwnTVIcon.ADD,
+            icon = DPTVIcon.ADD,
             title = addTitle,
             desc = addDesc,
             value = SettingValue.Opens(null),
@@ -137,7 +137,7 @@ fun ChNavSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val resetTitle = stringResource(R.string.settings_remote_shortcuts_reset)
         val resetDesc = stringResource(R.string.settings_remote_shortcuts_reset_description)
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = resetTitle,
             desc = resetDesc,
             value = null,
@@ -150,7 +150,7 @@ fun ChNavSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val upDesc = stringResource(R.string.settings_ch_nav_up_description)
         val upValue = SettingValue.Opens(localizedInteger(upSkip, grouping = false))
         StageSettingRow(
-            icon = OwnTVIcon.PAGE_TOWARD_FIRST,
+            icon = DPTVIcon.PAGE_TOWARD_FIRST,
             title = upTitle,
             desc = upDesc,
             value = upValue,
@@ -162,7 +162,7 @@ fun ChNavSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val downDesc = stringResource(R.string.settings_ch_nav_down_description)
         val downValue = SettingValue.Opens(localizedInteger(downSkip, grouping = false))
         StageSettingRow(
-            icon = OwnTVIcon.PAGE_TOWARD_LAST,
+            icon = DPTVIcon.PAGE_TOWARD_LAST,
             title = downTitle,
             desc = downDesc,
             value = downValue,
@@ -221,7 +221,7 @@ fun ChNavSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 selected = binding.action.name,
                 searchable = true,
                 leadingIcons = buildMap {
-                    if (editingExisting) put(String(), OwnTVIcon.CLOSE)
+                    if (editingExisting) put(String(), DPTVIcon.CLOSE)
                     RemoteShortcutAction.entries.forEach { put(it.name, remoteActionIcon(it)) }
                 },
                 onSelect = { value ->

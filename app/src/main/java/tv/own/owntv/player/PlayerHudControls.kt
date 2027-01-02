@@ -72,11 +72,11 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import tv.own.owntv.R
 import tv.own.owntv.ui.components.FocusableSurface
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.animationsOn
 import tv.own.owntv.ui.theme.ownTvTween
 import tv.own.owntv.ui.format.localizedDecimal
@@ -98,7 +98,7 @@ internal fun mmss(sec: Int): String = tv.own.owntv.ui.components.formatTimestamp
 // ---------------- Buttons ----------------
 
 @Composable
-internal fun CircleButton(icon: OwnTVIcon, size: Int, primary: Boolean = false, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun CircleButton(icon: DPTVIcon, size: Int, primary: Boolean = false, modifier: Modifier = Modifier, onClick: () -> Unit) {
     // Focus fills the button with the accent and rings it in a white hairline. The glyph takes
     // onAccentOnVideo rather than a fixed dark, so a deep custom accent still gets a readable icon —
     // that role is already derived from the seed's luminance, which is the check this needs.
@@ -116,7 +116,7 @@ internal fun CircleButton(icon: OwnTVIcon, size: Int, primary: Boolean = false, 
         if (focused) {
             Box(Modifier.matchParentSize().border(1.dp, hudInk.copy(alpha = 0.9f), CircleShape))
         }
-        OwnTVIcon(
+        DPTVIcon(
             icon,
             tint = when {
                 focused -> hudOnAccent
@@ -207,8 +207,8 @@ internal fun LiveStateBadge(offsetSec: Int?) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        OwnTVIcon(
-            OwnTVIcon.LIVE_DOT,
+        DPTVIcon(
+            DPTVIcon.LIVE_DOT,
             tint = Color.White.copy(alpha = if (behind) 1f else pulse),
             filled = true,
             modifier = Modifier.size(10.dp),
@@ -234,14 +234,14 @@ internal fun GoLivePill(enabled: Boolean, onClick: () -> Unit) {
         onClick = onClick,
         modifier = Modifier.width(GO_LIVE_SLOT_DP.dp).heightIn(min = 44.dp),
         shape = RoundedCornerShape(12.dp),
-        focusedContainerColor = OwnTVTheme.colors.accentOnVideo,
+        focusedContainerColor = DPTVTheme.colors.accentOnVideo,
         unfocusedContainerColor = Color(0xFFDC3232).copy(alpha = 0.85f),
         selectedContainerColor = Color.Transparent,
         contentAlignment = Alignment.Center,
     ) { focused ->
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            val tint = if (focused) OwnTVTheme.colors.onAccentOnVideo else Color.White
-            OwnTVIcon(OwnTVIcon.LIVE_DOT, tint = tint, filled = true, modifier = Modifier.size(16.dp))
+            val tint = if (focused) DPTVTheme.colors.onAccentOnVideo else Color.White
+            DPTVIcon(DPTVIcon.LIVE_DOT, tint = tint, filled = true, modifier = Modifier.size(16.dp))
             Text(stringResource(R.string.player_go_live), style = MaterialTheme.typography.labelLarge, color = tint, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -342,7 +342,7 @@ internal fun EngineToggle(label: String, active: Boolean, toolLabel: String, onC
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             val tint = if (active) hudAccent else if (focused) hudInk else hudInk.copy(alpha = 0.78f)
-            OwnTVIcon(OwnTVIcon.SWAP, tint = tint, filled = true, modifier = Modifier.size(16.dp))
+            DPTVIcon(DPTVIcon.SWAP, tint = tint, filled = true, modifier = Modifier.size(16.dp))
             // The engine name stays the value; focus adds the word for the thing it switches, so the
             // pill reads "EXO Player" rather than leaving MPV/EXO to be guessed at.
             Text(label, style = MaterialTheme.typography.labelLarge, color = tint, fontWeight = FontWeight.SemiBold)
@@ -353,7 +353,7 @@ internal fun EngineToggle(label: String, active: Boolean, toolLabel: String, onC
 
 @Composable
 internal fun CtrlButton(
-    icon: OwnTVIcon,
+    icon: DPTVIcon,
     badge: Int? = null,
     active: Boolean = false,
     // The favourite heart stays coral here instead of taking the accent, so one colour means
@@ -379,7 +379,7 @@ internal fun CtrlButton(
         val tint = if (active) activeTint else if (focused) hudInk else hudInk.copy(alpha = 0.78f)
         Row(Modifier.padding(horizontal = pad), verticalAlignment = Alignment.CenterVertically) {
             Box(contentAlignment = Alignment.Center) {
-                OwnTVIcon(icon, tint = tint, filled = true, modifier = Modifier.size(22.dp))
+                DPTVIcon(icon, tint = tint, filled = true, modifier = Modifier.size(22.dp))
                 // Collapsed, the count sits on the icon's corner; expanded it moves inline after the
                 // label instead, where it no longer covers a third of the glyph.
                 if (badge != null && !focused) {
@@ -588,7 +588,7 @@ internal fun LiveTimelineBar(
         }
         // Live-edge marker at the far right — the same lit mark the badge and the Go live pill carry.
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-            OwnTVIcon(OwnTVIcon.LIVE_DOT, tint = Color(0xFFFF4D4D), filled = true, modifier = Modifier.size(14.dp))
+            DPTVIcon(DPTVIcon.LIVE_DOT, tint = Color(0xFFFF4D4D), filled = true, modifier = Modifier.size(14.dp))
         }
         if (showThumb) {
             Playhead(frac)

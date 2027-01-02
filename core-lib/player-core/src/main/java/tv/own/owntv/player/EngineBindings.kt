@@ -10,7 +10,7 @@ import org.koin.core.scope.Scope
  */
 
 /** The full player (mpv, with the ExoPlayer film engine behind it). */
-fun Scope.ownTVPlayer(): OwnTVPlayer = OwnTVPlayer(
+fun Scope.ownTVPlayer(): DPTVPlayer = DPTVPlayer(
     context = androidContext(),
     settings = get(),
     connectivity = get(),

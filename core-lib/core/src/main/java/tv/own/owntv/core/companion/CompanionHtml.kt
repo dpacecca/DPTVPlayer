@@ -522,7 +522,7 @@ internal object CompanionHtml {
         val choose = if (backup) c.chooseBackup else c.chooseImage
         val endpoint = if (backup) "/backup" else "/background"
         val contentType = if (backup) "application/json" else "text/plain"
-        val accept = if (backup) ".dptv,.own,.json,application/json,application/octet-stream" else "image/*"
+        val accept = if (backup) ".dptv,.json,application/json,application/octet-stream" else "image/*"
         return """
             <div class="card">
               <h1>${heading.h()}</h1>
@@ -666,7 +666,7 @@ internal object CompanionHtml {
     }
 
     /**
-     * The only page local sync serves. There is nothing for a browser to do here — the other OwnTV
+     * The only page local sync serves. There is nothing for a browser to do here — the other DPTVPlayer
      * app is the client — but the address is discoverable and shown on screen, so someone will type
      * it in, and a blank page or a 404 would look like the feature is broken.
      */
@@ -694,7 +694,7 @@ internal object CompanionHtml {
         return page(context, c.downloadTitle, """
             <div class="card"><h1>${c.downloadHeading.h()}</h1>
               <p>${c.downloadDescription.h()}</p>
-              <a class="go" href="/backup.own?pin=$pin" download="${BackupManager.BACKUP_FILENAME}" style="display:block;text-align:center;text-decoration:none">${c.downloadBackup.h()}</a>
+              <a class="go" href="/backup.dptv?pin=$pin" download="${BackupManager.BACKUP_FILENAME}" style="display:block;text-align:center;text-decoration:none">${c.downloadBackup.h()}</a>
             </div>
         """.trimIndent())
     }

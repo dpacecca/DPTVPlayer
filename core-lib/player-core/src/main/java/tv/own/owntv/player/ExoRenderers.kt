@@ -36,12 +36,12 @@ fun ownTVRenderers(
     softwareFirst: Boolean = false,
     /** The engine's A/V-sync offset ([AudioDelayClock]); null for an engine that offers none. */
     audioDelay: AudioDelayClock? = null,
-    /** N8 — false: Dolby/DTS decoded in the app, see [OwnTVRenderersFactory]. */
+    /** N8 — false: Dolby/DTS decoded in the app, see [DPTVRenderersFactory]. */
     passthrough: Boolean = true,
-    /** True: the video decoder only starts on the screen's own surface, see [OwnTVRenderersFactory]. */
+    /** True: the video decoder only starts on the screen's own surface, see [DPTVRenderersFactory]. */
     onSurfaceOnly: Boolean = false,
 ): DefaultRenderersFactory =
-    OwnTVRenderersFactory(
+    DPTVRenderersFactory(
         context, forceStereo = forceStereo, audioDelay = audioDelay, passthrough = passthrough,
         onSurfaceOnly = onSurfaceOnly,
     )

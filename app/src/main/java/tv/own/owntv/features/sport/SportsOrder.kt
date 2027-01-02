@@ -1,7 +1,7 @@
 package tv.own.owntv.features.sport
 
 /**
- * The user's own order of sports and leagues (v5.2 port of OwnTV's "Hold OK to put sports and
+ * The user's own order of sports and leagues (v5.2 port of DPTVPlayer's "Hold OK to put sports and
  * leagues in your own order"). Pure list logic, kept out of the screen so it can be unit-tested.
  *
  * Two stored lists ([SportsPrefs.sportOrder], [SportsPrefs.leagueOrder]) drive every place leagues

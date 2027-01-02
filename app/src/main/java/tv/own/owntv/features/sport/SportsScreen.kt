@@ -35,8 +35,8 @@ import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.features.live.LiveViewModel
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVPopup
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVPopup
 import tv.own.owntv.ui.components.trapAllFocusExit
 import tv.own.owntv.ui.stage.StageMenu
 import tv.own.owntv.ui.stage.StageMenuHeader
@@ -45,7 +45,7 @@ import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 
 /**
- * The Sport section (v2.6.0, OwnTV's Sports Hub): the hub, the match page opened from it (Back
+ * The Sport section (v2.6.0, DPTVPlayer's Sports Hub): the hub, the match page opened from it (Back
  * returns to the hub, on the card it came from) and a league's page. Playback stays in
  * `LiveViewModel` — a channel is played through the shared zap path. Every setting is in
  * Settings › Sport; the hub's ⚙ chip opens it ([onOpenSettings]).
@@ -259,7 +259,7 @@ private fun SportLanguageDialog(
         runCatching { firstFocus.requestFocus() }
     }
     BackHandler { onDismiss() }
-    OwnTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
+    DPTVPopup(onDismissRequest = onDismiss, stageLayout = true) {
         Box(Modifier.fillMaxSize().background(StageColors.Scrim)) {
             Column(
                 Modifier
@@ -275,7 +275,7 @@ private fun SportLanguageDialog(
                     )
                     StageMenuItem(
                         text = stringResource(R.string.sport_language_all),
-                        icon = OwnTVIcon.LANGUAGE,
+                        icon = DPTVIcon.LANGUAGE,
                         checked = selected.isEmpty(),
                         onClick = { onChange(emptySet()) },
                         modifier = Modifier.focusRequester(firstFocus),
@@ -283,7 +283,7 @@ private fun SportLanguageDialog(
                     SportLanguages.order.forEach { language ->
                         StageMenuItem(
                             text = stringResource(language.labelRes),
-                            icon = OwnTVIcon.LANGUAGE,
+                            icon = DPTVIcon.LANGUAGE,
                             checked = language in selected,
                             onClick = { onChange(toggleLanguage(selected, language)) },
                         )

@@ -57,7 +57,7 @@ import tv.own.owntv.features.settings.LocalSyncScreen
 import tv.own.owntv.features.settings.SettingsViewModel
 import tv.own.owntv.features.shell.components.RailAvatar
 import tv.own.owntv.player.PlaybackErrorLog
-import tv.own.owntv.ui.components.OwnTVIcon
+import tv.own.owntv.ui.components.DPTVIcon
 import tv.own.owntv.ui.stage.StageGroupItem
 import tv.own.owntv.ui.stage.StageKeyHints
 import tv.own.owntv.ui.stage.StageSurface
@@ -159,7 +159,7 @@ fun MoreScreen(
             // otherwise be cut off and out of reach.
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             ProfileRow(profileName, playlistLabel, playlists, avatarId, avatarPath, onSwitchProfile, onPickAvatar)
-            val item = @Composable { it: MoreItem, icon: OwnTVIcon, label: String, value: String?, warn: Boolean ->
+            val item = @Composable { it: MoreItem, icon: DPTVIcon, label: String, value: String?, warn: Boolean ->
                 StageGroupItem(
                     text = label, icon = icon, value = value, warn = warn,
                     selected = selected == it,
@@ -167,22 +167,22 @@ fun MoreScreen(
                     modifier = Modifier.focusRequester(itemFocus.getValue(it)),
                 )
             }
-            item(MoreItem.SETTINGS, OwnTVIcon.SETTINGS, stringResource(R.string.common_nav_settings), null, false)
+            item(MoreItem.SETTINGS, DPTVIcon.SETTINGS, stringResource(R.string.common_nav_settings), null, false)
             GroupLabel(stringResource(R.string.more_group_your_things))
-            item(MoreItem.FAVORITES, OwnTVIcon.FAVORITE, stringResource(R.string.content_category_favorites), favorites.total.toString(), false)
-            item(MoreItem.HISTORY, OwnTVIcon.HISTORY, stringResource(R.string.content_category_history), history.total.toString(), false)
+            item(MoreItem.FAVORITES, DPTVIcon.FAVORITE, stringResource(R.string.content_category_favorites), favorites.total.toString(), false)
+            item(MoreItem.HISTORY, DPTVIcon.HISTORY, stringResource(R.string.content_category_history), history.total.toString(), false)
             GroupLabel(stringResource(R.string.more_group_keep_safe))
             item(
-                MoreItem.BACKUP, OwnTVIcon.DOWNLOADS, stringResource(R.string.settings_backup_restore),
+                MoreItem.BACKUP, DPTVIcon.DOWNLOADS, stringResource(R.string.settings_backup_restore),
                 lastBackup?.let { relativeShort(it.at) } ?: stringResource(R.string.common_never), lastBackup == null,
             )
-            item(MoreItem.LOCAL_SYNC, OwnTVIcon.PHONE, stringResource(R.string.local_sync_title), stringResource(if (sync.listening) R.string.common_on else R.string.common_off), false)
+            item(MoreItem.LOCAL_SYNC, DPTVIcon.PHONE, stringResource(R.string.local_sync_title), stringResource(if (sync.listening) R.string.common_on else R.string.common_off), false)
             GroupLabel(stringResource(R.string.settings_app_group))
-            item(MoreItem.ERROR_LOG, OwnTVIcon.WARNING, stringResource(R.string.settings_playback_error_log), logCount.toString(), false)
-            item(MoreItem.PLAYBACK_LOG, OwnTVIcon.LIST, stringResource(R.string.sport_playback_log), stringResource(if (loggingOn) R.string.common_on else R.string.common_off), false)
-            item(MoreItem.ABOUT, OwnTVIcon.INFO, stringResource(R.string.settings_about), BuildConfig.VERSION_NAME, false)
+            item(MoreItem.ERROR_LOG, DPTVIcon.WARNING, stringResource(R.string.settings_playback_error_log), logCount.toString(), false)
+            item(MoreItem.PLAYBACK_LOG, DPTVIcon.LIST, stringResource(R.string.sport_playback_log), stringResource(if (loggingOn) R.string.common_on else R.string.common_off), false)
+            item(MoreItem.ABOUT, DPTVIcon.INFO, stringResource(R.string.settings_about), BuildConfig.VERSION_NAME, false)
             // Maintainer-only; DEV_TOOLS is a compile-time constant, so R8 removes it from published APKs.
-            if (BuildConfig.DEV_TOOLS) item(MoreItem.DEVELOPER, OwnTVIcon.GEAR, "Developer", "DEV", false)
+            if (BuildConfig.DEV_TOOLS) item(MoreItem.DEVELOPER, DPTVIcon.GEAR, "Developer", "DEV", false)
             }
             StageKeyHints(
                 listOf(

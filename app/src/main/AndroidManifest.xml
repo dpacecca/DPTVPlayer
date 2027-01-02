@@ -43,7 +43,7 @@
         android:required="false" />
 
     <application
-        android:name=".OwnTVApp"
+        android:name=".DPTVApp"
         android:allowBackup="false"
         android:banner="@drawable/dptv_banner"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -53,7 +53,7 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/dptv_icon"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OwnTV"
+        android:theme="@style/Theme.DPTV"
         android:usesCleartextTraffic="true"
         tools:targetApi="26">
 
@@ -68,7 +68,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- Disable WorkManager default auto-init; OwnTVApp provides Configuration. -->
+        <!-- Disable WorkManager default auto-init; DPTVApp provides Configuration. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
@@ -95,7 +95,7 @@
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density|colorMode"
             android:launchMode="singleTop"
             android:roundIcon="@mipmap/dptv_icon"
-            android:theme="@style/Theme.OwnTV.Starting"
+            android:theme="@style/Theme.DPTV.Starting"
             android:windowSoftInputMode="adjustPan">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -115,7 +115,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Auto start (AutoStart.kt). Both run in the bare :autostart process, where OwnTVApp starts
+        <!-- Auto start (AutoStart.kt). Both run in the bare :autostart process, where DPTVApp starts
              nothing, so the wake listener does not keep the whole app in memory. The receiver is
              exported because these are system broadcasts; the service is not. -->
         <receiver

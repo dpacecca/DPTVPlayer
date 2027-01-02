@@ -245,7 +245,7 @@ data class EpgRefresh(
     }
 }
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_settings")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "dptv_settings")
 
 /**
  * The positions written while the user browses — last channel, last category per section — kept apart
@@ -253,7 +253,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
  * re-runs every settings collector in both engines and every screen. Copied over once, on first open.
  */
 private val Context.positionStore: DataStore<Preferences> by preferencesDataStore(
-    name = "owntv_positions",
+    name = "dptv_positions",
     produceMigrations = { context -> listOf(PositionsFromSettings(context)) },
 )
 
@@ -3233,7 +3233,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     }
 
     /**
-     * "Give up after": how long a live channel may take to produce a picture before OwnTV stops trying
+     * "Give up after": how long a live channel may take to produce a picture before DPTVPlayer stops trying
      * and shows the error, however many engine/format combinations the fallback ladder has left.
      *
      * 0 = Never, the behaviour before this setting existed: each rung keeps its own timeout and nothing
@@ -3716,7 +3716,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             // Values the UI can only ever write in range are checked here too — see [SettingsImportRules].
             fun each(k: Preferences.Key<*>, apply: () -> Unit) {
                 if (keepDeviceSettings && k.name in deviceSpecificSettings) return
-                if (o.has(k.name)) runCatching(apply).onFailure { android.util.Log.w("OwnTV-Settings", "settings import: skipped ${k.name}") }
+                if (o.has(k.name)) runCatching(apply).onFailure { android.util.Log.w("DPTV-Settings", "settings import: skipped ${k.name}") }
             }
             backupStringKeys.forEach { k ->
                 each(k) { SettingsImportRules.string(k.name, o.getString(k.name))?.let { prefs[k] = it } }

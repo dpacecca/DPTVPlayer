@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
  * `Activity.attachBaseContext`. DataStore is asynchronous and cannot be read cleanly from those
  * lifecycle hooks without blocking or redesigning startup. This one bootstrap-critical setting
  * therefore lives in SharedPreferences — alone, with no DataStore mirror, no dual write, and no
- * mirror-repair collector (all of v1's reconciliation complexity is gone because OwnTV no longer
+ * mirror-repair collector (all of v1's reconciliation complexity is gone because DPTVPlayer no longer
  * participates in the Android system per-app-language screen).
  *
  * Every locale write goes through [set]: the in-app picker, "reset to system default" (`""`),
@@ -96,7 +96,7 @@ class LocaleStore internal constructor(
 
     companion object {
         private const val KEY_UI_LANGUAGE = "ui_language"
-        private const val PREFS_NAME = "owntv_locale"
+        private const val PREFS_NAME = "dptv_locale"
 
         /**
          * A [LocaleStore] over the application-scoped `owntv_locale` SharedPreferences. Used both at

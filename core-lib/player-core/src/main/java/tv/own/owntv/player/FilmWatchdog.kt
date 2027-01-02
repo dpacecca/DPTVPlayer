@@ -2,7 +2,7 @@ package tv.own.owntv.player
 
 /**
  * The film and catch-up "no picture" watchdog's decisions, one tick a second — see the stages described
- * where [OwnTVPlayer] starts it. This class only decides; the player carries out each [Step] (hard reset,
+ * where [DPTVPlayer] starts it. This class only decides; the player carries out each [Step] (hard reset,
  * rescue, hand-over to ExoPlayer, error) exactly as before. One instance per load: it remembers where the
  * picture opened and since when it has been sitting there.
  */
@@ -18,7 +18,7 @@ internal class FilmWatchdog {
         val playing: Boolean,
         val buffering: Boolean,
         val fileLoaded: Boolean,
-        /** The decoder has had [OwnTVPlayer.DECODER_GRACE_AFTER_LOAD_MS] since FILE_LOADED. */
+        /** The decoder has had [DPTVPlayer.DECODER_GRACE_AFTER_LOAD_MS] since FILE_LOADED. */
         val decoderHadTime: Boolean,
         /** Audio Mode turned the picture off, or the item has no video codec at all. */
         val noVideoTrack: Boolean,
@@ -69,11 +69,11 @@ internal class FilmWatchdog {
             // that froze on its first frame — no sound, the clock stuck at the start and nothing ever
             // reported.
             if (openedAtPos < 0) openedAtPos = t.positionMs
-            if (t.positionMs > openedAtPos + OwnTVPlayer.FROZEN_START_PROOF_MS) return Step.PLAYING
+            if (t.positionMs > openedAtPos + DPTVPlayer.FROZEN_START_PROOF_MS) return Step.PLAYING
             if (!t.playing || t.buffering) { stillSince = 0L; return Step.WAIT }
             if (stillSince == 0L) stillSince = t.now
             stillForMs = t.now - stillSince
-            if (stillForMs < OwnTVPlayer.FROZEN_START_MS) return Step.WAIT
+            if (stillForMs < DPTVPlayer.FROZEN_START_MS) return Step.WAIT
             return if (!t.triedFrozenReset) Step.FROZEN_RESET else Step.FROZEN_AGAIN
         }
         // Nothing below can judge an item that has no video track at all: it loads with no height and no

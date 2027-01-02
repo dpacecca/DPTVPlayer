@@ -41,8 +41,8 @@ class MpvLoadOptionsTest {
         assertEquals("1000000", r.value("demuxer-lavf-probesize"))
         assertEquals("1.0", r.value("demuxer-lavf-analyzeduration"))
         assertEquals("fflags=+nobuffer+genpts", r.value("demuxer-lavf-o"))
-        assertEquals(OwnTVPlayer.streamLavfOptionsFor(input().url, live = true, hls = false), r.value("stream-lavf-o"))
-        assertEquals(OwnTVPlayer.LIVE_NETWORK_TIMEOUT_SECS.toString(), r.value("network-timeout"))
+        assertEquals(DPTVPlayer.streamLavfOptionsFor(input().url, live = true, hls = false), r.value("stream-lavf-o"))
+        assertEquals(DPTVPlayer.LIVE_NETWORK_TIMEOUT_SECS.toString(), r.value("network-timeout"))
         assertEquals("no", r.value("cache-pause-initial"))
         assertEquals("2", r.value("cache-pause-wait"))
         assertEquals("yes", r.value("correct-pts"))
@@ -119,7 +119,7 @@ class MpvLoadOptionsTest {
         assertEquals(FilmNetwork.bufferSecs(120, budget).toString(), r.value("cache-secs"))
         assertEquals(FilmNetwork.mpvResumeWaitSecs(120).toString(), r.value("cache-pause-wait"))
         // Live ignores the film values.
-        assertEquals(OwnTVPlayer.LIVE_NETWORK_TIMEOUT_SECS.toString(), MpvLoadOptions.of(input(filmNetworkTimeoutSecs = 45)).value("network-timeout"))
+        assertEquals(DPTVPlayer.LIVE_NETWORK_TIMEOUT_SECS.toString(), MpvLoadOptions.of(input(filmNetworkTimeoutSecs = 45)).value("network-timeout"))
     }
 
     @Test
@@ -132,7 +132,7 @@ class MpvLoadOptionsTest {
     @Test
     fun `tolerant demux merges its flags into the trimmed probe`() {
         val r = MpvLoadOptions.of(input(tolerant = true))
-        assertEquals(OwnTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = true, tolerant = true), r.value("demuxer-lavf-o"))
+        assertEquals(DPTVPlayer.demuxerLavfOptionsFor(trimmedRawTsProbe = true, tolerant = true), r.value("demuxer-lavf-o"))
         assertTrue(r.diagnostic.contains("tolerant=true"))
     }
 }

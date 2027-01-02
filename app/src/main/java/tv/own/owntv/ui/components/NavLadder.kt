@@ -17,7 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.ui.theme.ownTvTween
 
 /**
@@ -51,7 +51,7 @@ fun rememberNavLadderColors(
     selected: Boolean,
     focused: Boolean,
 ): NavLadderColors {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val activeSelected = selected && focused
 
     val container by animateColorAsState(
@@ -105,7 +105,7 @@ fun rememberNavLadderColors(
  */
 @Composable
 fun BoxScope.NavAccentBar(visible: Boolean, height: Dp = 22.dp, modifier: Modifier = Modifier) {
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
     val width by animateDpAsState(
         if (visible) 3.dp else 0.dp,
         animationSpec = ownTvTween(160),

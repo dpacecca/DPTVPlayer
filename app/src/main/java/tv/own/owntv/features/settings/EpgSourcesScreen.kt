@@ -34,10 +34,10 @@ import tv.own.owntv.core.epg.EpgSource
 import tv.own.owntv.core.settings.EpgAutoRefresh
 import tv.own.owntv.core.settings.EpgRefresh
 import tv.own.owntv.ui.components.rememberDialogFocusRestore
-import tv.own.owntv.ui.components.OwnTVIcon
-import tv.own.owntv.ui.components.OwnTVSpinner
+import tv.own.owntv.ui.components.DPTVIcon
+import tv.own.owntv.ui.components.DPTVSpinner
 import tv.own.owntv.ui.components.trapAllFocusExit
-import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.DPTVTheme
 import tv.own.owntv.core.sync.work.EpgSyncState
 import tv.own.owntv.core.util.classifySyncFailure
 import tv.own.owntv.ui.components.displayText
@@ -56,7 +56,7 @@ fun EpgSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier, startOnA
     val checking by vm.checking.collectAsStateWithLifecycle()
     val useLogosIds by vm.useLogos.collectAsStateWithLifecycle()
     val deletingIds by vm.deletingIds.collectAsStateWithLifecycle()
-    val colors = OwnTVTheme.colors
+    val colors = DPTVTheme.colors
 
     var editing by remember { mutableStateOf<EpgSource?>(null) }
     var adding by remember { mutableStateOf(startOnAdd) }
@@ -134,7 +134,7 @@ fun EpgSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier, startOnA
         toolbar = {
             tv.own.owntv.ui.stage.StageTool(
                 stringResource(R.string.content_epg_add), onClick = { adding = true },
-                icon = OwnTVIcon.ADD, boxed = true, modifier = Modifier.focusRequester(addFocus),
+                icon = DPTVIcon.ADD, boxed = true, modifier = Modifier.focusRequester(addFocus),
             )
         },
     ) {
@@ -265,15 +265,15 @@ private fun EpgRow(
     // While the guide data is being deleted the actions go: the row is on its way out.
     val actions = if (deleting) emptyList() else listOf(
         StageAction(
-            OwnTVIcon.REFRESH,
+            DPTVIcon.REFRESH,
             stringResource(if (syncState.isActive) R.string.common_cancel else R.string.settings_sources_resync),
             if (syncState.isActive) onCancelSync else onResync,
         ),
-        StageAction(OwnTVIcon.PENCIL, stringResource(R.string.common_edit), onEdit),
-        StageAction(OwnTVIcon.TRASH, stringResource(R.string.common_delete), onDelete, danger = true),
-    ).let { list -> if (checkLine == null || list.isEmpty()) list else list.take(1) + StageAction(OwnTVIcon.CLOCK, stringResource(R.string.sport_check_now), onCheckNow) + list.drop(1) }
+        StageAction(DPTVIcon.PENCIL, stringResource(R.string.common_edit), onEdit),
+        StageAction(DPTVIcon.TRASH, stringResource(R.string.common_delete), onDelete, danger = true),
+    ).let { list -> if (checkLine == null || list.isEmpty()) list else list.take(1) + StageAction(DPTVIcon.CLOCK, stringResource(R.string.sport_check_now), onCheckNow) + list.drop(1) }
     StageSettingRow(
-        icon = OwnTVIcon.EPG,
+        icon = DPTVIcon.EPG,
         title = source.name,
         // A failed guide shows its error in red on the right, so the line under the name is its address.
         desc = if (failed) subtitle else status,
@@ -343,7 +343,7 @@ internal fun EpgSourceForm(
     val submitLabel = stringResource(if (initial == null) R.string.settings_epg_sources_add_sync else R.string.settings_epg_sources_save_sync)
     val submitButton: @Composable () -> Unit = {
         if (url.isNotBlank()) {
-            StageActionColumn(listOf(StageAction(OwnTVIcon.DOWNLOADS, submitLabel, { onSave(name, url, ua, autoRefresh, useLogos) })), back = null, first = submitFocus)
+            StageActionColumn(listOf(StageAction(DPTVIcon.DOWNLOADS, submitLabel, { onSave(name, url, ua, autoRefresh, useLogos) })), back = null, first = submitFocus)
         }
     }
     val toSubmit = Modifier.focusProperties { right = submitFocus }
@@ -362,13 +362,13 @@ internal fun EpgSourceForm(
     ) {
         val nameLabel = stringResource(R.string.settings_epg_sources_name)
         StageFieldRow(
-            OwnTVIcon.PENCIL, nameLabel, name, { name = it },
+            DPTVIcon.PENCIL, nameLabel, name, { name = it },
             SettingHelp(nameLabel, stringResource(R.string.settings_help_epg_name) + " " + fieldHelp, extra = submitButton),
             placeholder = stringResource(R.string.settings_epg_sources_name_hint), backLabel = parent, submitHint = submitHint, modifier = toSubmit,
         )
         val urlLabel = stringResource(R.string.settings_epg_sources_url)
         StageFieldRow(
-            OwnTVIcon.PENCIL, urlLabel, url, { url = it },
+            DPTVIcon.PENCIL, urlLabel, url, { url = it },
             SettingHelp(urlLabel, fieldHelp, extra = submitButton),
             placeholder = stringResource(R.string.settings_epg_sources_url_hint), keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri,
             backLabel = parent, submitHint = submitHint, modifier = toSubmit,
@@ -376,7 +376,7 @@ internal fun EpgSourceForm(
         val fillTitle = stringResource(R.string.settings_epg_sources_fill_playlist)
         val fillLine = stringResource(R.string.settings_line_fill_from_playlist)
         StageSettingRow(
-            icon = OwnTVIcon.LIST,
+            icon = DPTVIcon.LIST,
             title = fillTitle,
             desc = fillLine,
             value = SettingValue.Opens(null),
@@ -386,13 +386,13 @@ internal fun EpgSourceForm(
         )
         val uaLabel = stringResource(R.string.settings_epg_sources_user_agent)
         StageFieldRow(
-            OwnTVIcon.PENCIL, uaLabel, ua, { ua = it },
+            DPTVIcon.PENCIL, uaLabel, ua, { ua = it },
             SettingHelp(uaLabel, fieldHelp, extra = submitButton),
             placeholder = stringResource(R.string.settings_epg_sources_user_agent_hint), backLabel = parent, submitHint = submitHint, modifier = toSubmit,
         )
         val refreshTitle = stringResource(R.string.settings_epg_sources_auto_refresh_title)
         StageSettingRow(
-            icon = OwnTVIcon.REFRESH,
+            icon = DPTVIcon.REFRESH,
             title = refreshTitle,
             desc = stringResource(R.string.settings_line_epg_auto_refresh),
             value = SettingValue.Choice(epgRefreshLabel(autoRefresh)),
@@ -406,7 +406,7 @@ internal fun EpgSourceForm(
         // Per-feed logo override: this guide's <icon src> replaces the playlist's channel logos.
         val logosTitle = stringResource(R.string.settings_epg_sources_use_logos)
         StageSettingRow(
-            icon = OwnTVIcon.LIVE_TV,
+            icon = DPTVIcon.LIVE_TV,
             title = logosTitle,
             desc = stringResource(R.string.settings_line_epg_logos),
             value = SettingValue.Switch(useLogos),
@@ -467,7 +467,7 @@ private fun PlaylistEpgPicker(
         LaunchedEffect(options) { if (!options.isNullOrEmpty()) { kotlinx.coroutines.delay(60); runCatching { firstFocus.requestFocus() } } }
         val opts = options
         when {
-            opts == null -> Box(Modifier.fillMaxWidth().height(80.mpx), contentAlignment = Alignment.Center) { OwnTVSpinner(sizeDp = 28) }
+            opts == null -> Box(Modifier.fillMaxWidth().height(80.mpx), contentAlignment = Alignment.Center) { DPTVSpinner(sizeDp = 28) }
             opts.isEmpty() -> Text(stringResource(R.string.settings_epg_sources_none_playlist), style = tv.own.owntv.ui.theme.stageText(17, 500), color = tv.own.owntv.ui.theme.StageColors.Muted)
             else -> Column(Modifier.trapAllFocusExit().focusGroup()) {
                 opts.forEach { opt ->
@@ -476,7 +476,7 @@ private fun PlaylistEpgPicker(
                     tv.own.owntv.ui.stage.StagePopupOption(
                         title = opt.name, subtitle = line, onClick = { onPick(opt) },
                         modifier = if (opt == opts.first()) Modifier.focusRequester(firstFocus) else Modifier,
-                        leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.EPG) },
+                        leading = { tv.own.owntv.ui.stage.StagePopupIcon(DPTVIcon.EPG) },
                     )
                 }
             }
