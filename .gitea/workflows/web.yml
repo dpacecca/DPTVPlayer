@@ -1,0 +1,41 @@
+# DPTV Web: tests web-player/, builds dptv-player:latest straight into the Unraid host's Docker and
+# recreates the container that uses it. Nothing is pushed to a registry. Anyone watching through
+# the container at that moment is cut off.
+name: DPTV Web
+
+on:
+  push:
+    branches: [ master ]
+    paths: [ "web-player/**", ".gitea/workflows/web.yml", ".gitea/scripts/redeploy.py" ]
+  workflow_dispatch:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the newest v* tag is the version shown
+
+      - name: Test
+        working-directory: web-player
+        run: |
+          npm ci --no-audit --no-fund
+          npm --prefix web ci --no-audit --no-fund
+          npm --prefix web run build
+          npm test
+
+      - name: Keep the image the container is running
+        run: python3 .gitea/scripts/redeploy.py --keep
+
+      - name: Build
+        run: |
+          set -eu
+          VERSION=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          VERSION=${VERSION#v}
+          DOCKER_BUILDKIT=1 docker build --build-arg VERSION="${VERSION:-dev}" -t dptv-player:latest web-player
+
+      - name: Update the running container
+        if: github.ref == 'refs/heads/master'
+        run: python3 .gitea/scripts/redeploy.py
