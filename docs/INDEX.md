@@ -35,5 +35,4 @@
 ## Upstream-Texte (ausserhalb `docs/`, bewusst behalten)
 
 - `../extras/USER_GUIDE.md` — Endnutzer-Handbuch (Upstream-Stand).
-- `../extras/OwnTV_Master_Product_Brief.md` — Upstream-Produktspec.
 - `../CONTRIBUTING.md` — Upstream-Contrib-Regeln.

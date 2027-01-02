@@ -34,9 +34,7 @@ DPTVPlayer exists for these two things. If you are new, read them in this order:
 | Document | Covers |
 |---|---|
 | [../extras/USER_GUIDE.md](../extras/USER_GUIDE.md) | End-user guide. Written for upstream OwnTV; the Movies/Series/Downloads parts do not apply here. |
-| [../extras/OwnTV_Master_Product_Brief.md](../extras/OwnTV_Master_Product_Brief.md) | As-built product brief. Upstream-era; useful for background, superseded by these docs. |
 | [../extras/worker/](../extras/worker/) | Optional self-hosted Cloudflare Workers for TMDB / OpenSubtitles metadata. |
-| [../extras/player.html](../extras/player.html) | Interactive mock-up of the player UI. |
 
 ---
 
