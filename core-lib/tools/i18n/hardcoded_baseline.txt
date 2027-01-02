@@ -13,31 +13,8 @@
 1	core/src/main/java/tv/own/owntv/core/catalog/ProviderCatalogMetadata.kt	2.0 Audio
 1	core/src/main/java/tv/own/owntv/core/catalog/ProviderCatalogMetadata.kt	5.1 Audio
 1	core/src/main/java/tv/own/owntv/core/catalog/ProviderCatalogMetadata.kt	7.1 Audio
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	\0
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	(?:CA|US|UK)\\s+(?:EN|FR|ES)
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	4K|4M|8K|UHD|FHD|HD|SD|3D|VIP|MULTI|TOP|AMZ|NF|NETFLIX|D\\+|DSNP|DISNEY\\+|OSN\\+?|ATVP|ATV\\+|APTV\\+|A\\+|
 1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	AUS
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	CAN
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	EN
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	EN|ENG|FR|DE|ES|PT|NL|PL|TR|AR|IN|SC
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	ESP
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	FRA
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	GER
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	HBO|HMAX|MAX|PCOK|HULU|PRMT|PARAMOUNT\\+|P\\+|SKY|CRNCH|DSC\\+|NICK|SHWT|MRVL|UNV|DO|XXX|GAY|
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	ITA
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	UK
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	USA
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	VIP|PRIME|NOW|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES|ADULT|NBA|NFL|NHL|F1|CHAMP|L1|L2|RK|RWS|DSTV|
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	\\s+HEVC$
 1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^(?:(?:$CHANNEL_LABEL_PREFIXES)\\s*:$SEPARATORS)+
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^(?:\\|?(?:$COUNTRY_CODES)\\s*\\||\\[(?:$COUNTRY_CODES)]|\\((?:$COUNTRY_CODES)\\))$SEPARATORS
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^[A-Z]{2}:
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*(?:$DASH_TOKENS)(?:-(?:$DASH_TOKENS))*\\s+-\\s+
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*(?:VIP|PRIME|NOW|TV|CABLE)\\s*:[\\s|:\\-–—·]*
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*(?:VIP|PRIME|NOW|TV|CABLE|4K)\\s*:\\s*
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	^\\s*\\|?\\s*[A-Z0-9+]{1,8}\\s*\\|\\s*
-1	core/src/main/java/tv/own/owntv/core/customize/ChannelNameCleanup.kt	|
 1	core/src/main/java/tv/own/owntv/core/customize/CustomizationStore.kt	${CustomizeKeys.CUSTOM_PREFIX}${UUID.randomUUID()}
 1	core/src/main/java/tv/own/owntv/core/customize/CustomizationStore.kt	custom:
 1	core/src/main/java/tv/own/owntv/core/customize/CustomizationStore.kt	icon
@@ -75,7 +52,6 @@
 1	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	liveLatencyCustomSecs
 1	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	liveLatencyMode
 1	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	preferHls
-1	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT COALESCE(providerName, name) FROM channels WHERE sourceId = :sourceId ORDER BY sortOrder LIMIT :limit
 1	core/src/main/java/tv/own/owntv/core/database/dao/CustomCategoryDao.kt	(:type = 'LIVE' AND itemId IN (SELECT id FROM channels WHERE sourceId IN (:sourceIds))) OR
 1	core/src/main/java/tv/own/owntv/core/database/dao/CustomCategoryDao.kt	(:type = 'LIVE' AND itemId NOT IN (SELECT id FROM channels)) OR
 1	core/src/main/java/tv/own/owntv/core/database/dao/CustomCategoryDao.kt	(:type = 'MOVIE' AND itemId IN (SELECT id FROM movies WHERE sourceId IN (:sourceIds))) OR
@@ -174,8 +150,6 @@
 1	core/src/main/java/tv/own/owntv/core/network/DnsConfig.kt	https://dns.google/dns-query
 1	core/src/main/java/tv/own/owntv/core/network/DnsConfig.kt	https://dns.quad9.net/dns-query
 1	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36
-1	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	(?i)(?:\\bS(?:eason)?\\s*\\.?\\s*|\\b(?=\\d+\\s*x\\s*\\d))(\\d+)
-1	core/src/main/java/tv/own/owntv/core/parser/XmltvDetails.kt	\\d{5,}
 1	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	${base(s)}/timeshift/${s.username}/${s.password}/$durationMinutes/${fmt.format(java.util.Date(startMs))}/$streamId.$ext
 1	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	allowed_output_formats
 1	core/src/main/java/tv/own/owntv/core/parser/XtreamClient.kt	fetchAccountDetails failed for source ${s.id}
