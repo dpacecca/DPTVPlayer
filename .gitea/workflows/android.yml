@@ -194,3 +194,11 @@ jobs:
           GITEA_TOKEN_VALUE: ${{ secrets.GITHUB_TOKEN }}
           RELEASES_REPO_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN }}
         run: python3 .gitea/scripts/publish_release.py "dist/$APK_OUT" dist/RELEASE_NOTES.md
+
+      - name: Merge into master on GitHub
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        env:
+          GH_SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+          SYNC_REPO: dpacecca/DPTVPlayer
+          SYNC_BRANCH: master
+        run: bash .gitea/scripts/sync_github.sh
