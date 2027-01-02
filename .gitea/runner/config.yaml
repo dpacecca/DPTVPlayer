@@ -1,0 +1,11 @@
+# gitea-runner (act_runner) settings the DPTV workflows need. Merge into the runner's config.yaml
+# (and point CONFIG_FILE at it), then restart the runner. The rest keeps its defaults.
+runner:
+  # One job at a time: the Gradle volume is shared, and an APK build is memory hungry.
+  capacity: 1
+  timeout: 3h
+container:
+  # The volumes a workflow may mount. Without these the SDK and Gradle caches are ignored.
+  valid_volumes:
+    - dptv-android-sdk
+    - dptv-gradle

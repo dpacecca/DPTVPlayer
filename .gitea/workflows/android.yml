@@ -1,0 +1,196 @@
+# Gitea Actions build of the APK. Gitea reads .gitea/workflows and ignores .github/workflows.
+#
+# Release: Actions -> Android CI -> Run workflow -> patch / minor / major (or push a v* tag).
+# A release is created here in Gitea and copied to dpacecca/DPTVPlayer-releases on GitHub,
+# which the in-app updater reads.
+#
+# The Android SDK and the Gradle home are Docker volumes on the runner's host, so they are
+# downloaded once. The runner must allow them: see .gitea/runner/config.yaml.
+name: Android CI
+
+on:
+  push:
+    branches: [ master ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a release? Pick the version bump (none = just build the APK)"
+        type: choice
+        options: [ none, patch, minor, major ]
+        default: none
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: docker.gitea.com/runner-images:ubuntu-latest
+      volumes:
+        - dptv-android-sdk:/opt/android-sdk
+        - dptv-gradle:/opt/gradle-home
+    env:
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_SDK_ROOT: /opt/android-sdk
+      GRADLE_USER_HOME: /opt/gradle-home
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tags + history: the release button bumps the newest tag
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK (kept in a volume)
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            curl -fsSL -o /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            rm -rf "$ANDROID_HOME/cmdline-tools" /tmp/clt
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            unzip -q /tmp/clt.zip -d /tmp/clt
+            mv /tmp/clt/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          [ -d "$ANDROID_HOME/platforms/android-36" ] || "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          # compileSdk 37.2 exists only on the canary channel.
+          [ -d "$ANDROID_HOME/platforms/android-37.2" ] || { yes | "$SDKMANAGER" --channel=3 "platforms;android-37.2"; } || true
+          [ -d "$ANDROID_HOME/platforms/android-37.2" ] || { echo "::error::platforms;android-37.2 was not installed"; exit 1; }
+
+      - name: Gradle settings for CI
+        run: |
+          mkdir -p "$GRADLE_USER_HOME"
+          # Overwrites, because the Gradle home persists between runs.
+          cat > "$GRADLE_USER_HOME/gradle.properties" <<'PROPS'
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8
+          kotlin.compiler.execution.strategy=in-process
+          org.gradle.workers.max=2
+          org.gradle.daemon=false
+          PROPS
+
+      - name: Unit tests and lint
+        run: |
+          chmod +x ./gradlew core-lib/gradlew
+          ./gradlew testStandardDebugUnitTest lintStandardDebug --stacktrace
+          (cd core-lib && ./gradlew testDebugUnitTest --stacktrace)
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v3   # v4 and later do not work on Gitea
+        with:
+          name: check-reports
+          path: |
+            app/build/reports/tests/**
+            app/build/reports/lint-results-*.html
+            app/build/reports/lint-results-*.txt
+
+      - name: Version
+        if: github.event_name != 'pull_request'
+        env:
+          BUMP: ${{ inputs.release || 'none' }}
+        run: |
+          set -euo pipefail
+          TAG=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="$GITHUB_REF_NAME"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$BUMP" != "none" ]; then
+            LAST=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+            IFS='.' read -r MA MI PA <<< "${LAST:-v0.0.0}"
+            MA=${MA#v}
+            case "$BUMP" in
+              major) MA=$((MA + 1)); MI=0; PA=0 ;;
+              minor) MI=$((MI + 1)); PA=0 ;;
+              patch) PA=$((PA + 1)) ;;
+              *) echo "::error::Unknown release type '$BUMP'."; exit 1 ;;
+            esac
+            # versionCode is major*10000 + minor*100 + patch.
+            if [ "$MI" -gt 99 ] || [ "$PA" -gt 99 ]; then
+              echo "::error::v$MA.$MI.$PA does not fit the version code."; exit 1
+            fi
+            TAG="v$MA.$MI.$PA"
+            if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+              echo "::error::Tag $TAG already exists."; exit 1
+            fi
+          fi
+          if [ -n "$TAG" ]; then
+            NAME="${TAG#v}"
+            IFS='.' read -r MA MI PA <<< "$NAME"
+            CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA:-0} ))
+            APK="DPTVPlayer-v$NAME.apk"
+          else
+            NAME="99.99.99"; CODE=99999; APK="DPTVPlayer-dev-${GITHUB_SHA::7}.apk"
+          fi
+          {
+            echo "RELEASE_TAG=$TAG"
+            echo "VERSION_NAME=$NAME"
+            echo "VERSION_CODE=$CODE"
+            echo "APK_OUT=$APK"
+          } >> "$GITHUB_ENV"
+
+      - name: Build APK
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          OWNTV_EDGE_MASTER: ${{ secrets.OWNTV_EDGE_MASTER }}
+          STATIC_EDGE_KEY: ${{ secrets.OWNTV_EDGE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -n "$OWNTV_EDGE_MASTER" ]; then
+            export OWNTV_EDGE_KEY=$(printf '%s' "$VERSION_NAME" | openssl dgst -sha256 -hmac "$OWNTV_EDGE_MASTER" -hex | awk '{print $NF}')
+          elif [ -n "$STATIC_EDGE_KEY" ]; then
+            export OWNTV_EDGE_KEY="$STATIC_EDGE_KEY"
+          fi
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            export KEYSTORE_FILE=/tmp/release.keystore
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            ./gradlew assembleStandardRelease --stacktrace
+            SRC=$(ls app/build/outputs/apk/standard/release/*.apk | head -n1)
+          elif [ -n "$RELEASE_TAG" ]; then
+            # A debug-signed APK cannot install over the published app.
+            echo "::error::Add the KEYSTORE_BASE64 secret before releasing."; exit 1
+          else
+            ./gradlew assembleStandardDebug --stacktrace
+            SRC=$(ls app/build/outputs/apk/standard/debug/*.apk | head -n1)
+          fi
+          mkdir -p dist
+          cp "$SRC" "dist/$APK_OUT"
+
+      - name: Upload APK artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v3
+        with:
+          name: ${{ env.APK_OUT }}
+          path: dist/*.apk
+
+      - name: Release notes from CHANGELOG.md
+        if: env.RELEASE_TAG != ''
+        run: |
+          set -euo pipefail
+          awk -v ver="$RELEASE_TAG" '
+            $0 ~ ("^## " ver "([ \t]|$)") { flag=1; next }
+            /^## v/ && flag { exit }
+            flag { print }
+          ' CHANGELOG.md | sed -e '/./,$!d' > dist/RELEASE_NOTES.md
+          if [ ! -s dist/RELEASE_NOTES.md ]; then
+            PREV=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -vx "$RELEASE_TAG" | head -n1 || true)
+            git log --no-merges --pretty='- %s' ${PREV:+"$PREV"..}HEAD > dist/RELEASE_NOTES.md
+          fi
+          cat dist/RELEASE_NOTES.md
+
+      - name: Publish to Gitea and to DPTVPlayer-releases on GitHub
+        if: env.RELEASE_TAG != ''
+        env:
+          GITEA_API: ${{ github.api_url }}
+          GITEA_REPO: ${{ github.repository }}
+          GITEA_TOKEN_VALUE: ${{ secrets.GITHUB_TOKEN }}
+          RELEASES_REPO_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN }}
+        run: python3 .gitea/scripts/publish_release.py "dist/$APK_OUT" dist/RELEASE_NOTES.md
