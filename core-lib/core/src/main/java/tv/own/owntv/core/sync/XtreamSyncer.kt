@@ -132,14 +132,14 @@ internal class XtreamSyncer(
                             containerExt: String?,
                             added: Long? ->
                             seenCategory(categoryId)
-                            MovieEntity(
+                            tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, MovieEntity(
                                 sourceId = s.id, categoryId = catMap[categoryId], name = name,
                                 posterUrl = icon, rating = rating, plot = plot,
                                 streamUrl = xtream.movieUrl(s, streamId, containerExt),
                                 containerExt = containerExt, remoteId = streamId,
                                 addedAt = added?.takeIf { it > 0L }?.let { if (it < 10_000_000_000L) it * 1000L else it },
                                 sortOrder = order++,
-                            )
+                            ))
                         }
                         XtreamStreams(
                             bulk = { add -> xtream.streamVod(s, transform = toMovie, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
@@ -172,7 +172,7 @@ internal class XtreamSyncer(
                             categoryId: String?,
                             year: Int?, added: Long?, lastModified: Long? ->
                             seenCategory(categoryId)
-                            SeriesEntity(
+                            tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, SeriesEntity(
                                 sourceId = s.id, categoryId = catMap[categoryId], name = name,
                                 posterUrl = cover, plot = plot, rating = rating,
                                 year = year, remoteId = seriesId,
@@ -180,7 +180,7 @@ internal class XtreamSyncer(
                                     if (it < 10_000_000_000L) it * 1000L else it
                                 },
                                 sortOrder = order++,
-                            )
+                            ))
                         }
                         XtreamStreams(
                             bulk = { add -> xtream.streamSeries(s, transform = toSeries, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },

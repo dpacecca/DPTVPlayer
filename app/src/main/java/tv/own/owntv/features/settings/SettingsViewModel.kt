@@ -1469,6 +1469,9 @@ class SettingsViewModel(
         }
     }
 
+    /** Some of a playlist's channel names as its provider sends them, for the Names dialog's preview. */
+    suspend fun channelNameSamples(sourceId: Long): List<String> = channelDao.sampleProviderNames(sourceId, 500)
+
     /**
      * Saves a playlist's channel-name options and refreshes it, so the names on every screen follow at
      * once: they are written when the playlist syncs, not when they are shown. [strip] is the user's own

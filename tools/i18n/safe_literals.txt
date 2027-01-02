@@ -38,7 +38,6 @@
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	profiles-loaded
 2	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	start
 1	compiler	app/src/main/java/tv/own/owntv/OwnTVApp.kt	DEPRECATION
-1	technical	app/src/main/java/tv/own/owntv/OwnTVApp.kt	channel_names_default
 2	preference-key	app/src/main/java/tv/own/owntv/OwnTVApp.kt	channel_names_default_on
 1	url	app/src/main/java/tv/own/owntv/OwnTVApp.kt	dpacecca/DPTVPlayer-releases
 1	file-path	app/src/main/java/tv/own/owntv/OwnTVApp.kt	image_cache
@@ -204,6 +203,14 @@
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	zap: tune wait ${delayMs}ms — ${zapWaitReason(lastZapPressMs, now, singleConnection)}
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveZapList.kt	LiveZapList
 1	log	app/src/main/java/tv/own/owntv/features/live/LiveZapList.kt	direct tune: zap rebuild failed
+1	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	1080p
+1	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	1440p
+2	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	480p
+1	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	4K
+2	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	720p
+1	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	:${MediaType.LIVE.name}:
+1	regex	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	[\\[(](?:\\d{3,4}[pi]|4K|UHD|FHD|HD|SD)[\\])]
+1	technical	app/src/main/java/tv/own/owntv/features/live/PlayedResolutions.kt	played_resolutions
 1	technical	app/src/main/java/tv/own/owntv/features/live/ScheduleRecordingDialog.kt	:
 1	technical	app/src/main/java/tv/own/owntv/features/live/ScheduleRecordingDialog.kt	EEEMMMd
 1	log	app/src/main/java/tv/own/owntv/features/live/ZapTuneDelay.kt	(single-connection)

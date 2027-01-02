@@ -209,14 +209,14 @@ internal class SyncSupport(
         val existing = existingCategoriesByRemoteId(s.id, type, uniqueCategories.map { it.id })
         // sortOrder = provider index, so the rail follows the provider's category order.
         val entities = uniqueCategories.mapIndexed { i, c ->
-            CategoryEntity(
+            tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, CategoryEntity(
                 id = existing[c.id]?.id ?: 0,
                 sourceId = s.id,
                 mediaType = type,
                 name = c.name,
                 remoteId = c.id,
                 sortOrder = i,
-            )
+            ))
         }
         val upsertStart = SystemClock.elapsedRealtime()
         val upsert = upsertCategoriesStable(s.id, type, entities, existing)

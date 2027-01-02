@@ -135,3 +135,18 @@ test('a name\'s own punctuation at the end is not trimmed', () => {
   assert.equal(clean('Fun Channel!'), 'Fun Channel!');
   assert.equal(clean('Channel 5.'), 'Channel 5.');
 });
+
+test('event marks before a bar are not countries and stay', () => {
+  for (const mark of ['NEXT', 'Next', 'Live', 'LIVE', 'End', 'ENDED', 'NFL', 'UEFA']) {
+    assert.equal(clean(`${mark} | Reds vs. Blues`), `${mark} | Reds vs. Blues`);
+  }
+  assert.equal(clean('GB| Reds vs. Blues'), 'Reds vs. Blues');
+});
+
+test('sport, adult and country-language labels ending in a colon are removed', () => {
+  assert.equal(clean('NBA: Club TV'), 'Club TV');
+  assert.equal(clean('L1: Harbour United'), 'Harbour United');
+  assert.equal(clean('CA EN: Sports One [720p]'), 'Sports One [720p]');
+  assert.equal(clean('ADULT: Late Night'), 'Late Night');
+  assert.equal(clean('F1: F1-TV'), 'F1-TV');
+});

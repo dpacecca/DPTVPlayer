@@ -22,23 +22,26 @@ const COLON_COUNTRIES = new Set(
 );
 
 const SEPARATORS = '[\\s|:\\-–—·]*';
-const LABELS = 'VIP|PRIME|NOW|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES';
+const LABELS = 'VIP|PRIME|NOW|TV|CABLE|SPORTS|NEWS|ENTERTAINMENT|MUSIC|KIDS|MOVIES|ADULT|NBA|NFL|NHL|F1|CHAMP|L1|L2|RK|RWS|DSTV|'
+  + '(?:CA|US|UK)\\s+(?:EN|FR|ES)';
+
+// What stands for a country in front of a bar or in brackets: the codes above, the ones providers add, and
+// "EN". Anything else stays, so the "NEXT |" and "End |" on event channels are kept.
+const CODES = [...COLON_COUNTRIES, 'TV', 'EN', 'USA', 'CAN', 'AUS', 'GER', 'FRA', 'ITA', 'ESP'].join('|');
 const QUALITY = '4K|8K|UHD|FHD|QHD|HD|SD|HDR|HEVC|H265|H264|2160P|1080P|1080I|720P|576P|480P|FPS';
 const BRACKET_TAG = '[\\[(][^\\[\\]()]*[\\])]';
 
 const RULES = [
-  // "|UK|", "[UK]", "(UK)" (and "UK|" behind one of those).
-  `^(?:\\|?[A-Za-z]{2,4}\\s*\\||\\[[A-Za-z]{2,4}\\]|\\([A-Za-z]{2,4}\\))${SEPARATORS}`,
+  // "UK|", "|UK|", "[UK]", "(UK)".
+  `^(?:\\|?(?:${CODES})\\s*\\||\\[(?:${CODES})\\]|\\((?:${CODES})\\))${SEPARATORS}`,
   // "VIP: ", stacked ones too.
   `^(?:(?:${LABELS})\\s*:${SEPARATORS})+`,
   // Bare quality tags at the end, or just before a trailing bracketed tag, which stays.
   `(?:${SEPARATORS}(?<![\\p{L}\\p{N}])(?![\\[(])(?:${QUALITY}))+(?:${SEPARATORS}$|(?=${SEPARATORS}${BRACKET_TAG}${SEPARATORS}$))`,
 ].map((pattern) => new RegExp(pattern, 'giu'));
 
-/** [raw] without a "DE|" or "UK:" country prefix. */
+/** [raw] without a "UK:" country prefix (the bar forms are a rule below). */
 function withoutCountryPrefix(raw) {
-  const bar = /^([A-Z]{2,3})\s*\|\s*/.exec(raw);
-  if (bar) return raw.slice(bar[0].length);
   const colon = /^([A-Z]{2}):\s*/.exec(raw);
   return colon && COLON_COUNTRIES.has(colon[1]) ? raw.slice(colon[0].length) : raw;
 }

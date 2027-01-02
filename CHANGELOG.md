@@ -64,6 +64,17 @@
 <!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
      upstream history, not DPTVPlayer releases. -->
 
+## v2.16.2
+
+### ✨ New features
+- **🏷️ Clean film, series and group names**
+- **📺 Resolution tag learned from what a channel played at**
+- **👀 Preview in the playlist Names dialog**
+
+### 🐛 Fixes
+- **⚽ "NEXT |", "Live |" and "End |" stay on event channels**
+- **🔢 Database ids and years are no longer shown as episode numbers**
+
 ## v2.16.1
 
 ### 🐛 Fixes
